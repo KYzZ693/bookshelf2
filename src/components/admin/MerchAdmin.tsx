@@ -29,7 +29,7 @@ import {
   toNull,
   toNumber,
   useDebouncedSearch,
-  useSeriesOptions,
+  SeriesSelect,
   validate,
   type Errors,
 } from './shared'
@@ -44,7 +44,6 @@ export function MerchAdmin() {
   const [page, setPage] = useState(0)
   const [editing, setEditing] = useState<MerchRow | 'new' | null>(null)
   const [deleting, setDeleting] = useState<MerchRow | null>(null)
-  const seriesOptions = useSeriesOptions()
 
   useEffect(() => setPage(0), [debounced, seriesId, type])
 
@@ -90,13 +89,7 @@ export function MerchAdmin() {
         }
       >
         <div className="sm:w-64">
-          <SearchableSelect
-            value={seriesId}
-            onChange={setSeriesId}
-            loading={seriesOptions.isPending}
-            options={(seriesOptions.data ?? []).map((s) => ({ value: s.id, label: s.title }))}
-            placeholder="All series"
-          />
+          <SeriesSelect value={seriesId} onChange={setSeriesId} placeholder="All series" />
         </div>
         <div className="sm:w-44">
           <SelectField value={type} onChange={(e) => setType(e.target.value as MerchType | 'all')} aria-label="Merchandise type">
@@ -173,7 +166,6 @@ function MerchForm({
   onClose: () => void
 }) {
   const formId = useId()
-  const seriesOptions = useSeriesOptions()
   const publishers = usePublishers()
   const [seriesId, setSeriesId] = useState<string | null>(initial?.series_id ?? defaultSeriesId)
   const [title, setTitle] = useState(initial?.title ?? '')
@@ -292,15 +284,13 @@ function MerchForm({
           error={errors.image_url}
           onUploadingChange={setUploading}
         />
-        <SearchableSelect
+        <SeriesSelect
           label="Series"
           required
           allowClear={false}
           value={seriesId}
           onChange={setSeriesId}
-          loading={seriesOptions.isPending}
           error={errors.series_id}
-          options={(seriesOptions.data ?? []).map((s) => ({ value: s.id, label: s.title }))}
           placeholder="Choose a series"
         />
         <FormGrid>

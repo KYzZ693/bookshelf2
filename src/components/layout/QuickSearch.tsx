@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Building2, Loader2, PenLine, Search, X } from 'lucide-react'
-import { useQuickSearch } from '@/api/search'
+import { MIN_QUERY_LENGTH, useQuickSearch } from '@/api/search'
 import { useDebouncedValue } from '@/hooks/useDebounce'
 import { cn, formatVolume } from '@/lib/utils'
-import { CATEGORY_LABEL, MERCH_LABEL, ROLE_LABEL } from '@/lib/labels'
+import { MERCH_LABEL, ROLE_LABEL } from '@/lib/labels'
 import { Highlight } from '@/components/search/Highlight'
 import { resultHref } from '@/components/search/resultHref'
 import { CoverImage } from '@/components/CoverImage'
@@ -24,7 +24,7 @@ export function QuickSearch({ className }: { className?: string }) {
 
   const flat = useMemo<SearchRow[]>(() => {
     if (!data || !debounced.trim()) return []
-    return [...data.series, ...data.books.slice(0, 4), ...data.merchandise.slice(0, 2), ...data.people.slice(0, 3), ...data.publishers.slice(0, 2)]
+    return [...data.books.slice(0, 6), ...data.merchandise.slice(0, 2), ...data.people.slice(0, 3), ...data.publishers.slice(0, 2)]
   }, [data, debounced])
 
   // "/" or Ctrl/Cmd+K focuses search from anywhere.
@@ -66,7 +66,9 @@ export function QuickSearch({ className }: { className?: string }) {
     go(q ? `/search?q=${encodeURIComponent(q)}` : '/search')
   }
 
-  const showPanel = open && value.trim().length > 0
+  const trimmed = value.trim()
+  const showPanel = open && trimmed.length > 0
+  const tooShort = trimmed.length < MIN_QUERY_LENGTH
 
   return (
     <div ref={boxRef} className={cn('relative', className)}>
@@ -137,8 +139,9 @@ export function QuickSearch({ className }: { className?: string }) {
             className="absolute right-0 mt-2 w-[min(420px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface shadow-lift"
           >
             <div className="max-h-[70vh] overflow-y-auto p-1.5">
-              {!data && isFetching && <p className="px-3 py-6 text-center text-sm text-muted">Searching…</p>}
-              {data && flat.length === 0 && !isFetching && (
+              {tooShort && <p className="px-3 py-6 text-center text-sm text-muted">Keep typing…</p>}
+              {!tooShort && !data && isFetching && <p className="px-3 py-6 text-center text-sm text-muted">Searching…</p>}
+              {!tooShort && data && flat.length === 0 && !isFetching && (
                 <p className="px-3 py-6 text-center text-sm text-muted">
                   No close matches for “{debounced}”.
                 </p>
@@ -164,8 +167,7 @@ export function QuickSearch({ className }: { className?: string }) {
 function QuickRow({ row, query, active, onSelect }: { row: SearchRow; query: string; active: boolean; onSelect: () => void }) {
   const isPerson = row.kind === 'author' || row.kind === 'illustrator' || row.kind === 'translator'
   let meta = ''
-  if (row.kind === 'series') meta = `Series · ${CATEGORY_LABEL[row.item_type as BookFormat] ?? ''}`
-  else if (row.kind === 'book')
+  if (row.kind === 'book')
     meta = [row.series_title, row.volume_number != null ? `Vol. ${formatVolume(row.volume_number)}` : null].filter(Boolean).join(' · ')
   else if (row.kind === 'merchandise') meta = `${MERCH_LABEL[row.item_type as MerchType] ?? 'Merchandise'} · ${row.series_title ?? ''}`
   else if (isPerson) meta = `${ROLE_LABEL[row.kind as PersonRole]} · ${row.subtitle ?? 0} books`

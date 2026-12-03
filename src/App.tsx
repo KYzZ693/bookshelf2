@@ -24,6 +24,9 @@ const AuthCallbackPage = lazy(() => import('@/pages/AuthCallbackPage'))
 const ResetPasswordPage = lazy(() => import('@/pages/ResetPasswordPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
+// Dev-only admin preview (dead code in production builds).
+const AdminPreviewPage = import.meta.env.DEV ? lazy(() => import('@/pages/AdminPreviewPage')) : null
+
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined
 
 export default function App() {
@@ -51,6 +54,7 @@ export default function App() {
                   element={<RequireAuth reason="Sign in to view your profile."><Lazy><ProfilePage /></Lazy></RequireAuth>}
                 />
                 <Route path="admin/*" element={<RequireAdmin><Lazy><AdminPage /></Lazy></RequireAdmin>} />
+                {AdminPreviewPage && <Route path="__admin-preview/*" element={<Lazy><AdminPreviewPage /></Lazy>} />}
                 <Route path="auth/callback" element={<Lazy><AuthCallbackPage /></Lazy>} />
                 <Route path="reset-password" element={<Lazy><ResetPasswordPage /></Lazy>} />
                 <Route path="*" element={<Lazy><NotFoundPage /></Lazy>} />

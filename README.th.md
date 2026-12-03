@@ -34,7 +34,7 @@ npm run dev                 # http://localhost:5173
 | `npm run typecheck` | ตรวจ TypeScript อย่างเดียว |
 | `npm run test:db` | รัน migration ทั้งหมด + seed บน PGlite (PostgreSQL จริงที่คอมไพล์เป็น WASM) แล้วตรวจ RLS, การค้นหา, คอลเลกชัน, ฟังก์ชันแอดมิน ตัวนำเข้าข้อมูล และ constraint (177 รายการ) |
 | `npm run reconstruct:merch` | สร้างตัวอย่าง 3D จำลองของสินค้า (ดู [ตัวอย่างโมเดล 3D ของสินค้า](#ตัวอย่างโมเดล-3d-ของสินค้า)) |
-| `npm run import` | นำเข้าทุกสำนักพิมพ์ (ใช้ `import:phoenixnext` หรือ `import:luckpim` ถ้าต้องการเจ้าเดียว) ดู [นำเข้าข้อมูลจากสำนักพิมพ์](#นำเข้าข้อมูลจากสำนักพิมพ์) |
+| `npm run import` | นำเข้าทุกสำนักพิมพ์ (ใช้ `import:phoenixnext` `import:luckpim` หรือ `import:animag` ถ้าต้องการเจ้าเดียว) ดู [นำเข้าข้อมูลจากสำนักพิมพ์](#นำเข้าข้อมูลจากสำนักพิมพ์) |
 
 ### Environment variables
 
@@ -106,6 +106,7 @@ select id, 'admin' from auth.users where email = 'you@example.com';
 | --- | --- | --- |
 | Phoenix Next | GraphQL API สาธารณะของ Magento | ใช้ราว 45 request ได้ครบทั้งแคตตาล็อก |
 | Luckpim | sitemap สินค้า + หน้าสินค้า (ไม่มี API สาธารณะ) | อ่านวินาทีละ 1 หน้า รอบแรกอ่านราว 2,500 หน้า (≈45 นาที) รอบรายสัปดาห์อ่านเฉพาะสินค้าใหม่ และหมุนเวียนอัปเดตสินค้าเดิมสัปดาห์ละ 1 ใน 12 |
+| Animag | sitemap ของ LnwShop (แยกตามหมวด) + หน้าสินค้า | อ่านวินาทีละ 1 หน้า โดยระบุ User-Agent ชัดเจน รอบแรกอ่านราว 1,250 หน้า (≈25 นาที) รอบถัดไปอ่านเฉพาะหน้าที่ `lastmod` ใน sitemap เปลี่ยน หน้าที่อ่านแล้วเก็บไว้ใน `scripts/.cache/animag/` (git ไม่เก็บ) ใช้ `--offline` สร้างใหม่จากแคช และ `ANIMAG_REPARSE=1` เพื่อแยกข้อมูลจาก HTML ที่เก็บไว้ใหม่ |
 
 วิธีเพิ่มสำนักพิมพ์ใหม่: สร้างไฟล์ `scripts/import/<ชื่อ>.mjs` ที่ export `key`, `publisher` และ `collect(options)` ลงทะเบียนใน `scripts/import.mjs` แล้วลองรันแบบ dry-run และตรวจไฟล์ `scripts/.cache/<ชื่อ>-preview.json`
 
@@ -339,4 +340,5 @@ scripts/
   import/core.mjs          โค้ดส่วนกลางของการนำเข้า
   import/phoenixnext.mjs   adapter ของ Phoenix Next
   import/luckpim.mjs       adapter ของ Luckpim
+  import/animag.mjs        adapter ของ Animag (sitemap ของ LnwShop + หน้าสินค้า)
 ```

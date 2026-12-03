@@ -74,48 +74,59 @@ export function countActiveFilters(s: SearchParamsState) {
 
 const nullIfEmpty = <T,>(a: T[]) => (a.length ? a : null)
 
-async function runSearch(p: SearchParamsState, limit: number): Promise<SearchRow[]> {
-  const rows = unwrap(
-    await supabase.rpc('search_catalog', {
-      p_query: p.q.trim(),
-      p_publisher_ids: nullIfEmpty(p.publishers),
-      p_item_types: nullIfEmpty(p.types),
-      p_genre_ids: nullIfEmpty(p.genres),
-      p_statuses: nullIfEmpty(p.status),
-      p_collection: nullIfEmpty(p.collection),
-      p_author_ids: nullIfEmpty(p.authors),
-      p_illustrator_ids: nullIfEmpty(p.illustrators),
-      p_translator_ids: nullIfEmpty(p.translators),
-      p_limit: limit,
-    }),
-  )
-  return (rows ?? []) as SearchRow[]
+/** One letter matches nearly everything, so the database waits for a second one. */
+export const MIN_QUERY_LENGTH = 2
+
+/**
+ * Volumes first: search_books never returns series (see migration 20261203000300).
+ * Until that migration is applied the database answers PGRST202 ("function not found"); then we
+ * fall back to the older search_catalog and drop its series rows, so search keeps working.
+ */
+let hasSearchBooks = true
+
+async function runSearch(p: SearchParamsState, limit: number, signal?: AbortSignal): Promise<SearchRow[]> {
+  const args = {
+    p_query: p.q.trim(),
+    p_publisher_ids: nullIfEmpty(p.publishers),
+    p_item_types: nullIfEmpty(p.types),
+    p_genre_ids: nullIfEmpty(p.genres),
+    p_statuses: nullIfEmpty(p.status),
+    p_collection: nullIfEmpty(p.collection),
+    p_author_ids: nullIfEmpty(p.authors),
+    p_illustrator_ids: nullIfEmpty(p.illustrators),
+    p_translator_ids: nullIfEmpty(p.translators),
+    p_limit: limit,
+  }
+  if (hasSearchBooks) {
+    const call = supabase.rpc('search_books', args)
+    const { data, error } = await (signal ? call.abortSignal(signal) : call)
+    if (!error) return (data ?? []) as SearchRow[]
+    if (error.code !== 'PGRST202') unwrap({ data, error })
+    hasSearchBooks = false
+  }
+  const call = supabase.rpc('search_catalog', args)
+  const rows = unwrap(await (signal ? call.abortSignal(signal) : call)) as SearchRow[] | null
+  return (rows ?? []).filter((r) => r.kind !== 'series')
 }
 
 export interface GroupedResults {
-  series: SearchRow[]
   books: SearchRow[]
   merchandise: SearchRow[]
   people: SearchRow[]
   publishers: SearchRow[]
-  totals: { series: number; books: number; merchandise: number; people: number; publishers: number }
+  totals: { books: number; merchandise: number; people: number; publishers: number }
 }
 
 export function groupResults(rows: SearchRow[]): GroupedResults {
   const g: GroupedResults = {
-    series: [],
     books: [],
     merchandise: [],
     people: [],
     publishers: [],
-    totals: { series: 0, books: 0, merchandise: 0, people: 0, publishers: 0 },
+    totals: { books: 0, merchandise: 0, people: 0, publishers: 0 },
   }
   for (const r of rows) {
     switch (r.kind) {
-      case 'series':
-        g.series.push(r)
-        g.totals.series = Number(r.kind_total)
-        break
       case 'book':
         g.books.push(r)
         g.totals.books = Number(r.kind_total)
@@ -143,7 +154,7 @@ export function useCatalogSearch(params: SearchParamsState, limit: number) {
     queryKey: qk.search(params, limit, user?.id),
     placeholderData: keepPreviousData,
     staleTime: 60_000,
-    queryFn: async () => groupResults(await runSearch(params, limit)),
+    queryFn: async ({ signal }) => groupResults(await runSearch(params, limit, signal)),
   })
 }
 
@@ -152,10 +163,10 @@ export function useQuickSearch(q: string) {
   const term = q.trim()
   return useQuery({
     queryKey: qk.quickSearch(term),
-    enabled: term.length >= 1,
+    enabled: term.length >= MIN_QUERY_LENGTH,
     placeholderData: keepPreviousData,
     staleTime: 60_000,
     meta: { progress: false },
-    queryFn: async () => groupResults(await runSearch({ ...EMPTY_SEARCH, q: term }, 4)),
+    queryFn: async ({ signal }) => groupResults(await runSearch({ ...EMPTY_SEARCH, q: term }, 6, signal)),
   })
 }

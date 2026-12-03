@@ -6,16 +6,16 @@
 //   node scripts/import.mjs                                      every publisher (same as --publisher=all)
 //
 // Options:
-//   --publisher=a,b    phoenixnext, luckpim or all (default: all)
+//   --publisher=a,b    phoenixnext, luckpim, animag or all (default: all)
 //   --dry-run          Do not touch the database. Writes scripts/.cache/<publisher>-preview.json
 //   --offline          Reuse the last download / cached pages (no requests to the publisher)
 //   --overwrite        Also overwrite titles, volume numbers, editions and series details that
 //                      already exist (by default those are kept, so admin corrections survive)
 //   --types=a,b        light_novel, manga, novel, artbook, merchandise (default: all)
 //   --limit=N          Import only the first N series
-//   --delay=MS         Pause between requests (default: 1500 Phoenix Next pages, 1000 Luckpim pages)
-//   --full             Luckpim: re-read every product page, not only new + this week's rotation
-//   --max-pages=N      Luckpim: read at most N pages this run (handy for a first test)
+//   --delay=MS         Pause between requests (default: 1500 Phoenix Next pages, 1000 Luckpim / Animag pages)
+//   --full             Luckpim / Animag: re-read every product page, not only the new and changed ones
+//   --max-pages=N      Luckpim / Animag: read at most N pages this run (handy for a first test)
 //
 // Database writes need the server-side secret key in .env.local (git-ignored):
 //   SUPABASE_SECRET_KEY=sb_secret_...
@@ -26,8 +26,9 @@ import { fileURLToPath } from 'node:url'
 import { ALL_TYPES, CACHE_DIR, ROOT, createDb, existingRefs, fail, loadEnv, parseArgs, summarize, importSeries } from './import/core.mjs'
 import * as phoenixnext from './import/phoenixnext.mjs'
 import * as luckpim from './import/luckpim.mjs'
+import * as animag from './import/animag.mjs'
 
-const ADAPTERS = { phoenixnext, luckpim }
+const ADAPTERS = { phoenixnext, luckpim, animag }
 
 const args = parseArgs(process.argv.slice(2))
 if (args.help || args.h) {

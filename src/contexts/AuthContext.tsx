@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
+import { adminPreview } from '@/lib/adminPreview'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { toast } from '@/lib/toast'
@@ -97,7 +98,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user,
       profile: profileQuery.data ?? null,
       profileLoading: !!uid && profileQuery.isPending,
-      isAdmin: !!adminQuery.data,
+      // adminPreview is dev-only: the tab shows admin controls, the database still says no to writes.
+      isAdmin: !!adminQuery.data || adminPreview.active,
       adminLoading: !!uid && adminQuery.isPending,
       initializing,
       signOut,

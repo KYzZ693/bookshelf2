@@ -9,10 +9,12 @@
     "typecheck": "tsc -b --noEmit",
     "preview": "vite preview",
     "test:db": "node supabase/tests/run.mjs",
+    "test:animag": "node supabase/tests/animag.mjs",
     "import:phoenixnext": "node scripts/import.mjs --publisher=phoenixnext",
     "reconstruct:merch": "node scripts/reconstruct-merch.mjs",
     "import": "node scripts/import.mjs",
     "import:luckpim": "node scripts/import.mjs --publisher=luckpim",
+    "import:animag": "node scripts/import.mjs --publisher=animag",
     "link:series": "node scripts/link-series.mjs"
   },
   "dependencies": {

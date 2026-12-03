@@ -80,7 +80,10 @@ export async function existingRefs(db, prefix) {
 // ---------------------------------------------------------------------------
 // Text helpers
 // ---------------------------------------------------------------------------
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" }
+const ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'",
+  ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', mdash: '—', ndash: '–', hellip: '…', bull: '•', middot: '·', copy: '©', reg: '®', trade: '™', times: '×',
+}
 export function decode(s) {
   return String(s ?? '')
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -112,6 +115,21 @@ export const shortHash = (s) => {
   return (h >>> 0).toString(36)
 }
 
+const THAI_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
+/**
+ * Thai date -> "YYYY-MM-DD" (Buddhist era years are converted). The day is optional:
+ * "25 พฤศจิกายน 2569" -> "2026-11-25", "ตุลาคม 2569" (month and year only) -> "2026-10-01".
+ */
+export function thaiMonthDate(s) {
+  const m = String(s ?? '').match(/(?:(\d{1,2})\s+)?(มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม)\s+(\d{4})/)
+  if (!m) return null
+  let year = Number(m[3])
+  if (year > 2400) year -= 543
+  const day = m[1] ? Number(m[1]) : 1
+  if (year < 1900 || year > 2200 || day < 1 || day > 31) return null
+  return `${year}-${String(THAI_MONTHS.indexOf(m[2]) + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+}
+
 /** Valid 13-digit ISBN (dashes allowed), else null. */
 export function cleanIsbn(v) {
   const d = String(v ?? '').replace(/[^0-9Xx]/g, '')
@@ -130,7 +148,7 @@ const MERCH_RULES = [
   [/bookmark|ที่คั่น/i, 'bookmark'],
   [/plush|\bnui\b|doll|mascot|blind box|ตุ๊กตา/i, 'collectible'],
   [/art collection|art ?book|illustration/i, 'art_collection'],
-  [/badge|button|clear (file|folder)|sticker|t-shirt|\btee\b|bag|pouch|case|mouse ?pad|pillow|towel|magnet|card|ticket|clip|mask|note|mug|coaster|plate|panel|เข็มกลัด|แฟ้ม|สติ๊กเกอร์|กระเป๋า|เสื้อ/i, 'character_goods'],
+  [/badge|button|clear (file|folder)|sticker|t-shirt|\btee\b|bag|pouch|case|mouse ?pad|pillow|towel|magnet|card|ticket|clip|mask|note|mug|coaster|plate|panel|twilly|scrunchie|เข็มกลัด|แฟ้ม|สติ๊กเกอร์|กระเป๋า|เสื้อ|ผ้าผูกผม|ยางมัดผม|ที่รองแก้ว|แผ่นหินรองแก้ว/i, 'character_goods'],
 ]
 export const merchType = (title) => MERCH_RULES.find(([re]) => re.test(title))?.[1] ?? 'other'
 

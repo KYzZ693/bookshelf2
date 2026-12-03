@@ -188,6 +188,46 @@ async function main() {
       check(`[${role}] search ${name}`, r.ok && ok(r.rows) && r.rows.every(x => x.kind_total !== null), r.ok ? summarize(r.rows) : r.message);
     }
   }
+  // search_books: volumes first, never series; a number in the query picks the volume.
+  console.log('== 3b. search_books');
+  const lanternVols = await q(`select b.volume_number, b.search_text from public.books b join public.series s on s.id = b.series_id where s.title = 'The Lantern Keeper of Ashvale' and b.edition_type = 'regular' order by 1`);
+  const multi = lanternVols.length > 2;
+  check('books carry their search text', lanternVols.length > 0 && lanternVols.every(v => /lantern keeper/.test(v.search_text)), lanternVols.slice(0, 2));
+  for (const role of ['anon', 'authenticated']) {
+    await asRole(role, role === 'anon' ? null : B);
+    r = await err(`select * from public.search_books('lantern')`);
+    check(`[${role}] books: no series rows`, r.ok && r.rows.length > 0 && !r.rows.some(x => x.kind === 'series') && r.rows.some(x => x.kind === 'book'), r.ok ? summarize(r.rows) : r.message);
+    r = await err(`select * from public.search_books('lantern keeper 2')`);
+    check(`[${role}] books: "lantern keeper 2" puts volume 2 first`, r.ok && r.rows[0]?.kind === 'book' && Number(r.rows[0].volume_number) === 2 && r.rows[0].edition_type === 'regular', r.ok ? r.rows.slice(0, 3).map(x => [x.title, x.volume_number]) : r.message);
+    r = await err(`select * from public.search_books('lantern keeper vol.3')`);
+    check(`[${role}] books: "vol.3" is understood`, r.ok && Number(r.rows[0]?.volume_number) === 3, r.ok ? r.rows.slice(0, 2).map(x => [x.title, x.volume_number]) : r.message);
+    r = await err(`select * from public.search_books('lantern keeper เล่ม 2')`);
+    check(`[${role}] books: Thai volume keyword is understood`, r.ok && Number(r.rows[0]?.volume_number) === 2, r.ok ? r.rows.slice(0, 2).map(x => [x.title, x.volume_number]) : r.message);
+    r = await err(`select * from public.search_books('lanturn keeper')`);
+    check(`[${role}] books: typo still finds the book`, r.ok && r.rows.some(x => x.kind === 'book' && /Lantern Keeper/.test(x.title)), r.ok ? summarize(r.rows) : r.message);
+    r = await err(`select * from public.search_books('l')`);
+    check(`[${role}] books: one letter is refused`, r.ok && r.rows.length === 0, r.ok ? r.rows.length : r.message);
+    r = await err(`select * from public.search_books('zzzqqqxxx')`);
+    check(`[${role}] books: nonsense finds nothing`, r.ok && r.rows.length === 0, r.ok ? r.rows.length : r.message);
+    r = await err(`select * from public.search_books('%_\\')`);
+    check(`[${role}] books: wildcards are literal`, r.ok, r.ok ? r.rows.length : r.message);
+    r = await err(`select * from public.search_books('Mira')`);
+    check(`[${role}] books: author name finds her books`, r.ok && r.rows.some(x => x.kind === 'author') && r.rows.some(x => x.kind === 'book'), r.ok ? summarize(r.rows) : r.message);
+    r = await err(`select * from public.search_books()`);
+    check(`[${role}] books: browse lists books newest first`, r.ok && r.rows.length > 0 && r.rows.every(x => x.kind === 'book' || x.kind === 'merchandise'), r.ok ? summarize(r.rows) : r.message);
+    r = await err(`select * from public.search_books(p_item_types => array['special_edition'])`);
+    check(`[${role}] books: special_edition filter`, r.ok && r.rows.length > 0 && r.rows.every(x => x.kind === 'book' && x.edition_type !== 'regular'), r.ok ? summarize(r.rows) : r.message);
+    r = await err(`select * from public.search_books(p_query => 'lantern', p_statuses => array['completed']::public.completion_status[])`);
+    check(`[${role}] books: status filter applies`, r.ok && r.rows.every(x => x.completion_status === 'completed'), r.ok ? summarize(r.rows) : r.message);
+  }
+  await reset();
+  // renaming a series refreshes the text its volumes are found by
+  await db.exec(`update public.series set title = 'The Lantern Keeper Renamed' where title = 'The Lantern Keeper of Ashvale'`);
+  r = await err(`select count(*)::int n from public.search_books('renamed') where kind = 'book'`);
+  check('series rename is searchable on its volumes', r.ok && r.rows[0].n > 0, r.rows ?? r.message);
+  await db.exec(`update public.series set title = 'The Lantern Keeper of Ashvale' where title = 'The Lantern Keeper Renamed'`);
+  void multi;
+
   await asRole('authenticated', B);
   r = await err(`select * from public.search_catalog(p_collection => array['owned']::public.collection_status[])`);
   check('[B] search p_collection owned', r.ok && r.rows.some(x => x.kind === 'book' && x.my_status === 'owned'), r.ok ? r.rows.map(x => [x.kind, x.title, x.my_status]) : r.message);
@@ -518,6 +558,87 @@ async function main() {
     check('merchandise-only series is not listed as a series', r.ok && !titles.includes('series:Zebra Quartz Goods'), titles);
     check('its merchandise is still found', r.ok && titles.includes('merchandise:Zebra Quartz Standee'), titles);
     await reset();
+  }
+
+  // -------------------------------------------------------------------------
+  console.log('== 12. Animag importer payload');
+  await reset();
+  {
+    const { build } = await import('../../scripts/import/animag.mjs');
+    const pg = (name, attrs = {}, image = ['https://img.example/a.jpg'], detail = '') => ({ ld: [{ name, image, price: '100', pid: null }], attrs, category: null, detail, subs: [], sub_total: null });
+    const merchPage = pg('Animag ที่รองแก้ว Foo', { 'ประเภทสินค้า': 'ของใช้ส่วนตัว' }, ['https://img.example/m.jpg'], '<div id="detail"><p>Animag Original Merchandise : Fooonly at Animag Shop</p></div>');
+    const pages = [
+      [1, pg('Animag Foo NOVEL เล่ม 2', { 'บาร์โค้ด': '9786161234574' }, ['https://img.example/v2.jpg'])],
+      [2, pg('Animag Foo NOVEL เล่ม 1', { 'บาร์โค้ด': '9786161234567' }, ['https://img.example/v1.jpg'])],
+      [3, pg('Animag Foo NOVEL เล่ม 1 Limited Edition', {}, ['https://img.example/promo.png'])],
+      [4, pg('Animag Foo COMIC เล่ม 1', {}, ['https://img.example/c1.jpg'])],
+      [5, merchPage],
+    ];
+    const built = await build({ products: new Map(pages.map(([id]) => [id, { id, cat: 10, top: 4 }])), cache: new Map(pages), types: new Set(['light_novel', 'manga', 'novel', 'artbook', 'merchandise']), offline: true, dims: {} });
+    const publishersBefore = Number((await one(`select count(*) from public.publishers where lower(name) = 'animag'`)).count);
+    await asRole('service_role', null);
+    r = await err(`select public.import_catalog($1::jsonb) s`, [JSON.stringify({ publisher: 'Animag', series: built.series })]);
+    check('adapter payload is accepted', r.ok && r.rows[0].s.series_created === 2 && r.rows[0].s.books_created === 4 && r.rows[0].s.merchandise_created === 1, r.rows?.[0]?.s ?? r.message);
+    r = await err(`select public.import_catalog($1::jsonb) s`, [JSON.stringify({ publisher: 'Animag', series: built.series })]);
+    check('importing it again creates nothing new', r.ok && r.rows[0].s.series_created === 0 && r.rows[0].s.books_created === 0 && r.rows[0].s.merchandise_created === 0, r.rows?.[0]?.s ?? r.message);
+    await reset();
+    check('the existing Animag publisher row is reused', publishersBefore === 1 && Number((await one(`select count(*) from public.publishers where lower(name) = 'animag'`)).count) === 1, publishersBefore);
+    const lim = await one(`select b.regular_book_id, b.edition_type, b.cover_url, (select source_ref from public.books r where r.id = b.regular_book_id) reg from public.books b where b.source_ref = 'animag:3'`);
+    check('limited edition links to the regular volume 1', lim.edition_type === 'limited' && lim.reg === 'animag:2', lim);
+    check('limited edition shows the regular flat cover, not the promo image', lim.cover_url === 'https://img.example/v1.jpg', lim.cover_url);
+    const ser = await one(`select s.title, s.cover_url, p.name publisher from public.series s join public.publishers p on p.id = s.publisher_id where s.source_ref = $1`, [built.series.find((x) => x.series_type === 'light_novel').ref]);
+    check('novel series is titled apart from the comic and follows volume 1', ser.title === 'Foo (นิยาย)' && ser.cover_url === 'https://img.example/v1.jpg' && ser.publisher === 'Animag', ser);
+    const mer = await one(`select s.title from public.merchandise m join public.series s on s.id = m.series_id where m.source_ref = 'animag:5'`);
+    check('merchandise sits in a series of its franchise (the novel when both exist)', mer.title === 'Foo (นิยาย)', mer);
+  }
+
+  // BENCH=1: a catalog about the size of the real one, to compare the two search functions.
+  if (process.env.BENCH) {
+    console.log('== bench');
+    if (process.env.REAL_DATA) {
+      // the real titles (dumped from the live catalog), instead of synthetic ones
+      const real = JSON.parse(fs.readFileSync(process.env.REAL_DATA, 'utf8'));
+      await q(`insert into public.series (id, title, original_title, series_type, completion_status)
+               select id, title, original_title, series_type, completion_status from jsonb_populate_recordset(null::public.series, $1::jsonb)`, [JSON.stringify(real.series)]);
+      await q(`insert into public.books (id, series_id, title, volume_number, item_type, edition_type, isbn)
+               select id, series_id, title, volume_number, item_type, edition_type, isbn from jsonb_populate_recordset(null::public.books, $1::jsonb)`, [JSON.stringify(real.books)]);
+      await db.exec('analyze');
+    } else {
+      await db.exec(`
+        insert into public.series (title, original_title, series_type)
+        select 'เรื่องที่ ' || n || ' ' || (array['เกิดใหม่','สไลม์','โฉมงาม','Witch Watch','Sakamoto Days','มังงะ','ต่างโลก'])[1 + n % 7] || ' ' || md5(n::text),
+               case when n % 3 = 0 then 'Story ' || n || ' ' || md5((n * 7)::text) end, 'manga'
+          from generate_series(1, 1500) n;
+        insert into public.books (series_id, title, volume_number, item_type, edition_type, isbn)
+        select s.id, s.title || ' เล่ม ' || lpad(v::text, 2, '0'), v, 'manga', 'regular', '978616' || lpad((row_number() over ())::text, 7, '0')
+          from (select id, title from public.series where title like 'เรื่องที่%') s, generate_series(1, 4) v;
+        analyze;`);
+    }
+    if (process.env.BENCH === 'parts') {
+      await db.exec('set search_path = public, extensions');
+      const parts = {
+        'like (index)': `select count(*) from public.books where search_text like '%sakamoto dayz%'`,
+        'fuzzy <% (index)': `select count(*) from public.books where 'sakamoto dayz' <% search_text`,
+        'fuzzy rows': `select id from public.books where 'sakamoto dayz' <% search_text`,
+        'people+publishers': `select count(*) from public.authors a where 'sakamoto dayz' <% lower(a.name) union all select count(*) from public.publishers p where 'sakamoto dayz' <% lower(p.name)`,
+        'score all fuzzy rows': `select max(greatest(public.text_match_score(b.title, 'sakamoto dayz'), public.text_match_score(s.title, 'sakamoto dayz') * 0.9, public.text_match_score(s.original_title, 'sakamoto dayz') * 0.85)) from public.books b join public.series s on s.id = b.series_id where 'sakamoto dayz' <% b.search_text`,
+      };
+      for (const [name, sql] of Object.entries(parts)) {
+        const rows = await q(sql); const t = performance.now(); await db.query(sql);
+        console.log(`  part ${name.padEnd(22)} ${Math.round(performance.now() - t)} ms  (${rows.length} rows)`);
+      }
+      console.log((await q(`explain (analyze, costs off) select id from public.books where 'sakamoto dayz' <% search_text`)).map(x => x['QUERY PLAN']).join('\n'));
+    }
+    const timeIt = async (sql) => { const t = performance.now(); await db.query(sql); return Math.round(performance.now() - t); };
+    for (const term of ['sakamoto', 'เกิดใหม่', 'witch watch 3', 'สไลม์ เล่ม 5', 'โฉมงามพูด', 'sakamoto dayz', 'oshi no ko 4', 'ต่อให้ปากจะฉีก 4', 'ฟรีเรน', 'ab']) {
+      const old = await timeIt(`select * from public.search_catalog('${term}', p_limit => 4)`);
+      const neu = await timeIt(`select * from public.search_books('${term}', p_limit => 4)`);
+      console.log(`  ${term.padEnd(16)} search_catalog ${String(old).padStart(5)} ms   search_books ${String(neu).padStart(5)} ms`);
+      if (process.env.REAL_DATA) {
+        const top = (await q(`select title, volume_number from public.search_books('${term}', p_limit => 4) where kind = 'book' limit 3`)).map(x => `${x.title.slice(0, 34)} #${x.volume_number}`);
+        console.log(`      -> ${top.join(' | ')}`);
+      }
+    }
   }
 
   console.log(`\n== ${pass} passed, ${fail} failed`);

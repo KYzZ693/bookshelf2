@@ -32,6 +32,11 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: { '@': resolve(import.meta.dirname, 'src') },
     },
+    server: {
+      // Importers and scrapers write thousands of cached pages and JSON files under scripts/.
+      // Without this, every new .html file triggers a full page reload and the dev app never mounts.
+      watch: { ignored: ['**/scripts/.cache/**', '**/scripts/data/**', '**/prototypes/**'] },
+    },
     build: {
       rollupOptions: {
         output: {

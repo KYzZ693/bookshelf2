@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
+import { adminPreview, PREVIEW_WRITE_MESSAGE } from '@/lib/adminPreview'
 import { toast } from '@/lib/toast'
 import { errorMessage, unwrap } from '@/lib/utils'
 import { withProgress } from '@/lib/progress'
@@ -175,7 +176,8 @@ export function useAdminMutation<TVars, TResult>(
 ) {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (vars: TVars) => withProgress(fn(vars)),
+    mutationFn: (vars: TVars) =>
+      adminPreview.active ? Promise.reject(new Error(PREVIEW_WRITE_MESSAGE)) : withProgress(fn(vars)),
     onSuccess: (r, v) => {
       qc.invalidateQueries({ queryKey: ['catalog'] })
       qc.invalidateQueries({ queryKey: ['admin'] })

@@ -31,7 +31,8 @@ import {
   toNumber,
   toPersonPicks,
   useDebouncedSearch,
-  useSeriesOptions,
+  SeriesSelect,
+  useSeriesById,
   validate,
   type Errors,
   type PersonPick,
@@ -65,7 +66,6 @@ export function BooksAdmin() {
   const [page, setPage] = useState(0)
   const [editing, setEditing] = useState<EditTarget | null>(null)
   const [deleting, setDeleting] = useState<BookRow | null>(null)
-  const seriesOptions = useSeriesOptions()
 
   useEffect(() => setPage(0), [debounced, seriesId, edition, synopsis])
 
@@ -127,13 +127,7 @@ export function BooksAdmin() {
         }
       >
         <div className="sm:w-64">
-          <SearchableSelect
-            value={seriesId}
-            onChange={setSeriesId}
-            loading={seriesOptions.isPending}
-            options={(seriesOptions.data ?? []).map((s) => ({ value: s.id, label: s.title }))}
-            placeholder="All series"
-          />
+          <SeriesSelect value={seriesId} onChange={setSeriesId} placeholder="All series" />
         </div>
         <div className="sm:w-40">
           <SelectField value={edition} onChange={(e) => setEdition(e.target.value as EditionFilter)} aria-label="Edition">
@@ -263,7 +257,6 @@ type ExistingBook = Awaited<ReturnType<typeof adminApi.getBookForEdit>>
 
 function BookForm({ existing, target, onClose }: { existing: ExistingBook | null; target: EditTarget; onClose: () => void }) {
   const formId = useId()
-  const seriesOptions = useSeriesOptions()
   const publishers = usePublishers()
   const preset = 'preset' in target ? target : null
 
@@ -296,16 +289,16 @@ function BookForm({ existing, target, onClose }: { existing: ExistingBook | null
   const [errors, setErrors] = useState<Errors<BookField>>({})
   const [uploading, setUploading] = useState(false)
   const [touchedDefaults, setTouchedDefaults] = useState(!!existing)
+  const chosenSeries = useSeriesById(touchedDefaults ? null : seriesId)
 
   // For new books, inherit format and publisher from the chosen series.
   useEffect(() => {
-    if (touchedDefaults || !seriesId || !seriesOptions.data) return
-    const s = seriesOptions.data.find((x) => x.id === seriesId)
-    if (!s) return
+    if (touchedDefaults || !seriesId || !chosenSeries.data) return
+    const s = chosenSeries.data
     setItemType(s.series_type as BookFormat)
     if (!publisherId) setPublisherId(s.publisher_id)
     setTouchedDefaults(true)
-  }, [seriesId, seriesOptions.data, touchedDefaults, publisherId])
+  }, [seriesId, chosenSeries.data, touchedDefaults, publisherId])
 
   const save = useAdminMutation(
     async (v: { input: BookInput; people: Record<PersonRole, PersonPick[]> }) => {
@@ -398,15 +391,13 @@ function BookForm({ existing, target, onClose }: { existing: ExistingBook | null
               onUploadingChange={setUploading}
             />
             <div className="space-y-4">
-              <SearchableSelect
+              <SeriesSelect
                 label="Series"
                 required
                 value={seriesId}
                 onChange={setSeriesId}
                 allowClear={false}
-                loading={seriesOptions.isPending}
                 error={errors.series_id}
-                options={(seriesOptions.data ?? []).map((s) => ({ value: s.id, label: s.title }))}
                 placeholder="Choose a series"
               />
               <TextField label="Title" required value={title} onChange={(e) => setTitle(e.target.value)} error={errors.title} maxLength={300} />

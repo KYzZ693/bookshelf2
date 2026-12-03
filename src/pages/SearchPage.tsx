@@ -5,6 +5,7 @@ import { AlertCircle, Building2, ChevronDown, PenLine, SearchX, X } from 'lucide
 import {
   countActiveFilters,
   EMPTY_SEARCH,
+  MIN_QUERY_LENGTH,
   parseSearchParams,
   toSearchParams,
   useCatalogSearch,
@@ -17,7 +18,6 @@ import { SearchBar } from '@/components/search/SearchBar'
 import { FilterPanel } from '@/components/search/FilterPanel'
 import { Highlight } from '@/components/search/Highlight'
 import { resultHref } from '@/components/search/resultHref'
-import { SeriesCard } from '@/components/cards/SeriesCard'
 import { BookCard, type ItemCardData } from '@/components/cards/BookCard'
 import { SkeletonGrid } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -68,7 +68,8 @@ export default function SearchPage() {
   const filterCount = countActiveFilters(state)
   const hasQuery = state.q.trim().length > 0
   const browsing = !hasQuery && filterCount === 0
-  const total = data ? data.totals.series + data.totals.books + data.totals.merchandise : 0
+  const total = data ? data.totals.books + data.totals.merchandise : 0
+  const tooShort = hasQuery && state.q.trim().length < MIN_QUERY_LENGTH
 
   function clearFilters() {
     // Keeps the current query text.
@@ -81,7 +82,7 @@ export default function SearchPage() {
     <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="mb-5">
         <h1 className="font-serif text-3xl leading-[1.3] text-ink sm:text-4xl">Search</h1>
-        <p className="mt-1 text-sm text-muted">Titles, creators, publishers and merchandise. Typos are fine.</p>
+        <p className="mt-1 text-sm text-muted">Find a volume by title and number, creator or publisher. Typos are fine.</p>
       </div>
 
       <div className="sticky top-16 z-20 -mx-4 bg-paper px-4 pt-2 pb-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
@@ -143,6 +144,8 @@ export default function SearchPage() {
             description={errorMessage(error)}
             action={<Button onClick={() => refetch()}>Try again</Button>}
           />
+        ) : tooShort ? (
+          <EmptyState icon={SearchX} title="Keep typing…" description="Search starts at two characters, for example “witch watch 3”." />
         ) : total === 0 && data.people.length === 0 && data.publishers.length === 0 ? (
           <EmptyState
             icon={SearchX}
@@ -167,12 +170,12 @@ export default function SearchPage() {
           <div className={cn('space-y-12 transition-opacity', isPlaceholderData && 'opacity-60')}>
             <p className="text-sm text-muted" aria-live="polite">
               {browsing ? (
-                <>Browsing the full catalog · <span className="font-medium text-ink">{data.totals.series.toLocaleString()}</span> series</>
+                <>Newest volumes first · <span className="font-medium text-ink">{data.totals.books.toLocaleString()}</span> books</>
               ) : (
                 <>
                   <span className="font-medium text-ink">{total.toLocaleString()}</span> {total === 1 ? 'result' : 'results'}
                   {hasQuery && <> for “<span className="text-ink">{state.q}</span>”</>}
-                  {data.series[0] && data.series[0].score < 0.75 && data.books[0]?.score !== undefined && data.books[0].score < 0.75 && hasQuery && (
+                  {data.books[0]?.score !== undefined && data.books[0].score < 0.75 && hasQuery && (
                     <span className="ml-1 text-faint">· showing closest matches</span>
                   )}
                 </>
@@ -194,32 +197,8 @@ export default function SearchPage() {
               </div>
             )}
 
-            {data.series.length > 0 && (
-              <ResultSection title="Series" count={data.totals.series} more={data.totals.series > data.series.length} onMore={() => setLimit((l) => l + PAGE)} loadingMore={isFetching}>
-                <Grid>
-                  {data.series.map((r, i) => (
-                    <SeriesCard
-                      key={r.id}
-                      query={state.q}
-                      showType
-                      eager={i < 6}
-                      series={{
-                        id: r.id,
-                        title: r.title,
-                        cover_url: r.image_url,
-                        series_type: (r.item_type as BookFormat) ?? 'other',
-                        completion_status: r.completion_status ?? 'ongoing',
-                        genre_names: r.genre_names,
-                        publisher_name: r.publisher_name,
-                      }}
-                    />
-                  ))}
-                </Grid>
-              </ResultSection>
-            )}
-
-            {!browsing && data.books.length > 0 && (
-              <ResultSection title="Books" count={data.totals.books} more={data.totals.books > data.books.length} onMore={() => setLimit((l) => l + PAGE)} loadingMore={isFetching}>
+            {data.books.length > 0 && (
+              <ResultSection title={browsing ? "New arrivals" : "Books"} count={data.totals.books} more={data.totals.books > data.books.length} onMore={() => setLimit((l) => l + PAGE)} loadingMore={isFetching}>
                 <Grid>
                   {data.books.map((r) => (
                     <BookCard key={r.id} query={state.q} item={rowToItem(r)} />
@@ -242,10 +221,6 @@ export default function SearchPage() {
                   ))}
                 </Grid>
               </ResultSection>
-            )}
-
-            {browsing && (
-              <p className="text-center text-sm text-faint">Type a title, author or publisher — or open the filters — to search individual books and merchandise.</p>
             )}
           </div>
         )}

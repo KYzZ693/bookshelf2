@@ -34,7 +34,7 @@ If the env vars are missing, the app shows a "Connect your Supabase project" scr
 | `npm run typecheck` | TypeScript only |
 | `npm run test:db` | Runs all migrations + seed on PGlite (real PostgreSQL in WASM) and checks RLS, search, collections, admin functions, the importer and constraints (177 checks) |
 | `npm run reconstruct:merch` | Builds simulated 3D previews for merchandise (see [3D merchandise previews](#3d-merchandise-previews)) |
-| `npm run import` | Imports every publisher (`import:phoenixnext`, `import:luckpim` for one). See [Importing publisher catalogs](#importing-publisher-catalogs) |
+| `npm run import` | Imports every publisher (`import:phoenixnext`, `import:luckpim`, `import:animag` for one). See [Importing publisher catalogs](#importing-publisher-catalogs) |
 
 ### Environment variables
 
@@ -106,6 +106,7 @@ Reload the app and the **Admin** tab appears. The database enforces this on its 
 | --- | --- | --- |
 | Phoenix Next | Public Magento GraphQL API | ~45 requests for the whole catalog |
 | Luckpim | Product sitemap + product pages (no public API) | 1 page per second. The first run reads ~2,500 pages (≈45 min); weekly runs read only new products plus a rotating 1/12 of the known ones |
+| Animag | LnwShop sitemaps (one per category) + product pages | 1 page per second with a descriptive User-Agent. The first run reads ~1,250 pages (≈25 min); later runs read only pages whose sitemap `lastmod` changed. Pages are cached in `scripts/.cache/animag/` (git-ignored); `--offline` rebuilds from that cache and `ANIMAG_REPARSE=1` re-parses the saved HTML |
 
 To add a publisher, create `scripts/import/<name>.mjs` exporting `key`, `publisher` and `collect(options)`, register it in `scripts/import.mjs`, then dry-run it and review `scripts/.cache/<name>-preview.json`.
 
@@ -341,4 +342,5 @@ scripts/
   import/core.mjs          shared import code
   import/phoenixnext.mjs   Phoenix Next adapter
   import/luckpim.mjs       Luckpim adapter
+  import/animag.mjs        Animag adapter (LnwShop sitemaps + product pages)
 ```

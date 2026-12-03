@@ -41,7 +41,12 @@ function useCatalogCounts() {
   })
 }
 
-export function AdminDashboard() {
+/**
+ * base: where the dashboard is mounted ("/admin"). Links are absolute on purpose: relative links
+ * inside a splat route ("admin/*") resolve against the whole URL in React Router 7, so a tab link
+ * from /admin/series became /admin/series/books and the catch-all redirect looped forever.
+ */
+export function AdminDashboard({ base = "/admin" }: { base?: string }) {
   const counts = useCatalogCounts()
 
   return (
@@ -55,7 +60,7 @@ export function AdminDashboard() {
         {TABS.map(({ path, label, icon: Icon, count }) => (
           <NavLink
             key={path}
-            to={path}
+            to={`${base}/${path}`}
             className={({ isActive }) =>
               cn(
                 '-mb-px inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-3 text-sm font-medium transition-colors',
@@ -71,14 +76,14 @@ export function AdminDashboard() {
       </nav>
 
       <Routes>
-        <Route index element={<Navigate to="series" replace />} />
+        <Route index element={<Navigate to={`${base}/series`} replace />} />
         <Route path="series" element={<SeriesAdmin />} />
         <Route path="books" element={<BooksAdmin />} />
         <Route path="merchandise" element={<MerchAdmin />} />
         <Route path="publishers" element={<PublishersAdmin />} />
         <Route path="genres" element={<GenresAdmin />} />
         <Route path="people" element={<PeopleAdmin />} />
-        <Route path="*" element={<Navigate to="series" replace />} />
+        <Route path="*" element={<Navigate to={`${base}/series`} replace />} />
       </Routes>
     </PageContainer>
   )

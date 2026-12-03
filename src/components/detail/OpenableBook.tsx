@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { BookOpen, BookOpenText, X } from 'lucide-react'
+import { BookOpen, BookOpenText, Pencil, X } from 'lucide-react'
 import { CoverImage } from '@/components/CoverImage'
 import { cn, splitParagraphs } from '@/lib/utils'
 import { COVER_PALETTE } from '@/lib/labels'
@@ -42,6 +42,7 @@ export function OpenableBook({
   synopsis,
   meta,
   showcase = false,
+  renderEditor,
 }: {
   /** Product photo (special set): the cover on the page is square and shows the whole picture. */
   showcase?: boolean
@@ -53,6 +54,8 @@ export function OpenableBook({
   synopsis: string | null | undefined
   /** Small line under the heading inside the book, e.g. "Vol. 3 · Phoenix Next". */
   meta?: string | null
+  /** Admins only: when given, the opened book shows an Edit button that swaps this form in over the cover page. */
+  renderEditor?: (done: () => void) => ReactNode
 }) {
   const [phase, setPhase] = useState<Phase>('closed')
   const [from, setFrom] = useState<Rect | null>(null)
@@ -162,6 +165,7 @@ export function OpenableBook({
                 meta={meta}
                 showcase={showcase}
                 reduce={!!reduce}
+                renderEditor={renderEditor}
                 onClose={closeBook}
                 onLeft={finish}
               />
@@ -185,6 +189,7 @@ function ReaderOverlay({
   meta,
   showcase,
   reduce,
+  renderEditor,
   onClose,
   onLeft,
 }: {
@@ -198,9 +203,13 @@ function ReaderOverlay({
   synopsis: string | null | undefined
   meta?: string | null
   reduce: boolean
+  renderEditor?: (done: () => void) => ReactNode
   onClose: () => void
   onLeft: () => void
 }) {
+  const [editing, setEditing] = useState(false)
+  const editingRef = useRef(false)
+  editingRef.current = editing
   const { w, h } = useViewport()
   const mobile = w < 768
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -227,7 +236,12 @@ function ReaderOverlay({
   useEffect(() => {
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      // First Escape leaves the editor, the next one closes the book.
+      if (editingRef.current) setEditing(false)
+      else onClose()
+    }
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = prev
@@ -271,6 +285,16 @@ function ReaderOverlay({
       >
         <X className="size-5" />
       </motion.button>
+
+      {renderEditor && opened && mobile && !editing && (
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          className="absolute top-3 right-16 z-10 flex min-h-10 items-center gap-1.5 rounded-full bg-surface/90 px-3.5 text-xs font-medium text-ink shadow-card active:scale-[0.97]"
+        >
+          <Pencil className="size-3.5" aria-hidden /> Edit
+        </button>
+      )}
 
       <motion.div
         className="absolute"
@@ -365,9 +389,34 @@ function ReaderOverlay({
               />
             </div>
             <div className="backface-hidden absolute inset-0" style={{ transform: 'rotateY(180deg)' }}>
-              <InsideCover color={endpaper} title={title} meta={meta} />
+              <CoverPage color={endpaper} coverUrl={coverUrl} title={title} subtitle={subtitle} category={category} showcase={showcase} />
             </div>
           </motion.div>
+
+          {/* Admin: edit the book without leaving it */}
+          {renderEditor && opened && (
+            <div
+              className={cn(
+                'absolute z-20 overflow-hidden rounded-md bg-[#fbf8f1] shadow-book dark:bg-[#1f1d19]',
+                !editing && 'pointer-events-none bg-transparent shadow-none',
+              )}
+              style={{ left: mobile ? 0 : -pageW, top: 0, width: pageW, height: pageH }}
+            >
+              {editing ? (
+                <Suspense fallback={<p className="p-6 text-sm text-muted">Loading editor…</p>}>
+                  {renderEditor(() => setEditing(false))}
+                </Suspense>
+              ) : mobile ? null : (
+                <button
+                  type="button"
+                  onClick={() => setEditing(true)}
+                  className="pointer-events-auto absolute top-3 left-3 flex min-h-10 items-center gap-1.5 rounded-full bg-surface/90 px-3.5 text-xs font-medium text-ink shadow-card backdrop-blur transition-transform duration-150 hover:text-accent active:scale-[0.97]"
+                >
+                  <Pencil className="size-3.5" aria-hidden /> Edit this book
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </motion.div>
     </motion.div>
@@ -387,29 +436,37 @@ function PageEdges() {
   )
 }
 
-function InsideCover({ color, title, meta }: { color: string; title: string; meta?: string | null }) {
+/** The left page of the open book: the cover itself, laid on the endpaper, shaded towards the spine. */
+function CoverPage({
+  color,
+  coverUrl,
+  title,
+  subtitle,
+  category,
+  showcase,
+}: {
+  color: string
+  coverUrl: string | null | undefined
+  title: string
+  subtitle?: string | null
+  category: ItemCategory
+  showcase: boolean
+}) {
   return (
-    <div className="@container absolute inset-0 overflow-hidden rounded-md rounded-r-sm" style={{ backgroundColor: color }}>
-      <div
-        aria-hidden
-        className="absolute inset-[4%] rounded-sm"
-        style={{
-          backgroundColor: '#f4efe4',
-          backgroundImage: `radial-gradient(${color}26 1.2px, transparent 1.3px)`,
-          backgroundSize: '14px 14px',
-        }}
+    <div className="absolute inset-0 overflow-hidden rounded-md rounded-r-sm" style={{ backgroundColor: showcase ? '#f4efe4' : color }}>
+      <CoverImage
+        src={coverUrl}
+        title={title}
+        subtitle={subtitle}
+        category={category}
+        eager
+        rounded="rounded-none"
+        className="h-full"
+        aspect=""
+        fit={showcase ? 'contain' : 'cover'}
+        sizes="440px"
       />
-      <div className="absolute inset-0 flex items-center justify-center p-[14%]">
-        <div className="w-full rounded-sm border px-[8%] py-[12%] text-center" style={{ borderColor: `${color}55`, backgroundColor: '#fffdf8' }}>
-          <p className="font-serif text-[7cqw] italic" style={{ color }}>
-            Ex Libris
-          </p>
-          <p className="mt-[6%] line-clamp-4 font-serif text-[8.5cqw] leading-tight text-[#1a1814]">{title}</p>
-          <div className="mx-auto my-[8%] h-px w-1/3" style={{ backgroundColor: `${color}55` }} />
-          <p className="text-[4.6cqw] leading-relaxed text-[#7a7368]">{meta ?? 'Book Shelf'}</p>
-        </div>
-      </div>
-      <div className="absolute inset-y-0 right-0 w-[8%] bg-gradient-to-l from-black/30 to-transparent" aria-hidden />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-[10%] bg-gradient-to-l from-black/35 to-transparent" aria-hidden />
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Check, ChevronDown, ChevronLeft, ChevronRight, ImagePlus, Link2, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { cn, errorMessage, isValidHttpUrl, unwrap } from '@/lib/utils'
@@ -93,15 +93,69 @@ export interface SeriesOption {
   publisher_id: string | null
 }
 
-export function useSeriesOptions() {
+const SERIES_COLUMNS = 'id, title, series_type, publisher_id'
+
+/** Series whose title matches what was typed (40 at most): the catalog is searched, not downloaded. */
+export function useSeriesSearch(term: string) {
+  const t = ilikeTerm(term)
   return useQuery({
-    queryKey: ['admin', 'series-options'],
-    staleTime: 5 * 60_000,
-    queryFn: async () =>
-      unwrap(
-        await supabase.from('series').select('id, title, series_type, publisher_id').order('title').limit(5000),
-      ) as SeriesOption[],
+    queryKey: ['admin', 'series-search', t],
+    staleTime: 60_000,
+    placeholderData: keepPreviousData,
+    queryFn: async ({ signal }) => {
+      let q = supabase.from('series').select(SERIES_COLUMNS)
+      if (t) q = q.or(`title.ilike.%${t}%,original_title.ilike.%${t}%`)
+      return unwrap(await q.order('title').limit(40).abortSignal(signal)) as SeriesOption[]
+    },
   })
+}
+
+export function useSeriesById(id: string | null) {
+  return useQuery({
+    queryKey: ['admin', 'series-by-id', id],
+    enabled: !!id,
+    staleTime: 5 * 60_000,
+    queryFn: async () => unwrap(await supabase.from('series').select(SERIES_COLUMNS).eq('id', id!).maybeSingle()) as SeriesOption | null,
+  })
+}
+
+/**
+ * Series picker. It asks the database for matches as you type (the old picker downloaded every
+ * series, 166 KB, and PostgREST silently cut the list at 1,000 of 1,186).
+ */
+export function SeriesSelect({
+  value,
+  onChange,
+  ...rest
+}: {
+  value: string | null
+  onChange: (v: string | null) => void
+  label?: ReactNode
+  error?: string
+  required?: boolean
+  allowClear?: boolean
+  placeholder?: string
+}) {
+  const [query, setQuery] = useState('')
+  const term = useDebouncedValue(query, 200)
+  const found = useSeriesSearch(term)
+  const selected = useSeriesById(value)
+  const options = useMemo(() => {
+    const list = (found.data ?? []).map((x) => ({ value: x.id, label: x.title }))
+    return list
+  }, [found.data])
+  return (
+    <SearchableSelect
+      {...rest}
+      value={value}
+      onChange={onChange}
+      options={options}
+      serverFiltered
+      onQueryChange={setQuery}
+      selectedOption={selected.data ? { value: selected.data.id, label: selected.data.title } : undefined}
+      loading={found.isFetching}
+    />
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -123,6 +177,9 @@ export function SearchableSelect({
   required,
   allowClear = true,
   loading,
+  serverFiltered = false,
+  onQueryChange,
+  selectedOption,
 }: {
   label?: ReactNode
   value: string | null
@@ -133,19 +190,24 @@ export function SearchableSelect({
   required?: boolean
   allowClear?: boolean
   loading?: boolean
+  /** The options already match what was typed (they come from the server): do not filter again. */
+  serverFiltered?: boolean
+  onQueryChange?: (q: string) => void
+  /** Label for the current value when it is not among the options. */
+  selectedOption?: Option
 }) {
   const id = useId()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
-  const selected = options.find((o) => o.value === value) ?? null
+  const selected = options.find((o) => o.value === value) ?? (selectedOption?.value === value ? selectedOption : null)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    const list = q ? options.filter((o) => o.label.toLowerCase().includes(q)) : options
+    const list = q && !serverFiltered ? options.filter((o) => o.label.toLowerCase().includes(q)) : options
     return list.slice(0, 80)
-  }, [options, query])
+  }, [options, query, serverFiltered])
 
   useEffect(() => {
     if (!open) return
@@ -162,6 +224,7 @@ export function SearchableSelect({
     onChange(o.value)
     setOpen(false)
     setQuery('')
+    onQueryChange?.('')
   }
 
   return (
@@ -181,6 +244,7 @@ export function SearchableSelect({
             onFocus={() => setOpen(true)}
             onChange={(e) => {
               setQuery(e.target.value)
+              onQueryChange?.(e.target.value)
               setOpen(true)
             }}
             onKeyDown={(e) => {

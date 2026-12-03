@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, Gift, Sparkles } from 'lucide-react'
 import { creditNames, useBook, useRegularVolume, useSeriesVolumeNav, useSpecialEditions, type EditionBrief } from '@/api/catalog'
@@ -12,6 +13,7 @@ import { Button } from '@/components/ui/Button'
 import { PageContainer } from '@/components/layout/PageContainer'
 import NotFoundPage from './NotFoundPage'
 import { bookCategory, EDITION_LABEL, FORMAT_LABEL } from '@/lib/labels'
+import { useAuth } from '@/contexts/AuthContext'
 import { errorMessage, formatDate, formatPrice, formatVolume } from '@/lib/utils'
 import type { Person } from '@/types/db'
 
@@ -31,8 +33,12 @@ function PeopleLinks({ people, param }: { people: Person[]; param: 'authors' | '
   )
 }
 
+// Admin-only editor inside the opened book: its own chunk, never loaded for readers.
+const BookQuickEdit = lazy(() => import('@/components/detail/BookQuickEdit'))
+
 export default function BookDetailPage() {
   const { id } = useParams()
+  const { isAdmin } = useAuth()
   const { data: book, isPending, isError, error, refetch } = useBook(id)
   const nav = useSeriesVolumeNav(book?.series_id)
   const isRegular = book?.edition_type === 'regular'
@@ -132,6 +138,7 @@ export default function BookDetailPage() {
           category={category}
           synopsis={book.synopsis}
           showcase={book.edition_type !== 'regular'}
+          renderEditor={isAdmin ? (done) => <BookQuickEdit book={book} category={category} onDone={done} /> : undefined}
           meta={[book.series?.title !== book.title ? book.series?.title : null, vol ? `Vol. ${vol}` : null, publisher?.name].filter(Boolean).join(' · ') || null}
         />
         )

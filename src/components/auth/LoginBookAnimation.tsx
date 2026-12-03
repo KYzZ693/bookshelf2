@@ -1,27 +1,43 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
-import { ArrowLeft, X } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { X } from 'lucide-react'
 import { useStore } from '@/lib/store'
 import { authModal, authModalStore, type AuthView } from '@/lib/authModal'
 import { useAuth } from '@/contexts/AuthContext'
 import { cn } from '@/lib/utils'
 import { ForgotPasswordForm, LoginForm, SignUpForm } from './AuthForms'
+import './authBooks.css'
 
-type Phase = 'choose' | 'focus' | 'open' | 'closing'
 type View = AuthView | 'forgot'
-
-const BOOKS: Record<AuthView, { title: string; tagline: string; from: string; to: string; endpaper: string }> = {
-  login: { title: 'LOGIN', tagline: 'Return to your shelf', from: '#2D6A4F', to: '#173D2C', endpaper: '#D8EFE3' },
-  signup: { title: 'SIGN UP', tagline: 'Begin a new collection', from: '#5C4B8A', to: '#33285A', endpaper: '#EAE5F5' },
+type Pose = 'enter' | 'slot' | 'out' | 'centre' | 'peek'
+interface Move {
+  pose: Pose
+  dur: number
+  ease: 'out' | 'inout'
+}
+interface Place {
+  x: number
+  y: number
+  h: number
+  r: number
+  z: number
+  o?: number
 }
 
-const PAGE_HEADINGS: Record<View, { title: string }> = {
-  login: { title: 'Log in' },
-  signup: { title: 'Create your account' },
-  forgot: { title: 'Reset your password' },
+const HEADINGS: Record<View, string> = {
+  login: 'Welcome back',
+  signup: 'Start your shelf',
+  forgot: 'Reset your password',
+}
+const SUBLINES: Record<View, string> = {
+  login: 'Log in to pick up where you left off.',
+  signup: 'Free, and it takes a minute.',
+  forgot: "We'll email you a link to set a new one.",
 }
 
-const OPEN_EASE = [0.645, 0.045, 0.355, 1] as const
+const other = (k: AuthView): AuthView => (k === 'login' ? 'signup' : 'login')
+/** The Log in book is bound on the right: its cover opens to the right, so its form is on the left page. */
+const rightBound = (k: AuthView) => k === 'login'
 
 function useViewport() {
   const read = () => ({ w: window.innerWidth, h: window.innerHeight })
@@ -34,406 +50,560 @@ function useViewport() {
   return vp
 }
 
+/** Sizes and positions for one viewport. Books are always laid out at full page size and scaled down. */
+function geometry(vw: number, vh: number) {
+  const mobile = vw < 768
+  let pageW: number
+  let pageH: number
+  if (mobile) {
+    pageW = Math.min(vw - 24, 460)
+    pageH = Math.min(vh - 84, pageW * 1.7)
+  } else {
+    pageH = Math.min(vh * 0.84, 720)
+    // Leave ~100px at each side so the other book can wait at the right edge.
+    pageW = Math.min(pageH / 1.42, (vw - 200) / 2)
+    pageH = Math.min(pageH, pageW * 1.5)
+  }
+  const ratio = pageW / pageH
+  const H0 = mobile ? Math.min(vh * 0.5, (vw * 0.56) / ratio) : Math.min(vh * 0.4, 330)
+  const W0 = H0 * ratio
+  const shelfY = vh * 0.66
+  return { vw, vh, mobile, pageW, pageH, ratio, H0, W0, shelfY }
+}
+type Geo = ReturnType<typeof geometry>
+
+function placeFor(g: Geo, k: AuthView, pose: Pose, front: AuthView): Place {
+  const { vw, vh, mobile, pageW, pageH, H0, W0, shelfY } = g
+  if (pose === 'centre') {
+    return mobile
+      ? { x: (vw - pageW) / 2, y: (vh - pageH) / 2 + 22, h: pageH, r: 0, z: 30 }
+      : { x: rightBound(k) ? vw / 2 - pageW : vw / 2, y: (vh - pageH) / 2 + 8, h: pageH, r: 0, z: 30 }
+  }
+  if (pose === 'peek') {
+    const h = H0 * 0.78
+    const w = h * g.ratio
+    if (mobile) return { x: vw / 2 - w / 2, y: vh + 40, h, r: 0, z: 20, o: 0 }
+    // The other book waits at the right edge, half in view; click it to swap.
+    return { x: vw - w * 0.62, y: vh - h - 34, h, r: -7, z: 20 }
+  }
+  let slot: Place
+  if (mobile) {
+    // Phones: a stack. The front book opens; the back one comes forward and opens in one tap.
+    const fx = vw / 2 - W0 / 2 - 18
+    const fy = vh / 2 - H0 / 2 + 10
+    slot = k === front ? { x: fx, y: fy, h: H0, r: -3, z: 11 } : { x: fx + W0 * 0.42, y: fy - H0 * 0.07, h: H0, r: 7, z: 10 }
+  } else {
+    slot =
+      k === 'login'
+        ? { x: vw / 2 - W0 - 22, y: shelfY - H0, h: H0, r: 0, z: 10 }
+        : { x: vw / 2 + 22, y: shelfY - H0 * 1.06, h: H0 * 1.06, r: 0, z: 10 }
+  }
+  if (pose === 'enter') return { ...slot, y: slot.y + 26, o: 0 }
+  if (pose === 'out') return { ...slot, x: slot.x + W0 * 0.75, y: slot.y - H0 * 0.06, r: 13 }
+  return slot
+}
+
 /**
- * Login / Sign-up experience: two floating books; the chosen one comes to the
- * foreground and its cover swings open (hinged on the spine) to reveal the form.
- * On phones the cover swings away and the page fills the screen.
+ * Login / Sign-up: two different books. Desktop: they stand face-out on a shelf; the one you pick
+ * is pulled out, comes forward and opens onto its form, while the other waits at the edge of the
+ * screen to swap to. Phones: the two books are stacked; tapping the back one brings it forward and
+ * opens it in one go. If the caller asked for a particular book, it opens by itself.
  */
 export function LoginBookAnimation() {
   const { open, initial, reason } = useStore(authModalStore)
   const { user } = useAuth()
-  const [book, setBook] = useState<AuthView | null>(null)
-  const [view, setView] = useState<View>('login')
-  const [phase, setPhase] = useState<Phase>('choose')
-  const { w, h } = useViewport()
-  const mobile = w < 768
-  const timers = useRef<number[]>([])
-
-  const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms))
-  const clearTimers = () => {
-    timers.current.forEach(window.clearTimeout)
-    timers.current = []
-  }
-
   const close = useCallback(() => authModal.close(), [])
-
-  const select = useCallback((k: AuthView) => {
-    clearTimers()
-    setBook(k)
-    setView(k)
-    setPhase('focus')
-    later(() => setPhase('open'), 560)
-  }, [])
-
-  // Opening the overlay
-  useEffect(() => {
-    if (!open) return
-    clearTimers()
-    if (initial) {
-      // Straight to the requested book (e.g. "Create account" buttons).
-      setBook(null)
-      setPhase('choose')
-      later(() => select(initial), 380)
-    } else {
-      setBook(null)
-      setPhase('choose')
-    }
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = prev
-      window.removeEventListener('keydown', onKey)
-      clearTimers()
-    }
-  }, [open, initial, select, close])
 
   // Signed in elsewhere (e.g. another tab) -> dismiss.
   useEffect(() => {
     if (user && open) close()
   }, [user, open, close])
 
-  function backToChoose() {
-    clearTimers()
-    setPhase('closing')
-    later(() => {
-      setBook(null)
-      setPhase('choose')
-    }, 620)
-  }
-
-  function switchTo(next: View) {
-    setView(next)
-    if (next === 'login' || next === 'signup') setBook(next)
-  }
-
-  // Sizes
-  // Books keep a 2:3 ratio and shrink on short screens so the heading stays visible.
-  const bookH = Math.max(150, Math.min(mobile ? 192 : 276, h - 300))
-  const small = { width: Math.round(bookH / 1.5), height: bookH }
-  const pageW = mobile ? Math.min(w - 24, 440) : Math.min(392, (w - 96) / 2)
-  const pageH = Math.min(mobile ? 680 : 600, h - (mobile ? 72 : 96))
-
   return (
-    <AnimatePresence
-      onExitComplete={() => {
-        setBook(null)
-        setPhase('choose')
-      }}
-    >
+    <AnimatePresence>
       {open && (
         <motion.div
           key="auth-overlay"
-          className="fixed inset-0 z-[80] overflow-hidden"
+          className="fixed inset-0 z-[80] overflow-hidden bg-paper"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.25 } }}
+          exit={{ opacity: 0, transition: { duration: 0.18 } }}
+          transition={{ duration: 0.22 }}
           role="dialog"
           aria-modal="true"
-          aria-label={book ? (book === 'login' ? 'Log in' : 'Sign up') : 'Log in or sign up'}
+          aria-label="Log in or create an account"
         >
-          <div className="absolute inset-0 bg-paper/97" onClick={close} aria-hidden />
-          {/* faint shelf grain */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-gradient-to-r from-transparent via-line to-transparent opacity-60"
-          />
-          <button
-            onClick={close}
-            className="absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-surface/80 text-muted shadow-card hover:text-ink sm:top-5 sm:right-5"
-            aria-label="Close"
-          >
-            <X className="size-5" />
-          </button>
-
-          <LayoutGroup>
-            {phase === 'choose' || !book ? (
-              <div className="pointer-events-none relative flex h-full flex-col items-center justify-center gap-6 overflow-y-auto px-4 py-12 sm:gap-10">
-                <motion.div
-                  className="text-center"
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ delay: 0.05 }}
-                >
-                  <h2 className="font-serif text-4xl leading-[1.2] text-ink sm:text-5xl">
-                    Book<span className="text-accent">Shelf</span>
-                  </h2>
-                  <p className="mt-3 text-sm text-muted">{reason ?? 'Pick a book: log in, or create an account.'}</p>
-                </motion.div>
-
-                <div className="pointer-events-auto flex items-end gap-7 sm:gap-14" style={{ perspective: 1400 }}>
-                  {(['login', 'signup'] as const).map((k, i) => (
-                    <FloatingBook key={k} kind={k} index={i} size={small} onSelect={() => select(k)} />
-                  ))}
-                </div>
-
-                <motion.p
-                  className="text-xs text-faint"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5 }}
-                >
-                  {mobile ? 'Tap' : 'Click'} a book to open it
-                </motion.p>
-              </div>
-            ) : (
-              <div className="relative flex h-full items-center justify-center p-3 sm:p-6">
-                <OpenBook
-                  kind={book}
-                  view={view}
-                  phase={phase}
-                  mobile={mobile}
-                  width={pageW}
-                  height={pageH}
-                  onSwitch={switchTo}
-                  onBack={backToChoose}
-                  onSuccess={close}
-                />
-              </div>
-            )}
-          </LayoutGroup>
+          <AuthBooks initial={initial} reason={reason} onClose={close} />
         </motion.div>
       )}
     </AnimatePresence>
   )
 }
 
-// ---------------------------------------------------------------------------
-function FloatingBook({
-  kind,
-  index,
-  size,
-  onSelect,
-}: {
-  kind: AuthView
-  index: number
-  size: { width: number; height: number }
-  onSelect: () => void
-}) {
-  const duration = 4.2 + index * 0.7
+function AuthBooks({ initial, reason, onClose }: { initial: AuthView | null; reason?: string; onClose: () => void }) {
+  const reduce = !!useReducedMotion()
+  const { w, h } = useViewport()
+  const g = useMemo(() => geometry(w, h), [w, h])
+
+  const [openBook, setOpenBook] = useState<AuthView | null>(null)
+  const [opened, setOpened] = useState(false)
+  const [front, setFront] = useState<AuthView>(initial ?? 'login')
+  const [view, setView] = useState<View>('login')
+  const [unband, setUnband] = useState(false)
+  const [moves, setMoves] = useState<Record<AuthView, Move>>({
+    login: { pose: 'enter', dur: 0, ease: 'out' },
+    signup: { pose: 'enter', dur: 0, ease: 'out' },
+  })
+
+  // Mirrors for the async sequences below, and a generation counter so a newer action cancels an older one.
+  const live = useRef({ open: null as AuthView | null, front: initial ?? 'login' })
+  const gen = useRef(0)
+  const bookRefs = useRef<Record<AuthView, HTMLDivElement | null>>({ login: null, signup: null })
+  const wait = useCallback((ms: number) => new Promise<void>((r) => window.setTimeout(r, reduce ? 0 : ms)), [reduce])
+
+  const move = (k: AuthView, pose: Pose, dur: number, ease: Move['ease'] = 'inout') =>
+    setMoves((m) => ({ ...m, [k]: { pose, dur, ease } }))
+  const setOpenState = (k: AuthView | null) => {
+    live.current.open = k
+    setOpenBook(k)
+  }
+  const setFrontState = (k: AuthView) => {
+    live.current.front = k
+    setFront(k)
+  }
+
+  const open = useCallback(
+    async (k: AuthView) => {
+      const my = ++gen.current
+      const was = live.current.open
+      if (was && was !== k) {
+        // Switching books: shut this one first (quickly), then trade places.
+        setOpened(false)
+        await wait(420)
+        if (my !== gen.current) return
+      }
+      setOpenState(k)
+      setView(k)
+      if (g.mobile) setFrontState(k)
+      if (k === 'signup') {
+        setUnband(true) // the notebook's band slides off first
+        await wait(200)
+        if (my !== gen.current) return
+      } else setUnband(false)
+      move(k, 'centre', 720)
+      move(other(k), 'peek', 620, 'out')
+      await wait(520)
+      if (my !== gen.current) return
+      setOpened(true)
+      await wait(820)
+      if (my !== gen.current) return
+      bookRefs.current[k]?.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true })
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [g.mobile, wait],
+  )
+
+  const putBack = useCallback(async () => {
+    const k = live.current.open
+    if (!k) return
+    const my = ++gen.current
+    setOpened(false)
+    await wait(400)
+    if (my !== gen.current) return
+    setOpenState(null)
+    move('login', 'slot', 560)
+    move('signup', 'slot', 560)
+    await wait(560)
+    if (my !== gen.current) return
+    setUnband(false)
+    bookRefs.current[k]?.focus({ preventScroll: true })
+  }, [wait])
+
+  // Phones: the back book slides out to the side, lands in front and opens, all from one tap.
+  const swapAndOpen = useCallback(async () => {
+    const my = ++gen.current
+    const back = other(live.current.front)
+    move(back, 'out', 240, 'out')
+    await wait(230)
+    if (my !== gen.current) return
+    setFrontState(back)
+    move('login', 'slot', 380)
+    move('signup', 'slot', 380)
+    await wait(300)
+    if (my !== gen.current) return
+    open(back)
+  }, [open, wait])
+
+  // Entrance: both books rise into place, one after the other; then open the requested one, if any.
+  useEffect(() => {
+    // Rise into the shelf slot, unless the reader has already picked a book.
+    const rise = (k: AuthView) =>
+      setMoves((m) => (m[k].pose === 'enter' ? { ...m, [k]: { pose: 'slot', dur: 620, ease: 'out' } } : m))
+    const timers = [
+      window.setTimeout(() => rise('login'), 30),
+      window.setTimeout(() => rise('signup'), reduce ? 30 : 120),
+      initial
+        ? window.setTimeout(() => !live.current.open && open(initial), reduce ? 30 : 480)
+        : window.setTimeout(() => bookRefs.current.login?.focus({ preventScroll: true }), 300),
+    ]
+    return () => {
+      gen.current++
+      timers.forEach(window.clearTimeout)
+    }
+    // Only on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Scroll lock and Escape.
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [onClose])
+
+  // A resize re-lays everything out at once; animating across a breakpoint would look broken.
+  const [resizing, setResizing] = useState(false)
+  const firstSize = useRef(true)
+  useEffect(() => {
+    if (firstSize.current) {
+      firstSize.current = false
+      return
+    }
+    setResizing(true)
+    const t = window.setTimeout(() => setResizing(false), 150)
+    return () => window.clearTimeout(t)
+  }, [w, h])
+
+  const hoverFor = (k: AuthView) => {
+    if (openBook) return openBook === k ? 'none' : 'translateX(-18px) rotate(-2deg)'
+    if (g.mobile) return k === front ? 'translateY(-6px)' : 'translate(14px, -16px) rotate(2deg)'
+    return 'translateY(-14px) rotateX(10deg)'
+  }
+
+  function onBookClick(k: AuthView) {
+    if (openBook === k) return
+    if (g.mobile && !openBook && k !== front) return void swapAndOpen()
+    open(k)
+  }
+
+  const hint = openBook
+    ? g.mobile
+      ? null
+      : `Or take the ${openBook === 'login' ? 'notebook to sign up' : 'green book to log in'}`
+    : g.mobile
+      ? 'Tap a book to open it'
+      : 'Pick a book'
+
   return (
-    <div className="relative flex flex-col items-center">
-      <motion.button
-        layoutId={`auth-book-${kind}`}
-        onClick={onSelect}
-        className="group relative rounded-md outline-none focus-visible:ring-4 focus-visible:ring-accent/40"
-        style={{ width: size.width, height: size.height }}
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9 }}
-        transition={{ type: 'spring', stiffness: 160, damping: 20, delay: index * 0.08 }}
-        whileHover={{ scale: 1.05, rotateY: index === 0 ? 10 : -10 }}
-        whileTap={{ scale: 0.97 }}
-        aria-label={kind === 'login' ? 'Open the LOGIN book' : 'Open the SIGN UP book'}
-      >
-        <motion.div
-          className="preserve-3d absolute inset-0"
-          animate={{ y: [0, -12, 0], rotate: index === 0 ? [-2, 0.5, -2] : [2, -0.5, 2] }}
-          transition={{ duration, repeat: Infinity, ease: 'easeInOut' }}
+    <div className={cn('ab absolute inset-0', g.mobile && 'mobile', (reduce || resizing) && 'rm')}>
+      {g.mobile ? <StackScene g={g} dim={!!openBook} /> : <ShelfScene g={g} dim={!!openBook} onClick={openBook ? putBack : undefined} />}
+
+      {(['login', 'signup'] as const).map((k) => {
+        const m = moves[k]
+        const p = placeFor(g, k, m.pose, front)
+        const isOpen = openBook === k
+        return (
+          <Book
+            key={k}
+            ref={(el) => {
+              bookRefs.current[k] = el
+            }}
+            kind={k}
+            place={p}
+            scale={p.h / g.pageH}
+            width={g.pageW}
+            height={g.pageH}
+            dur={m.dur}
+            ease={m.ease}
+            hover={hoverFor(k)}
+            isOpen={isOpen}
+            opened={isOpen && opened}
+            unband={k === 'signup' && unband}
+            onClick={() => onBookClick(k)}
+          >
+            {k === 'login' ? (
+              <BookPage view={view === 'forgot' ? 'forgot' : 'login'} reason={reason} onShelf={putBack}>
+                {view === 'forgot' ? (
+                  <ForgotPasswordForm onBack={() => setView('login')} />
+                ) : (
+                  <LoginForm onSuccess={onClose} onSwitch={() => open('signup')} onForgot={() => setView('forgot')} />
+                )}
+              </BookPage>
+            ) : (
+              <BookPage view="signup" onShelf={putBack}>
+                <SignUpForm onSuccess={onClose} onSwitch={() => open('login')} />
+              </BookPage>
+            )}
+          </Book>
+        )
+      })}
+
+      {reason && !openBook && (
+        <p className="absolute top-6 left-1/2 z-40 max-w-[calc(100%-6rem)] -translate-x-1/2 rounded-full bg-surface/85 px-4 py-2 text-center text-sm font-medium text-ink shadow-card">
+          {reason}
+        </p>
+      )}
+      {hint && (
+        <p
+          aria-hidden
+          className="absolute bottom-5 left-1/2 z-40 -translate-x-1/2 rounded-full bg-surface/75 px-3.5 py-1.5 text-xs whitespace-nowrap text-muted"
         >
-          <PageEdges />
-          <div className="absolute inset-0 shadow-book rounded-md">
-            <BookCover kind={kind} />
-          </div>
-        </motion.div>
-      </motion.button>
-      {/* floor shadow breathing with the float */}
-      <motion.div
-        aria-hidden
-        className="mt-5 h-3 rounded-[50%] bg-black/25 blur-md dark:bg-black/60"
-        style={{ width: size.width * 0.8 }}
-        animate={{ scaleX: [1, 0.82, 1], opacity: [0.55, 0.3, 0.55] }}
-        transition={{ duration, repeat: Infinity, ease: 'easeInOut' }}
-      />
-    </div>
-  )
-}
+          {hint}
+        </p>
+      )}
 
-function PageEdges() {
-  return (
-    <div
-      aria-hidden
-      className="absolute top-[1.5%] -right-[4%] bottom-[1.5%] w-[8%] rounded-r-sm"
-      style={{
-        background: 'repeating-linear-gradient(90deg, #f3eee2 0 1px, #e3dccb 1px 2px)',
-        boxShadow: 'inset -2px 0 3px rgb(0 0 0 / 0.12)',
-      }}
-    />
-  )
-}
-
-function BookCover({ kind }: { kind: AuthView }) {
-  const b = BOOKS[kind]
-  return (
-    <div
-      className="@container absolute inset-0 overflow-hidden rounded-md rounded-l-sm text-white"
-      style={{ background: `linear-gradient(155deg, ${b.from} 0%, ${b.to} 100%)` }}
-    >
-      <div className="cover-texture absolute inset-0" aria-hidden />
-      <div className="absolute inset-[7%] rounded-sm border border-white/25" aria-hidden />
-      <div className="absolute inset-[9.5%] rounded-sm border border-white/10" aria-hidden />
-      <div className="relative flex h-full flex-col items-center justify-between px-[12%] py-[17%] text-center">
-        <span className="text-[5.2cqw] font-semibold tracking-[0.32em] text-white/70 uppercase">Book Shelf</span>
-        <div className="w-full">
-          <div className="mx-auto mb-[9%] h-px w-[34%] bg-white/45" />
-          <p className="font-serif text-[17cqw] leading-none tracking-wide whitespace-nowrap">{b.title}</p>
-          <div className="mx-auto mt-[9%] h-px w-[34%] bg-white/45" />
-        </div>
-        <span className="font-serif text-[6.6cqw] text-white/85 italic">{b.tagline}</span>
-      </div>
-      <div className="absolute inset-y-0 left-0 w-[7%] bg-gradient-to-r from-black/40 to-black/0" aria-hidden />
-      <div className="absolute inset-y-0 left-[7%] w-px bg-white/15" aria-hidden />
-      <div className="absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-black/15" aria-hidden />
-    </div>
-  )
-}
-
-function InsideCover({ kind }: { kind: AuthView }) {
-  const b = BOOKS[kind]
-  return (
-    <div className="@container absolute inset-0 overflow-hidden rounded-md rounded-r-sm" style={{ backgroundColor: b.from }}>
-      <div
-        aria-hidden
-        className="absolute inset-[4%] rounded-sm"
-        style={{
-          backgroundColor: b.endpaper,
-          backgroundImage: `radial-gradient(${b.from}22 1.2px, transparent 1.3px)`,
-          backgroundSize: '14px 14px',
-        }}
-      />
-      <div className="absolute inset-0 flex items-center justify-center p-[14%]">
-        <div className="w-full rounded-sm border px-[8%] py-[12%] text-center" style={{ borderColor: `${b.from}55`, backgroundColor: '#fffdf8' }}>
-          <p className="font-serif text-[7cqw] italic" style={{ color: b.from }}>
-            Ex Libris
-          </p>
-          <p className="mt-[6%] font-serif text-[11cqw] leading-none text-[#1a1814]">
-            Book<span style={{ color: b.from }}>Shelf</span>
-          </p>
-          <div className="mx-auto my-[8%] h-px w-1/3" style={{ backgroundColor: `${b.from}55` }} />
-          <p className="text-[4.6cqw] leading-relaxed text-[#7a7368]">Every collection begins with a single volume.</p>
-        </div>
-      </div>
-      <div className="absolute inset-y-0 right-0 w-[8%] bg-gradient-to-l from-black/30 to-transparent" aria-hidden />
+      <button
+        onClick={onClose}
+        className="absolute top-3 right-3 z-50 grid size-10 place-items-center rounded-full bg-surface/85 text-muted shadow-card transition-[color,transform] duration-150 hover:text-ink active:scale-95 sm:top-5 sm:right-5"
+        aria-label="Close"
+      >
+        <X className="size-5" />
+      </button>
     </div>
   )
 }
 
 // ---------------------------------------------------------------------------
-function OpenBook({
+function Book({
+  ref,
   kind,
-  view,
-  phase,
-  mobile,
+  place,
+  scale,
   width,
   height,
-  onSwitch,
-  onBack,
-  onSuccess,
+  dur,
+  ease,
+  hover,
+  isOpen,
+  opened,
+  unband,
+  onClick,
+  children,
 }: {
+  ref: (el: HTMLDivElement | null) => void
   kind: AuthView
-  view: View
-  phase: Phase
-  mobile: boolean
+  place: Place
+  scale: number
   width: number
   height: number
-  onSwitch: (v: View) => void
-  onBack: () => void
-  onSuccess: () => void
+  dur: number
+  ease: Move['ease']
+  hover: string
+  isOpen: boolean
+  opened: boolean
+  unband: boolean
+  onClick: () => void
+  children: ReactNode
 }) {
-  const opened = phase === 'open'
-  const coverAngle = opened ? (mobile ? -112 : -180) : 0
-  const pageRef = useRef<HTMLDivElement>(null)
-  const heading = PAGE_HEADINGS[view]
+  const label = kind === 'login' ? 'Open the Log in book' : 'Open the Sign up notebook'
+  const style = {
+    width,
+    height,
+    zIndex: place.z,
+    opacity: place.o ?? 1,
+    transform: `translate3d(${place.x}px, ${place.y}px, 0) rotate(${place.r}deg) scale(${scale})`,
+    '--dur': `${dur}ms`,
+    '--ease': ease === 'out' ? 'var(--ab-out)' : 'var(--ab-inout)',
+    '--hover': hover,
+  } as CSSProperties
+  return (
+    <div
+      ref={ref}
+      className={cn('ab-book', rightBound(kind) && 'rh', opened && 'opened', unband && 'unband')}
+      style={style}
+      role={isOpen ? undefined : 'button'}
+      tabIndex={isOpen ? undefined : 0}
+      aria-label={isOpen ? undefined : label}
+      onClick={isOpen ? undefined : onClick}
+      onKeyDown={
+        isOpen
+          ? undefined
+          : (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                onClick()
+              }
+            }
+      }
+    >
+      <div className="ab-lift">
+        <div className="ab-3d">
+          <div className="ab-page">
+            <div className="ab-gutter" aria-hidden />
+            <div className="relative h-full" inert={!opened}>
+              {children}
+            </div>
+          </div>
+          <div className="ab-edges" aria-hidden />
+          <div className="ab-cover" aria-hidden>
+            {kind === 'login' ? <MemberCover /> : <NotebookCover />}
+            {kind === 'login' ? <BorrowerPocket /> : <OwnerPage />}
+          </div>
+          {kind === 'signup' && <div className="ab-band" aria-hidden />}
+        </div>
+      </div>
+    </div>
+  )
+}
 
-  // Move focus into the form once the cover has swung open.
-  useEffect(() => {
-    if (!opened) return
-    const t = window.setTimeout(() => pageRef.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus(), 760)
-    return () => window.clearTimeout(t)
-  }, [opened, view])
+function BookPage({ view, reason, onShelf, children }: { view: View; reason?: string; onShelf: () => void; children: ReactNode }) {
+  return (
+    <div className="flex h-full flex-col overflow-y-auto overscroll-contain px-[9%] pt-[10%] pb-5 [scrollbar-width:thin]">
+      <div className="ab-it" style={{ '--i': 0 } as CSSProperties}>
+        <h2 className="font-serif text-[1.85rem] leading-[1.2] text-ink">{HEADINGS[view]}</h2>
+        <p className="mt-1.5 text-sm text-muted">{view === 'login' && reason ? reason : SUBLINES[view]}</p>
+      </div>
+      <div className="ab-it mt-6" style={{ '--i': 1 } as CSSProperties}>
+        {children}
+      </div>
+      <div className="ab-it mt-auto pt-5" style={{ '--i': 2 } as CSSProperties}>
+        <button
+          type="button"
+          onClick={onShelf}
+          className="min-h-9 text-xs font-medium text-muted transition-colors duration-150 hover:text-ink"
+        >
+          Put the book back
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Covers and inside covers
+function MemberCover() {
+  return (
+    <div className="ab-face front ab-cloth">
+      <div className="ab-corner t" />
+      <div className="ab-corner b" />
+      <div className="ab-plate">
+        <small>MEMBERS' VOLUME</small>
+        <b>Welcome back</b>
+        <small>LOG IN</small>
+      </div>
+      <div className="ab-stamp">BOOK SHELF · No. 0001</div>
+      <div className="ab-spine" />
+      <div className="ab-gloss" />
+      <div className="ab-shade" />
+    </div>
+  )
+}
+
+function NotebookCover() {
+  return (
+    <div className="ab-face front ab-kraft">
+      <div className="ab-label">
+        <i>Your name here</i>
+        <small>SIGN UP</small>
+      </div>
+      <div className="ab-spine opacity-50" />
+      <div className="ab-gloss opacity-60" />
+      <div className="ab-shade" />
+    </div>
+  )
+}
+
+function BorrowerPocket() {
+  return (
+    <div className="ab-face back" style={{ background: '#2d6a4f' }}>
+      <div className="ab-endpaper" />
+      <div className="ab-card">
+        <b>Borrower's card</b>
+      </div>
+      <div className="ab-pocket" />
+      <div className="ab-fold" />
+      <div className="ab-shade" />
+    </div>
+  )
+}
+
+function OwnerPage() {
+  return (
+    <div className="ab-face back">
+      <div className="ab-lined" />
+      <div className="ab-owner">
+        This shelf belongs to
+        <span />
+      </div>
+      <div className="ab-fold" />
+      <div className="ab-shade" />
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Scenes
+const SPINE_COLOURS = ['#8f5e4b', '#3d5a6c', '#b08b4f', '#6d6a5a', '#7b4a5e', '#4e6b52', '#a4704b', '#5b5778', '#94886c']
+
+function ShelfScene({ g, dim, onClick }: { g: Geo; dim: boolean; onClick?: () => void }) {
+  // Decorative spines either side of the two books (same pattern every time).
+  const spines = useMemo(() => {
+    const out: { left: number; w: number; h: number; c: string; lean: number; origin: string }[] = []
+    let seed = 7
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280
+    const loginX = g.vw / 2 - g.W0 - 22
+    const signupEnd = g.vw / 2 + 22 + g.W0 * 1.06
+    const run = (from: number, to: number, dir: 1 | -1) => {
+      let x = from
+      while (dir > 0 ? x < to : x > to) {
+        const w = 16 + rnd() * 20
+        const h = g.H0 * (0.62 + rnd() * 0.34)
+        const c = SPINE_COLOURS[Math.floor(rnd() * SPINE_COLOURS.length)]
+        const left = dir > 0 ? x : x - w
+        if (dir > 0 ? left + w > to : left < to) break
+        const lean = rnd() < 0.12 ? dir * 6 : 0
+        out.push({ left, w, h, c, lean, origin: dir > 0 ? 'bottom left' : 'bottom right' })
+        x += dir * (w + 2)
+      }
+    }
+    run(loginX - 14, 20, -1)
+    run(signupEnd + 14, g.vw - 20, 1)
+    return out
+  }, [g.vw, g.W0, g.H0])
 
   return (
-    <motion.div
-      animate={{ x: opened && !mobile ? width / 2 : 0 }}
-      transition={{ duration: 0.95, ease: OPEN_EASE }}
-      style={{ perspective: 2400 }}
-    >
-      <motion.div
-        layoutId={`auth-book-${kind}`}
-        className="preserve-3d relative"
-        style={{ width, height }}
-        transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-      >
-        {/* The page holding the form */}
-        <div className="absolute inset-0 overflow-hidden rounded-md rounded-l-sm bg-[#fbf8f1] shadow-book dark:bg-[#1f1d19]">
-          {!mobile && (
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-black/12 to-transparent" />
-          )}
-          <motion.div
-            ref={pageRef}
-            className="relative h-full overflow-y-auto overscroll-contain px-6 pt-7 pb-6 sm:px-9 sm:pt-9"
-            initial={false}
-            animate={{ opacity: opened ? 1 : 0 }}
-            transition={{ delay: opened ? 0.5 : 0, duration: 0.35 }}
-            style={{ pointerEvents: opened ? 'auto' : 'none' }}
-            aria-hidden={!opened}
-          >
-            <div className="mb-5 flex items-start justify-between gap-3">
-              <div>
-                <h2 className="font-serif text-[1.9rem] leading-[1.3] text-ink">{heading.title}</h2>
-              </div>
-              <span className="mt-1 font-serif text-sm text-faint italic">p. {view === 'signup' ? 2 : 1}</span>
-            </div>
-
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={view}
-                initial={{ opacity: 0, x: 24, rotateY: -18 }}
-                animate={{ opacity: 1, x: 0, rotateY: 0 }}
-                exit={{ opacity: 0, x: -24, rotateY: 12 }}
-                transition={{ duration: 0.28, ease: 'easeOut' }}
-                style={{ transformOrigin: 'left center' }}
-              >
-                {view === 'login' && (
-                  <LoginForm onSuccess={onSuccess} onSwitch={() => onSwitch('signup')} onForgot={() => onSwitch('forgot')} />
-                )}
-                {view === 'signup' && <SignUpForm onSuccess={onSuccess} onSwitch={() => onSwitch('login')} />}
-                {view === 'forgot' && <ForgotPasswordForm onBack={() => onSwitch('login')} />}
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="mt-6 border-t border-dashed border-line pt-3">
-              <button
-                onClick={onBack}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted hover:text-ink"
-              >
-                <ArrowLeft className="size-3.5" /> Choose another book
-              </button>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* The cover, hinged on the spine */}
-        <motion.div
-          className={cn('preserve-3d absolute inset-0', opened && 'pointer-events-none')}
-          style={{ transformOrigin: 'left center' }}
-          initial={false}
-          animate={{ rotateY: coverAngle, opacity: mobile && opened ? 0 : 1 }}
-          transition={{
-            rotateY: { duration: phase === 'closing' ? 0.6 : 1.05, ease: OPEN_EASE },
-            opacity: { delay: mobile && opened ? 0.55 : 0, duration: 0.3 },
+    <div className={cn('ab-scene ab-wall', dim && 'dim')} onClick={onClick} aria-hidden>
+      <div className="absolute inset-x-0" style={{ top: g.shelfY, height: 18, background: 'var(--ab-shelf)', boxShadow: '0 14px 26px rgb(60 40 20 / 0.25)' }} />
+      <div className="absolute inset-x-0" style={{ top: g.shelfY + 18, height: 8, background: 'var(--ab-shelf-lip)' }} />
+      {spines.map((s, i) => (
+        <div
+          key={i}
+          className="absolute rounded-t-[2px]"
+          style={{
+            left: s.left,
+            top: g.shelfY - s.h,
+            width: s.w,
+            height: s.h,
+            background: `linear-gradient(90deg, rgb(0 0 0 / 0.18), transparent 30%, rgb(255 255 255 / 0.08) 60%, rgb(0 0 0 / 0.2)), ${s.c}`,
+            transform: `rotate(${s.lean}deg)`,
+            transformOrigin: s.origin,
           }}
         >
-          <div className="backface-hidden absolute inset-0 shadow-book rounded-md">
-            <BookCover kind={kind} />
-          </div>
-          <div className="backface-hidden absolute inset-0" style={{ transform: 'rotateY(180deg)' }}>
-            <InsideCover kind={kind} />
-          </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
+          <i className="absolute inset-x-0 top-[14%] h-[3px] bg-[rgb(230_200_120/0.55)]" />
+          <i className="absolute inset-x-0 bottom-[14%] h-[3px] bg-[rgb(230_200_120/0.4)]" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function StackScene({ g, dim }: { g: Geo; dim: boolean }) {
+  return (
+    <div className={cn('ab-scene ab-floor', dim && 'dim')} aria-hidden>
+      <div
+        className="absolute left-1/2 -translate-x-1/2 rounded-[50%]"
+        style={{
+          top: g.vh / 2 + g.H0 / 2,
+          width: g.W0 * 2.6,
+          height: 46,
+          background: 'radial-gradient(rgb(60 40 20 / 0.22), transparent 70%)',
+        }}
+      />
+    </div>
   )
 }
