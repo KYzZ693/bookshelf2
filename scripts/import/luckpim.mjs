@@ -139,7 +139,7 @@ function formatOf(category, title) {
 const BONUS = /ปกพิเศษ|โปสการ์ด|postcard|แถม|เซต|set|limited|สติ๊กเกอร์|sticker|ที่คั่น|bookmark|การ์ด|card|ของแถม|พวงกุญแจ|acrylic|อะคริลิค|box|กล่อง|premium|พรีเมียม|ลายเซ็น/i
 // Leading tags, bracketed ("[เซตพิเศษ]", "(พร้อมส่ง)", "[SLEEVE BOX]") or bare ("เซตพิเศษ …", "BOX SET …").
 const PREFIX =
-  /^\s*(?:[[(（【]\s*(เซตพิเศษ|เซ็ตพิเศษ|แพ็คชุด|แพคชุด|นิยาย|มังงะ|พร้อมส่ง|limited[^)\]）】]*|pre-?order|พรีออเดอร์|boxset|box set|sleeve box|สินค้าราคาพิเศษ[^)\]）】]*)\s*[\])）】]|(เซตพิเศษ|เซ็ตพิเศษ|แพ็คชุด|แพคชุด|นิยาย|box ?set)(?=\s))\s*/i
+  /^\s*(?:[[(（【]\s*(เซตพิเศษ|เซ็ตพิเศษ|แพ็คชุด|แพคชุด|นิยาย\+การ์ตูน|นิยาย|มังงะ|พร้อมส่ง|ข่าวดี|ซื้อคู่|สลด|bl|gl|junji ito|complete set|limited[^)\]）】]*|pre-?order|พรีออเดอร์|boxset|box set|sleeve box|สินค้าราคาพิเศษ[^)\]）】]*)\s*[\])）】]|(เซตพิเศษ|เซ็ตพิเศษ|แพ็คชุด|แพคชุด|นิยาย|box ?set)(?=\s))\s*/i
 
 function cleanTitle(raw) {
   let rest = squash(raw)
@@ -150,13 +150,24 @@ function cleanTitle(raw) {
     rest = rest.slice(m[0].length)
   }
   const bonuses = []
-  rest = rest.replace(/\s*[[(（]([^\])）]{2,80})[\])）]/g, (all, inner) => {
+  rest = rest.replace(/\s*(?:\[([^\]]{2,120})\]|[(（]([^)）]{2,80})[)）])/g, (all, sq, round) => {
+    const inner = sq ?? round
+    // What a set contains ("เล่ม 1-16(จบ) + เล่ม 0 รวม 17 เล่ม"): an edition note.
+    if (sq && /เล่ม\s*\d/.test(inner)) {
+      bonuses.push(squash(inner))
+      return ' '
+    }
     if (/แพ็คชุด|แพคชุด|box ?set/i.test(inner)) {
       tags.push('แพ็คชุด')
       return ' '
     }
     // Shop notes, not part of the title
     if (/เล่มธรรมดา|ไม่รับเปลี่ยน|ไม่รับเคลม|ไม่รับคืน/.test(inner)) return ' '
+    // Store exclusive in brackets: "[Only Naiin]", "(Only @Naiin)"
+    if (/^\s*only\s*@?\s*naiin\s*$/i.test(inner)) {
+      bonuses.push('Only Naiin')
+      return ' '
+    }
     if (BONUS.test(inner)) {
       bonuses.push(squash(inner))
       return ' '
@@ -169,6 +180,8 @@ function cleanTitle(raw) {
     return ' '
   })
   rest = rest.replace(/\s*\([^)]*จำกัดการซื้อ[^)]*\)/g, ' ')
+  // Brackets left empty by the removals above, and a stray opening bracket at the end.
+  rest = rest.replace(/\s*[[(（【]\s*[\])）】]/g, ' ').replace(/\s*[[(（【]\s*$/, '')
   // "… 01 + ปกพิเศษ + ป้ายแขวนประตู", "… 3 + Short Story"
   const plus = rest.match(/\s+\+\s+(.*)$/)
   if (plus) {
@@ -208,7 +221,7 @@ function volumeOf(t) {
 function editionOf(tags, bonuses, range) {
   const notes = [...bonuses]
   if (range) notes.unshift(`เล่ม ${range}`)
-  if (tags.some((t) => /แพ็คชุด|แพคชุด|box/.test(t)) || range) return { edition: 'boxset', notes }
+  if (tags.some((t) => /แพ็คชุด|แพคชุด|box|complete set/.test(t)) || range) return { edition: 'boxset', notes }
   if (tags.some((t) => /limited/.test(t)) || bonuses.some((b) => /limited/i.test(b))) return { edition: 'limited', notes }
   if (tags.some((t) => /เซตพิเศษ|เซ็ตพิเศษ/.test(t)) || bonuses.length) return { edition: 'special', notes }
   return { edition: 'regular', notes }
