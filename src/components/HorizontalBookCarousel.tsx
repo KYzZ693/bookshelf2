@@ -10,20 +10,26 @@ export function HorizontalBookCarousel({
   children,
   className,
   ariaLabel,
+  onNearEnd,
 }: {
   children: ReactNode
   className?: string
   ariaLabel?: string
+  /** Called when the row is scrolled close to its last card: the owner can add more cards. */
+  onNearEnd?: () => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [canLeft, setCanLeft] = useState(false)
   const [canRight, setCanRight] = useState(false)
+  const nearEnd = useRef(onNearEnd)
+  nearEnd.current = onNearEnd
 
   const update = useCallback(() => {
     const el = ref.current
     if (!el) return
     setCanLeft(el.scrollLeft > 4)
     setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+    if (el.scrollLeft + el.clientWidth > el.scrollWidth - el.clientWidth * 1.5) nearEnd.current?.()
   }, [])
 
   useEffect(() => {
@@ -45,8 +51,7 @@ export function HorizontalBookCarousel({
     <div className={cn('group/carousel relative', className)}>
       <div
         ref={ref}
-        onScroll={update}
-        role="list"
+        onScroll={update}        role="list"
         aria-label={ariaLabel}
         className="no-scrollbar flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pt-1 pb-3 sm:scroll-px-6 sm:gap-4 sm:px-6 lg:scroll-px-8 lg:px-8"
       >

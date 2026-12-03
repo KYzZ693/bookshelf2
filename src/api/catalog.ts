@@ -1,6 +1,8 @@
-import { useQuery, keepPreviousData } from '@tanstack/react-query'
+import { useMemo } from 'react'
+import { useQuery, keepPreviousData, queryOptions, type QueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { unwrap } from '@/lib/utils'
+import { readPersisted, writePersisted } from '@/lib/persistedCache'
 import type {
   BookDetail,
   BookListItem,
@@ -12,7 +14,11 @@ import type {
   PersonRole,
   Publisher,
   SeriesOverview,
+  ShelfSeries,
 } from '@/types/db'
+
+/** A card on the "Recently added" row: the same fields as a shelf card. */
+type RecentSeries = Omit<ShelfSeries, 'group_key'>
 import { qk } from './keys'
 
 /** Explicit column lists keep generated search columns out of responses. */
@@ -42,10 +48,17 @@ export function useGenres() {
 }
 
 export function usePublishers() {
+  const saved = useMemo(() => readPersisted<Publisher[]>('publishers'), [])
   return useQuery({
     queryKey: qk.publishers,
     staleTime: 30 * 60_000,
-    queryFn: async () => unwrap(await supabase.from('publishers').select('*').order('name')) as Publisher[],
+    initialData: saved?.data,
+    initialDataUpdatedAt: saved?.at,
+    queryFn: async () => {
+      const rows = unwrap(await supabase.from('publishers').select('*').order('name')) as Publisher[]
+      writePersisted('publishers', rows)
+      return rows
+    },
   })
 }
 
@@ -65,61 +78,86 @@ export function usePeople(role: PersonRole, enabled = true) {
 export type ShelfGrouping = 'author' | 'translator' | 'publisher' | 'illustrator'
 
 export function useGenreShelves(groupBy: ShelfGrouping) {
+  // The last visit's shelves paint at once; the query still runs and replaces them.
+  const saved = useMemo(() => readPersisted<GenreShelf[]>(`shelves:${groupBy}`), [groupBy])
   return useQuery({
     queryKey: qk.shelves(groupBy),
     staleTime: 5 * 60_000,
     placeholderData: keepPreviousData,
+    initialData: saved?.data,
+    initialDataUpdatedAt: saved?.at,
     meta: { progress: true },
-    queryFn: async () =>
-      unwrap(await supabase.rpc('get_genre_shelves', { p_per_genre: 30, p_group_by: groupBy })) as GenreShelf[],
+    queryFn: async () => {
+      const shelves = unwrap(await supabase.rpc('get_genre_shelves', { p_per_genre: 30, p_group_by: groupBy })) as GenreShelf[]
+      writePersisted(`shelves:${groupBy}`, shelves)
+      return shelves
+    },
   })
 }
 
 export function useRecentSeries(limit = 16) {
+  const saved = useMemo(() => readPersisted<RecentSeries[]>('recent'), [])
   return useQuery({
     queryKey: qk.recentSeries,
     staleTime: 5 * 60_000,
-    queryFn: async () =>
-      unwrap(
+    initialData: saved?.data,
+    initialDataUpdatedAt: saved?.at,
+    queryFn: async () => {
+      const rows = unwrap(
         await supabase
           .from('series_overview')
-          .select('*')
+          .select('id, title, original_title, cover_url, series_type, completion_status, regular_volume_count, special_volume_count, publisher_name, author_names, created_at')
           // merchandise-only series live in the Merchandise gallery, not on the shelf
           .or('regular_volume_count.gt.0,special_volume_count.gt.0')
           .order('created_at', { ascending: false })
           .limit(limit),
-      ) as SeriesOverview[],
+      ) as RecentSeries[]
+      writePersisted('recent', rows)
+      return rows
+    },
   })
 }
 
 // ---------------------------------------------------------------------------
 // Series
 // ---------------------------------------------------------------------------
-export function useSeries(id: string | undefined) {
-  return useQuery({
-    queryKey: qk.series(id ?? ''),
-    enabled: !!id,
+// The query options are shared by the hooks and by prefetchSeries(), so a prefetch fills the very
+// cache entries the series page reads.
+const seriesOptions = (id: string) =>
+  queryOptions({
+    queryKey: qk.series(id),
     meta: { progress: true },
     queryFn: async () =>
-      unwrap(await supabase.from('series_overview').select('*').eq('id', id!).maybeSingle()) as SeriesOverview | null,
+      unwrap(await supabase.from('series_overview').select('*').eq('id', id).maybeSingle()) as SeriesOverview | null,
   })
-}
 
-export function useSeriesBooks(seriesId: string | undefined) {
-  return useQuery({
-    queryKey: qk.seriesBooks(seriesId ?? ''),
-    enabled: !!seriesId,
+const seriesBooksOptions = (seriesId: string) =>
+  queryOptions({
+    queryKey: qk.seriesBooks(seriesId),
     queryFn: async () =>
       unwrap(
         await supabase
           .from('books')
           .select(`${BOOK_COLUMNS}, ${CREDIT_COLUMNS}`)
-          .eq('series_id', seriesId!)
+          .eq('series_id', seriesId)
           .order('volume_number', { ascending: true, nullsFirst: false })
           .order('publication_date', { ascending: true, nullsFirst: false })
           .order('title'),
       ) as unknown as BookListItem[],
   })
+
+export function useSeries(id: string | undefined) {
+  return useQuery({ ...seriesOptions(id ?? ''), enabled: !!id })
+}
+
+export function useSeriesBooks(seriesId: string | undefined) {
+  return useQuery({ ...seriesBooksOptions(seriesId ?? ''), enabled: !!seriesId })
+}
+
+/** Start loading a series page's data (called when a card is hovered or focused). */
+export function prefetchSeries(client: QueryClient, id: string) {
+  void client.prefetchQuery(seriesOptions(id))
+  void client.prefetchQuery(seriesBooksOptions(id))
 }
 
 export function useSeriesMerch(seriesId: string | undefined) {

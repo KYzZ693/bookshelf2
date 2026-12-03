@@ -1,5 +1,6 @@
 import { memo, useState } from 'react'
 import { cn, hashString } from '@/lib/utils'
+import { responsiveImage, tinyImage } from '@/lib/images'
 import { COVER_PALETTE } from '@/lib/labels'
 import type { ItemCategory } from '@/types/db'
 
@@ -41,12 +42,13 @@ export const CoverImage = memo(function CoverImage({
   const [loaded, setLoaded] = useState(false)
   const showImage = !!src && !failed
   const contain = fit === 'contain'
+  const img = src ? responsiveImage(src) : null
 
   return (
     <div className={cn('@container relative overflow-hidden', !plain && 'bg-surface-2 shadow-card', aspect, rounded, className)}>
       {showImage && contain && !plain && (
         <img
-          src={src!}
+          src={tinyImage(src!)}
           alt=""
           width={320}
           height={480}
@@ -61,9 +63,11 @@ export const CoverImage = memo(function CoverImage({
       )}
       {showImage ? (
         <img
-          src={src!}
+          src={img!.src}
+          srcSet={img!.srcSet}
           alt={title}
           loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager ? 'high' : 'auto'}
           decoding="async"
           sizes={sizes}
           width={320}

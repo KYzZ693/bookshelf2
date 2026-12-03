@@ -151,8 +151,19 @@ export function summarize(series, warnings, skipped) {
   }
 }
 
+/** scripts/cover-overrides.json: book source_ref -> a cleaner cover than the shop's own picture. */
+function coverOverrides() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'cover-overrides.json'), 'utf8')).covers ?? {}
+  } catch {
+    return {}
+  }
+}
+
 export async function importSeries(db, publisher, series, { overwrite }) {
   const totals = {}
+  const covers = coverOverrides()
+  for (const s of series) for (const b of s.books) if (covers[b.ref]) b.cover_url = covers[b.ref]
   for (let i = 0; i < series.length; i += BATCH_SERIES) {
     const batch = series.slice(i, i + BATCH_SERIES)
     const { data, error } = await db.rpc('import_catalog', { p_payload: { publisher, series: batch }, p_overwrite: overwrite })

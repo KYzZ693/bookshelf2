@@ -1,10 +1,13 @@
-import { Fragment, memo } from 'react'
+import { Fragment, memo, useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { SeriesCard } from '@/components/cards/SeriesCard'
 import { CarouselItem, HorizontalBookCarousel } from '@/components/HorizontalBookCarousel'
 import type { ShelfGrouping } from '@/api/catalog'
 import type { GenreShelf } from '@/types/db'
+
+/** Covers built per shelf up front, and added per step while the row is scrolled. */
+const INITIAL_CARDS = 14
 
 const GROUP_LABEL: Record<ShelfGrouping, string> = {
   author: 'Author',
@@ -29,6 +32,10 @@ export const GenreSection = memo(function GenreSection({
 }) {
   const seeAll = shelf.genre_id ? `/search?genres=${shelf.genre_id}` : '/search'
   const hasMore = shelf.genre_total > shelf.series.length
+  // Only the first covers are built; the rest are added as the row is scrolled (see onNearEnd).
+  const [limit, setLimit] = useState(INITIAL_CARDS)
+  const more = useCallback(() => setLimit((n) => Math.min(n + INITIAL_CARDS, shelf.series.length)), [shelf.series.length])
+  const visible = shelf.series.length > limit ? shelf.series.slice(0, limit) : shelf.series
 
   return (
     <section aria-labelledby={`genre-${shelf.genre_slug}`} className="space-y-3">
@@ -47,9 +54,9 @@ export const GenreSection = memo(function GenreSection({
         </Link>
       </div>
 
-      <HorizontalBookCarousel ariaLabel={`${shelf.genre_name} series`}>
-        {shelf.series.map((s, i) => {
-          const prev = shelf.series[i - 1]
+      <HorizontalBookCarousel ariaLabel={`${shelf.genre_name} series`} onNearEnd={visible.length < shelf.series.length ? more : undefined}>
+        {visible.map((s, i) => {
+          const prev = visible[i - 1]
           const key = s.group_key ?? null
           const newGroup = i === 0 || (prev?.group_key ?? null) !== key
           return (

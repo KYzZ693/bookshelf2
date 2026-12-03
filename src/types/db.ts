@@ -227,10 +227,25 @@ export interface SearchRow {
   kind_total: number
 }
 
+/** What a shelf card needs: get_genre_shelves() sends only these fields of a series. */
+export type ShelfSeries = Pick<
+  SeriesOverview,
+  | 'id'
+  | 'title'
+  | 'original_title'
+  | 'cover_url'
+  | 'series_type'
+  | 'completion_status'
+  | 'regular_volume_count'
+  | 'special_volume_count'
+  | 'publisher_name'
+  | 'author_names'
+> & { group_key: string | null }
+
 export interface GenreShelf {
   genre_id: string | null
   genre_name: string
   genre_slug: string
   genre_total: number
-  series: SeriesOverview[]
+  series: ShelfSeries[]
 }

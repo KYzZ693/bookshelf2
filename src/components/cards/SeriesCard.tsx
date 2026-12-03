@@ -1,5 +1,8 @@
 import { memo } from 'react'
 import { Link } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
+import { prefetchSeries } from '@/api/catalog'
+import { preloadSeriesPage } from '@/lib/preload'
 import { Check } from 'lucide-react'
 import { CoverImage } from '@/components/CoverImage'
 import { Highlight } from '@/components/search/Highlight'
@@ -40,6 +43,12 @@ export const SeriesCard = memo(function SeriesCard({
   /** Mixed lists (search) name the type; a shelf of one genre does not need to. */
   showType?: boolean
 }) {
+  const queryClient = useQueryClient()
+  // Hovering or focusing a card starts loading its page (code and data), so the click feels instant.
+  const warm = () => {
+    preloadSeriesPage()
+    prefetchSeries(queryClient, s.id)
+  }
   const volumes = s.regular_volume_count ?? null
   const author = s.author_names?.[0] ?? s.publisher_name ?? null
   const finished = s.completion_status === 'completed'
@@ -48,6 +57,8 @@ export const SeriesCard = memo(function SeriesCard({
   return (
     <Link
       to={`/series/${s.id}`}
+      onPointerEnter={warm}
+      onFocus={warm}
       className={cn('group block w-full rounded-lg focus-visible:outline-offset-4', className)}
       aria-label={`${s.title} — ${CATEGORY_LABEL[s.series_type]} series`}
     >

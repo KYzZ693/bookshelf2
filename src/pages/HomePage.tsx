@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useDeferredValue, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { AlertCircle, BookOpen, Search, ShieldCheck } from 'lucide-react'
@@ -9,6 +9,7 @@ import { GenreSection } from '@/components/GenreSection'
 import { SeriesCard } from '@/components/cards/SeriesCard'
 import { CarouselItem, HorizontalBookCarousel } from '@/components/HorizontalBookCarousel'
 import { Skeleton, SkeletonShelf } from '@/components/ui/Skeleton'
+import { LazyMount } from '@/components/ui/LazyMount'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 import { cn, errorMessage } from '@/lib/utils'
@@ -36,15 +37,22 @@ function greeting() {
   return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
 }
 
-const sectionTitle = 'font-serif text-[1.65rem] leading-[1.3] text-ink'
+/** Shelves built immediately; the rest wait until they are close to the viewport. */
+const FIRST_SHELVES = 2
+/** Roughly one shelf (heading + a row of covers + captions), for the placeholder. */
+const SHELF_HEIGHT = 380
+
+const sectionTitle ='font-serif text-[1.65rem] leading-[1.3] text-ink'
 
 export default function HomePage() {
-  const [groupBy, setGroupBy] = useState<ShelfGrouping>(readGrouping)
+  // The button reacts at once (picked); the shelves re-sort a moment later in the background (groupBy).
+  const [picked, setPicked] = useState<ShelfGrouping>(readGrouping)
+  const groupBy = useDeferredValue(picked)
   const shelves = useGenreShelves(groupBy)
   const recent = useRecentSeries()
 
   function changeGrouping(g: ShelfGrouping) {
-    setGroupBy(g)
+    setPicked(g)
     try {
       localStorage.setItem(GROUP_KEY, g)
     } catch {
@@ -95,14 +103,14 @@ export default function HomePage() {
                 {GROUPINGS.map((g) => (
                   <button
                     key={g.value}
-                    aria-pressed={groupBy === g.value}
+                    aria-pressed={picked === g.value}
                     onClick={() => changeGrouping(g.value)}
                     className={cn(
                       'relative h-11 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap transition-colors sm:h-9',
-                      groupBy === g.value ? 'text-accent-ink' : 'text-muted hover:text-ink',
+                      picked === g.value ? 'text-accent-ink' : 'text-muted hover:text-ink',
                     )}
                   >
-                    {groupBy === g.value && (
+                    {picked === g.value && (
                       <motion.span layoutId="grouping-pill" className="absolute inset-0 rounded-lg bg-accent" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
                     )}
                     <span className="relative">{g.label}</span>
@@ -129,9 +137,16 @@ export default function HomePage() {
             </div>
           ) : (
             <div className={cn('space-y-10 transition-opacity sm:space-y-12', shelves.isPlaceholderData && 'opacity-60')}>
-              {shelves.data.map((shelf, i) => (
-                <GenreSection key={shelf.genre_slug} shelf={shelf} groupBy={groupBy} index={i} />
-              ))}
+              {shelves.data.map((shelf, i) =>
+                i < FIRST_SHELVES ? (
+                  <GenreSection key={shelf.genre_slug} shelf={shelf} groupBy={groupBy} index={i} />
+                ) : (
+                  // Below the first screen: built when it is about to be scrolled to.
+                  <LazyMount key={shelf.genre_slug} minHeight={SHELF_HEIGHT}>
+                    <GenreSection shelf={shelf} groupBy={groupBy} index={i} />
+                  </LazyMount>
+                ),
+              )}
             </div>
           )}
         </>

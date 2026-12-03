@@ -205,8 +205,8 @@ async function main() {
     const ok = r.ok && r.rows.length >= 1 && r.rows.every(x => Array.isArray(x.series)) &&
       r.rows.filter(x => x.series.length > 0).length > 0;
     const s0 = r.ok ? r.rows.find(x => x.series.length)?.series[0] : null;
-    const fieldsOk = s0 && ['title', 'genre_names', 'regular_volume_count', 'author_names', 'group_key'].every(k => k in s0);
-    check(`shelves by ${g}`, ok && fieldsOk, r.ok ? { rows: r.rows.length, genres: r.rows.map(x => `${x.genre_slug}:${x.genre_total}/${x.series.length}`).join(' '), sample: s0 && { title: s0.title, genre_names: s0.genre_names, regular_volume_count: s0.regular_volume_count, author_names: s0.author_names, group_key: s0.group_key } } : r.message);
+    const fieldsOk = s0 && ['id', 'title', 'cover_url', 'series_type', 'completion_status', 'regular_volume_count', 'special_volume_count', 'author_names', 'publisher_name', 'group_key'].every(k => k in s0) && !('description' in s0);
+    check(`shelves by ${g}`, ok && fieldsOk, r.ok ? { rows: r.rows.length, genres: r.rows.map(x => `${x.genre_slug}:${x.genre_total}/${x.series.length}`).join(' '), sample: s0 && { title: s0.title, keys: Object.keys(s0).length, regular_volume_count: s0.regular_volume_count, author_names: s0.author_names, group_key: s0.group_key } } : r.message);
   }
   r = await err(`select genre_slug, jsonb_array_length(series) n from public.get_genre_shelves(1, 'author')`);
   check('shelves per_genre limit=1', r.ok && r.rows.every(x => x.n <= 1), r.rows ?? r.message);
