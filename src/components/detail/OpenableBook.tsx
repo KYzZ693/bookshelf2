@@ -214,6 +214,16 @@ function ReaderOverlay({
   const mobile = w < 768
   const closeRef = useRef<HTMLButtonElement>(null)
   const opened = phase === 'open'
+  // The edit controls wait until the cover has finished swinging open (1.05 s), so they never sit on a moving cover.
+  const [settled, setSettled] = useState(false)
+  useEffect(() => {
+    if (!opened) {
+      setSettled(false)
+      return
+    }
+    const t = window.setTimeout(() => setSettled(true), reduce ? 0 : 1100)
+    return () => window.clearTimeout(t)
+  }, [opened, reduce])
   const paragraphs = splitParagraphs(synopsis)
 
   // Size of one page (the closed book). Desktop: a two-page spread must fit the screen.
@@ -268,11 +278,13 @@ function ReaderOverlay({
     >
       <motion.div
         aria-hidden
-        className="absolute inset-0 bg-paper/97"
+        className="absolute inset-0 bg-paper"
         onClick={onClose}
         initial={{ opacity: 0 }}
         animate={{ opacity: leaving ? 0 : 1 }}
-        transition={{ duration: 0.35 }}
+        // Quick on the way in so the page behind is not seen once the book has lifted off it;
+        // slower on the way out, where the page is meant to come back into view.
+        transition={{ duration: leaving ? 0.35 : 0.18, ease: [0.23, 1, 0.32, 1] }}
       />
 
       <motion.button
@@ -286,14 +298,17 @@ function ReaderOverlay({
         <X className="size-5" />
       </motion.button>
 
-      {renderEditor && opened && mobile && !editing && (
-        <button
+      {renderEditor && settled && mobile && !editing && (
+        <motion.button
           type="button"
           onClick={() => setEditing(true)}
           className="absolute top-3 right-16 z-10 flex min-h-10 items-center gap-1.5 rounded-full bg-surface/90 px-3.5 text-xs font-medium text-ink shadow-card active:scale-[0.97]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.2 }}
         >
           <Pencil className="size-3.5" aria-hidden /> Edit
-        </button>
+        </motion.button>
       )}
 
       <motion.div
@@ -394,11 +409,16 @@ function ReaderOverlay({
           </motion.div>
 
           {/* Admin: edit the book without leaving it */}
-          {renderEditor && opened && (
-            <div
+          {renderEditor && settled && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.2 }}
               className={cn(
-                'absolute z-20 overflow-hidden rounded-md bg-[#fbf8f1] shadow-book dark:bg-[#1f1d19]',
-                !editing && 'pointer-events-none bg-transparent shadow-none',
+                'absolute z-20 overflow-hidden rounded-md',
+                // The page colour must only exist while editing: `dark:bg-…` outranks `bg-transparent`,
+                // so an always-on colour would paint over the cover page lying under this panel.
+                editing ? 'bg-[#fbf8f1] shadow-book dark:bg-[#1f1d19]' : 'pointer-events-none',
               )}
               style={{ left: mobile ? 0 : -pageW, top: 0, width: pageW, height: pageH }}
             >
@@ -415,7 +435,7 @@ function ReaderOverlay({
                   <Pencil className="size-3.5" aria-hidden /> Edit this book
                 </button>
               )}
-            </div>
+            </motion.div>
           )}
         </div>
       </motion.div>
