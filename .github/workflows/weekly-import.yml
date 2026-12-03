@@ -55,6 +55,9 @@ jobs:
       - name: Import Luckpim (new products + weekly rotation)
         run: npm run import:luckpim
 
+      - name: Keep merchandise with the books it belongs to
+        run: npm run link:series
+
       - name: Build 3D previews for new merchandise
         if: ${{ github.event_name == 'schedule' || inputs.reconstruct }}
         run: npm run reconstruct:merch

@@ -12,7 +12,8 @@
     "import:phoenixnext": "node scripts/import.mjs --publisher=phoenixnext",
     "reconstruct:merch": "node scripts/reconstruct-merch.mjs",
     "import": "node scripts/import.mjs",
-    "import:luckpim": "node scripts/import.mjs --publisher=luckpim"
+    "import:luckpim": "node scripts/import.mjs --publisher=luckpim",
+    "link:series": "node scripts/link-series.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

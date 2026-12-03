@@ -1,0 +1,16 @@
+{
+  "_about": "Merchandise-only series that belong to a series of books. Key = source_ref of the merchandise-only series, value = source_ref of the series of books. Only a series without any books can be linked (two series of books are never merged this way, even when they share a title). Applied by `npm run link:series`, which also runs after every weekly import.",
+  "links": {
+    "phoenixnext:series:oshi-no-ko": "luckpim:series:12pkfya",
+    "luckpim:series:1r6npwy": "luckpim:series:12pkfya",
+    "luckpim:series:1ywf63w": "luckpim:series:12pkfya",
+    "luckpim:series:136gtl0": "luckpim:series:12pkfya",
+    "luckpim:series:e3nm7s": "luckpim:series:12pkfya",
+    "luckpim:series:1nnxioj": "luckpim:series:1o6bvbb",
+    "phoenixnext:title:jm7itv": "phoenixnext:series:goddess-cafe-terrace",
+    "phoenixnext:title:16v98kp": "phoenixnext:series:kage",
+    "phoenixnext:title:zdjtjd": "phoenixnext:series:hikaru-ga-shinda-natsu",
+    "phoenixnext:title:n24pxa": "phoenixnext:series:madoka-magica",
+    "phoenixnext:title:1lkgg2r": "phoenixnext:series:86"
+  }
+}
