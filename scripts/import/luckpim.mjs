@@ -139,7 +139,7 @@ function formatOf(category, title) {
 const BONUS = /ปกพิเศษ|โปสการ์ด|postcard|แถม|เซต|set|limited|สติ๊กเกอร์|sticker|ที่คั่น|bookmark|การ์ด|card|ของแถม|พวงกุญแจ|acrylic|อะคริลิค|box|กล่อง|premium|พรีเมียม|ลายเซ็น/i
 // Leading tags, bracketed ("[เซตพิเศษ]", "(พร้อมส่ง)", "[SLEEVE BOX]") or bare ("เซตพิเศษ …", "BOX SET …").
 const PREFIX =
-  /^\s*(?:[[(（【]\s*(เซตพิเศษ|เซ็ตพิเศษ|แพ็คชุด|แพคชุด|นิยาย\+การ์ตูน|นิยาย|มังงะ|พร้อมส่ง|ข่าวดี|ซื้อคู่|สลด|bl|gl|junji ito|complete set|limited[^)\]）】]*|pre-?order|พรีออเดอร์|boxset|box set|sleeve box|สินค้าราคาพิเศษ[^)\]）】]*)\s*[\])）】]|(เซตพิเศษ|เซ็ตพิเศษ|แพ็คชุด|แพคชุด|นิยาย|box ?set)(?=\s))\s*/i
+  /^\s*(?:[[(（【]\s*(เซตพิเศษ|เซ็ตพิเศษ|แพ็คชุด|แพคชุด|นิยาย\+การ์ตูน|นิยาย|มังงะ|พร้อมส่ง|ข่าวดี|ซื้อคู่|สลด|bl|gl|junji ito|complete set|limited[^)\]）】]*|pre-?order|พรีออเดอร์|boxset|box set|set sleeve box|sleeve box|special set|เซตกล่องสะสม[^)\]）】]*|สินค้าราคาพิเศษ[^)\]）】]*)\s*[\])）】]|(เซตพิเศษ|เซ็ตพิเศษ|แพ็คชุด|แพคชุด|นิยาย|box ?set|special set)(?=\s))\s*/i
 
 function cleanTitle(raw) {
   let rest = squash(raw)
@@ -154,6 +154,11 @@ function cleanTitle(raw) {
     const inner = sq ?? round
     // What a set contains ("เล่ม 1-16(จบ) + เล่ม 0 รวม 17 เล่ม"): an edition note.
     if (sq && /เล่ม\s*\d/.test(inner)) {
+      bonuses.push(squash(inner))
+      return ' '
+    }
+    // "(ภาคต้น+ภาคปลาย)": what a set contains, not part of the title.
+    if (/ภาคต้น\s*\+\s*ภาคปลาย/.test(inner)) {
       bonuses.push(squash(inner))
       return ' '
     }
@@ -189,7 +194,7 @@ function cleanTitle(raw) {
     rest = rest.slice(0, plus.index)
   }
   // "… แถมฟรี โปสการ์ด", "… แถม Mini Shikishi", "… พร้อม โอบิ และ การ์ดลายเซ็นต์"
-  const free = rest.match(/\s+((?:แถม(?:ฟรี)?|พร้อม)\s+.*|และ\s+(?:\S+\s+)?(?:clear card|card|postcard|โปสการ์ด|การ์ด|shikishi).*)$/i)
+  const free = rest.match(/\s+((?:แถม(?:ฟรี)?\s+|พร้อม(?:\s+|เล่ม)).*|และ\s+(?:\S+\s+)?(?:clear card|card|postcard|โปสการ์ด|การ์ด|shikishi).*)$/i)
   if (free) {
     bonuses.push(squash(free[1]))
     rest = rest.slice(0, free.index)
@@ -223,7 +228,7 @@ function editionOf(tags, bonuses, range) {
   if (range) notes.unshift(`เล่ม ${range}`)
   if (tags.some((t) => /แพ็คชุด|แพคชุด|box|complete set/.test(t)) || range) return { edition: 'boxset', notes }
   if (tags.some((t) => /limited/.test(t)) || bonuses.some((b) => /limited/i.test(b))) return { edition: 'limited', notes }
-  if (tags.some((t) => /เซตพิเศษ|เซ็ตพิเศษ/.test(t)) || bonuses.length) return { edition: 'special', notes }
+  if (tags.some((t) => /เซตพิเศษ|เซ็ตพิเศษ|special set|เซตกล่องสะสม/.test(t)) || bonuses.length) return { edition: 'special', notes }
   return { edition: 'regular', notes }
 }
 
@@ -304,6 +309,43 @@ export async function collect({ offline = false, delay = 1000, types = ALL_TYPES
   return build(ids.map((id) => [id, cache[id]]), new Set(types))
 }
 
+// Titles that are known to be one work under two spellings (norm of the variant -> the base to use).
+const TITLE_ALIASES = {
+  [norm('Fate/Grand Order Epic of Remnant ภาวะเอกฐานย่อย III โลกคู่ขนานย่อย เวทีภูศพธารเลือด แคว้นชิโมสะ วิญญาณวีรชนจอมดาบ เจ็ดศึกประลองยุทธ์อมดาบ เจ็ดศึกประลองยุทธ์')]:
+    'Fate/Grand Order Epic of Remnant ภาวะเอกฐานย่อย III โลกคู่ขนานย่อย เวทีภูศพธารเลือด แคว้นชิโมสะ วิญญาณวีรชนจอมดาบ เจ็ดศึกประลองยุทธ์',
+}
+
+/**
+ * The shop spells one work in several ways: "WITCH WATCH" and "WITCH WATCH วิทช์วอทช์" (the Thai
+ * reading appended), or a volume whose title carries an extra Thai subtitle. When a base title is
+ * another base title (same format) plus only Thai words, it is the same series.
+ */
+function mergeVariantTitles(items) {
+  for (const it of items) it.base = TITLE_ALIASES[norm(it.base)] ?? it.base
+  // Spin-off manga that only look like a subtitle of the main work.
+  const separate = new Set([norm('เกิดใหม่ทั้งทีก็เป็นสไลม์ไปซะแล้ว เที่ยวทั่วแคว้นแดนอสูร')])
+  const byFormat = new Map()
+  for (const it of items) byFormat.set(it.format, (byFormat.get(it.format) ?? new Map()).set(norm(it.base), it.base))
+  const merged = []
+  for (const it of items) {
+    const known = byFormat.get(it.format)
+    const m = it.base.match(/^(.{6,}?[A-Za-z0-9฀-๿])\s+([฀-๿][฀-๿\s\-–ๆ]*)$/)
+    if (!m || separate.has(norm(it.base))) continue
+    // Longest shorter base that this title extends.
+    let best = null
+    for (let i = it.base.length - 1; i >= 6; i--) {
+      if (it.base[i] !== ' ') continue
+      const cand = known.get(norm(it.base.slice(0, i)))
+      if (cand && /^[฀-๿\s\-–ๆ]+$/.test(it.base.slice(i)) ) best = cand
+    }
+    if (best && norm(best) !== norm(it.base)) {
+      merged.push(`${it.base}  =>  ${best}`)
+      it.base = best
+    }
+  }
+  if (process.env.LUCKPIM_SHOW_MERGES) console.log([...new Set(merged)].join('\n'))
+}
+
 function build(pages, types) {
   const warnings = []
   const skipped = {}
@@ -320,6 +362,7 @@ function build(pages, types) {
     }
     items.push(it)
   }
+  mergeVariantTitles(items)
   // Manga and novel editions of the same story are different series; label the novel one.
   const formatsByBase = new Map()
   for (const it of items) {
