@@ -26,29 +26,31 @@ export const SearchBar = forwardRef<
       className="relative flex items-center gap-2"
     >
       <div className="relative flex-1">
-        <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-faint" />
+        <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" aria-hidden />
         <input
           ref={ref}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           autoFocus={autoFocus}
           type="search"
+          name="q"
+          autoComplete="off"
           enterKeyHint="search"
-          placeholder="Series, books, authors, illustrators, translators, publishers…"
+          placeholder="Search titles, creators, publishers…"
           aria-label="Search the catalog"
-          className="h-13 w-full rounded-2xl border border-line bg-surface pr-12 pl-12 text-base text-ink shadow-card placeholder:text-faint focus:border-accent focus:ring-4 focus:ring-accent/12 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="h-13 w-full rounded-xl border border-line bg-surface pr-12 pl-12 text-base text-ink placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
-        <div className="absolute top-1/2 right-3 flex -translate-y-1/2 items-center">
+        <div className="absolute top-1/2 right-1.5 flex -translate-y-1/2 items-center">
           {loading ? (
-            <Loader2 className="size-4 animate-spin text-faint" aria-label="Searching" />
+            <Loader2 className="mr-2.5 size-4 animate-spin text-muted" aria-label="Searching" />
           ) : value ? (
             <button
               type="button"
               onClick={() => onChange('')}
-              className="grid size-7 place-items-center rounded-full text-faint hover:bg-surface-2 hover:text-ink"
+              className="grid size-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink"
               aria-label="Clear search text"
             >
-              <X className="size-4" />
+              <X className="size-4" aria-hidden />
             </button>
           ) : null}
         </div>
@@ -60,11 +62,11 @@ export const SearchBar = forwardRef<
         aria-controls="search-filters"
         aria-label={`Filters${filterCount ? ` (${filterCount} active)` : ''}`}
         className={cn(
-          'relative grid size-13 shrink-0 place-items-center rounded-2xl border shadow-card transition-colors',
-          filtersOpen || filterCount ? 'border-accent bg-accent-soft text-accent' : 'border-line bg-surface text-muted hover:text-ink',
+          'relative grid size-13 shrink-0 place-items-center rounded-xl border transition-colors',
+          filtersOpen || filterCount ? 'border-accent bg-accent-soft text-accent' : 'border-line bg-surface text-muted hover:border-faint hover:text-ink',
         )}
       >
-        <SlidersHorizontal className="size-5" />
+        <SlidersHorizontal className="size-5" aria-hidden />
         {filterCount > 0 && (
           <span className="absolute -top-1.5 -right-1.5 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] leading-5 font-bold text-accent-ink">
             {filterCount}

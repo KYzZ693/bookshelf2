@@ -10,7 +10,7 @@ export function MobileNav() {
   const items = NAV_ITEMS.filter((i) => !i.admin || isAdmin)
   return (
     <nav
-      className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/90 backdrop-blur-md md:hidden"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper md:hidden"
       aria-label="Main"
     >
       <ul className="mx-auto flex max-w-md items-stretch justify-around">

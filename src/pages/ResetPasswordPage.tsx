@@ -63,11 +63,8 @@ export default function ResetPasswordPage() {
         />
       )}
       {ready === 'ok' && (
-        <form onSubmit={submit} noValidate className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
-          <div className="mb-5 grid size-12 place-items-center rounded-2xl bg-accent-soft text-accent">
-            <KeyRound className="size-6" />
-          </div>
-          <h1 className="font-serif text-3xl text-ink">Choose a new password</h1>
+        <form onSubmit={submit} noValidate className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          <h1 className="font-serif text-3xl leading-[1.3] text-ink">Choose a new password</h1>
           <p className="mt-1 mb-6 text-sm text-muted">Pick something you haven't used for other sites.</p>
           <div className="space-y-4">
             <TextField

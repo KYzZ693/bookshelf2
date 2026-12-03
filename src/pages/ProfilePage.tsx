@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AlertCircle, ArrowRight, Bookmark, Library } from 'lucide-react'
+import { AlertCircle, ArrowRight } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 import { ProfileCard } from '@/components/profile/ProfileCard'
 import { ProfileEditor } from '@/components/profile/ProfileEditor'
@@ -18,7 +18,7 @@ export default function ProfilePage() {
   if (profileLoading) {
     return (
       <PageContainer wide>
-        <div className="overflow-hidden rounded-3xl border border-line bg-surface">
+        <div className="overflow-hidden rounded-2xl border border-line bg-surface">
           <Skeleton className="h-32 rounded-none" />
           <div className="space-y-3 p-6">
             <Skeleton className="-mt-16 size-24 rounded-full" />
@@ -47,23 +47,15 @@ export default function ProfilePage() {
     <PageContainer wide className="space-y-12">
       <ProfileCard profile={profile} email={user?.email} onEdit={() => setEditing(true)} />
 
-      <Section title="Collection statistics" subtitle="Calculated live from your collection">
+      <Section title="Collection statistics">
         <CollectionStats />
       </Section>
 
-      <Section
-        title="Owned Collection"
-        icon={<Library className="size-5" />}
-        action={<ViewAll to="/collection" />}
-      >
+      <Section title="Owned" action={<ViewAll to="/collection" />}>
         <CollectionGrid status="owned" compact />
       </Section>
 
-      <Section
-        title="Wishlist"
-        icon={<Bookmark className="size-5" />}
-        action={<ViewAll to="/collection?tab=want" />}
-      >
+      <Section title="Wishlist" action={<ViewAll to="/collection?tab=want" />}>
         <CollectionGrid status="want" compact />
       </Section>
 
@@ -72,17 +64,11 @@ export default function ProfilePage() {
   )
 }
 
-function Section({ title, subtitle, icon, action, children }: { title: string; subtitle?: string; icon?: ReactNode; action?: ReactNode; children: ReactNode }) {
+function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section>
       <div className="mb-5 flex items-end justify-between gap-4">
-        <div className="flex items-center gap-3">
-          {icon && <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">{icon}</span>}
-          <div>
-            <h2 className="font-serif text-2xl text-ink">{title}</h2>
-            {subtitle && <p className="text-xs text-muted">{subtitle}</p>}
-          </div>
-        </div>
+        <h2 className="font-serif text-2xl leading-[1.3] text-ink">{title}</h2>
         {action}
       </div>
       {children}
@@ -92,8 +78,8 @@ function Section({ title, subtitle, icon, action, children }: { title: string; s
 
 function ViewAll({ to }: { to: string }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-medium text-accent hover:bg-accent-soft">
-      Manage <ArrowRight className="size-4" />
+    <Link to={to} className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm font-medium text-accent hover:bg-accent-soft sm:min-h-9">
+      Open collection <ArrowRight className="size-4" aria-hidden />
     </Link>
   )
 }

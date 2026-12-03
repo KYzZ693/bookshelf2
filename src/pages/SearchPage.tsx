@@ -80,11 +80,11 @@ export default function SearchPage() {
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="mb-5">
-        <h1 className="font-serif text-3xl text-ink sm:text-4xl">Search</h1>
-        <p className="mt-1 text-sm text-muted">Find series, volumes, merchandise, creators and publishers. Typos are fine.</p>
+        <h1 className="font-serif text-3xl leading-[1.3] text-ink sm:text-4xl">Search</h1>
+        <p className="mt-1 text-sm text-muted">Titles, creators, publishers and merchandise. Typos are fine.</p>
       </div>
 
-      <div className="sticky top-16 z-20 -mx-4 bg-paper/90 px-4 pt-2 pb-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="sticky top-16 z-20 -mx-4 bg-paper px-4 pt-2 pb-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <SearchBar
           ref={inputRef}
           value={text}
@@ -114,7 +114,7 @@ export default function SearchPage() {
               transition={{ duration: 0.22 }}
               className="overflow-hidden"
             >
-              <div className="mt-2 mb-6 rounded-2xl border border-line bg-surface p-5 shadow-card">{panel}</div>
+              <div className="mt-2 mb-6 rounded-xl border border-line bg-surface p-5">{panel}</div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -180,7 +180,7 @@ export default function SearchPage() {
             </p>
 
             {(data.people.length > 0 || data.publishers.length > 0) && (
-              <div className="grid gap-6 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 {data.people.length > 0 && (
                   <ResultSection title="Authors & creators" count={data.people.length}>
                     <EntityList rows={data.people} query={state.q} />
@@ -201,6 +201,7 @@ export default function SearchPage() {
                     <SeriesCard
                       key={r.id}
                       query={state.q}
+                      showType
                       eager={i < 6}
                       series={{
                         id: r.id,
@@ -293,9 +294,9 @@ function ResultSection({
   loadingMore?: boolean
 }) {
   return (
-    <section>
-      <h2 className="mb-4 flex items-baseline gap-2 font-serif text-2xl text-ink">
-        {title} <span className="font-sans text-sm text-muted">{count.toLocaleString()}</span>
+    <section className="min-w-0">
+      <h2 className="mb-4 flex items-baseline gap-2 font-serif text-2xl leading-[1.3] text-ink">
+        {title} <span className="font-sans text-sm font-normal text-muted tabular-nums">{count.toLocaleString()}</span>
       </h2>
       {children}
       {more && onMore && (
@@ -311,7 +312,7 @@ function ResultSection({
 
 function EntityList({ rows, query }: { rows: SearchRow[]; query: string }) {
   return (
-    <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+    <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
       {rows.map((r) => {
         const isPublisher = r.kind === 'publisher'
         const Icon = isPublisher ? Building2 : PenLine
@@ -320,9 +321,9 @@ function EntityList({ rows, query }: { rows: SearchRow[]; query: string }) {
           : `${ROLE_LABEL[r.kind as PersonRole]} · ${r.subtitle ?? 0} ${Number(r.subtitle) === 1 ? 'book' : 'books'}`
         return (
           <li key={`${r.kind}-${r.id}`}>
-            <Link to={resultHref(r)} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2">
+            <Link to={resultHref(r)} className="flex min-h-14 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-surface-2">
               <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-surface-2 text-muted">
-                {isPublisher && r.image_url ? <img src={r.image_url} alt="" className="size-full object-cover" /> : <Icon className="size-4" />}
+                {isPublisher && r.image_url ? <img src={r.image_url} alt="" width={36} height={36} className="size-full object-cover" /> : <Icon className="size-4" />}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium text-ink">
@@ -330,7 +331,7 @@ function EntityList({ rows, query }: { rows: SearchRow[]; query: string }) {
                 </span>
                 <span className="block text-xs text-muted">{meta}</span>
               </span>
-              <span className="text-xs font-medium text-accent">View works</span>
+              <span className="shrink-0 text-xs font-medium text-accent">View works</span>
             </Link>
           </li>
         )
@@ -366,12 +367,12 @@ function ActiveFilters({ state, onChange, onClear }: { state: SearchParamsState;
       {chips.map((c) => (
         <span key={c.key} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-accent/30 bg-accent-soft py-1 pr-1 pl-3 text-xs font-medium text-accent">
           {c.label}
-          <button onClick={c.remove} className="grid size-5 place-items-center rounded-full hover:bg-accent/15" aria-label={`Remove filter ${c.label}`}>
-            <X className="size-3" />
+          <button onClick={c.remove} className="relative grid size-5 place-items-center rounded-full before:absolute before:-inset-3 before:content-[''] hover:bg-accent/15" aria-label={`Remove filter ${c.label}`}>
+            <X className="size-3" aria-hidden />
           </button>
         </span>
       ))}
-      <button onClick={onClear} className="shrink-0 px-2 text-xs font-semibold text-muted underline-offset-2 hover:text-ink hover:underline">
+      <button onClick={onClear} className="min-h-11 shrink-0 px-2 text-xs font-semibold text-muted underline-offset-2 hover:text-ink hover:underline">
         Clear all
       </button>
     </div>

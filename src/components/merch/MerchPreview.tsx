@@ -95,8 +95,8 @@ function Gallery({ item }: { item: MerchandiseDetail }) {
           />
         </div>
         {current && (
-          <span className="absolute right-5 bottom-5 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-            <ZoomIn className="size-3.5" /> Inspect
+          <span className="absolute right-5 bottom-5 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1.5 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            <ZoomIn className="size-3.5" aria-hidden /> Inspect
           </span>
         )}
       </button>
@@ -156,8 +156,8 @@ function TabButton({ active, onClick, icon, children }: { active: boolean; onCli
       aria-selected={active}
       onClick={onClick}
       className={cn(
-        'inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors',
-        active ? 'bg-merch text-white shadow-sm' : 'text-muted hover:text-ink',
+        'inline-flex h-11 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors sm:h-9',
+        active ? 'bg-merch text-merch-ink' : 'text-muted hover:text-ink',
       )}
     >
       {icon}

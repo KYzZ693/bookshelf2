@@ -503,6 +503,23 @@ async function main() {
     check('enum has the new merchandise types', (await err(`select 'art_print'::public.merch_type, 'character_goods'::public.merch_type, 'collectible'::public.merch_type`)).ok);
   }
 
+  // -------------------------------------------------------------------------
+  console.log('== 11. search skips merchandise-only series');
+  await reset();
+  {
+    const withBook = (await one(`insert into public.series (title) values ('Zebra Quartz Books') returning id`)).id;
+    await q(`insert into public.books (series_id, title, volume_number) values ($1, 'Zebra Quartz 1', 1)`, [withBook]);
+    const merchOnly = (await one(`insert into public.series (title) values ('Zebra Quartz Goods') returning id`)).id;
+    await q(`insert into public.merchandise (series_id, title) values ($1, 'Zebra Quartz Standee')`, [merchOnly]);
+    await asRole('anon', null);
+    r = await err(`select kind, title from public.search_catalog('zebra quartz') order by kind, title`);
+    const titles = r.ok ? r.rows.map((x) => x.kind + ':' + x.title) : [];
+    check('series with books is listed', r.ok && titles.includes('series:Zebra Quartz Books'), titles);
+    check('merchandise-only series is not listed as a series', r.ok && !titles.includes('series:Zebra Quartz Goods'), titles);
+    check('its merchandise is still found', r.ok && titles.includes('merchandise:Zebra Quartz Standee'), titles);
+    await reset();
+  }
+
   console.log(`\n== ${pass} passed, ${fail} failed`);
   if (fail) console.log('Failures:\n  ' + failures.join('\n  '));
   process.exitCode = fail ? 1 : 0;

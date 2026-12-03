@@ -11,7 +11,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Bookshelf', short: 'Home', icon: Home, end: true },
+  { to: '/', label: 'Bookshelf', short: 'Shelf', icon: Home, end: true },
   { to: '/search', label: 'Search', short: 'Search', icon: Search },
   { to: '/merchandise', label: 'Merchandise', short: 'Merch', icon: Gem },
   { to: '/collection', label: 'My Collection', short: 'Collection', icon: Library, auth: true },

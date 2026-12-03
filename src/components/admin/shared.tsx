@@ -358,7 +358,7 @@ export function PeoplePicker({
     <FieldWrapper label={label} htmlFor={id} hint="Pick from the list or type a new name and press Enter.">
       <div ref={ref} className="relative">
         <div
-          className={cn(inputClass, 'flex min-h-11 flex-wrap items-center gap-1.5 px-2 py-1.5')}
+          className={cn(inputClass, 'flex min-h-11 flex-wrap items-center gap-1.5 px-2 py-1.5 focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15')}
           onClick={() => document.getElementById(id)?.focus()}
         >
           {value.map((p, i) => (

@@ -63,7 +63,7 @@ export default function MerchViewer({ item, onUnavailable }: { item: Merchandise
     <div
       ref={container}
       className={cn(
-        'relative overflow-hidden bg-gradient-to-b from-[#f3f1ec] to-[#e4e0d6] dark:from-[#2a2823] dark:to-[#1a1916]',
+        'relative overflow-hidden bg-[#ece9e2] dark:bg-[#22201c]',
         full ? 'h-full w-full' : 'aspect-square w-full rounded-2xl border border-line',
       )}
     >
@@ -123,7 +123,7 @@ export default function MerchViewer({ item, onUnavailable }: { item: Merchandise
         </div>
       )}
       {status.state === 'ready' && (
-        <p className="pointer-events-none absolute top-3 left-3 rounded-md bg-black/45 px-2 py-1 text-[11px] text-white backdrop-blur-sm">
+        <p className="pointer-events-none absolute top-3 left-3 rounded-md bg-black/70 px-2 py-1 text-xs text-white">
           Drag to rotate · scroll or pinch to zoom
         </p>
       )}
@@ -152,6 +152,9 @@ function BoundsReset({ resetRef }: { resetRef: React.RefObject<() => void> }) {
   const api = useBounds()
   useEffect(() => {
     resetRef.current = () => api.refresh().clip().fit()
+    // Re-fit once the canvas has its real size (the first fit can run before the layout settles on phones).
+    const t = window.setTimeout(() => api.refresh().clip().fit(), 350)
+    return () => window.clearTimeout(t)
   }, [api, resetRef])
   return null
 }
@@ -163,7 +166,7 @@ function ToolButton({ label, onClick, children }: { label: string; onClick: () =
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="grid size-9 place-items-center rounded-full bg-surface/90 text-ink shadow-card backdrop-blur-sm transition-colors hover:text-accent"
+      className="grid size-11 place-items-center rounded-full bg-surface text-ink shadow-card transition-colors hover:text-accent sm:size-10"
     >
       {children}
     </button>

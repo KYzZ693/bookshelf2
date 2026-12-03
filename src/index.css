@@ -13,17 +13,20 @@
   --surface-3: #e9e5dc;
   --border: #e2ddd5;
   --ink: #1a1814;
-  --muted: #7a7368;
-  --faint: #b5afa5;
+  /* Text tones are AA on paper, surface and the soft tints (checked, not guessed). */
+  --muted: #6b6459;
+  --faint: #736c61;
   --accent: #2d6a4f;
   --accent-hover: #245a42;
   --accent-soft: #d8efe3;
   --accent-ink: #ffffff;
   --violet: #5c4b8a;
   --violet-soft: #eae5f5;
-  --want: #a86b0c;
+  --want: #8a5607;
+  --want-ink: #ffffff;
   --want-soft: #fdf1d6;
   --danger: #b42318;
+  --danger-ink: #ffffff;
   --danger-soft: #fde7e4;
   --ln: #2d6a4f;
   --ln-soft: #d8efe3;
@@ -31,11 +34,13 @@
   --novel-soft: #f5e6d8;
   --manga: #5c4b8a;
   --manga-soft: #eae5f5;
-  --artbook: #9a6f05;
+  --artbook: #7f5c08;
   --artbook-soft: #fff6d6;
   --special: #a33d5c;
+  --special-ink: #ffffff;
   --special-soft: #fbe4ec;
   --merch: #1f6d8a;
+  --merch-ink: #ffffff;
   --merch-soft: #dff1f7;
   --shadow-card: 0 1px 3px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.04);
   --shadow-lift: 0 4px 16px rgb(0 0 0 / 0.12), 0 12px 32px rgb(0 0 0 / 0.08);
@@ -51,7 +56,7 @@
   --border: #34302a;
   --ink: #ede9e1;
   --muted: #a39b8e;
-  --faint: #6b655c;
+  --faint: #918b80;
   --accent: #5fb38a;
   --accent-hover: #74c39c;
   --accent-soft: #1d3529;
@@ -59,8 +64,10 @@
   --violet: #a597d8;
   --violet-soft: #2b2640;
   --want: #e0a84a;
+  --want-ink: #231a08;
   --want-soft: #3a2d14;
   --danger: #f2877b;
+  --danger-ink: #2d0b07;
   --danger-soft: #3d1c18;
   --ln: #5fb38a;
   --ln-soft: #1d3529;
@@ -71,8 +78,10 @@
   --artbook: #e0bb4f;
   --artbook-soft: #3a3115;
   --special: #e58aa6;
+  --special-ink: #2a0e18;
   --special-soft: #3d1f29;
   --merch: #6cc0dc;
+  --merch-ink: #0b2530;
   --merch-soft: #15313b;
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 14px rgb(0 0 0 / 0.25);
   --shadow-lift: 0 6px 18px rgb(0 0 0 / 0.45), 0 16px 36px rgb(0 0 0 / 0.35);
@@ -96,8 +105,10 @@
   --color-violet: var(--violet);
   --color-violet-soft: var(--violet-soft);
   --color-want: var(--want);
+  --color-want-ink: var(--want-ink);
   --color-want-soft: var(--want-soft);
   --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
   --color-danger-soft: var(--danger-soft);
   --color-ln: var(--ln);
   --color-ln-soft: var(--ln-soft);
@@ -108,11 +119,14 @@
   --color-artbook: var(--artbook);
   --color-artbook-soft: var(--artbook-soft);
   --color-special: var(--special);
+  --color-special-ink: var(--special-ink);
   --color-special-soft: var(--special-soft);
   --color-merch: var(--merch);
+  --color-merch-ink: var(--merch-ink);
   --color-merch-soft: var(--merch-soft);
 
-  --font-serif: 'DM Serif Display', 'Noto Sans Thai', Georgia, serif;
+  /* Noto Serif Thai gives Thai titles the same serif voice as the Latin display face. */
+  --font-serif: 'DM Serif Display', 'Noto Serif Thai', Georgia, serif;
   --font-sans: 'Noto Sans', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --shadow-card: var(--shadow-card);
@@ -124,6 +138,8 @@
   html {
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+    scrollbar-color: var(--faint) transparent;
+    accent-color: var(--accent);
   }
   body {
     background: var(--bg);
@@ -131,6 +147,33 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    caret-color: var(--accent);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  /* No double-tap-zoom delay on controls. */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role='button'],
+  [role='tab'],
+  [role='radio'] {
+    touch-action: manipulation;
+  }
+  /* Native selects keep the theme on Windows dark mode. */
+  select,
+  option {
+    background-color: var(--surface);
+    color: var(--ink);
   }
   ::selection {
     background: var(--accent-soft);
@@ -206,6 +249,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .skeleton::after {
+    animation: none;
+    display: none;
   }
   *,
   *::before,

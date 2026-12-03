@@ -22,7 +22,7 @@ function PeopleLinks({ people, param }: { people: Person[]; param: 'authors' | '
       {people.map((p, i) => (
         <span key={p.id}>
           {i > 0 && ', '}
-          <Link to={`/search?${param}=${p.id}`} className="text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+          <Link to={`/search?${param}=${p.id}`} className="inline-flex min-h-9 items-center text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
             {p.name}
           </Link>
         </span>
@@ -68,7 +68,7 @@ export default function BookDetailPage() {
   const genres = (book.series?.series_genres ?? []).map((g) => g.genre).filter(Boolean)
 
   const rows: InfoRow[] = [
-    { label: 'Series', value: book.series ? <Link to={`/series/${book.series.id}`} className="hover:text-accent">{book.series.title}</Link> : null },
+    { label: 'Series', value: book.series ? <Link to={`/series/${book.series.id}`} className="inline-flex min-h-9 items-center hover:text-accent">{book.series.title}</Link> : null },
     { label: 'Volume', value: vol },
     { label: 'Item type', value: FORMAT_LABEL[book.item_type] },
     { label: 'Edition', value: book.edition_type !== 'regular' ? EDITION_LABEL[book.edition_type] : null },
@@ -95,7 +95,7 @@ export default function BookDetailPage() {
     { label: authors.length > 1 ? 'Authors' : 'Author', value: authors.length ? <PeopleLinks people={authors} param="authors" /> : null },
     { label: illustrators.length > 1 ? 'Illustrators' : 'Illustrator', value: illustrators.length ? <PeopleLinks people={illustrators} param="illustrators" /> : null },
     { label: translators.length > 1 ? 'Translators' : 'Translator', value: translators.length ? <PeopleLinks people={translators} param="translators" /> : null },
-    { label: 'Publisher', value: publisher ? <Link to={`/search?publishers=${publisher.id}`} className="hover:text-accent">{publisher.name}</Link> : null },
+    { label: 'Publisher', value: publisher ? <Link to={`/search?publishers=${publisher.id}`} className="inline-flex min-h-9 items-center hover:text-accent">{publisher.name}</Link> : null },
     { label: 'Price', value: formatPrice(book.price, book.currency) },
     { label: 'Genre', value: genres.length ? genres.map((g) => g!.name).join(', ') : null },
     { label: 'Published', value: formatDate(book.publication_date, { dateStyle: 'long' }) },
@@ -119,7 +119,7 @@ export default function BookDetailPage() {
       cover={
         book.item_type === 'artbook' ? (
           // Artbooks: the artwork in a gallery frame; the synopsis is a normal tab, not an opening book.
-          <div className="rounded-[8px] bg-gradient-to-br from-[#3a332b] to-[#1f1b16] p-[9px] shadow-book">
+          <div className="rounded-[8px] bg-[#2b2620] p-[9px] shadow-book">
             <div className="bg-[#f4efe4] p-[8%] shadow-[inset_0_1px_3px_rgb(0_0_0/0.25)]">
               <CoverImage src={book.cover_url} title={book.title} category="artbook" plain fit="contain" eager aspect="aspect-[4/5]" rounded="rounded-[2px]" sizes="(min-width: 1024px) 320px, 260px" />
             </div>
@@ -197,10 +197,10 @@ function SpecialEditionsPanel({ editions }: { editions: EditionBrief[] }) {
   return (
     <section
       aria-label="Special editions of this volume"
-      className="mt-2 w-full overflow-hidden rounded-2xl border border-special/35 bg-gradient-to-br from-special-soft via-surface to-surface p-4 sm:basis-full"
+      className="mt-2 w-full rounded-xl border border-special/35 bg-special-soft p-4 sm:basis-full"
     >
       <p className="flex items-center gap-2 text-sm font-semibold text-special">
-        <Sparkles className="size-4" />
+        <Sparkles className="size-4" aria-hidden />
         {editions.length > 1 ? `Also available as ${editions.length} special editions` : 'Also available as a special edition'}
       </p>
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
@@ -208,17 +208,17 @@ function SpecialEditionsPanel({ editions }: { editions: EditionBrief[] }) {
           <Link
             key={e.id}
             to={`/book/${e.id}`}
-            className="group flex items-center gap-3 rounded-xl border border-line bg-surface p-2.5 pr-3 shadow-sm transition-all hover:-translate-y-0.5 hover:border-special hover:shadow-lift"
+            className="group flex items-center gap-3 rounded-xl border border-line bg-surface p-2.5 pr-3 transition-colors hover:border-special"
           >
             <CoverImage src={e.cover_url} title={e.title} category="special_edition" aspect="aspect-square" fit="contain" rounded="rounded-lg" className="w-16 shrink-0" sizes="64px" />
             <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold tracking-wide text-special uppercase">{EDITION_LABEL[e.edition_type]}</span>
+              <span className="block text-xs font-semibold text-special">{EDITION_LABEL[e.edition_type]}</span>
               <span className="line-clamp-2 text-sm leading-snug font-semibold text-ink group-hover:text-special">{e.title}</span>
               <span className="mt-0.5 block truncate text-xs text-muted">
                 {[e.edition_notes, formatPrice(e.price, e.currency)].filter(Boolean).join(' · ')}
               </span>
             </span>
-            <span className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-special px-3 text-xs font-semibold text-white">
+            <span className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-special px-3 text-xs font-semibold text-special-ink">
               View <ChevronRight className="size-3.5" />
             </span>
           </Link>

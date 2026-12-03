@@ -68,12 +68,12 @@ export function ItemDetailLayout({
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
-      <nav aria-label="Breadcrumb" className="mb-5 flex min-w-0 items-center gap-1 text-xs text-muted sm:mb-7">
+      <nav aria-label="Breadcrumb" className="mb-3 flex min-w-0 items-center gap-1 text-xs text-muted sm:mb-6">
         {crumbs.map((c, i) => (
           <span key={i} className="flex min-w-0 items-center gap-1">
             {i > 0 && <ChevronRight className="size-3 shrink-0 text-faint" />}
             {c.to ? (
-              <Link to={c.to} className="truncate hover:text-accent">
+              <Link to={c.to} className="inline-flex min-h-11 items-center truncate hover:text-accent sm:min-h-8">
                 {c.label}
               </Link>
             ) : (
@@ -103,7 +103,7 @@ export function ItemDetailLayout({
 
         <div className="min-w-0">
           {eyebrow && <div className="mb-2 text-sm text-muted">{eyebrow}</div>}
-          <h1 className="font-serif text-[1.9rem] leading-[1.15] text-ink text-balance sm:text-4xl">{title}</h1>
+          <h1 className="font-serif text-[1.9rem] leading-[1.3] text-ink text-balance sm:text-4xl">{title}</h1>
           {subtitle && <div className="mt-1.5 text-sm text-muted">{subtitle}</div>}
           {badges && <div className="mt-3 flex flex-wrap gap-1.5">{badges}</div>}
           {actions && <div className="mt-5">{actions}</div>}
@@ -138,8 +138,8 @@ export function ItemDetailLayout({
                   <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                     {visibleRows.map((r) => (
                       <div key={r.label} className={cn('min-w-0 border-b border-line/70 pb-3', r.wide && 'sm:col-span-2')}>
-                        <dt className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">{r.label}</dt>
-                        <dd className="mt-1 text-sm break-words text-ink">{r.value}</dd>
+                        <dt className="text-xs text-muted">{r.label}</dt>
+                        <dd className="mt-0.5 text-sm break-words text-ink">{r.value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -164,7 +164,7 @@ function TabButton({ active, onClick, icon, children }: { active: boolean; onCli
       aria-selected={active}
       onClick={onClick}
       className={cn(
-        'relative -mb-px inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium transition-colors',
+        'relative -mb-px inline-flex min-h-11 items-center gap-2 px-4 text-sm font-medium transition-colors',
         active ? 'text-ink' : 'text-muted hover:text-ink',
       )}
     >
@@ -182,9 +182,9 @@ export function PublisherLinkButton({ href, label = 'View publisher website' }: 
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-violet hover:text-violet"
+      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
     >
-      <ExternalLink className="size-4" />
+      <ExternalLink className="size-4" aria-hidden />
       {label}
     </a>
   )

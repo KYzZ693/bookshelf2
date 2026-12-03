@@ -26,13 +26,13 @@ export function UserMenu() {
 
   const name = profile?.display_name || profile?.username || user?.email
   const item =
-    'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-ink transition-colors hover:bg-surface-2'
+    'flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-ink transition-colors hover:bg-surface-2'
 
   return (
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen((o) => !o)}
-        className="rounded-full ring-offset-2 ring-offset-paper transition-shadow hover:ring-2 hover:ring-line"
+        className="grid size-11 place-items-center rounded-full sm:size-10"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"

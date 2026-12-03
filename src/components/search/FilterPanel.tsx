@@ -35,9 +35,9 @@ export function FilterPanel({ state, onChange, onClear, resultCount }: { state: 
         <button
           onClick={onClear}
           disabled={!active}
-          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-accent hover:bg-accent-soft disabled:opacity-40 disabled:hover:bg-transparent"
+          className="inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-xs font-medium text-accent hover:bg-accent-soft disabled:opacity-40 disabled:hover:bg-transparent sm:min-h-8"
         >
-          <RotateCcw className="size-3.5" /> Clear{active ? ` (${active})` : ''}
+          <RotateCcw className="size-3.5" aria-hidden /> Clear{active ? ` (${active})` : ''}
         </button>
       </div>
 
@@ -106,8 +106,8 @@ export function FilterPanel({ state, onChange, onClear, resultCount }: { state: 
 function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
     <fieldset>
-      <legend className="mb-2 text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">{label}</legend>
-      <div className="flex flex-wrap gap-1.5">{children}</div>
+      <legend className="mb-2 text-[13px] font-medium text-ink">{label}</legend>
+      <div className="flex flex-wrap gap-x-1.5 gap-y-2.5">{children}</div>
     </fieldset>
   )
 }
@@ -119,11 +119,12 @@ export function Chip({ active, onClick, children }: { active: boolean; onClick: 
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'inline-flex h-8 items-center gap-1 rounded-full border px-3 text-[13px] font-medium transition-colors',
+        // The ::before stretches the touch target to 44px without making the chip taller.
+        'relative inline-flex h-8 items-center gap-1 rounded-full border px-3 text-[13px] font-medium transition-colors before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[""]',
         active ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface text-ink hover:border-accent hover:text-accent',
       )}
     >
-      {active && <Check className="size-3.5" />}
+      {active && <Check className="size-3.5" aria-hidden />}
       {children}
     </button>
   )
@@ -154,15 +155,15 @@ function PeopleFilter({ role, selected, onChange }: { role: PersonRole; selected
 
   return (
     <div>
-      <p className="mb-2 text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">{ROLE_LABEL[role]}</p>
+      <p className="mb-2 text-[13px] font-medium text-ink">{ROLE_LABEL[role]}</p>
       <div className="relative">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" />
+        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-faint" aria-hidden />
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={isPending ? 'Loading…' : `Find ${ROLE_LABEL[role].toLowerCase()}…`}
           aria-label={`Filter by ${ROLE_LABEL[role].toLowerCase()}`}
-          className="h-8 w-full rounded-lg border border-line bg-surface pr-2 pl-8 text-[13px] text-ink placeholder:text-faint focus:border-accent focus:outline-none"
+          className="h-11 w-full rounded-lg border border-line bg-surface pr-2 pl-8 text-[13px] text-ink placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none sm:h-9"
         />
         {matches.length > 0 && (
           <ul className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-line bg-surface shadow-lift">
@@ -173,9 +174,9 @@ function PeopleFilter({ role, selected, onChange }: { role: PersonRole; selected
                     onChange([...selected, p.id])
                     setQ('')
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-[13px] text-ink hover:bg-surface-2"
+                  className="flex min-h-11 w-full items-center gap-2 px-3 text-left text-[13px] text-ink hover:bg-surface-2 sm:min-h-9"
                 >
-                  <Plus className="size-3.5 text-faint" /> {p.name}
+                  <Plus className="size-3.5 text-faint" aria-hidden /> {p.name}
                 </button>
               </li>
             ))}

@@ -131,8 +131,8 @@ export function OpenableBook({
             fit={showcase ? 'contain' : 'cover'}
             sizes="(min-width: 1024px) 320px, 260px"
           />
-          <span className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-center gap-1.5 rounded-lg bg-black/55 px-3 py-2 text-xs font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-            <BookOpen className="size-3.5" /> Open the book
+          <span className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-center gap-1.5 rounded-lg bg-black/75 px-3 py-2 text-xs font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+            <BookOpen className="size-3.5" aria-hidden /> Open the book
           </span>
         </motion.div>
       </motion.button>
@@ -140,10 +140,10 @@ export function OpenableBook({
       <button
         type="button"
         onClick={openBook}
-        className="mx-auto mt-3 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-surface-2 hover:text-accent"
+        className="mx-auto mt-2 flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-accent"
       >
-        <BookOpenText className="size-3.5" />
-        {synopsis ? 'Tap the book to read the synopsis' : 'Tap the book to look inside'}
+        <BookOpenText className="size-4" aria-hidden />
+        {synopsis ? 'Open to read the synopsis' : 'Open the book'}
       </button>
 
       {typeof document !== 'undefined' &&
@@ -254,7 +254,7 @@ function ReaderOverlay({
     >
       <motion.div
         aria-hidden
-        className="absolute inset-0 bg-paper/85 backdrop-blur-md"
+        className="absolute inset-0 bg-paper/97"
         onClick={onClose}
         initial={{ opacity: 0 }}
         animate={{ opacity: leaving ? 0 : 1 }}
@@ -300,8 +300,7 @@ function ReaderOverlay({
               style={{ pointerEvents: opened ? 'auto' : 'none' }}
               aria-hidden={!opened}
             >
-              <p className="text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">From the back cover</p>
-              <h2 className="mt-1.5 font-serif text-2xl leading-tight text-ink sm:text-[1.7rem]">{title}</h2>
+              <h2 className="font-serif text-2xl leading-[1.3] text-ink sm:text-[1.7rem]">{title}</h2>
               {meta && <p className="mt-1 text-xs text-muted">{meta}</p>}
               <div className="my-5 h-px w-16 bg-line" />
 

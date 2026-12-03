@@ -21,7 +21,7 @@ export function CategoryBadge({ category, className }: { category: ItemCategory;
   return <Badge className={cn(CATEGORY_TONE[category], className)}>{CATEGORY_LABEL[category]}</Badge>
 }
 
-const STATUS_DOT: Record<CompletionStatus, string> = {
+export const STATUS_DOT: Record<CompletionStatus, string> = {
   ongoing: 'bg-accent',
   completed: 'bg-violet',
   hiatus: 'bg-want',

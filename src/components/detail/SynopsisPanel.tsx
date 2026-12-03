@@ -20,7 +20,6 @@ export function SynopsisPanel({
     <div>
       {paragraphs.length ? (
         <article className="max-w-[68ch]">
-          <p className="mb-4 text-xs font-semibold tracking-[0.14em] text-muted uppercase">{label}</p>
           <div className="prose-reading text-[15.5px] leading-[1.85] text-ink sm:text-base">
             {paragraphs.map((p, i) => (
               <p key={i} className="whitespace-pre-line">

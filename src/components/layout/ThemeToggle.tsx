@@ -10,7 +10,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(NEXT[pref])}
-      className="grid size-9 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+      className="grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink sm:size-9"
       aria-label={`${LABEL[pref]} (click to switch)`}
       title={LABEL[pref]}
     >

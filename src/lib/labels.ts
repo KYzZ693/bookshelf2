@@ -90,6 +90,17 @@ export const ROLE_LABEL: Record<PersonRole, string> = {
   translator: 'Translator',
 }
 
+/** Small colour dot per category: a scan cue on cards without a tinted badge box. */
+export const CATEGORY_DOT: Record<ItemCategory, string> = {
+  light_novel: 'bg-ln',
+  manga: 'bg-manga',
+  novel: 'bg-novel',
+  artbook: 'bg-artbook',
+  other: 'bg-faint',
+  special_edition: 'bg-special',
+  merchandise: 'bg-merch',
+}
+
 /** Tailwind classes per category: [text, background]. */
 export const CATEGORY_TONE: Record<ItemCategory, string> = {
   light_novel: 'text-ln bg-ln-soft',

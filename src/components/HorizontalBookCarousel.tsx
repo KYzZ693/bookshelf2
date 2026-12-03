@@ -84,7 +84,7 @@ function ArrowButton({ side, visible, onClick }: { side: 'left' | 'right'; visib
       tabIndex={visible ? 0 : -1}
       aria-label={side === 'left' ? 'Scroll left' : 'Scroll right'}
       className={cn(
-        'absolute top-[38%] z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface text-ink shadow-lift transition-all duration-200 hover:scale-105 hover:text-accent [@media(hover:hover)]:grid',
+        'absolute top-[38%] z-10 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface text-ink shadow-lift transition-[opacity,transform,color] duration-200 hover:scale-105 hover:text-accent [@media(hover:hover)]:grid',
         side === 'left' ? 'left-2 lg:left-4' : 'right-2 lg:right-4',
         visible ? 'opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100' : 'pointer-events-none opacity-0',
       )}

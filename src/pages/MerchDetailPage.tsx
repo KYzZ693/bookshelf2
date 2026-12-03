@@ -42,14 +42,14 @@ export default function MerchDetailPage() {
   const publisher = item.publisher ?? item.series?.publisher ?? null
   const href = item.product_url ?? publisher?.website_url ?? null
   const rows: InfoRow[] = [
-    { label: 'Series', value: item.series ? <Link to={`/series/${item.series.id}`} className="hover:text-accent">{item.series.title}</Link> : null },
+    { label: 'Series', value: item.series ? <Link to={`/series/${item.series.id}`} className="inline-flex min-h-9 items-center hover:text-accent">{item.series.title}</Link> : null },
     { label: 'Item type', value: MERCH_LABEL[item.merch_type] },
-    { label: 'Publisher', value: publisher ? <Link to={`/search?publishers=${publisher.id}`} className="hover:text-accent">{publisher.name}</Link> : null },
+    { label: 'Publisher', value: publisher ? <Link to={`/search?publishers=${publisher.id}`} className="inline-flex min-h-9 items-center hover:text-accent">{publisher.name}</Link> : null },
     { label: 'Price', value: formatPrice(item.price, item.currency) },
     { label: 'Released', value: formatDate(item.release_date, { dateStyle: 'long' }) },
     {
       label: 'More from this series',
-      value: item.series ? <Link to={`/merchandise?series=${item.series.id}`} className="hover:text-accent">All {item.series.title} merchandise</Link> : null,
+      value: item.series ? <Link to={`/merchandise?series=${item.series.id}`} className="inline-flex min-h-9 items-center hover:text-accent">All {item.series.title} merchandise</Link> : null,
     },
   ]
 
@@ -98,39 +98,39 @@ function PreviewNotes({ item }: { item: MerchandiseDetail }) {
   const official = item.model_format === 'glb' || item.model_format === 'gltf'
   if (!item.preview_available && !item.reconstruction_notes && item.reconstruction_status === 'not_started') return null
   return (
-    <section className="rounded-2xl border border-line bg-surface p-4 text-sm" aria-label="About the 3D preview">
+    <section className="rounded-xl border border-line p-4 text-sm" aria-label="About the 3D preview">
       <h2 className="flex items-center gap-2 font-semibold text-ink">
-        <Box className="size-4 text-merch" /> About the 3D preview
+        <Box className="size-4 text-merch" aria-hidden /> About the 3D preview
       </h2>
-      <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2 [&>div]:min-w-0">
         <div>
-          <dt className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">Model</dt>
+          <dt className="text-xs text-muted">Model</dt>
           <dd className="text-ink">
             {!item.preview_available ? 'Not available' : official ? 'Model file' : 'Simulated reconstruction (approximation, not an official model)'}
           </dd>
         </div>
         <div>
-          <dt className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">Status</dt>
+          <dt className="text-xs text-muted">Status</dt>
           <dd className="text-ink">{STATUS_TEXT[item.reconstruction_status]}</dd>
         </div>
         {item.model_source && (
           <div className="sm:col-span-2">
-            <dt className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">Source</dt>
-            <dd className="text-ink">{item.model_source}</dd>
+            <dt className="text-xs text-muted">Source</dt>
+            <dd className="text-ink [overflow-wrap:anywhere]">{item.model_source}</dd>
           </div>
         )}
         {item.reconstruction_notes && (
           <div className="sm:col-span-2">
-            <dt className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">Notes</dt>
-            <dd className="text-muted">{item.reconstruction_notes}</dd>
+            <dt className="text-xs text-muted">Notes</dt>
+            <dd className="text-muted [overflow-wrap:anywhere]">{item.reconstruction_notes}</dd>
           </div>
         )}
         {item.reference_urls.length > 0 && (
           <div className="sm:col-span-2">
-            <dt className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">References</dt>
-            <dd className="mt-1 space-y-1">
+            <dt className="text-xs text-muted">References</dt>
+            <dd className="mt-1 min-w-0 space-y-1">
               {item.reference_urls.map((u) => (
-                <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 truncate text-accent hover:underline">
+                <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="flex min-h-9 items-center gap-1.5 truncate text-accent hover:underline">
                   <ExternalLink className="size-3.5 shrink-0" /> <span className="truncate">{u.replace(/^https?:\/\//, '')}</span>
                 </a>
               ))}

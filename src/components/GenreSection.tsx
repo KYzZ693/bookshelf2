@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { SeriesCard } from '@/components/cards/SeriesCard'
 import { CarouselItem, HorizontalBookCarousel } from '@/components/HorizontalBookCarousel'
-import { pluralize } from '@/lib/utils'
 import type { ShelfGrouping } from '@/api/catalog'
 import type { GenreShelf } from '@/types/db'
 
@@ -35,18 +34,16 @@ export const GenreSection = memo(function GenreSection({
     <section aria-labelledby={`genre-${shelf.genre_slug}`} className="space-y-3">
       <div className="flex items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="min-w-0">
-          <h2 id={`genre-${shelf.genre_slug}`} className="font-serif text-2xl leading-tight text-ink sm:text-[1.7rem]">
+          <h2 id={`genre-${shelf.genre_slug}`} className="font-serif text-[1.65rem] leading-[1.3] text-ink">
             {shelf.genre_name}
+            <span className="ml-2 align-middle font-sans text-sm font-normal text-muted tabular-nums">{shelf.genre_total.toLocaleString()}</span>
           </h2>
-          <p className="mt-0.5 text-xs text-muted">
-            {pluralize(shelf.genre_total, 'series', 'series')} · grouped by {GROUP_LABEL[groupBy].toLowerCase()}
-          </p>
         </div>
         <Link
           to={seeAll}
-          className="inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2 py-1 text-sm font-medium text-accent hover:bg-accent-soft"
+          className="inline-flex min-h-11 shrink-0 items-center gap-0.5 rounded-lg px-2 text-sm font-medium text-accent hover:bg-accent-soft sm:min-h-9"
         >
-          {hasMore ? 'See all' : 'Browse'} <ChevronRight className="size-4" />
+          {hasMore ? 'See all' : 'Browse'} <ChevronRight className="size-4" aria-hidden />
         </Link>
       </div>
 
@@ -59,7 +56,7 @@ export const GenreSection = memo(function GenreSection({
             <Fragment key={s.id}>
               {newGroup && <GroupMarker label={key} kind={GROUP_LABEL[groupBy]} first={i === 0} />}
               <CarouselItem>
-                <SeriesCard series={s} eager={index < 2 && i < 6} />
+                <SeriesCard series={s} eager={index < 1 && i < 8} />
               </CarouselItem>
             </Fragment>
           )

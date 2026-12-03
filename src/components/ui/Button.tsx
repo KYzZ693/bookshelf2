@@ -11,7 +11,7 @@ const VARIANTS: Record<Variant, string> = {
   outline: 'border border-line text-ink hover:border-accent hover:text-accent bg-transparent',
   ghost: 'text-muted hover:text-ink hover:bg-surface-2',
   soft: 'bg-accent-soft text-accent hover:brightness-95',
-  danger: 'bg-danger text-white hover:brightness-110 shadow-sm',
+  danger: 'bg-danger text-danger-ink hover:brightness-110',
 }
 
 const SIZES: Record<Size, string> = {

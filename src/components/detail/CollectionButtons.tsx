@@ -19,9 +19,9 @@ export function CollectionButtons({ kind, id, title, className }: { kind: ItemKi
         aria-pressed={current === 'owned'}
         disabled={isPending}
         className={cn(
-          'inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-5 text-sm font-semibold transition-all active:scale-[0.98] disabled:cursor-wait',
+          'inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-5 text-sm font-semibold transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] disabled:cursor-wait',
           current === 'owned'
-            ? 'border-accent bg-accent text-accent-ink shadow-sm'
+            ? 'border-accent bg-accent text-accent-ink'
             : 'border-line bg-surface text-ink hover:border-accent hover:text-accent',
         )}
       >
@@ -33,9 +33,9 @@ export function CollectionButtons({ kind, id, title, className }: { kind: ItemKi
         aria-pressed={current === 'want'}
         disabled={isPending}
         className={cn(
-          'inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-5 text-sm font-semibold transition-all active:scale-[0.98] disabled:cursor-wait',
+          'inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-5 text-sm font-semibold transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] disabled:cursor-wait',
           current === 'want'
-            ? 'border-want bg-want text-white shadow-sm'
+            ? 'border-want bg-want text-want-ink'
             : 'border-line bg-surface text-ink hover:border-want hover:text-want',
         )}
       >

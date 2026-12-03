@@ -15,10 +15,10 @@ const BOOKS: Record<AuthView, { title: string; tagline: string; from: string; to
   signup: { title: 'SIGN UP', tagline: 'Begin a new collection', from: '#5C4B8A', to: '#33285A', endpaper: '#EAE5F5' },
 }
 
-const PAGE_HEADINGS: Record<View, { eyebrow: string; title: string }> = {
-  login: { eyebrow: 'Chapter I', title: 'Welcome back' },
-  signup: { eyebrow: 'Chapter I', title: 'Start your library' },
-  forgot: { eyebrow: 'Appendix', title: 'Reset your password' },
+const PAGE_HEADINGS: Record<View, { title: string }> = {
+  login: { title: 'Log in' },
+  signup: { title: 'Create your account' },
+  forgot: { title: 'Reset your password' },
 }
 
 const OPEN_EASE = [0.645, 0.045, 0.355, 1] as const
@@ -133,7 +133,7 @@ export function LoginBookAnimation() {
           aria-modal="true"
           aria-label={book ? (book === 'login' ? 'Log in' : 'Sign up') : 'Log in or sign up'}
         >
-          <div className="absolute inset-0 bg-paper/88 backdrop-blur-md" onClick={close} aria-hidden />
+          <div className="absolute inset-0 bg-paper/97" onClick={close} aria-hidden />
           {/* faint shelf grain */}
           <div
             aria-hidden
@@ -157,11 +157,10 @@ export function LoginBookAnimation() {
                   exit={{ opacity: 0 }}
                   transition={{ delay: 0.05 }}
                 >
-                  <p className="text-xs font-semibold tracking-[0.2em] text-muted uppercase">Welcome to</p>
-                  <h2 className="mt-1 font-serif text-4xl text-ink sm:text-5xl">
+                  <h2 className="font-serif text-4xl leading-[1.2] text-ink sm:text-5xl">
                     Book<span className="text-accent">Shelf</span>
                   </h2>
-                  <p className="mt-3 text-sm text-muted">{reason ?? 'Choose a book to begin.'}</p>
+                  <p className="mt-3 text-sm text-muted">{reason ?? 'Pick a book: log in, or create an account.'}</p>
                 </motion.div>
 
                 <div className="pointer-events-auto flex items-end gap-7 sm:gap-14" style={{ perspective: 1400 }}>
@@ -383,8 +382,7 @@ function OpenBook({
           >
             <div className="mb-5 flex items-start justify-between gap-3">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">{heading.eyebrow}</p>
-                <h2 className="mt-1 font-serif text-[1.9rem] leading-tight text-ink">{heading.title}</h2>
+                <h2 className="font-serif text-[1.9rem] leading-[1.3] text-ink">{heading.title}</h2>
               </div>
               <span className="mt-1 font-serif text-sm text-faint italic">p. {view === 'signup' ? 2 : 1}</span>
             </div>

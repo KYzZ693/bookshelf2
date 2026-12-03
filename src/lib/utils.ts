@@ -69,6 +69,31 @@ export function hashString(s: string): number {
   return Math.abs(h)
 }
 
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * Caption for a regular volume shown inside its own series: "Vol. 25" instead of repeating the
+ * series title on every card. Anything after the number (a subtitle) becomes the second line.
+ */
+export function volumeCaption(
+  title: string,
+  seriesTitle: string | null | undefined,
+  volume: number | null | undefined,
+): { primary: string; secondary: string | null } {
+  const vol = formatVolume(volume)
+  if (!vol) return { primary: title, secondary: null }
+  const lead = /^[\s:：~–—-]+/
+  let rest = title.trim()
+  const s = (seriesTitle ?? '').trim()
+  if (s && rest.toLowerCase().startsWith(s.toLowerCase())) rest = rest.slice(s.length).replace(lead, '').trim()
+  rest = rest
+    .replace(/^[([](?:นิยาย|มังงะ|novel|manga)[)\]]\s*/i, '')
+    .replace(new RegExp('^(?:เล่มที่|เล่ม|vol\\.?|volume)?\\s*0*' + escapeRegExp(vol) + '(?![\\d.])', 'i'), '')
+    .replace(lead, '')
+    .trim()
+  return { primary: 'Vol. ' + vol, secondary: rest || null }
+}
+
 export function splitParagraphs(text: string | null | undefined): string[] {
   if (!text) return []
   return text

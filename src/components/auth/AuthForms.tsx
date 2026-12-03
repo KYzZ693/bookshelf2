@@ -62,7 +62,7 @@ export function GoogleButton({ label }: { label: string }) {
 
 function Divider() {
   return (
-    <div className="my-4 flex items-center gap-3 text-[11px] tracking-[0.14em] text-faint uppercase">
+    <div className="my-4 flex items-center gap-3 text-sm text-muted">
       <span className="h-px flex-1 bg-line" />
       or
       <span className="h-px flex-1 bg-line" />
@@ -75,10 +75,10 @@ function PasswordToggle({ shown, onToggle }: { shown: boolean; onToggle: () => v
     <button
       type="button"
       onClick={onToggle}
-      className="grid size-7 place-items-center rounded-md text-faint hover:text-ink"
+      className="grid size-9 place-items-center rounded-md text-muted hover:text-ink"
       aria-label={shown ? 'Hide password' : 'Show password'}
     >
-      {shown ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+      {shown ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
     </button>
   )
 }
@@ -244,10 +244,8 @@ export function SignUpForm({ onSuccess, onSwitch }: { onSuccess: () => void; onS
   if (sentTo) {
     return (
       <div className="flex flex-col items-center py-6 text-center">
-        <div className="mb-4 grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent">
-          <MailCheck className="size-7" />
-        </div>
-        <h3 className="font-serif text-2xl text-ink">Check your inbox</h3>
+        <MailCheck className="mb-3 size-8 text-accent" strokeWidth={1.5} aria-hidden />
+        <h3 className="font-serif text-2xl leading-[1.3] text-ink">Check your inbox</h3>
         <p className="mt-2 text-sm text-muted">
           We sent a confirmation link to <span className="font-medium text-ink">{sentTo}</span>. Open it to finish creating your
           account.
@@ -362,10 +360,8 @@ export function ForgotPasswordForm({ onBack }: { onBack: () => void }) {
   if (sent) {
     return (
       <div className="flex flex-col items-center py-6 text-center">
-        <div className="mb-4 grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent">
-          <MailCheck className="size-7" />
-        </div>
-        <h3 className="font-serif text-2xl text-ink">Reset link sent</h3>
+        <MailCheck className="mb-3 size-8 text-accent" strokeWidth={1.5} aria-hidden />
+        <h3 className="font-serif text-2xl leading-[1.3] text-ink">Reset link sent</h3>
         <p className="mt-2 text-sm text-muted">
           If an account exists for <span className="font-medium text-ink">{email.trim()}</span>, you'll receive a link to choose a
           new password.

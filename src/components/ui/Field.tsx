@@ -24,7 +24,7 @@ export function FieldWrapper({
   return (
     <div className={cn('space-y-1.5', className)}>
       {label && (
-        <label htmlFor={htmlFor} className="block text-xs font-semibold tracking-wide text-muted uppercase">
+        <label htmlFor={htmlFor} className="block text-[13px] font-medium text-ink">
           {label}
           {required && <span className="ml-0.5 text-danger">*</span>}
         </label>

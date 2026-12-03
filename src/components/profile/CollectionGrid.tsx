@@ -9,13 +9,12 @@ import {
   type CollectionSort,
 } from '@/api/collection'
 import { CoverImage } from '@/components/CoverImage'
-import { CategoryBadge } from '@/components/ui/Badge'
 import { SkeletonGrid } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 import { ConfirmationDialog } from '@/components/ui/ConfirmationDialog'
 import { useDebouncedValue } from '@/hooks/useDebounce'
-import { CATEGORY_LABEL, CATEGORY_ORDER, MERCH_LABEL } from '@/lib/labels'
+import { CATEGORY_DOT, CATEGORY_LABEL, CATEGORY_ORDER, MERCH_LABEL } from '@/lib/labels'
 import { cn, errorMessage, formatPrice, formatVolume } from '@/lib/utils'
 import type { CollectionEntry, CollectionStatus, ItemCategory } from '@/types/db'
 
@@ -64,13 +63,13 @@ export function CollectionGrid({ status, compact }: { status: CollectionStatus; 
       {/* Toolbar */}
       <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="relative lg:w-64">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint" aria-hidden />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={`Search ${status === 'owned' ? 'owned items' : 'wishlist'}…`}
             aria-label="Search this collection"
-            className="h-9 w-full rounded-lg border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none"
+            className="h-11 w-full rounded-lg border border-line bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none sm:h-9"
           />
         </div>
         <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:flex-1 lg:px-0">
@@ -80,7 +79,7 @@ export function CollectionGrid({ status, compact }: { status: CollectionStatus; 
               onClick={() => setCategory(c)}
               aria-pressed={category === c}
               className={cn(
-                'h-8 shrink-0 rounded-full border px-3 text-xs font-medium transition-colors',
+                'h-10 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors sm:h-8 sm:px-3',
                 category === c ? 'border-ink bg-ink text-paper' : 'border-line bg-surface text-muted hover:text-ink',
               )}
             >
@@ -92,7 +91,7 @@ export function CollectionGrid({ status, compact }: { status: CollectionStatus; 
           value={sort}
           onChange={(e) => setSort(e.target.value as CollectionSort)}
           aria-label="Sort collection"
-          className="h-9 rounded-lg border border-line bg-surface px-3 text-sm text-ink focus:border-accent focus:outline-none"
+          className="h-11 rounded-lg border border-line bg-surface px-3 text-sm text-ink focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none sm:h-9"
         >
           {SORTS.map((s) => (
             <option key={s.value} value={s.value}>
@@ -174,8 +173,8 @@ function CollectionItemCard({ entry: e }: { entry: CollectionEntry }) {
 
   return (
     <div className="group">
-      <MaybeLink to={href} className="block">
-        <div className="relative transition-transform duration-300 group-hover:-translate-y-1">
+      <Link to={href} className="block">
+        <div className="relative transition-transform duration-200 group-hover:-translate-y-0.5">
           <CoverImage
             src={e.image_url}
             title={e.title}
@@ -185,49 +184,49 @@ function CollectionItemCard({ entry: e }: { entry: CollectionEntry }) {
             fit={whole ? 'contain' : 'cover'}
             className="group-hover:shadow-lift"
           />
-          {vol && (
-            <span className="absolute top-2 left-2 rounded-md bg-black/55 px-1.5 py-0.5 text-[10px] font-bold text-white">{vol}</span>
-          )}
         </div>
-      </MaybeLink>
-      <div className="mt-2.5 space-y-1">
-        <MaybeLink to={href} className="line-clamp-2 text-[13px] leading-snug font-semibold text-ink hover:text-accent">
+      </Link>
+      <div className="mt-2.5 space-y-0.5">
+        <Link to={href} className="line-clamp-2 text-[13px] leading-[1.5] font-semibold text-ink hover:text-accent">
           {e.title}
-        </MaybeLink>
-        <Link to={`/series/${e.series_id}`} className="block truncate text-[11.5px] text-muted hover:text-accent">
+        </Link>
+        <Link to={`/series/${e.series_id}`} className="block truncate text-xs leading-[1.5] text-muted hover:text-accent">
           {e.series_title}
         </Link>
-        <div className="flex flex-wrap items-center gap-1 pt-0.5">
-          {e.item_kind === 'merchandise' ? (
-            <span className="rounded-md bg-merch-soft px-1.5 py-0.5 text-[11px] leading-4 font-semibold text-merch">{MERCH_LABEL[e.merch_type ?? 'other']}</span>
-          ) : (
-            <CategoryBadge category={e.category} />
-          )}
-          {price && <span className="text-[11.5px] text-muted">{price}</span>}
-        </div>
-        <div className="flex gap-1.5 pt-1.5">
+        <p className="flex items-center gap-1.5 pt-0.5 text-xs leading-[1.5] text-muted">
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className={cn('size-1.5 shrink-0 rounded-full', CATEGORY_DOT[e.item_kind === 'merchandise' ? 'merchandise' : e.category])} aria-hidden />
+            <span className="truncate">{e.item_kind === 'merchandise' ? MERCH_LABEL[e.merch_type ?? 'other'] : CATEGORY_LABEL[e.category]}</span>
+          </span>
+          {price && <span className="ml-auto shrink-0 font-medium text-ink tabular-nums">{price}</span>}
+        </p>
+        <div className="flex gap-1.5 pt-0.5">
           <button
             onClick={() => mutation.mutate({ kind: e.item_kind, id: e.item_id, status: other, title: e.title })}
             disabled={pending}
-            className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg border border-line bg-surface text-[11.5px] font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-60"
+            className="flex h-11 flex-1 items-center disabled:opacity-60"
             title={other === 'owned' ? 'Mark as owned' : 'Move to wishlist'}
           >
-            {pending && mutation.variables?.status === other ? (
-              <Loader2 className="size-3.5 animate-spin" />
-            ) : other === 'owned' ? (
-              <Check className="size-3.5" />
-            ) : (
-              <ArrowRightLeft className="size-3.5" />
-            )}
-            {other === 'owned' ? 'Got it' : 'To wishlist'}
+            <span className="flex h-8 w-full items-center justify-center gap-1 rounded-lg border border-line bg-surface text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent">
+              {pending && mutation.variables?.status === other ? (
+                <Loader2 className="size-3.5 animate-spin" aria-hidden />
+              ) : other === 'owned' ? (
+                <Check className="size-3.5" aria-hidden />
+              ) : (
+                <ArrowRightLeft className="size-3.5" aria-hidden />
+              )}
+              {other === 'owned' ? 'Got it' : 'To wishlist'}
+            </span>
           </button>
           <button
             onClick={() => setConfirm(true)}
             disabled={pending}
-            className="grid size-8 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-danger hover:text-danger disabled:opacity-60"
+            className="grid size-11 shrink-0 place-items-center disabled:opacity-60"
             aria-label={`Remove ${e.title} from your collection`}
           >
-            <Trash2 className="size-3.5" />
+            <span className="grid size-8 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-danger hover:text-danger">
+              <Trash2 className="size-3.5" aria-hidden />
+            </span>
           </button>
         </div>
       </div>
@@ -251,15 +250,5 @@ function CollectionItemCard({ entry: e }: { entry: CollectionEntry }) {
         }
       />
     </div>
-  )
-}
-
-function MaybeLink({ to, className, children }: { to: string | null; className?: string; children: React.ReactNode }) {
-  return to ? (
-    <Link to={to} className={className}>
-      {children}
-    </Link>
-  ) : (
-    <div className={className}>{children}</div>
   )
 }

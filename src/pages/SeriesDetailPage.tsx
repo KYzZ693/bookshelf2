@@ -1,20 +1,20 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { AlertCircle, ArrowRight, BookOpen, ChevronDown, ExternalLink, Gem, Layers, Palette, Sparkles } from 'lucide-react'
+import { AlertCircle, ArrowRight, BookOpen, ChevronDown, ExternalLink, Gem } from 'lucide-react'
 import { creditNames, useSeries, useSeriesBooks } from '@/api/catalog'
 import { itemKey, useStatusMap } from '@/api/collection'
 import { useAuth } from '@/contexts/AuthContext'
 import { CoverImage } from '@/components/CoverImage'
 import { BookCard, type ItemCardData } from '@/components/cards/BookCard'
-import { CategoryBadge, StatusBadge } from '@/components/ui/Badge'
+import { STATUS_DOT } from '@/components/ui/Badge'
 import { Skeleton, SkeletonDetail, SkeletonGrid } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 import { PageContainer } from '@/components/layout/PageContainer'
 import NotFoundPage from './NotFoundPage'
-import { bookCategory, EDITION_LABEL } from '@/lib/labels'
-import { cn, errorMessage, formatDate, pluralize, splitParagraphs } from '@/lib/utils'
+import { bookCategory, CATEGORY_DOT, CATEGORY_LABEL, EDITION_LABEL, STATUS_LABEL } from '@/lib/labels'
+import { cn, errorMessage, formatDate, pluralize, splitParagraphs, volumeCaption } from '@/lib/utils'
 import type { BookListItem, SeriesOverview } from '@/types/db'
 
 export default function SeriesDetailPage() {
@@ -47,6 +47,10 @@ export default function SeriesDetailPage() {
   if (!series.data) return <NotFoundPage title="Series not found" />
 
   const s = series.data
+  // A series that only holds merchandise has no volumes to show: send the visitor to its merchandise.
+  if (s.regular_volume_count + s.special_volume_count === 0 && s.merchandise_count > 0) {
+    return <Navigate to={`/merchandise?series=${s.id}`} replace />
+  }
   const all = books.data ?? []
   // Regular volumes are the main list. Special editions are reached from their volume's page,
   // so only editions whose regular volume isn't in the catalog get a card of their own here.
@@ -57,7 +61,8 @@ export default function SeriesDetailPage() {
   const specialCount = new Map<string, number>()
   for (const b of specials) if (b.regular_book_id) specialCount.set(b.regular_book_id, (specialCount.get(b.regular_book_id) ?? 0) + 1)
   const standalone = specials.filter((b) => !b.regular_book_id || !regularIds.has(b.regular_book_id))
-  const toCard = (b: BookListItem) => bookToCard(b, s, specialCount.get(b.id) ?? 0)
+  // Inside its own series a volume is "Vol. 25", not the series title again.
+  const toCard = (b: BookListItem, captioned = false) => bookToCard(b, s, specialCount.get(b.id) ?? 0, captioned)
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
@@ -77,22 +82,19 @@ export default function SeriesDetailPage() {
         <ItemSection
           id="volumes"
           title="Regular Volumes"
-          subtitle={specials.length > standalone.length ? 'Volumes marked “Special” also come as a special edition — open the volume to see it' : undefined}
-          icon={<Layers className="size-5" />}
+          subtitle={specials.length > standalone.length ? 'A Special tag on a cover means that volume also has a special edition. Open the volume to see it.' : undefined}
           loading={books.isPending}
           error={books.error}
-          items={regular.map(toCard)}
+          items={regular.map((b) => toCard(b, true))}
           empty={artbooks.length ? 'This series only has artbooks so far.' : 'No regular volumes have been added yet.'}
         />
         {artbooks.length > 0 && (
           <ItemSection
             id="artbooks"
             title="Artbooks"
-            subtitle="Illustration collections and visual books"
-            icon={<Palette className="size-5" />}
             loading={false}
             error={null}
-            items={artbooks.map(toCard)}
+            items={artbooks.map((b) => toCard(b))}
             empty=""
             wide
           />
@@ -101,11 +103,10 @@ export default function SeriesDetailPage() {
           <ItemSection
             id="other-editions"
             title="Other editions"
-            subtitle="Special editions and sets whose regular volume isn't in the catalog"
-            icon={<Sparkles className="size-5" />}
+            subtitle="Special editions and sets whose regular volume is not in the catalog."
             loading={false}
             error={null}
-            items={standalone.map(toCard)}
+            items={standalone.map((b) => toCard(b))}
             empty=""
             wide
           />
@@ -113,16 +114,15 @@ export default function SeriesDetailPage() {
         {s.merchandise_count > 0 && (
           <Link
             to={`/merchandise?series=${s.id}`}
-            className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-merch/50"
+            className="group flex min-h-14 items-center justify-between gap-4 rounded-xl border border-line px-5 py-3 transition-colors hover:border-faint"
           >
-            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-merch-soft text-merch">
-              <Gem className="size-6" />
+            <span className="text-[15px] text-ink">
+              {pluralize(s.merchandise_count, 'merchandise item')} from this series
             </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-serif text-xl text-ink">Merchandise from this series</span>
-              <span className="block text-sm text-muted">{pluralize(s.merchandise_count, 'item')} in the Merchandise gallery — figures, acrylic stands, keychains and more</span>
+            <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent">
+              <Gem className="size-4" aria-hidden /> Open gallery
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </span>
-            <ArrowRight className="size-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-merch" />
           </Link>
         )}
       </div>
@@ -130,10 +130,11 @@ export default function SeriesDetailPage() {
   )
 }
 
-function bookToCard(b: BookListItem, s: SeriesOverview, specials: number): ItemCardData {
+function bookToCard(b: BookListItem, s: SeriesOverview, specials: number, captioned: boolean): ItemCardData {
   const cat = bookCategory(b)
   const credits = creditNames(b)
   return {
+    caption: captioned && b.volume_number !== null ? volumeCaption(b.title, s.title, b.volume_number) : undefined,
     id: b.id,
     kind: 'book',
     title: b.title,
@@ -143,7 +144,6 @@ function bookToCard(b: BookListItem, s: SeriesOverview, specials: number): ItemC
     price: b.price,
     currency: b.currency,
     edition_label: b.edition_type !== 'regular' ? EDITION_LABEL[b.edition_type] : null,
-    series_title: credits.authors[0]?.name ?? null,
     special_count: specials,
     creator: b.item_type === 'artbook' ? (credits.illustrators[0] ?? credits.authors[0])?.name ?? null : null,
     publisher_name: b.item_type === 'artbook' ? s.publisher_name : null,
@@ -172,31 +172,33 @@ function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem
       </motion.div>
 
       <div className="min-w-0">
-        <nav aria-label="Breadcrumb" className="mb-3 text-xs text-muted">
-          <Link to="/" className="hover:text-accent">Bookshelf</Link> <span className="text-faint">/</span> Series
+        <nav aria-label="Breadcrumb" className="mb-1 text-xs text-muted">
+          <Link to="/" className="inline-flex min-h-11 items-center hover:text-accent sm:min-h-8">Bookshelf</Link> <span className="text-faint">/</span> Series
         </nav>
-        <h1 className="font-serif text-[2rem] leading-[1.12] text-ink text-balance sm:text-[2.6rem]">{s.title}</h1>
+        <h1 className="font-serif text-[2rem] leading-[1.25] text-ink text-balance sm:text-[2.6rem]">{s.title}</h1>
         {s.original_title && <p className="mt-1 text-sm text-muted">{s.original_title}</p>}
 
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <CategoryBadge category={s.series_type} />
-          <StatusBadge status={s.completion_status} />
+        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+          <span className="inline-flex items-center gap-1.5">
+            <span className={cn('size-1.5 rounded-full', CATEGORY_DOT[s.series_type])} aria-hidden />
+            {CATEGORY_LABEL[s.series_type]}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className={cn('size-1.5 rounded-full', STATUS_DOT[s.completion_status])} aria-hidden />
+            {STATUS_LABEL[s.completion_status]}
+          </span>
           {s.genre_names.map((g, i) => (
-            <Link
-              key={g}
-              to={`/search?genres=${s.genre_ids[i]}`}
-              className="rounded-md border border-line px-1.5 py-0.5 text-[11px] leading-4 font-medium text-muted hover:border-accent hover:text-accent"
-            >
+            <Link key={g} to={`/search?genres=${s.genre_ids[i]}`} className="inline-flex min-h-10 items-center text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
               {g}
             </Link>
           ))}
-        </div>
+        </p>
 
         <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
           <Meta label="Volumes" value={pluralize(s.regular_volume_count, 'volume')} />
           {s.special_volume_count > 0 && <Meta label="Special editions" value={s.special_volume_count.toLocaleString()} />}
           {s.publisher_name && (
-            <Meta label="Publisher" value={<Link to={`/search?publishers=${s.publisher_id}`} className="hover:text-accent">{s.publisher_name}</Link>} />
+            <Meta label="Publisher" value={<Link to={`/search?publishers=${s.publisher_id}`} className="inline-flex min-h-9 items-center hover:text-accent">{s.publisher_name}</Link>} />
           )}
           {s.author_names.length > 0 && <Meta label="Author" value={s.author_names.slice(0, 2).join(', ')} />}
           {s.illustrator_names.length > 0 && <Meta label="Illustrator" value={s.illustrator_names.slice(0, 2).join(', ')} />}
@@ -238,7 +240,7 @@ function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem
               rel="noopener noreferrer"
               className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-surface px-4 text-sm font-medium text-ink hover:border-violet hover:text-violet"
             >
-              <ExternalLink className="size-4" /> Publisher website
+              <ExternalLink className="size-4" aria-hidden /> Publisher website
             </a>
           )}
         </div>
@@ -250,7 +252,7 @@ function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem
 function Meta({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">{label}</dt>
+      <dt className="text-xs text-muted">{label}</dt>
       <dd className="mt-0.5 truncate text-ink">{value}</dd>
     </div>
   )
@@ -266,7 +268,7 @@ function SectionNav({
   merchCount: number
 }) {
   return (
-    <nav className="sticky top-16 z-20 -mx-4 mt-10 mb-8 border-b border-line bg-paper/90 px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" aria-label="Series sections">
+    <nav className="sticky top-16 z-20 -mx-4 mt-10 mb-8 border-b border-line bg-paper px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8" aria-label="Series sections">
       <div className="no-scrollbar flex gap-1 overflow-x-auto">
         {items.map((it) => (
           <a
@@ -277,19 +279,19 @@ function SectionNav({
               const el = document.getElementById(it.id)
               if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 128, behavior: 'smooth' })
             }}
-            className="inline-flex shrink-0 items-center gap-2 border-b-2 border-transparent px-3 py-3 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 border-transparent px-3 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-ink"
           >
             {it.label}
-            <span className="rounded-full bg-surface-2 px-1.5 text-[11px] text-muted">{it.n ?? '–'}</span>
+            <span className="text-xs font-normal text-muted tabular-nums">{it.n ?? '–'}</span>
           </a>
         ))}
         {merchCount > 0 && (
           <Link
             to={`/merchandise?series=${seriesId}`}
-            className="ml-auto inline-flex shrink-0 items-center gap-2 border-b-2 border-transparent px-3 py-3 text-sm font-medium text-merch hover:border-merch"
+            className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 border-transparent px-3 text-sm font-medium text-accent hover:border-accent"
           >
-            <Gem className="size-4" /> Merchandise
-            <span className="rounded-full bg-merch-soft px-1.5 text-[11px]">{merchCount}</span>
+            <Gem className="size-4" aria-hidden /> Merchandise
+            <span className="text-xs font-normal tabular-nums">{merchCount}</span>
           </Link>
         )}
       </div>
@@ -301,7 +303,6 @@ function ItemSection({
   id,
   title,
   subtitle,
-  icon,
   loading,
   error,
   items,
@@ -313,7 +314,6 @@ function ItemSection({
   id: string
   title: string
   subtitle?: string
-  icon: ReactNode
   loading: boolean
   error: unknown
   items: ItemCardData[]
@@ -321,15 +321,12 @@ function ItemSection({
 }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-32">
-      <div className="mb-5 flex items-end gap-3">
-        <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">{icon}</span>
-        <div>
-          <h2 id={`${id}-title`} className="font-serif text-2xl leading-tight text-ink">
-            {title}
-            {!loading && items.length > 0 && <span className="ml-2 align-middle text-sm text-muted">{items.length}</span>}
-          </h2>
-          {subtitle && <p className="text-xs text-muted">{subtitle}</p>}
-        </div>
+      <div className="mb-5">
+        <h2 id={`${id}-title`} className="font-serif text-2xl leading-[1.3] text-ink">
+          {title}
+          {!loading && items.length > 0 && <span className="ml-2 align-middle font-sans text-sm font-normal text-muted tabular-nums">{items.length}</span>}
+        </h2>
+        {subtitle && <p className="mt-1 max-w-2xl text-sm text-muted">{subtitle}</p>}
       </div>
       {loading ? (
         <SkeletonGrid count={6} />
@@ -345,16 +342,8 @@ function ItemSection({
               : 'grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
           }
         >
-          {items.map((it, i) => (
-            <motion.div
-              key={it.id}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ delay: Math.min(i, 8) * 0.03 }}
-            >
-              <BookCard item={it} showSeries={it.kind === 'book' && !!it.series_title} />
-            </motion.div>
+          {items.map((it) => (
+            <BookCard key={it.id} item={it} showType={false} showSeries={false} />
           ))}
         </div>
       )}

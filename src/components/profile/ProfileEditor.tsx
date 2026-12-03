@@ -131,7 +131,7 @@ export function ProfileEditor({ open, onClose, profile }: { open: boolean; onClo
                 type="button"
                 onClick={() => fileRef.current?.click()}
                 disabled={avatar.isPending}
-                className="absolute -right-1 -bottom-1 grid size-8 place-items-center rounded-full border-2 border-surface bg-accent text-accent-ink shadow"
+                className="absolute -right-1 -bottom-1 grid size-10 place-items-center rounded-full border-2 border-surface bg-accent text-accent-ink"
                 aria-label="Change profile picture"
               >
                 {avatar.isPending ? <Loader2 className="size-4 animate-spin" /> : <Camera className="size-4" />}
@@ -179,7 +179,7 @@ export function ProfileEditor({ open, onClose, profile }: { open: boolean; onClo
         />
 
         <fieldset>
-          <legend className="mb-2 text-xs font-semibold tracking-wide text-muted uppercase">Accent color</legend>
+          <legend className="mb-2 text-[13px] font-medium text-ink">Accent color</legend>
           <div className="flex flex-wrap gap-2.5">
             {ACCENTS.map((a) => (
               <button
@@ -198,7 +198,7 @@ export function ProfileEditor({ open, onClose, profile }: { open: boolean; onClo
         </fieldset>
 
         <fieldset>
-          <legend className="mb-2 text-xs font-semibold tracking-wide text-muted uppercase">Banner</legend>
+          <legend className="mb-2 text-[13px] font-medium text-ink">Banner</legend>
           <div className="grid grid-cols-3 gap-2.5">
             {PATTERNS.map((p) => (
               <button

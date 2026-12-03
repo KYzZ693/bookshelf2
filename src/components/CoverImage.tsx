@@ -48,6 +48,8 @@ export const CoverImage = memo(function CoverImage({
         <img
           src={src!}
           alt=""
+          width={320}
+          height={480}
           aria-hidden
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
@@ -108,7 +110,7 @@ function GeneratedCover({ title, subtitle, category }: { title: string; subtitle
       {variant === 0 && <div className="absolute inset-[6%] rounded-sm border border-white/25" aria-hidden />}
       {variant === 1 && <div className="absolute top-[38%] right-0 left-0 h-px bg-white/30" aria-hidden />}
       {variant === 2 && <div className="absolute right-[9%] bottom-[9%] size-[22%] rounded-full border border-white/30" aria-hidden />}
-      <span className="relative text-[clamp(7px,3.6cqw,10px)] font-semibold tracking-[0.18em] text-white/70 uppercase">
+      <span className="relative text-[clamp(7px,3.6cqw,10px)] font-semibold tracking-[0.18em] text-white/85 uppercase">
         Book Shelf
       </span>
       <div className="relative">

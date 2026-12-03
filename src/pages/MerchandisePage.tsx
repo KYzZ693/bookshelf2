@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { AlertCircle, Gem, Loader2, PackageSearch, Search, X } from 'lucide-react'
+import { AlertCircle, Loader2, PackageSearch, Search, X } from 'lucide-react'
 import { MERCH_PAGE_SIZE, useMerchCatalog, useMerchFacets, type MerchFilters, type MerchListItem, type MerchSort } from '@/api/merch'
 import { BookCard, type ItemCardData } from '@/components/cards/BookCard'
 import { Chip } from '@/components/search/FilterPanel'
@@ -96,30 +96,25 @@ export default function MerchandisePage() {
 
   return (
     <PageContainer wide>
-      <PageHeader
-        eyebrow="Collectibles"
-        title={
-          <span className="inline-flex items-center gap-3">
-            <Gem className="size-7 text-merch" /> Merchandise
-          </span>
-        }
-        description="Figures, acrylic stands, keychains, posters, wall scrolls and other goods from your favourite series. Open an item to inspect it in 3D when a preview is available."
-      />
+      <PageHeader title="Merchandise" description="Figures, acrylic stands, keychains, posters and other goods. Open an item for a 3D preview when one exists." />
 
-      <div className="space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+      <div className="space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-end">
           <label className="relative block flex-1">
             <span className="sr-only">Search merchandise</span>
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" aria-hidden />
             <input
               value={text}
               onChange={(e) => setText(e.target.value)}
+              type="search"
+              name="q"
+              autoComplete="off"
               placeholder="Search merchandise by name…"
-              className="h-11 w-full rounded-xl border border-line bg-paper pr-9 pl-9 text-sm text-ink outline-none placeholder:text-faint focus:border-accent"
+              className="h-11 w-full rounded-xl border border-line bg-surface pr-10 pl-9 text-sm text-ink placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {text && (
-              <button onClick={() => setText('')} className="absolute top-1/2 right-2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-ink" aria-label="Clear search">
-                <X className="size-4" />
+              <button onClick={() => setText('')} className="absolute top-1/2 right-1 grid size-9 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-ink" aria-label="Clear search">
+                <X className="size-4" aria-hidden />
               </button>
             )}
           </label>
@@ -145,7 +140,7 @@ export default function MerchandisePage() {
           </SelectField>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Merchandise type">
+        <div className="flex flex-wrap gap-x-1.5 gap-y-2.5" role="group" aria-label="Merchandise type">
           <Chip active={filters.types.length === 0} onClick={() => patch({ types: [] })}>
             All types {facets.data && <span className="opacity-70">{facets.data.total}</span>}
           </Chip>
@@ -187,6 +182,7 @@ export default function MerchandisePage() {
         />
       ) : (
         <>
+          <h2 className="sr-only">Merchandise results</h2>
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 xl:grid-cols-5">
             {rows.map((m, i) => (
               <motion.div key={m.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i % MERCH_PAGE_SIZE, 10) * 0.025 }}>
@@ -225,7 +221,7 @@ function MerchGridSkeleton() {
     <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-4 xl:grid-cols-5" aria-busy="true">
       {Array.from({ length: 10 }).map((_, i) => (
         <div key={i}>
-          <Skeleton className="aspect-square w-full rounded-xl" />
+          <Skeleton className="aspect-[4/5] w-full rounded-xl" />
           <Skeleton className="mt-3 h-3.5 w-11/12" />
           <Skeleton className="mt-1.5 h-3 w-2/3" />
         </div>
