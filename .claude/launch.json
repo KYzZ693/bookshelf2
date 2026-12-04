@@ -23,6 +23,21 @@
         "--strictPort"
       ],
       "port": 4173
+    },
+    {
+      "name": "bookshelf-preview-prod-base",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--port",
+        "4174",
+        "--strictPort",
+        "--base",
+        "/bookshelf2/"
+      ],
+      "port": 4174,
+      "url": "http://localhost:4174"
     }
   ]
 }

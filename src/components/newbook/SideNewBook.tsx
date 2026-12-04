@@ -100,6 +100,9 @@ export function SideNewBook() {
   const openRef = useRef(false)
   openRef.current = open
   const openPath = useRef(pathname)
+  // The router's pathname (without the /bookshelf2 basename), for comparing with useLocation() later.
+  const pathRef = useRef(pathname)
+  pathRef.current = pathname
   const refocus = useRef(false)
 
   // ---- data: the same query as the /new page (one request) -------------------------------------------------------
@@ -198,7 +201,7 @@ export function SideNewBook() {
       if (!rect) return
       setFrom(rect)
       setClosing(null)
-      openPath.current = window.location.pathname
+      openPath.current = pathRef.current
       setOpen(true)
     },
     [measure],
