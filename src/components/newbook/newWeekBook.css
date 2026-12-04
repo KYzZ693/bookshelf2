@@ -1,0 +1,604 @@
+/* The open "New this week" book (NewWeekBook). Lazy CSS: imported only by NewWeekBook.tsx. Copied from
+   prototypes/new-week-book.html; the cover itself (.book-*) lives in index.css because the side book shares it.
+   Only transform and opacity animate. The page, endpaper and plate colours are local to the book and follow the theme. */
+.nwb {
+  --nwb-page: #fbf8f1;
+  --nwb-endpaper: #d8efe3;
+  --nwb-plate: #fffdf8;
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --inout: cubic-bezier(0.645, 0.045, 0.355, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.dark .nwb {
+  --nwb-page: #1f1d19;
+  --nwb-endpaper: #1d3529;
+  --nwb-plate: #24221e;
+}
+.nwb button {
+  font: inherit;
+  color: inherit;
+}
+.nwb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.nwb-rm {
+  opacity: 0;
+  transition: opacity 200ms var(--out);
+}
+.nwb-rm.nwb-show {
+  opacity: 1;
+}
+.nwb-rm.nwb-hiding {
+  transition-duration: 150ms;
+}
+
+.nwb-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  touch-action: none;
+  transition: opacity 180ms var(--out);
+}
+.nwb-show .nwb-bg {
+  opacity: 1;
+}
+.nwb-leaving .nwb-bg {
+  opacity: 0;
+  transition-duration: 350ms;
+}
+.nwb-x {
+  position: absolute;
+  z-index: 5;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--surface);
+  color: var(--muted);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition:
+    opacity 200ms var(--out),
+    transform 140ms var(--out);
+}
+.nwb-m .nwb-x {
+  top: 12px;
+  right: 12px;
+}
+.nwb-show .nwb-x {
+  opacity: 1;
+}
+.nwb-leaving .nwb-x {
+  opacity: 0;
+}
+.nwb-x:hover {
+  color: var(--ink);
+}
+.nwb-x:active {
+  transform: scale(0.95);
+}
+
+/* the book: flies from the side book, then the cover swings open on its spine */
+.nwb-bk {
+  --D: 18px;
+  position: absolute;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  transition: transform var(--fly, 560ms) var(--inout);
+}
+.nwb-bk-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.nwb-bk .book-spine,
+.nwb-bk .book-top {
+  transition: opacity 300ms;
+}
+.nwb-flat-sides .book-spine,
+.nwb-flat-sides .book-top {
+  opacity: 0;
+}
+.nwb-edges {
+  position: absolute;
+  top: 1.5%;
+  bottom: 1.5%;
+  right: -3%;
+  width: 6%;
+  border-radius: 0 3px 3px 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #f3eee2 0 1px, #e1d9c6 1px 2px);
+  box-shadow: inset -2px 0 3px rgb(0 0 0 / 0.14);
+  transition: opacity 240ms;
+}
+.nwb-opened .nwb-edges {
+  opacity: 0;
+}
+.nwb-cv {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transition:
+    transform var(--swing, 950ms) var(--inout),
+    opacity 300ms var(--out);
+}
+.nwb-m.nwb-opened .nwb-cv {
+  transition:
+    transform 800ms var(--inout),
+    opacity 300ms var(--out) 450ms;
+}
+.nwb-cv-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 6px 2px 2px 6px;
+  overflow: hidden;
+}
+.nwb-flat,
+.nwb-flat .nwb-bk-in {
+  transform-style: flat;
+}
+.nwb-flat .nwb-cv {
+  visibility: hidden;
+}
+.nwb-leaf {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transition: transform var(--turn, 700ms) var(--inout);
+}
+.nwb-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.nwb-face.back {
+  transform: rotateY(180deg);
+}
+.nwb-fade {
+  transition: opacity 150ms linear;
+}
+.nwb-dim {
+  opacity: 0;
+}
+
+/* a page */
+.nwb-pg {
+  position: absolute;
+  inset: 0;
+  background: var(--nwb-page);
+  color: var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+}
+.nwb-pg.l {
+  border-radius: 6px 2px 2px 6px;
+}
+.nwb-gut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 44px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.13), transparent);
+}
+.nwb-pg.l .nwb-gut {
+  left: auto;
+  right: 0;
+  background: linear-gradient(270deg, rgb(0 0 0 / 0.13), transparent);
+}
+.dark .nwb-gut {
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.45), transparent);
+}
+.dark .nwb-pg.l .nwb-gut {
+  background: linear-gradient(270deg, rgb(0 0 0 / 0.45), transparent);
+}
+.nwb-pc {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 26px 14px 34px;
+  min-height: 0;
+}
+.nwb-pg.l .nwb-pc {
+  padding: 20px 34px 14px 26px;
+}
+.nwb-m .nwb-pc,
+.nwb-m .nwb-pg.l .nwb-pc {
+  padding: 16px 18px 12px 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.nwb-m .nwb-pc.flush {
+  padding: 0;
+  overflow: hidden;
+}
+.nwb-rh {
+  font: italic 13px/24px var(--font-serif);
+  color: var(--faint);
+  height: 24px;
+  display: flex;
+  justify-content: flex-end;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nwb-pg.l .nwb-rh {
+  justify-content: flex-start;
+}
+.nwb-folio {
+  margin-top: auto;
+  padding-top: 8px;
+  font: italic 13px var(--font-serif);
+  color: var(--faint);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.nwb-pg.l .nwb-folio {
+  text-align: left;
+}
+.nwb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 14px;
+  margin-top: 6px;
+  align-content: start;
+}
+.nwb-m .nwb-grid {
+  gap: 12px 10px;
+}
+/* cards arrive as the page is revealed: short, uneven stagger, opacity and 6 px only */
+.nwb-card {
+  min-width: 0;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 300ms var(--out),
+    transform 300ms var(--out);
+}
+.nwb-pre .nwb-card {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: none;
+}
+
+/* inside front cover: endpaper and a printed contents plate */
+.nwb-ep {
+  position: absolute;
+  inset: 0;
+  background-color: var(--nwb-endpaper);
+  background-image: radial-gradient(rgb(0 0 0 / 0.08) 1.2px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+.nwb-fold {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 9%;
+  background: linear-gradient(270deg, rgb(0 0 0 / 0.25), transparent);
+}
+.nwb-m .nwb-fold {
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.18), transparent);
+}
+.nwb-plate {
+  position: absolute;
+  inset: 6% 9% 6% 7%;
+  background: var(--nwb-plate);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 16px;
+  overflow: hidden;
+}
+.nwb-m .nwb-plate {
+  inset: 4% 5%;
+  padding: 20px 18px 14px;
+}
+.nwb-plate h2 {
+  font: 30px/1.15 var(--font-serif);
+  font-weight: 400;
+  margin: 0;
+  outline: none; /* focused on open so screen readers start here; it is not a control */
+}
+.nwb-when {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.nwb-plate hr {
+  border: 0;
+  height: 1px;
+  width: 56px;
+  background: var(--border);
+  margin: 18px 0 12px;
+}
+.nwb-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  min-height: 0;
+}
+.nwb-toc button {
+  width: 100%;
+  min-height: 36px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  text-align: left;
+  border-radius: 4px;
+}
+.nwb-toc button:hover .nwb-pn,
+.nwb-toc button:hover .nwb-pub {
+  color: var(--accent);
+}
+.nwb-pub {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nwb-cnt {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.nwb-dots {
+  flex: 1;
+  border-bottom: 1.5px dotted var(--faint);
+  opacity: 0.5;
+  transform: translateY(-4px);
+  min-width: 12px;
+}
+.nwb-pn {
+  font: italic 14px var(--font-serif);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.nwb-links {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.nwb-lnk {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* empty week, error and the end of the book */
+.nwb-note {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 6px 24px;
+  max-width: 34ch;
+}
+.nwb-note svg {
+  width: 54px;
+  height: 54px;
+  color: var(--faint);
+  margin-bottom: 14px;
+}
+.nwb-note h3 {
+  font: 26px/1.2 var(--font-serif);
+  font-weight: 400;
+  margin: 0;
+}
+.nwb-note p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 10px 0 14px;
+}
+.nwb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  border: 0;
+  transition: transform 140ms var(--out);
+}
+.nwb-btn:active {
+  transform: scale(0.97);
+}
+
+/* loading */
+.nwb-sk-line {
+  height: 12px;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+.nwb-sk-tile {
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+}
+
+/* page controls under the book */
+.nwb-ctl {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  left: 50%;
+  translate: -50% 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 240ms var(--out),
+    visibility 0s linear 240ms;
+}
+.nwb-settled .nwb-ctl {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.nwb-leaving .nwb-ctl {
+  opacity: 0;
+  transition-duration: 120ms;
+}
+.nwb-pbtn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    transform 140ms var(--out),
+    background-color 150ms;
+}
+.nwb-pbtn:hover {
+  background: var(--surface-2);
+}
+.nwb-pbtn:active {
+  transform: scale(0.97);
+}
+.nwb-pbtn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.nwb-pstat {
+  min-width: 112px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.nwb-m .nwb-lbl {
+  display: none;
+}
+/* page corners: the outer bottom corners curl up under the pointer (desktop, mouse) */
+.nwb-corner {
+  position: absolute;
+  z-index: 4;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.nwb-corner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: scale(0.4);
+  opacity: 0;
+  transition:
+    transform 180ms var(--out),
+    opacity 180ms var(--out);
+}
+.nwb-corner.next::before {
+  transform-origin: 100% 100%;
+  background: linear-gradient(315deg, transparent 50%, rgb(0 0 0 / 0.1) 50%, #e9e2d2 58%, var(--nwb-page) 100%);
+}
+.nwb-corner.prev::before {
+  transform-origin: 0 100%;
+  background: linear-gradient(45deg, transparent 50%, rgb(0 0 0 / 0.1) 50%, #e9e2d2 58%, var(--nwb-page) 100%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nwb-corner:hover::before {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* phones: one page at a time, its content slides when turned */
+.nwb-m .nwb-pc {
+  transition:
+    opacity 200ms var(--out),
+    transform 220ms var(--out);
+}
+.nwb-m .nwb-pc.out-l {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition-duration: 120ms;
+}
+.nwb-m .nwb-pc.out-r {
+  opacity: 0;
+  transform: translateX(24px);
+  transition-duration: 120ms;
+}
+.nwb-m .nwb-pc.in-r {
+  opacity: 0;
+  transform: translateX(24px);
+  transition: none;
+}
+.nwb-m .nwb-pc.in-l {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: none;
+}
+
+/* reduced motion: no travel, no turn, no swing. Opacity only. */
+.nwb-rm .nwb-bk,
+.nwb-rm .nwb-cv,
+.nwb-rm .nwb-leaf,
+.nwb-rm .nwb-pc,
+.nwb-rm .nwb-card,
+.nwb-instant .nwb-bk,
+.nwb-instant .nwb-cv,
+.nwb-instant .nwb-leaf,
+.nwb-instant .nwb-bg,
+.nwb-instant .nwb-card {
+  transition-duration: 0ms !important;
+  transition-delay: 0ms !important;
+}

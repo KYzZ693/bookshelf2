@@ -6,7 +6,6 @@ import { hasSeries, useGenreShelves, usePublishers, type ShelfGrouping } from '@
 import { useCollectionStats } from '@/api/collection'
 import { useAuth } from '@/contexts/AuthContext'
 import { GenreSection } from '@/components/GenreSection'
-import { HomeNewRow } from '@/components/releases/HomeNewRow'
 import { Skeleton, SkeletonShelf } from '@/components/ui/Skeleton'
 import { LazyMount } from '@/components/ui/LazyMount'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -72,8 +71,6 @@ export default function HomePage() {
         </div>
       ) : (
         <>
-          <HomeNewRow />
-
           <div className="flex flex-col gap-3 border-t border-line px-4 pt-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <h2 className={sectionTitle}>Browse by genre</h2>
             <div className="flex items-center gap-3">

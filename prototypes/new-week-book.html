@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>New this week: the side book · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans:wght@400;500;600;700&display=swap" />
+<style>
+/* ---------------------------------------------------------------------------
+   Tokens: copied from src/index.css (light + .dark). Nothing new is invented.
+--------------------------------------------------------------------------- */
+#device {
+  --bg: #f7f5f0; --surface: #fff; --surface-2: #f0ede6; --line: #e2ddd5; --ink: #1a1814; --muted: #6b6459; --faint: #736c61;
+  --accent: #2d6a4f; --accent-soft: #d8efe3; --accent-ink: #fff; --special: #a33d5c;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / .06), 0 4px 12px rgb(0 0 0 / .04);
+  --shadow-lift: 0 4px 16px rgb(0 0 0 / .12), 0 12px 32px rgb(0 0 0 / .08);
+  --shadow-book: 0 2px 4px rgb(0 0 0 / .12), 0 18px 40px -12px rgb(0 0 0 / .35);
+  --page: #fbf8f1; --endpaper: #d8efe3; --plate: #fffdf8;
+  color-scheme: light;
+}
+#device.dark {
+  --bg: #141311; --surface: #1c1b18; --surface-2: #24221e; --line: #34302a; --ink: #ede9e1; --muted: #a39b8e; --faint: #918b80;
+  --accent: #5fb38a; --accent-soft: #1d3529; --accent-ink: #0f1a14; --special: #e58aa6;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / .4), 0 4px 14px rgb(0 0 0 / .25);
+  --shadow-lift: 0 6px 18px rgb(0 0 0 / .45), 0 16px 36px rgb(0 0 0 / .35);
+  --shadow-book: 0 2px 4px rgb(0 0 0 / .5), 0 18px 40px -12px rgb(0 0 0 / .7);
+  --page: #1f1d19; --endpaper: #1d3529; --plate: #24221e;
+  color-scheme: dark;
+}
+#device {
+  --serif: 'DM Serif Display', Georgia, serif;
+  --out: cubic-bezier(0.23, 1, 0.32, 1);          /* entering, hover, press */
+  --inout: cubic-bezier(0.645, 0.045, 0.355, 1);  /* OpenableBook's OPEN_EASE: things travelling across the screen */
+  --k: 1;                                         /* dev bar "slow motion" multiplies every duration */
+  /* the side book (desktop) */
+  --W: 132px; --H: 194px; --D: 18px; --vis: 24px; --peek: 88px;
+}
+#device.m { --W: 92px; --H: 136px; --D: 13px; --vis: 10px; --peek: 10px; }
+#device.slow { --k: 4; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { overflow: hidden; background: #d8d2c6; font: 14px/1.5 'Noto Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body.phone { background: #cbc4b7; }
+#device { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--ink); transform: translateZ(0); }
+body.phone #device { inset: auto; left: 50%; top: 46%; width: 390px; height: min(844px, calc(100vh - 140px)); translate: -50% -50%;
+  border-radius: 36px; box-shadow: 0 0 0 10px #1a1814, 0 30px 80px rgb(0 0 0 / .35); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------------------------------------------------------------------------
+   A plain home page, only so the book is seen in context
+--------------------------------------------------------------------------- */
+#scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; }
+body.phone #scroller { scrollbar-width: none; } /* phones use overlay scrollbars */
+.nav { position: sticky; top: 0; z-index: 40; height: 64px; display: flex; align-items: center; gap: 24px; padding: 0 32px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 8px; font: 22px var(--serif); white-space: nowrap; }
+.logo i { width: 26px; height: 26px; border-radius: 6px; background: var(--accent); display: inline-block; }
+.nav nav { display: flex; gap: 2px; }
+.nav nav a { padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; position: relative; white-space: nowrap; }
+.nav nav a[aria-current] { color: var(--ink); }
+.nav nav a[aria-current]::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: -13px; height: 2px; border-radius: 2px; background: var(--accent); }
+.nav .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.qs { width: 260px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); padding: 0 12px; color: var(--faint); display: flex; align-items: center; font-size: 13px; }
+.ib { width: 36px; height: 36px; border-radius: 10px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; color: var(--muted); }
+.ib:hover { background: var(--surface-2); color: var(--ink); }
+.login { height: 36px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; }
+.m .nav { padding: 0 16px; gap: 12px; }
+.m .nav nav, .m .qs { display: none; }
+
+main { padding: 40px 32px 120px; }
+.m main { padding: 28px 16px 120px; }
+h1 { font: 2.5rem/1.3 var(--serif); margin: 0; font-weight: 400; }
+.m h1 { font-size: 2rem; }
+.lede { color: var(--muted); margin: 4px 0 28px; font-size: 15px; }
+.shelf h2 { font: 1.65rem/1.3 var(--serif); font-weight: 400; margin: 28px 0 4px; }
+.shelf h3 { font-size: 15px; font-weight: 600; margin: 18px 0 10px; }
+.row { display: flex; gap: 14px; margin-right: -32px; overflow: hidden; }
+.m .row { margin-right: -16px; gap: 12px; }
+.tile { flex: 0 0 148px; }
+.m .tile { flex-basis: 112px; }
+.tile .cvr { aspect-ratio: 2/3; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-card); background: var(--surface-2); position: relative; }
+.tile p { margin: 8px 0 0; font-size: 13px; font-weight: 600; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tile small { color: var(--muted); font-size: 12px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); border-radius: 99px; padding: 5px 12px; font-size: 13px; color: var(--muted); background: var(--surface); }
+.chip[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.mnav { display: none; position: absolute; inset: auto 0 0 0; height: 64px; z-index: 40; background: var(--bg); border-top: 1px solid var(--line); }
+.m .mnav { display: flex; }
+.mnav a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; color: var(--muted); text-decoration: none; }
+.mnav a span { width: 48px; height: 28px; border-radius: 99px; display: grid; place-items: center; }
+.mnav a[aria-current] { color: var(--accent); }
+.mnav a[aria-current] span { background: var(--accent-soft); }
+.mnav svg, .nav svg { width: 19px; height: 19px; }
+
+/* covers: real <img>, or the generated typographic cover (CoverImage's GeneratedCover) */
+.cvr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cvr::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 7%; background: linear-gradient(90deg, rgb(0 0 0 / .2), rgb(0 0 0 / .05), transparent); pointer-events: none; }
+.gen { position: absolute; inset: 0; container-type: inline-size; color: #fff; padding: 9%; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(160deg, var(--a), var(--b)); }
+.gen::before { content: ''; position: absolute; inset: 6%; border: 1px solid rgb(255 255 255 / .25); border-radius: 2px; }
+.gen small { position: relative; font-size: clamp(6px, 3.6cqw, 10px); letter-spacing: .18em; font-weight: 600; opacity: .85; }
+.gen b { position: relative; font: clamp(11px, 11cqw, 22px)/1.1 var(--serif); font-weight: 400; }
+
+/* ---------------------------------------------------------------------------
+   (a)(b) THE SIDE BOOK. A hardcover seen at a slight three-quarter angle,
+   leaning, mostly behind the right edge of the screen.
+   Layers: .sb (slides in and out) > .sb-tilt (lean) > .sb-press (press) > .sb-3d (turn).
+--------------------------------------------------------------------------- */
+.sb { position: absolute; z-index: 35; right: var(--sbw, 0px); top: calc(54% - var(--H) / 2); width: var(--W); height: var(--H);
+  padding: 0; border: 0; background: none; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent;
+  transform: translateX(calc(var(--W) - var(--vis)));
+  transition: transform calc(200ms * var(--k)) var(--out); }
+.m .sb { top: calc(58% - var(--H) / 2); }
+.sb-tilt { position: absolute; inset: 0; transform-origin: 0 100%; transform: rotate(-7deg); perspective: 640px; perspective-origin: 0 40%;
+  transition: transform calc(200ms * var(--k)) var(--out); }
+.sb-press { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; transition: transform calc(140ms * var(--k)) var(--out); }
+.sb-3d { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; transform: rotateY(30deg) rotateX(-9deg);
+  transition: transform calc(200ms * var(--k)) var(--out); }
+
+/* peek: hover (real pointers only), keyboard focus, or the dev bar */
+@media (hover: hover) and (pointer: fine) {
+  #device:not(.m) .sb:hover { transform: translateX(calc(var(--W) - var(--peek))); transition-duration: calc(260ms * var(--k)); }
+  #device:not(.m) .sb:hover .sb-tilt { transform: rotate(-3deg); transition-duration: calc(260ms * var(--k)); }
+  #device:not(.m) .sb:hover .sb-3d { transform: rotateY(16deg) rotateX(-5deg); transition-duration: calc(260ms * var(--k)); }
+}
+#device:not(.m) .sb:focus-visible, #device:not(.m) .sb.peek { transform: translateX(calc(var(--W) - var(--peek))); transition-duration: calc(260ms * var(--k)); }
+#device:not(.m) .sb:focus-visible .sb-tilt, #device:not(.m) .sb.peek .sb-tilt { transform: rotate(-3deg); transition-duration: calc(260ms * var(--k)); }
+#device:not(.m) .sb:focus-visible .sb-3d, #device:not(.m) .sb.peek .sb-3d { transform: rotateY(16deg) rotateX(-5deg); transition-duration: calc(260ms * var(--k)); }
+.sb:active .sb-press { transform: scale(0.97); }
+/* phones: no hover. While the page scrolls the book tucks further in, so it never sits on what you are reading. */
+.m .sb.retract { transform: translateX(calc(var(--W) - 12px)); transition-duration: calc(180ms * var(--k)); }
+/* the weekly change: last week's book slides out, this week's slides in */
+.sb.swap-out { transform: translateX(calc(var(--W) + 24px)); transition-duration: calc(220ms * var(--k)); }
+.sb.opening { visibility: hidden; }
+
+/* focus ring: drawn around the visible part, in the lean layer */
+.sb .ring { position: absolute; inset: -5px auto -5px -6px; width: calc(var(--peek) + 10px); border-radius: 8px; border: 2px solid var(--accent); opacity: 0; transition: opacity 120ms; pointer-events: none; }
+.sb:focus-visible .ring { opacity: 1; }
+
+/* faces */
+.face { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cf { inset: 0; border-radius: 2px 6px 6px 2px; overflow: hidden; container-type: inline-size; transform: translateZ(calc(var(--D) / 2));
+  background: linear-gradient(155deg, #2f6e52, #173d2c 78%); box-shadow: var(--shadow-book); }
+.cf::before { /* cloth weave */ content: ''; position: absolute; inset: 0; opacity: .55;
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / .03) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / .05) 0 1px, transparent 1px 3px); }
+.cf .hinge { position: absolute; top: 0; bottom: 0; left: 7.5%; width: 3px; background: linear-gradient(90deg, rgb(0 0 0 / .35), rgb(255 255 255 / .12)); }
+.cf .gloss { position: absolute; inset: 0; background: linear-gradient(120deg, rgb(255 255 255 / .14), transparent 40%, rgb(0 0 0 / .18)); pointer-events: none; }
+.foil { position: absolute; left: 14%; right: 8%; top: 10%; font-family: var(--serif); line-height: .95;
+  background: linear-gradient(170deg, #f1dc9c, #c99a45 55%, #f0d690); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.foil b { display: block; font-size: 27cqw; font-weight: 400; }
+.foil i { display: block; font-size: 13cqw; margin-top: 3%; }
+/* the obi: the paper band Japanese and Thai light novels and manga come wrapped in. It carries the count. */
+.obi { position: absolute; left: 0; right: 0; bottom: 13%; height: 32%; background: #f4ecda; color: #173d2c;
+  box-shadow: 0 -1px 0 rgb(0 0 0 / .08), 0 2px 3px rgb(0 0 0 / .25); display: flex; align-items: center; gap: 4cqw; padding-left: 12cqw; }
+.obi::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .16), transparent 9%); }
+.obi .n { font: 25cqw/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; min-width: 1ch; }
+.obi .t { font-size: 7.2cqw; line-height: 1.25; font-weight: 600; }
+.obi .t span { display: block; font-weight: 500; color: #4f5c52; }
+.obi .sk { width: 18cqw; height: 18cqw; border-radius: 3px; background: rgb(23 61 44 / .14); position: relative; overflow: hidden; }
+.obi .sk::after, .sk-line::after, .sk-tile::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .5), transparent); animation: shimmer calc(1.4s * var(--k)) infinite; }
+@keyframes shimmer { to { transform: translateX(100%); } }
+.spine { top: 0; height: 100%; width: var(--D); left: calc(var(--D) / -2); transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #10291e, #1f4d38 45%, #143527); border-radius: 2px; }
+.spine::before, .spine::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; background: #c99a45; opacity: .8; }
+.spine::before { top: 9%; } .spine::after { bottom: 9%; }
+.top { left: 0; top: calc(var(--D) / -2); width: 100%; height: var(--D); transform: rotateX(90deg);
+  background: linear-gradient(90deg, rgb(0 0 0 / .08), transparent 20%), repeating-linear-gradient(0deg, #f3eee2 0 1px, #ddd4c0 1px 2px);
+  border-top: 2px solid #173d2c; border-bottom: 2px solid #2a6148; border-right: 3px solid transparent; }
+/* the ribbon bookmark: only when this week has books you have not seen yet (replaces the green dot on the old nav item) */
+.ribbon { position: absolute; left: 22%; top: calc(100% - 8px); width: 8px; height: 34px; transform: rotate(4deg); transform-origin: top;
+  background: linear-gradient(90deg, #7d2640, #b2486a 50%, #7d2640); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  transition: opacity calc(200ms * var(--k)) var(--out); }
+.m .ribbon { left: 26%; height: 26px; width: 7px; }
+.sb:not(.unseen) .ribbon { opacity: 0; }
+
+/* ---------------------------------------------------------------------------
+   (c)(d)(e)(f) THE OPEN BOOK. A dialog over a solid paper backdrop (as OpenableBook).
+--------------------------------------------------------------------------- */
+.ov { position: absolute; inset: 0; z-index: 80; display: none; }
+.ov.on { display: block; }
+.ov.rm-fade { opacity: 0; transition: opacity calc(200ms * var(--k)) var(--out); }
+.ov.rm-fade.show { opacity: 1; }
+.ov-bg { position: absolute; inset: 0; background: var(--bg); opacity: 0; transition: opacity calc(180ms * var(--k)) var(--out); }
+.ov.show .ov-bg { opacity: 1; }
+.ov.leaving .ov-bg { opacity: 0; transition-duration: calc(350ms * var(--k)); }
+.ov-x { position: absolute; z-index: 5; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); color: var(--muted);
+  box-shadow: var(--shadow-card); cursor: pointer; display: grid; place-items: center; opacity: 0; transition: opacity calc(200ms * var(--k)) var(--out), transform 140ms var(--out); }
+.m .ov-x { top: 12px; right: 12px; }
+.ov.show .ov-x { opacity: 1; } .ov.leaving .ov-x { opacity: 0; }
+.ov-x:hover { color: var(--ink); } .ov-x:active { transform: scale(.95); }
+
+.bk { position: absolute; transform-origin: 50% 50%; transform-style: preserve-3d;
+  transition: transform calc(var(--fly, 560ms) * var(--k)) var(--inout); }
+.bk-in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.bk .spine, .bk .top { transition: opacity calc(300ms * var(--k)); }
+.bk.flat-sides .spine, .bk.flat-sides .top { opacity: 0; }
+.edges { position: absolute; top: 1.5%; bottom: 1.5%; right: -3%; width: 6%; border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(90deg, #f3eee2 0 1px, #e1d9c6 1px 2px); box-shadow: inset -2px 0 3px rgb(0 0 0 / .14);
+  transition: opacity calc(240ms * var(--k)); }
+.bk.opened .edges { opacity: 0; }
+
+.cv { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%;
+  transition: transform calc(var(--swing, 950ms) * var(--k)) var(--inout), opacity calc(300ms * var(--k)) var(--out); }
+.cv > .cf { transform: none; }
+.m .bk.opened .cv { transition: transform calc(800ms * var(--k)) var(--inout), opacity calc(300ms * var(--k)) var(--out) calc(450ms * var(--k)); }
+.cv > .back { inset: 0; transform: rotateY(180deg); border-radius: 6px 2px 2px 6px; overflow: hidden; }
+.leaf { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%;
+  transition: transform calc(var(--turn, 700ms) * var(--k)) var(--inout); }
+.leaf > .face { inset: 0; }
+.leaf > .back { transform: rotateY(180deg); }
+
+/* a page */
+.pg { position: absolute; inset: 0; background: var(--page); color: var(--ink); overflow: hidden; display: flex; flex-direction: column;
+  border-radius: 2px 6px 6px 2px; box-shadow: 0 2px 4px rgb(0 0 0 / .1); }
+.pg.l { border-radius: 6px 2px 2px 6px; }
+.pg .gut { position: absolute; top: 0; bottom: 0; left: 0; width: 44px; pointer-events: none; background: linear-gradient(90deg, rgb(0 0 0 / .13), transparent); }
+.pg.l .gut { left: auto; right: 0; background: linear-gradient(270deg, rgb(0 0 0 / .13), transparent); }
+#device.dark .pg .gut { background: linear-gradient(90deg, rgb(0 0 0 / .45), transparent); }
+#device.dark .pg.l .gut { background: linear-gradient(270deg, rgb(0 0 0 / .45), transparent); }
+.pc { position: relative; flex: 1; display: flex; flex-direction: column; padding: 20px 26px 14px 34px; min-height: 0; }
+.pg.l .pc { padding: 20px 34px 14px 26px; }
+.m .pc, .m .pg.l .pc { padding: 16px 18px 12px 22px; }
+.rh { font: italic 13px var(--serif); color: var(--faint); height: 24px; display: flex; justify-content: flex-end; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg.l .rh { justify-content: flex-start; }
+.folio { margin-top: auto; padding-top: 8px; font: italic 13px var(--serif); color: var(--faint); text-align: right; font-variant-numeric: tabular-nums; }
+.pg.l .folio { text-align: left; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 14px; margin-top: 6px; align-content: start; }
+.m .grid { gap: 12px 10px; }
+
+.card { display: block; text-decoration: none; border-radius: 6px; outline-offset: 3px; }
+.card .cvr { display: block; position: relative; aspect-ratio: 2/3; border-radius: 4px; overflow: hidden; background: var(--surface-2); box-shadow: 0 1px 2px rgb(0 0 0 / .15), 0 6px 14px -6px rgb(0 0 0 / .35);
+  transition: transform 200ms var(--out); }
+@media (hover: hover) and (pointer: fine) { .card:hover .cvr { transform: translateY(-2px); } .card:hover .ct { color: var(--accent); } }
+.card .ns { font-style: normal; position: absolute; z-index: 1; top: 5px; left: 5px; background: var(--accent); color: var(--accent-ink); font-size: 9px; font-weight: 600; padding: 1px 4px; border-radius: 3px; }
+.ct { display: block; margin: 6px 0 0; font-size: 12px; line-height: 1.4; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.8em; }
+.cm { margin: 1px 0 0; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+/* cards arrive as the page is revealed: short, non-uniform stagger, opacity + 6px only */
+.pg .card { opacity: 1; transform: none; transition: opacity calc(300ms * var(--k)) var(--out), transform calc(300ms * var(--k)) var(--out); }
+.bk.pre .pg .card { opacity: 0; transform: translateY(6px); transition: none; }
+
+/* inside front cover: endpaper + a printed contents plate */
+.ep { position: absolute; inset: 0; background-color: var(--endpaper); background-image: radial-gradient(rgb(0 0 0 / .08) 1.2px, transparent 1.3px); background-size: 14px 14px; }
+.ep .fold { position: absolute; inset: 0 0 0 auto; width: 9%; background: linear-gradient(270deg, rgb(0 0 0 / .25), transparent); }
+.mp .ep .fold { inset: 0 auto 0 0; background: linear-gradient(90deg, rgb(0 0 0 / .18), transparent); } /* on phones the contents is a right-hand page */
+.plate { position: absolute; inset: 6% 9% 6% 7%; background: var(--plate); border-radius: 3px; box-shadow: 0 1px 2px rgb(0 0 0 / .14);
+  display: flex; flex-direction: column; padding: 26px 24px 16px; overflow: hidden; }
+.m .plate { inset: 4% 5%; padding: 20px 18px 14px; }
+.plate h2 { font: 30px/1.15 var(--serif); font-weight: 400; margin: 0; outline-offset: 4px; }
+#nb-title:focus { outline: none; } /* focused on open so screen readers start here; not a control */
+.plate .when { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.plate hr { border: 0; height: 1px; width: 56px; background: var(--line); margin: 18px 0 12px; }
+.toc { list-style: none; margin: 0; padding: 0; overflow: auto; min-height: 0; }
+.toc button { width: 100%; min-height: 36px; display: flex; align-items: baseline; gap: 6px; border: 0; background: none; padding: 6px 0; cursor: pointer; text-align: left; border-radius: 4px; }
+.toc button:hover .pn, .toc button:hover .pub { color: var(--accent); }
+.toc .pub { font-size: 14px; font-weight: 500; white-space: nowrap; }
+.toc .cnt { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.toc .dots { flex: 1; border-bottom: 1.5px dotted var(--faint); opacity: .5; transform: translateY(-4px); min-width: 12px; }
+.toc .pn { font: italic 14px var(--serif); color: var(--muted); font-variant-numeric: tabular-nums; }
+.plate .links { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.lnk { display: inline-flex; align-items: center; min-height: 40px; font-size: 13px; font-weight: 500; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* empty week + end of the book */
+.note { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 6px 24px; max-width: 34ch; }
+.note svg { width: 54px; height: 54px; color: var(--faint); margin-bottom: 14px; }
+.note h3 { font: 26px/1.2 var(--serif); font-weight: 400; margin: 0; }
+.note p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 10px 0 14px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: var(--accent-ink);
+  font-weight: 600; font-size: 14px; text-decoration: none; border: 0; cursor: pointer; transition: transform 140ms var(--out); }
+.btn:active { transform: scale(.97); }
+.btn.sec { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+
+/* loading */
+.sk-line { position: relative; overflow: hidden; height: 12px; border-radius: 4px; background: var(--surface-2); margin: 10px 0; }
+.sk-tile { position: relative; overflow: hidden; aspect-ratio: 2/3; border-radius: 4px; background: var(--surface-2); }
+#device.dark .sk-line::after, #device.dark .sk-tile::after { background: linear-gradient(90deg, transparent, rgb(255 255 255 / .05), transparent); }
+
+/* page controls under the book */
+.ctl { position: absolute; z-index: 5; display: flex; align-items: center; gap: 8px; left: 50%; translate: -50% 0; opacity: 0; transition: opacity calc(240ms * var(--k)) var(--out); }
+.ov.settled .ctl { opacity: 1; }
+.ov.leaving .ctl { opacity: 0; transition-duration: 120ms; }
+.pbtn { min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 13.5px; font-weight: 500; transition: transform 140ms var(--out), background-color 150ms; }
+.pbtn:hover { background: var(--surface-2); } .pbtn:active { transform: scale(.97); }
+.pbtn:disabled { opacity: .4; pointer-events: none; }
+.pstat { min-width: 112px; text-align: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.m .pbtn .lbl { display: none; }
+/* page corners: the outer bottom corners curl up under the pointer (desktop) */
+.corner { position: absolute; z-index: 4; width: 56px; height: 56px; border: 0; padding: 0; background: none; cursor: pointer; display: none; }
+.ov.settled .corner.can { display: block; }
+.corner::before { content: ''; position: absolute; inset: 0; transform: scale(.4); opacity: 0; transition: transform 180ms var(--out), opacity 180ms var(--out); }
+.corner.next { transform-origin: 100% 100%; } .corner.next::before { transform-origin: 100% 100%; background: linear-gradient(315deg, transparent 50%, rgb(0 0 0 / .1) 50%, #e9e2d2 58%, var(--page) 100%); }
+.corner.prev::before { transform-origin: 0 100%; background: linear-gradient(45deg, transparent 50%, rgb(0 0 0 / .1) 50%, #e9e2d2 58%, var(--page) 100%); }
+@media (hover: hover) and (pointer: fine) { .corner:hover::before { transform: scale(1); opacity: 1; } }
+
+/* mobile: one page at a time, the page content slides when turned */
+.mp .pc { transition: opacity calc(200ms * var(--k)) var(--out), transform calc(220ms * var(--k)) var(--out); }
+.mp .pc.out-l { opacity: 0; transform: translateX(-24px); transition-duration: calc(120ms * var(--k)); }
+.mp .pc.out-r { opacity: 0; transform: translateX(24px); transition-duration: calc(120ms * var(--k)); }
+.mp .pc.in-r { opacity: 0; transform: translateX(24px); transition: none; }
+.mp .pc.in-l { opacity: 0; transform: translateX(-24px); transition: none; }
+.spread-fade { transition: opacity calc(150ms * var(--k)) linear; }
+.spread-fade.dim { opacity: 0; }
+
+/* toast (Toaster: z-90, above the book) */
+.toast { position: absolute; z-index: 90; right: 24px; bottom: 24px; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-lift);
+  padding: 12px 16px; font-size: 13.5px; opacity: 0; transform: translateY(16px) scale(.96); transition: opacity 220ms var(--out), transform 220ms var(--out); pointer-events: none; }
+.m .toast { left: 16px; right: 16px; bottom: 80px; }
+.toast.on { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: no travel, no turn, no swing. Opacity only.
+--------------------------------------------------------------------------- */
+#device.rm .sb, #device.rm .sb-tilt, #device.rm .sb-3d, #device.rm .sb-press,
+#device.rm .bk, #device.rm .cv, #device.rm .leaf, #device.rm .mp .pc, #device.rm .card .cvr, #device.rm .pg .card { transition-duration: 0ms !important; }
+#device.rm .sb:active .sb-press { transform: none; }
+#device.rm .obi .sk::after, #device.rm .sk-line::after, #device.rm .sk-tile::after { animation: none; display: none; }
+#device.instant .bk, #device.instant .cv, #device.instant .leaf, #device.instant .ov-bg, #device.instant .pg .card { transition: none !important; }
+
+/* ---------------------------------------------------------------------------
+   Dev bar (not part of the design)
+--------------------------------------------------------------------------- */
+#dev { position: fixed; z-index: 1000; left: 12px; bottom: 12px; right: 12px; max-width: 980px; margin: 0 auto; background: rgb(26 24 20 / .92); color: #ede9e1;
+  border-radius: 14px; padding: 10px 12px; font: 12px/1.4 'Noto Sans', system-ui, sans-serif; box-shadow: 0 10px 30px rgb(0 0 0 / .3); backdrop-filter: blur(8px); }
+#dev .rows { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+#dev .g { display: flex; gap: 3px; align-items: center; }
+#dev .g > span { color: #a39b8e; margin-right: 4px; }
+#dev button { border: 0; background: rgb(255 255 255 / .08); color: #ede9e1; padding: 5px 9px; border-radius: 7px; cursor: pointer; font-size: 12px; }
+#dev button[aria-pressed=true] { background: #5fb38a; color: #0f1a14; font-weight: 600; }
+#dev button:hover { background: rgb(255 255 255 / .16); }
+#dev button[aria-pressed=true]:hover { background: #74c39c; }
+#dev label { display: flex; gap: 5px; align-items: center; cursor: pointer; color: #d5cfc4; }
+#dev .cap { margin: 8px 2px 0; color: #cfc8bb; min-height: 1.4em; }
+#dev .cap b { color: #fff; font-weight: 600; }
+#dev .min { position: absolute; right: 8px; top: 8px; }
+#dev.mini .rows, #dev.mini .cap { display: none; }
+#dev.mini { width: 120px; right: auto; height: 36px; padding: 8px 12px; }
+</style>
+</head>
+<body class="desk">
+
+<div id="device">
+  <div id="scroller">
+    <header class="nav">
+      <div class="logo"><i aria-hidden="true"></i>Book Shelf</div>
+      <nav aria-label="Main">
+        <a href="#" aria-current="page">Bookshelf</a><a href="#">Search</a><a href="#">Merchandise</a><a href="#">My Collection</a>
+      </nav>
+      <div class="right">
+        <div class="qs">Search titles, authors…</div>
+        <button class="ib" id="themeBtn" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+        <button class="login">Log in</button>
+      </div>
+    </header>
+    <main id="main">
+      <h1 id="greet">Good afternoon</h1>
+      <p class="lede">Browse the catalog, or open the book at the edge of the screen to see what came out this week.</p>
+      <section class="shelf">
+        <h2>Browse by genre</h2>
+        <div class="chips"><span class="chip" aria-pressed="true">Author</span><span class="chip">Translator</span><span class="chip">Publisher</span><span class="chip">Illustrator</span></div>
+        <div id="shelves"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mnav" aria-label="Main">
+    <a href="#" aria-current="page"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg></span>Shelf</a>
+    <a href="#"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>Search</a>
+    <a href="#"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l3 6-9 12L3 9z"/></svg></span>Merch</a>
+    <a href="#"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v16M9 4v16M14 4l5 16"/></svg></span>Collection</a>
+  </nav>
+
+  <!-- THE SIDE BOOK: one real <button>. Rendered right after the navbar in the app, so it is the next Tab stop after the nav. -->
+  <button id="sb" class="sb unseen" type="button" aria-haspopup="dialog" aria-expanded="false">
+    <span class="sb-tilt">
+      <span class="sb-press">
+        <span class="sb-3d" id="sb3d"></span>
+      </span>
+      <span class="ribbon" aria-hidden="true"></span>
+      <span class="ring" aria-hidden="true"></span>
+    </span>
+  </button>
+
+  <div id="ov" class="ov" role="dialog" aria-modal="true" aria-labelledby="nb-title" aria-describedby="nb-desc">
+    <div class="ov-bg" id="ovbg"></div>
+    <button class="ov-x" id="ovx" type="button" aria-label="Close the book"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="bk" id="bk"><div class="bk-in" id="bkin"></div></div>
+    <button class="corner prev" id="cprev" type="button" tabindex="-1" aria-hidden="true"></button>
+    <button class="corner next" id="cnext" type="button" tabindex="-1" aria-hidden="true"></button>
+    <nav class="ctl" id="ctl" aria-label="Pages">
+      <button class="pbtn" id="pprev" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg><span class="lbl">Previous</span></button>
+      <span class="pstat" id="pstat" aria-live="polite"></span>
+      <button class="pbtn" id="pnext" type="button"><span class="lbl">Next</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<div id="dev" role="region" aria-label="Prototype controls">
+  <button class="min" id="devmin" aria-label="Hide or show the prototype controls">–</button>
+  <div class="rows">
+    <div class="g" data-g="state"><span>State</span>
+      <button data-v="closed" aria-pressed="true">a · Closed</button>
+      <button data-v="peek" aria-pressed="false">b · Hover / focus</button>
+      <button data-v="play" aria-pressed="false">c · Play opening</button>
+      <button data-v="open" aria-pressed="false">Open</button>
+    </div>
+    <div class="g" data-g="data"><span>Week</span>
+      <button data-v="week" aria-pressed="true">d · 14 series</button>
+      <button data-v="busy" aria-pressed="false">Busy · 38</button>
+      <button data-v="empty" aria-pressed="false">e · Empty</button>
+      <button data-v="loading" aria-pressed="false">f · Loading</button>
+    </div>
+    <div class="g" data-g="view"><span>Width</span>
+      <button data-v="desk" aria-pressed="true">Desktop</button>
+      <button data-v="phone" aria-pressed="false">Phone</button>
+    </div>
+    <div class="g" data-g="theme"><span>Theme</span>
+      <button data-v="light" aria-pressed="true">Light</button>
+      <button data-v="dark" aria-pressed="false">Dark</button>
+    </div>
+    <label><input type="checkbox" id="rm" /> Reduced motion</label>
+    <label><input type="checkbox" id="slow" /> Slow ×4</label>
+    <label><input type="checkbox" id="unseen" checked /> Unseen (ribbon)</label>
+    <button id="roll">Simulate Monday rollover</button>
+  </div>
+  <p class="cap" id="cap"></p>
+</div>
+
+<script>
+// ===========================================================================
+// Sample data. Covers are real catalog images (prod storage, flat 320 px);
+// titles, volumes and counts are placeholders.
+// ===========================================================================
+const FLAT = (id) => `https://uoulaphnxoxppxeydzrd.supabase.co/storage/v1/object/public/covers/flat/${id}-v1-320.webp`
+const REAL = ['luckpim-660', 'luckpim-580', 'luckpim-1169', 'luckpim-1244', 'luckpim-1249', 'luckpim-1007', 'luckpim-510', 'luckpim-697',
+  'luckpim-1167', 'luckpim-758', 'luckpim-1298', 'luckpim-597', 'luckpim-554', 'luckpim-1781', 'luckpim-1145', 'luckpim-689'].map(FLAT)
+const ZENSHU = FLAT('zenshu-1730-1-nowm3')
+const PAL = { ln: ['#2D6A4F', '#1B4332'], manga: ['#5C4B8A', '#3F3266'], novel: ['#8B5A3C', '#5E3B26'], art: ['#9A6F05', '#6B4D04'] }
+const TITLES = ['The Archivist of Dawn', 'Salt and Lanterns', 'A Quiet Summer in Hakone', 'The Seventh Library', 'Moonlit Bakery on Fourth Street',
+  'When the Snow Remembers', 'Knight of the Paper Crown', 'Letters to the Tidekeeper', 'Clockwork Familiar', 'The Garden Behind the Station',
+  'Rain Over Ninth Avenue', 'Ash and Starlight', 'My Neighbour the Dragon Scholar', 'Blue Hour Detective', "The Cartographer's Daughter",
+  'Ten Thousand Paper Cranes', 'Winter Orchestra', 'The Last Ferry Home', 'Embers of the Old Capital', 'Fox Shrine Afternoons',
+  'The Tea House at the End of the World', 'Second Life as a Village Alchemist', 'Under the Lantern Festival', 'Hymn of the Glass Tower']
+
+function weekSet() {
+  const it = []
+  const lp = [['Vol. 3', '1 Dec'], ['Vol. 7', '1 Dec', true], ['Vol. 1', '1 Dec', false, true], ['Vol. 12', '2 Dec'], ['Vol. 4–5', '2 Dec'], ['Vol. 2', '2 Dec'], ['Vol. 9', '3 Dec'], ['Vol. 1', '3 Dec', false, true]]
+  lp.forEach(([v, d, , ns], i) => it.push({ t: TITLES[i], pub: 'Luckpim', cover: REAL[i], v, d, ns: !!ns, cat: 'ln' }))
+  it.push({ t: TITLES[8], pub: 'Zenshu', cover: ZENSHU, v: 'Vol. 1', d: '2 Dec', ns: true, cat: 'manga' })
+  ;[['Vol. 6', '30 Nov', 'manga'], ['Vol. 1–3', '30 Nov', 'ln', true], ['Special edition', '1 Dec', 'manga']].forEach(([v, d, c, ns], i) =>
+    it.push({ t: TITLES[9 + i], pub: 'Phoenix Next', cover: null, v, d, ns: !!ns, cat: c }))
+  ;[['Vol. 2', 'Dec', 'novel'], ['Vol. 1', 'Dec', 'art', true]].forEach(([v, d, c, ns], i) => it.push({ t: TITLES[12 + i], pub: 'Animag', cover: null, v, d, ns: !!ns, cat: c }))
+  return it
+}
+function busySet() {
+  const it = weekSet()
+  const pubs = ['Siam Inter Comics', 'Jamsai', 'Bongkoch', 'Amarin']
+  for (let i = 0; i < 24; i++) {
+    const pub = i < 8 ? 'Luckpim' : pubs[(i - 8) % 4]
+    it.push({ t: TITLES[(i + 14) % TITLES.length] + (i > 9 ? ' ' + ['II', 'Zero', 'Side Story'][i % 3] : ''), pub, cover: i < 8 ? REAL[(i + 8) % REAL.length] : null,
+      v: `Vol. ${(i % 11) + 1}`, d: `${1 + (i % 5)} Dec`, ns: i % 7 === 0, cat: ['ln', 'manga', 'novel'][i % 3] })
+  }
+  return it.sort((a, b) => order(a.pub) - order(b.pub))
+  function order(p) { return ['Luckpim', 'Zenshu', 'Phoenix Next', 'Siam Inter Comics', 'Jamsai', 'Bongkoch', 'Amarin', 'Animag'].indexOf(p) }
+}
+function nextWeekSet() {
+  return weekSet().slice(2, 11).reverse().map((x, i) => ({ ...x, d: `${7 + (i % 3)} Dec`, v: `Vol. ${i + 2}` }))
+}
+const DATA = { week: weekSet(), busy: busySet(), empty: [], loading: null, next: nextWeekSet() }
+const bookCount = (items) => items.reduce((n, x) => n + (/–/.test(x.v) ? (x.v.match(/(\d+)–(\d+)/) ? +RegExp.$2 - +RegExp.$1 + 1 : 1) : 1), 0)
+
+// ===========================================================================
+// Week helpers (the app uses src/lib/week.ts: Bangkok calendar weeks, Monday to Sunday)
+// ===========================================================================
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const U = (iso) => new Date(iso + 'T00:00:00Z')
+const addDays = (iso, n) => { const d = U(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) }
+const dm = (iso) => `${U(iso).getUTCDate()} ${MON[U(iso).getUTCMonth()]}`
+const rangeShort = (ws) => `${dm(ws)} – ${dm(addDays(ws, 6))}`
+const rangeLong = (ws) => `${DAY[U(ws).getUTCDay()]} ${dm(ws)} – ${DAY[U(addDays(ws, 6)).getUTCDay()]} ${dm(addDays(ws, 6))}`
+
+// ===========================================================================
+// State
+// ===========================================================================
+const $ = (s) => document.querySelector(s)
+const dev = $('#device'), scroller = $('#scroller'), sb = $('#sb'), ov = $('#ov'), bk = $('#bk'), bkin = $('#bkin')
+const S = { data: 'week', view: 'desk', theme: 'light', week: '2026-11-30', phase: 'closed', spread: 0, mi: 0, snapshot: null }
+const PER_PAGE = 6
+let gen = 0
+const k = () => (dev.classList.contains('slow') ? 4 : 1)
+const RM = () => $('#rm').checked
+const wait = (ms) => new Promise((r) => setTimeout(r, ms * k()))
+const mobile = () => dev.clientWidth < 768
+// two frames (so a start style is painted before the transition); the timeout covers a backgrounded tab
+const nextFrame = () => new Promise((r) => { let done = false; const f = () => { if (!done) { done = true; void dev.offsetWidth; r() } }; requestAnimationFrame(() => requestAnimationFrame(f)); setTimeout(f, 60) })
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const plural = (n, w) => `${n} ${n === 1 ? w : w + 's'}`
+
+function model(dataKey = S.data, week = S.week) {
+  const items = DATA[dataKey]
+  if (items === null) return { loading: true, week }
+  const pubs = []
+  for (const x of items) if (!pubs.includes(x.pub)) pubs.push(x.pub)
+  const pages = []
+  for (let i = 0; i < items.length; i += PER_PAGE) pages.push(items.slice(i, i + PER_PAGE))
+  const toc = pubs.map((p) => ({ pub: p, count: items.filter((x) => x.pub === p).length, page: pages.findIndex((pg) => pg.some((x) => x.pub === p)) + 1 }))
+  return { loading: false, week, items, pages, toc, books: bookCount(items), pubs: pubs.length, empty: items.length === 0 }
+}
+
+// ===========================================================================
+// Markup builders
+// ===========================================================================
+function coverArt(m) {
+  const band = m.loading
+    ? `<span class="sk" aria-hidden="true"></span><span class="t">New books<span>${rangeShort(m.week)}</span></span>`
+    : `<span class="n">${m.empty ? 0 : m.books}</span><span class="t">new ${m.books === 1 ? 'book' : 'books'}<span>${m.empty ? 'this week' : rangeShort(m.week)}</span></span>`
+  return `<span class="hinge"></span><span class="foil"><b>New</b><i>this week</i></span><span class="obi">${band}</span><span class="gloss"></span>`
+}
+function genCover(x) {
+  const [a, b] = PAL[x.cat] || PAL.ln
+  return `<span class="gen" style="--a:${a};--b:${b}"><small>BOOK SHELF</small><b>${esc(x.t)}</b></span>`
+}
+function coverImg(x, eager) {
+  return x.cover ? `<img src="${x.cover}" alt="" width="320" height="480" loading="${eager ? 'eager' : 'lazy'}" decoding="async" />` : genCover(x)
+}
+function card(x, i) {
+  const label = `${x.t}, ${x.v}, out ${x.d}${x.ns ? ', new series' : ''}`
+  return `<a class="card" href="#" data-t="${esc(x.t)}" aria-label="${esc(label)}" style="transition-delay:${[0, 40, 70, 110, 140, 180][i % 6] * k()}ms">
+    <span class="cvr">${x.ns ? '<i class="ns" aria-hidden="true">New series</i>' : ''}${coverImg(x, true)}</span>
+    <p class="ct" aria-hidden="true">${esc(x.t)}</p><p class="cm" aria-hidden="true">${esc(x.v)} · ${esc(x.d)}</p></a>`
+}
+const runHead = (items) => { const p = [...new Set(items.map((x) => x.pub))]; return p.length > 2 ? `${p[0]}, ${p[1]} and more` : p.join(' & ') }
+function pageHTML(content, side) {
+  return `<div class="pg ${side}"><div class="gut"></div><div class="pc">${content}</div></div>`
+}
+function booksPage(m, idx, side) {
+  const items = m.pages[idx]
+  return pageHTML(`<div class="rh">${esc(runHead(items))}</div><div class="grid">${items.map((x, i) => card(x, i)).join('')}</div><div class="folio">${idx + 1}</div>`, side)
+}
+function loadingPage(side) {
+  return pageHTML(`<div class="rh"></div><div class="grid" aria-hidden="true">${Array.from({ length: 6 }, () => '<div><div class="sk-tile"></div><div class="sk-line" style="width:90%"></div><div class="sk-line" style="width:55%;height:9px"></div></div>').join('')}</div>`, side)
+}
+const ICON_EMPTY = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 14h18a6 6 0 0 1 4 1.6A6 6 0 0 1 36 14h18v36H36a6 6 0 0 0-4 1.6A6 6 0 0 0 28 50H10z"/><path d="M32 16v34"/><path d="M42 14v14l3-2.4 3 2.4V14" /></svg>`
+function emptyPage(m, side) {
+  const last = addDays(m.week, -7)
+  return pageHTML(`<div class="rh"></div><div class="note">${ICON_EMPTY}<h3>No new books this week</h3>
+    <p>Nothing has been added for ${rangeShort(m.week)} yet. Phoenix Next and Luckpim are checked every Monday morning, and other publishers appear when their release dates fall in the week.</p>
+    <a class="btn" href="#" data-go="/new?week=${last}">See last week · 18 books</a></div>`, side)
+}
+function endPage(m, side, folio) {
+  const next = addDays(m.week, 7)
+  return pageHTML(`<div class="rh"></div><div class="note"><h3>That's everything for this week</h3>
+    <p>${plural(m.books, 'book')} from ${plural(m.pubs, 'publisher')}. On Monday ${dm(next)} this book starts again with the new week.</p>
+    <a class="btn" href="#" data-go="/new">Open the full list</a>
+    <a class="lnk" href="#" data-go="/new?week=${addDays(m.week, -7)}">Earlier weeks</a></div><div class="folio">${folio}</div>`, side)
+}
+function plateHTML(m) {
+  let body
+  if (m.loading) body = `<p class="when">${rangeLong(m.week)}</p><div aria-hidden="true"><div class="sk-line" style="width:60%"></div><hr /><div class="sk-line" style="width:85%"></div><div class="sk-line" style="width:70%"></div><div class="sk-line" style="width:78%"></div></div><p class="sr">Loading this week's books</p>`
+  else if (m.empty) body = `<p class="when">${rangeLong(m.week)}</p><hr /><p style="margin:0;font-size:14px;color:var(--muted)">No new books yet.</p>`
+  else body = `<p class="when" id="nb-desc">${rangeLong(m.week)}<br />${plural(m.books, 'book')} from ${plural(m.pubs, 'publisher')}</p><hr />
+    <ol class="toc" aria-label="Contents">${m.toc.map((t) => `<li><button type="button" data-page="${t.page}"><span class="pub">${esc(t.pub)}</span><span class="cnt">${t.count}</span><span class="dots" aria-hidden="true"></span><span class="pn"><span class="sr">page </span>${t.page}</span></button></li>`).join('')}</ol>`
+  if (m.loading || m.empty) body = body.replace('class="when"', 'class="when" id="nb-desc"')
+  return `<div class="ep"><div class="fold"></div></div><div class="plate"><h2 id="nb-title" tabindex="-1">New this week</h2>${body}
+    <div class="links"><a class="lnk" href="#" data-go="/new">Open the full list</a><a class="lnk" href="#" data-go="/new?week=${addDays(m.week, -7)}">Earlier weeks</a></div></div>`
+}
+// content pages in reading order (after the contents plate)
+function contentPages(m) {
+  if (m.loading) return [(side) => loadingPage(side)]
+  if (m.empty) return [(side) => emptyPage(m, side)]
+  const c = m.pages.map((_, i) => (side) => booksPage(m, i, side))
+  c.push((side) => endPage(m, side, m.pages.length + 1))
+  return c
+}
+
+// ===========================================================================
+// The side book
+// ===========================================================================
+function renderTrigger() {
+  const m = model()
+  $('#sb3d').innerHTML = `<span class="face cf">${coverArt(m)}</span><span class="face spine"></span><span class="face top"></span>`
+  const unseen = $('#unseen').checked && !m.loading && !m.empty
+  sb.classList.toggle('unseen', unseen)
+  sb.setAttribute('aria-label', m.loading ? 'New this week, loading'
+    : m.empty ? `New this week: no new books yet, ${rangeShort(m.week)}`
+    : `New this week: ${plural(m.books, 'new book')}, ${rangeShort(m.week)}${unseen ? ', including books you have not seen' : ''}`)
+}
+// the scrollbar: the book sits left of it, like a fixed element left of the page scrollbar in the app
+function syncScrollbar() { dev.style.setProperty('--sbw', scroller.offsetWidth - scroller.clientWidth + 'px') }
+
+// ===========================================================================
+// Open book geometry (same formulas as OpenableBook, minus room for the page controls)
+// ===========================================================================
+function geo() {
+  const w = dev.clientWidth, h = dev.clientHeight, mob = w < 768
+  let pageW, pageH, left, top
+  if (mob) {
+    pageW = Math.min(w - 24, 440); pageH = Math.min(h - 140, pageW * 1.55)
+    left = (w - pageW) / 2; top = Math.max(64, (h - 76 - pageH) / 2 + 30)
+  } else {
+    pageH = Math.min(h - 150, 660, ((w - 96) / 2) * 1.5); pageW = pageH / 1.5
+    left = (w - pageW) / 2; top = (h - 64 - pageH) / 2 + 6
+  }
+  return { w, h, mob, pageW, pageH, left, top }
+}
+// the trigger, measured: where the flight starts
+function startTransform(g) {
+  const r = sb.getBoundingClientRect(), d = dev.getBoundingClientRect()
+  const W = sb.offsetWidth, s = W / g.pageW
+  const cx = r.left - d.left + r.width / 2, cy = r.top - d.top + r.height / 2
+  const tx = cx - (g.left + g.pageW / 2), ty = cy - (g.top + g.pageH / 2)
+  const peek = sb.matches(':hover, :focus-visible, .peek') && !g.mob
+  return `translate(${tx}px, ${ty}px) scale(${s}) perspective(${640 / s}px) rotate(${peek ? -3 : -7}deg) rotateY(${peek ? 16 : 30}deg) rotateX(${peek ? -5 : -9}deg)`
+}
+const endTransform = (g, opened) => `translate(${opened && !g.mob ? g.pageW / 2 : 0}px, 0px) scale(1) perspective(2400px) rotate(0deg) rotateY(0deg) rotateX(0deg)`
+
+// ===========================================================================
+// Build the open book
+// ===========================================================================
+let L = 0, C = [], M = null
+function buildBook(m, g) {
+  M = m
+  C = contentPages(m)
+  bk.style.left = g.left + 'px'; bk.style.top = g.top + 'px'; bk.style.width = g.pageW + 'px'; bk.style.height = g.pageH + 'px'
+  const D = parseFloat(getComputedStyle(dev).getPropertyValue('--D')) * (g.pageW / sb.offsetWidth)
+  bk.style.setProperty('--D', D + 'px')
+  bk.dataset.d = D
+  let html = ''
+  if (g.mob) {
+    // one page at a time: [contents, ...pages]
+    html += `<div class="mp" id="mp"><div class="pg r" id="mpg"><div class="gut"></div><div class="pc" id="mpc"></div></div></div>`
+    L = 0
+  } else {
+    L = Math.ceil(C.length / 2)
+    html += `<div class="pg r" style="transform:translateZ(0)"><div class="ep"></div></div>`
+    for (let i = 0; i < L; i++) {
+      const back = C[2 * i + 1] ? C[2 * i + 1]('l') : `<div class="pg l"><div class="ep"></div></div>`
+      html += `<div class="leaf" data-i="${i}"><div class="face front">${C[2 * i]('r')}</div><div class="face back">${back}</div></div>`
+    }
+  }
+  html += `<div class="edges"></div>
+    <div class="cv" id="cv"><div class="face cf front">${coverArt(m)}</div><div class="face back">${plateHTML(m)}</div></div>
+    <span class="face spine"></span><span class="face top"></span>`
+  bkin.innerHTML = html
+  if (g.mob) mobileShow(0, 0)
+  S.spread = 0
+  layLeaves(false)
+}
+function layLeaves() {
+  const opened = bk.classList.contains('opened')
+  const cv = $('#cv')
+  cv.style.transform = opened ? `rotateY(${M && mobile() ? -112 : -180}deg) translateZ(-0.3px)` : `rotateY(0deg) translateZ(${+bk.dataset.d / 2 + (L + 1) * 0.6}px)`
+  cv.style.opacity = opened && mobile() ? 0 : 1
+  bkin.querySelectorAll('.leaf').forEach((leaf, i) => {
+    const turned = i < S.spread
+    leaf.style.transform = turned ? `rotateY(-180deg) translateZ(${-(i + 1) * 0.6}px)` : `rotateY(0deg) translateZ(${(L - i) * 0.6}px)`
+  })
+  setInert()
+  updateControls()
+}
+// Only the two visible pages take focus: everything else is inert (keeps Tab inside what you can see).
+function setInert() {
+  if (mobile()) { $('#cv').inert = bk.classList.contains('opened'); return }
+  const s = S.spread
+  const cv = $('#cv')
+  cv.querySelector('.front').inert = true
+  cv.querySelector('.back').inert = s !== 0
+  bkin.querySelectorAll('.leaf').forEach((leaf, i) => {
+    leaf.querySelector('.front').inert = i !== s
+    leaf.querySelector('.back').inert = i !== s - 1
+  })
+}
+const spreads = () => (mobile() ? C.length + 1 : Math.floor(C.length / 2) + 1)
+function statusText() {
+  if (mobile()) return S.mi === 0 ? `Contents · ${C.length} ${C.length === 1 ? 'page' : 'pages'}` : `Page ${S.mi} of ${C.length}`
+  const s = S.spread, n = C.length
+  if (s === 0) return `Page 1 of ${n}`
+  const a = 2 * s, b = Math.min(2 * s + 1, n)
+  return a > n ? `End` : a === b ? `Page ${a} of ${n}` : `Pages ${a}–${b} of ${n}`
+}
+function updateControls() {
+  const cur = mobile() ? S.mi : S.spread, max = spreads() - 1
+  $('#pprev').disabled = cur <= 0
+  $('#pnext').disabled = cur >= max
+  $('#ctl').style.display = max === 0 ? 'none' : 'flex'
+  $('#pstat').textContent = statusText()
+  $('#pprev').setAttribute('aria-label', 'Previous page'); $('#pnext').setAttribute('aria-label', 'Next page')
+  const g = geo()
+  $('#ctl').style.top = g.mob ? '' : g.top + g.pageH + 18 + 'px'
+  $('#ctl').style.bottom = g.mob ? '14px' : ''
+  const cp = $('#cprev'), cn = $('#cnext')
+  cp.classList.toggle('can', !g.mob && cur > 0); cn.classList.toggle('can', !g.mob && cur < max)
+  cn.style.left = g.left + g.pageW * 1.5 - 56 + 'px'; cn.style.top = g.top + g.pageH - 56 + 'px'
+  cp.style.left = g.left - g.pageW / 2 + 'px'; cp.style.top = g.top + g.pageH - 56 + 'px'
+}
+function mobileShow(i, dir) {
+  S.mi = i
+  const pc = $('#mpc')
+  const content = i === 0 ? null : C[i - 1]('r').replace(/^<div class="pg r"><div class="gut"><\/div><div class="pc">/, '').replace(/<\/div><\/div>$/, '')
+  const pg = $('#mpg')
+  if (i === 0) { pg.innerHTML = `<div class="pc" id="mpc" style="padding:0">${plateHTML(M)}</div>`; dedupeTitle() }
+  else { pg.innerHTML = `<div class="gut"></div><div class="pc" id="mpc">${content}</div>` }
+  if (dir && !RM()) {
+    const n = $('#mpc')
+    n.classList.add(dir > 0 ? 'in-r' : 'in-l')
+    requestAnimationFrame(() => requestAnimationFrame(() => n.classList.remove('in-r', 'in-l')))
+  }
+  updateControls()
+}
+// on phones the plate shows on the page and on the (hidden) cover: keep one id
+function dedupeTitle() {
+  const cvTitle = $('#cv .back #nb-title')
+  if (cvTitle && $('#mpg #nb-title')) { cvTitle.removeAttribute('id'); $('#cv .back #nb-desc')?.removeAttribute('id') }
+}
+
+// ===========================================================================
+// Open / close / turn
+// ===========================================================================
+async function openBook({ instant = false } = {}) {
+  if (S.phase !== 'closed') return
+  const g0 = ++gen, g = geo(), m = model()
+  S.snapshot = m // a refetch or the weekly change never reshuffles an open book
+  S.phase = 'enter'
+  buildBook(m, g)
+  if (g.mob) dedupeTitle()
+  const start = startTransform(g)
+  sb.setAttribute('aria-expanded', 'true')
+  ov.classList.add('on'); ov.classList.remove('leaving', 'settled', 'show', 'rm-fade')
+  dev.classList.add('lock')
+  bk.classList.remove('opened', 'flat-sides'); bk.classList.add('pre')
+  const reduce = RM() || instant
+  if (reduce) {
+    dev.classList.add('instant')
+    if (RM()) ov.classList.add('rm-fade')
+    bk.style.transform = endTransform(g, true)
+    bk.classList.add('opened', 'flat-sides'); bk.classList.remove('pre')
+    layLeaves()
+    sb.classList.add('opening')
+    await nextFrame()
+    dev.classList.remove('instant')
+    ov.classList.add('show', 'settled')
+    S.phase = 'open'
+    $('#nb-title')?.focus({ preventScroll: true })
+    return
+  }
+  dev.classList.add('instant')
+  bk.style.transform = start
+  layLeaves()
+  await nextFrame()
+  dev.classList.remove('instant')
+  sb.classList.add('opening')
+  // focus moves into the dialog at once (screen readers hear the title while the book flies)
+  $('#nb-title')?.focus({ preventScroll: true })
+  ov.classList.add('show')
+  bk.style.setProperty('--fly', '560ms')
+  bk.style.transform = endTransform(g, false)
+  bk.classList.add('flat-sides')
+  await wait(520); if (g0 !== gen) return
+  // the cover swings open on its spine; the spread slides so the spine is centred
+  bk.style.setProperty('--fly', '950ms')
+  bk.classList.add('opened')
+  bk.style.transform = endTransform(g, true)
+  layLeaves()
+  await wait(450); if (g0 !== gen) return
+  bk.classList.remove('pre')
+  await wait(300); if (g0 !== gen) return
+  ov.classList.add('settled')
+  S.phase = 'open'
+}
+async function closeBook({ navigate = false } = {}) {
+  if (S.phase === 'closed' || S.phase === 'leave') return
+  const g0 = ++gen, g = geo()
+  S.phase = 'leave'
+  ov.classList.remove('settled')
+  const finish = () => {
+    ov.classList.remove('on', 'show', 'leaving', 'rm-fade')
+    sb.classList.remove('opening')
+    sb.setAttribute('aria-expanded', 'false')
+    S.phase = 'closed'; S.snapshot = null
+    dev.classList.remove('lock')
+    if (!navigate) sb.focus({ preventScroll: true }) // focus goes back to the book at the edge
+    renderTrigger() // the week may have changed while it was open
+  }
+  if (navigate) { // following a link: no reverse animation, a quick fade (the page underneath changes)
+    ov.style.transition = 'opacity 120ms'; ov.style.opacity = 0
+    await wait(120); ov.style.transition = ''; ov.style.opacity = ''
+    if (g0 === gen) finish(); return
+  }
+  if (RM()) { ov.classList.remove('show'); await wait(150); if (g0 === gen) finish(); return }
+  // all turned pages and the cover close together (staggered), then the book flies back to the edge
+  S.spread = 0
+  bk.querySelectorAll('.leaf').forEach((l, i) => l.style.setProperty('--turn', 520 + i * 40 + 'ms'))
+  bk.classList.remove('opened')
+  $('#cv').style.setProperty('--swing', '600ms')
+  bk.style.setProperty('--fly', '600ms')
+  bk.style.transform = endTransform(g, false)
+  layLeaves()
+  await wait(560); if (g0 !== gen) return
+  sb.classList.remove('opening'); sb.style.visibility = 'hidden'
+  bk.classList.remove('flat-sides')
+  bk.style.setProperty('--fly', '450ms')
+  bk.style.transform = startTransform(g)
+  ov.classList.add('leaving')
+  await wait(450); if (g0 !== gen) return
+  sb.style.visibility = ''
+  $('#cv').style.removeProperty('--swing')
+  finish()
+}
+async function turn(dir, { fromKeyboard = false } = {}) {
+  if (S.phase !== 'open') return
+  const max = spreads() - 1
+  if (mobile()) {
+    const n = Math.max(0, Math.min(max, S.mi + dir)); if (n === S.mi) return
+    if (!RM()) { $('#mpc').classList.add(dir > 0 ? 'out-l' : 'out-r'); await wait(120) }
+    mobileShow(n, dir); return
+  }
+  const n = Math.max(0, Math.min(max, S.spread + dir)); if (n === S.spread) return
+  if (RM()) { // crossfade instead of a turning leaf
+    bkin.classList.add('spread-fade', 'dim'); await wait(150)
+    S.spread = n; layLeaves(); bkin.classList.remove('dim'); return
+  }
+  bkin.querySelectorAll('.leaf').forEach((l) => l.style.setProperty('--turn', fromKeyboard ? '420ms' : '700ms'))
+  S.spread = n
+  layLeaves()
+}
+function goToPage(p) { // p = book page number (1-based)
+  if (mobile()) { const d = p - S.mi; mobileShow(p, Math.sign(d)); return }
+  const target = p === 1 ? 0 : Math.floor(p / 2)
+  bkin.querySelectorAll('.leaf').forEach((l) => l.style.setProperty('--turn', '700ms'))
+  S.spread = target; layLeaves()
+}
+
+// ===========================================================================
+// Wiring
+// ===========================================================================
+sb.addEventListener('click', () => openBook())
+// warm the lazy chunk on intent (the app: import() of the open-book module on pointerenter / focus / pointerdown)
+$('#ovx').addEventListener('click', () => closeBook())
+$('#ovbg').addEventListener('click', () => closeBook())
+$('#pprev').addEventListener('click', () => turn(-1)); $('#pnext').addEventListener('click', () => turn(1))
+$('#cprev').addEventListener('click', () => turn(-1)); $('#cnext').addEventListener('click', () => turn(1))
+ov.addEventListener('click', (e) => {
+  const tocBtn = e.target.closest('[data-page]')
+  if (tocBtn) { goToPage(+tocBtn.dataset.page); return }
+  const a = e.target.closest('a')
+  if (a) {
+    e.preventDefault()
+    toast(a.dataset.t ? `Prototype: would open “${a.dataset.t}”` : `Prototype: would open ${a.dataset.go}`)
+    closeBook({ navigate: true })
+  }
+})
+// Escape, arrows, Tab trap
+document.addEventListener('keydown', (e) => {
+  if (S.phase === 'closed') return
+  if (e.key === 'Escape') { e.preventDefault(); closeBook(); return }
+  if (S.phase !== 'open') return
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); turn(1, { fromKeyboard: true }) }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn(-1, { fromKeyboard: true }) }
+  if (e.key === 'Tab') {
+    const items = [...ov.querySelectorAll('a[href], button:not([disabled]):not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => !el.closest('[inert]') && el.offsetParent !== null)
+    if (!items.length) return
+    const first = items[0], last = items[items.length - 1], act = document.activeElement
+    if (e.shiftKey && (act === first || !ov.contains(act) || act.id === 'nb-title')) { e.preventDefault(); last.focus() }
+    else if (!e.shiftKey && (act === last || !ov.contains(act))) { e.preventDefault(); first.focus() }
+  }
+})
+// swipe to turn (phones): 48 px, or a quick flick
+let sw = null
+bk.addEventListener('pointerdown', (e) => { if (S.phase === 'open' && e.isPrimary) sw = { x: e.clientX, t: performance.now() } })
+bk.addEventListener('pointerup', (e) => {
+  if (!sw) return
+  const dx = e.clientX - sw.x, v = Math.abs(dx) / (performance.now() - sw.t); sw = null
+  if (Math.abs(dx) > 48 || (v > 0.11 && Math.abs(dx) > 12)) turn(dx < 0 ? 1 : -1)
+})
+// phones: the book tucks in while the page scrolls
+let rt
+scroller.addEventListener('scroll', () => {
+  if (!mobile() || RM()) return
+  sb.classList.add('retract'); clearTimeout(rt); rt = setTimeout(() => sb.classList.remove('retract'), 450)
+}, { passive: true })
+
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on')
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600)
+}
+
+// ===========================================================================
+// Home page filler
+// ===========================================================================
+function shelves() {
+  const rows = [['Light novels', 0], ['Manga', 5], ['Novels', 10]]
+  $('#shelves').innerHTML = rows.map(([h, o]) => `<h3>${h}</h3><div class="row">${Array.from({ length: 10 }, (_, i) => {
+    const x = DATA.busy[(o + i * 3) % DATA.busy.length]
+    return `<div class="tile"><div class="cvr">${coverImg(x)}</div><p>${esc(x.t)}</p><small>${x.pub}</small></div>`
+  }).join('')}</div>`).join('')
+  const h = new Date().getHours()
+  $('#greet').textContent = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
+}
+
+// ===========================================================================
+// Dev bar
+// ===========================================================================
+const CAPS = {
+  closed: '<b>a · Closed.</b> A cloth-bound book leans in from the right edge: 50 px in view (30 px on phones), left of the scrollbar. The paper band carries the week\'s count; the red ribbon means books you have not seen.',
+  peek: '<b>b · Hover / keyboard focus.</b> The book slides out and turns toward you (260 ms, ease-out) so the whole band reads. Tab reaches it right after the main nav. Phones skip this: one tap opens.',
+  play: '<b>c · Opening.</b> The book lifts off the edge to the centre and straightens (560 ms), then the cover swings open on its spine (950 ms) and the covers fade in. Same curve as "Open the book" on a book page. Tick Slow ×4 to study it.',
+  open: '<b>d · Open.</b> Inside cover = contents (publishers with their page numbers); 6 books a page, grouped by publisher, the publisher as the running head. Turn with the buttons, the arrow keys, a page corner or a swipe. Esc, ✕, the backdrop or Back close it.',
+  empty: '<b>e · Empty week.</b> The band reads 0 and the book says it plainly: "No new books this week", with a way to last week.',
+  loading: '<b>f · Loading.</b> Usually never seen (the last visit\'s week paints from the saved copy). The band and the pages shimmer; reduced motion keeps them still.',
+  rm: '<b>Reduced motion.</b> No travel, turn or swing: the book fades in already open (200 ms) and pages crossfade (150 ms). The hover still slides out, without animation.',
+  roll: '<b>Weekly rollover.</b> At 00:00 Monday (Bangkok) the old book slides out and the new week\'s slides in. An open book keeps showing the week it was opened on.',
+  phone: '<b>Phone.</b> 30 px of the book above the bottom nav; it tucks to 12 px while you scroll. Open: one page at a time, contents first, swipe or the buttons to turn.',
+}
+function cap(key) { $('#cap').innerHTML = CAPS[key] || '' }
+function press(group, v) { document.querySelectorAll(`[data-g=${group}] button`).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)) }
+
+async function setState(v) {
+  press('state', v)
+  sb.classList.toggle('peek', v === 'peek')
+  if (v === 'closed' || v === 'peek') { if (S.phase !== 'closed') await closeBook(); cap(v); return }
+  if (S.phase !== 'closed') { await closeBook(); await wait(80) }
+  if (v === 'play') { sb.classList.add('peek'); await wait(260); sb.classList.remove('peek'); cap('play'); openBook() }
+  if (v === 'open') { cap(S.data === 'empty' ? 'empty' : S.data === 'loading' ? 'loading' : 'open'); openBook({ instant: true }) }
+}
+async function setData(v) {
+  press('data', v)
+  const was = S.phase !== 'closed'
+  if (was) { gen++; ov.classList.remove('on', 'show', 'settled', 'leaving'); sb.classList.remove('opening'); S.phase = 'closed'; dev.classList.remove('lock') }
+  S.data = v; renderTrigger()
+  cap(v === 'week' || v === 'busy' ? (was ? 'open' : 'closed') : v)
+  if (was) openBook({ instant: true })
+}
+async function setView(v) {
+  press('view', v)
+  document.body.className = v === 'phone' ? 'phone' : 'desk'
+  const was = S.phase !== 'closed'
+  if (was) { gen++; ov.classList.remove('on', 'show', 'settled'); sb.classList.remove('opening'); S.phase = 'closed' }
+  layout(); cap(v === 'phone' ? 'phone' : 'closed')
+  if (was) openBook({ instant: true })
+}
+function setTheme(v) {
+  press('theme', v)
+  dev.classList.toggle('dark', v === 'dark')
+  $('#themeBtn').setAttribute('aria-label', v === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+}
+document.querySelectorAll('#dev [data-g] button').forEach((b) => b.addEventListener('click', () => {
+  const g = b.closest('[data-g]').dataset.g, v = b.dataset.v
+  ;({ state: setState, data: setData, view: setView, theme: setTheme })[g](v)
+}))
+$('#themeBtn').addEventListener('click', () => setTheme(dev.classList.contains('dark') ? 'light' : 'dark'))
+$('#rm').addEventListener('change', (e) => { dev.classList.toggle('rm', e.target.checked); cap('rm') })
+$('#slow').addEventListener('change', (e) => dev.classList.toggle('slow', e.target.checked))
+$('#unseen').addEventListener('change', renderTrigger)
+$('#devmin').addEventListener('click', () => $('#dev').classList.toggle('mini'))
+$('#roll').addEventListener('click', async () => {
+  cap('roll')
+  if (S.phase !== 'closed') { toast('The open book keeps its week. Close it to see the new one.'); }
+  if (!RM()) { sb.classList.add('swap-out'); await wait(240) }
+  S.week = addDays(S.week, 7)
+  if (S.data !== 'empty' && S.data !== 'loading') { DATA.week = DATA.next; S.data = 'week'; press('data', 'week') }
+  $('#unseen').checked = true
+  if (S.phase === 'closed') renderTrigger()
+  await nextFrame()
+  sb.style.transitionDuration = RM() ? '' : 380 * k() + 'ms'
+  sb.classList.remove('swap-out')
+  setTimeout(() => (sb.style.transitionDuration = ''), 400 * k())
+})
+
+function layout() {
+  dev.classList.toggle('m', mobile())
+  syncScrollbar()
+}
+addEventListener('resize', () => { layout(); if (S.phase === 'open') { const g = geo(); bk.style.transform = endTransform(g, true); updateControls() } })
+
+// boot
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { $('#rm').checked = true; dev.classList.add('rm') }
+if (matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark')
+shelves(); layout(); renderTrigger(); cap('closed')
+</script>
+</body>
+</html>

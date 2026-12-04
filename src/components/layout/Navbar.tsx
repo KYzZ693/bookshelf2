@@ -1,6 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
-import { useUnseenNewBooks } from '@/api/updates'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/Button'
 import { openLogin } from '@/components/auth/openLogin'
@@ -14,7 +13,6 @@ export function Navbar() {
   const { user, isAdmin, initializing } = useAuth()
   const { pathname } = useLocation()
   const onSearchPage = pathname.startsWith('/search')
-  const unseenNew = useUnseenNewBooks()
 
   const items = NAV_ITEMS.filter((i) => !i.admin || isAdmin)
 
@@ -48,12 +46,6 @@ export function Navbar() {
                 <>
                   <span className="hidden lg:inline">{item.label}</span>
                   <span className="lg:hidden">{item.short}</span>
-                  {item.to === '/new' && unseenNew && (
-                    <>
-                      <span aria-hidden className="absolute top-1.5 right-1 size-2 rounded-full bg-accent" />
-                      <span className="sr-only">, new books</span>
-                    </>
-                  )}
                   {isActive && <span className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-accent" />}
                 </>
               )}

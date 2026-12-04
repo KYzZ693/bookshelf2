@@ -1,0 +1,299 @@
+/* The side book (SideNewBook) and the cover art the open book shares (BookCoverArt). Loaded after first paint (see
+   SideNewBook): the initial CSS budget has no room for it. Layers: .side-book (slides) > -tilt (lean) > -press (press)
+   > -3d (turn). Only transform and opacity move. */
+@layer components {
+  .side-book {
+    --W: 132px;
+    --H: 194px;
+    --D: 18px;
+    --tx: calc(var(--W) - 24px);
+    --rot: -7deg;
+    --ry: 30deg;
+    --rx: -9deg;
+    --dur: 200ms;
+    --out: cubic-bezier(0.23, 1, 0.32, 1);
+    position: fixed;
+    z-index: 35;
+    right: env(safe-area-inset-right, 0px);
+    top: calc(54% - var(--H) / 2);
+    width: var(--W);
+    height: var(--H);
+    padding: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    pointer-events: none; /* only the painted book takes the pointer, not its whole layout box */
+    transform: translateX(var(--tx));
+    transition: transform var(--dur) var(--out);
+  }
+  .side-book-tilt,
+  .side-book-press,
+  .side-book-3d {
+    position: absolute;
+    inset: 0;
+    transition: transform var(--dur) var(--out);
+  }
+  .side-book-tilt {
+    transform-origin: 0 100%;
+    transform: rotate(var(--rot));
+    perspective: 640px;
+    perspective-origin: 0 40%;
+  }
+  .side-book-press {
+    transform-style: preserve-3d;
+    transform-origin: 0 50%;
+    transition-duration: 140ms;
+  }
+  .side-book-3d {
+    transform-style: preserve-3d;
+    transform-origin: 0 50%;
+    transform: rotateY(var(--ry)) rotateX(var(--rx));
+  }
+  .side-book .book-face {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .side-book-3d > .book-cf {
+    transform: translateZ(calc(var(--D) / 2));
+  }
+  .side-book:active .side-book-press {
+    transform: scale(0.97);
+  }
+  .side-book[data-open] {
+    visibility: hidden;
+  }
+  .side-book[data-swap='out'] {
+    --tx: calc(var(--W) + 24px);
+    --dur: 220ms;
+  }
+  .side-book[data-swap='in'] {
+    --dur: 380ms;
+  }
+  @media (max-width: 767px) {
+    .side-book {
+      --W: 92px;
+      --H: 136px;
+      --D: 13px;
+      --tx: calc(var(--W) - 10px);
+      top: calc(58% - var(--H) / 2);
+    }
+    .side-book[data-tuck] {
+      --tx: calc(var(--W) - 12px);
+      --dur: 180ms;
+    }
+  }
+  /* Peek: keyboard focus, or hover on a real pointer. Phones have no peek: a tap opens it. */
+  @media (min-width: 768px) {
+    .side-book:focus-visible {
+      --tx: calc(var(--W) - 88px);
+      --rot: -3deg;
+      --ry: 16deg;
+      --rx: -5deg;
+      --dur: 260ms;
+    }
+  }
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    .side-book:hover {
+      --tx: calc(var(--W) - 88px);
+      --rot: -3deg;
+      --ry: 16deg;
+      --rx: -5deg;
+      --dur: 260ms;
+    }
+  }
+  .side-book-ring {
+    position: absolute;
+    inset: -5px auto -5px -6px;
+    width: 98px;
+    border-radius: 8px;
+    border: 2px solid var(--accent);
+    opacity: 0;
+    transition: opacity 120ms;
+    pointer-events: none;
+  }
+  .side-book:focus-visible .side-book-ring {
+    opacity: 1;
+  }
+  /* The ribbon bookmark: this week has books you have not seen. */
+  .side-book-ribbon {
+    position: absolute;
+    left: 22%;
+    top: calc(100% - 8px);
+    width: 8px;
+    height: 34px;
+    transform: rotate(4deg);
+    transform-origin: top;
+    background: linear-gradient(90deg, #7d2640, #b2486a 50%, #7d2640);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    transition: opacity 200ms var(--out);
+  }
+  .side-book:not([data-unseen]) .side-book-ribbon {
+    opacity: 0;
+  }
+  @media (max-width: 767px) {
+    .side-book-ribbon {
+      left: 26%;
+      width: 7px;
+      height: 26px;
+    }
+  }
+
+  /* Cloth cover, foil title and the paper band (obi) with the count. Fixed colours: a physical object in both themes. */
+  .book-face {
+    position: absolute;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .book-cf {
+    inset: 0;
+    border-radius: 2px 6px 6px 2px;
+    overflow: hidden;
+    container-type: inline-size;
+    background: linear-gradient(155deg, #2f6e52, #173d2c 78%);
+    box-shadow: var(--shadow-book);
+  }
+  .book-cf::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    background:
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
+  }
+  .book-hinge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 7.5%;
+    width: 3px;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.35), rgb(255 255 255 / 0.12));
+  }
+  .book-gloss {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(120deg, rgb(255 255 255 / 0.14), transparent 40%, rgb(0 0 0 / 0.18));
+  }
+  .book-foil {
+    position: absolute;
+    left: 14%;
+    right: 8%;
+    top: 10%;
+    font-family: var(--font-serif);
+    line-height: 0.95;
+    background: linear-gradient(170deg, #f1dc9c, #c99a45 55%, #f0d690);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .book-foil b {
+    display: block;
+    font-size: 27cqw;
+    font-weight: 400;
+  }
+  .book-foil b[data-long] {
+    font-size: 17cqw;
+  }
+  .book-foil i {
+    display: block;
+    font-size: 13cqw;
+    margin-top: 3%;
+  }
+  .book-obi {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 13%;
+    height: 32%;
+    display: flex;
+    align-items: center;
+    gap: 4cqw;
+    padding-left: 12cqw;
+    background: #f4ecda;
+    color: #173d2c;
+    box-shadow:
+      0 -1px 0 rgb(0 0 0 / 0.08),
+      0 2px 3px rgb(0 0 0 / 0.25);
+  }
+  .book-obi::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent 9%);
+  }
+  .book-obi-n {
+    font: 25cqw/1 var(--font-serif);
+    font-variant-numeric: lining-nums tabular-nums;
+    min-width: 1ch;
+  }
+  .book-obi-t {
+    font-size: 7.2cqw;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .book-obi-t span {
+    display: block;
+    font-weight: 500;
+    color: #4f5c52;
+  }
+  .book-obi-sk {
+    width: 18cqw;
+    height: 18cqw;
+    border-radius: 3px;
+    background: rgb(23 61 44 / 0.14);
+    position: relative;
+    overflow: hidden;
+  }
+  .book-obi-sk::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .book-obi-sk::after {
+      display: none;
+    }
+  }
+  .book-spine {
+    top: 0;
+    height: 100%;
+    width: var(--D);
+    left: calc(var(--D) / -2);
+    transform: rotateY(-90deg);
+    border-radius: 2px;
+    background: linear-gradient(90deg, #10291e, #1f4d38 45%, #143527);
+  }
+  .book-spine::before,
+  .book-spine::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #c99a45;
+    opacity: 0.8;
+  }
+  .book-spine::before {
+    top: 9%;
+  }
+  .book-spine::after {
+    bottom: 9%;
+  }
+  .book-top {
+    left: 0;
+    top: calc(var(--D) / -2);
+    width: 100%;
+    height: var(--D);
+    transform: rotateX(90deg);
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.08), transparent 20%),
+      repeating-linear-gradient(0deg, #f3eee2 0 1px, #ddd4c0 1px 2px);
+    border-top: 2px solid #173d2c;
+    border-bottom: 2px solid #2a6148;
+    border-right: 3px solid transparent;
+  }
+}

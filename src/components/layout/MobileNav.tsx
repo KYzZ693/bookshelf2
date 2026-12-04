@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
-import { useUnseenNewBooks } from '@/api/updates'
 import { cn } from '@/lib/utils'
 import { openLogin } from '@/components/auth/openLogin'
 import { NAV_ITEMS } from './nav'
@@ -8,7 +7,6 @@ import { NAV_ITEMS } from './nav'
 /** Thumb-reachable bottom tab bar for phones. */
 export function MobileNav() {
   const { user, isAdmin } = useAuth()
-  const unseenNew = useUnseenNewBooks()
   const items = NAV_ITEMS.filter((i) => i.mobile !== false && (!i.admin || isAdmin))
   return (
     <nav
@@ -44,10 +42,8 @@ export function MobileNav() {
                     )}
                   >
                     <Icon className="size-[19px]" strokeWidth={isActive ? 2.2 : 1.8} />
-                    {to === '/new' && unseenNew && <span aria-hidden className="absolute top-0 right-1 size-2 rounded-full bg-accent ring-2 ring-paper" />}
                   </span>
                   {short}
-                  {to === '/new' && unseenNew && <span className="sr-only">, new books</span>}
                 </>
               )}
             </NavLink>

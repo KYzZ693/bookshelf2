@@ -85,3 +85,9 @@ export function weekRange(ws: string): string {
 export function weekRangeShort(ws: string): string {
   return toUtc(ws) ? `${formatDayMonth(ws)} – ${formatDayMonth(sundayOf(ws))}` : ws
 }
+
+/** Milliseconds until the next Monday 00:00 in Bangkok (always between 1 and 7 days). */
+export function msUntilNextWeek(now: Date = new Date()): number {
+  const nextMonday = toUtc(addWeeks(currentWeekStart(now), 1))
+  return (nextMonday?.getTime() ?? now.getTime() + 7 * DAY_MS) - BANGKOK_OFFSET_MS - now.getTime()
+}
