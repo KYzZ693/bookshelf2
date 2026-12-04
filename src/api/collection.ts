@@ -102,6 +102,7 @@ export function useSetCollectionStatus() {
       qc.invalidateQueries({ queryKey: qk.myCollectionAll(user?.id) })
       qc.invalidateQueries({ queryKey: qk.stats(user?.id) })
       qc.invalidateQueries({ queryKey: ['catalog', 'search'] })
+      qc.invalidateQueries({ queryKey: ['me', user?.id ?? null, 'recommendations'] })
     },
   })
 }

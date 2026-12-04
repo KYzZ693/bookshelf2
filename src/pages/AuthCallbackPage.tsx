@@ -8,7 +8,7 @@ import { PageContainer } from '@/components/layout/PageContainer'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 import { openLogin } from '@/components/auth/openLogin'
-import { RETURN_TO_KEY } from '@/components/auth/AuthForms'
+import { RETURN_TO_KEY } from '@/lib/authModal'
 
 /**
  * OAuth / email-confirmation landing page. supabase-js exchanges the PKCE

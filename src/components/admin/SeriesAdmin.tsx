@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Library, Plus } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { pluralize } from '@/lib/utils'
+import { htmlToPlainText } from '@/lib/plainText'
 import { FORMAT_LABEL, STATUS_LABEL, STATUS_ORDER } from '@/lib/labels'
 import { adminApi, useAdminMutation, type SeriesInput } from '@/api/admin'
 import { useGenres, usePublishers } from '@/api/catalog'
@@ -146,7 +147,7 @@ function SeriesForm({ initial, onClose }: { initial: SeriesOverview | null; onCl
   const publishers = usePublishers()
   const [title, setTitle] = useState(initial?.title ?? '')
   const [originalTitle, setOriginalTitle] = useState(initial?.original_title ?? '')
-  const [description, setDescription] = useState(initial?.description ?? '')
+  const [description, setDescription] = useState(htmlToPlainText(initial?.description))
   const [cover, setCover] = useState(initial?.cover_url ?? '')
   const [publisherId, setPublisherId] = useState<string | null>(initial?.publisher_id ?? null)
   const [seriesType, setSeriesType] = useState<BookFormat>(initial?.series_type ?? 'light_novel')

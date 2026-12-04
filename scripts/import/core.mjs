@@ -170,7 +170,7 @@ export function summarize(series, warnings, skipped) {
 }
 
 /** scripts/cover-overrides.json: book source_ref -> a cleaner cover than the shop's own picture. */
-function coverOverrides() {
+export function coverOverrides() {
   try {
     return JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'cover-overrides.json'), 'utf8')).covers ?? {}
   } catch {
@@ -217,3 +217,109 @@ export async function importSeries(db, publisher, series, { overwrite }) {
   }
   return { ...totals, bonus_items_updated: saved }
 }
+
+// ---------------------------------------------------------------------------
+// Normalisation shared by every importer, so the weekly import does not recreate what the one-off
+// clean-up removed (genre synonyms, labelled / joined credits, shop notices in synopses).
+// ---------------------------------------------------------------------------
+
+// [source genre, canonical genre | null]. null = not a genre (a person, a title, a shop label): dropped.
+// A source can appear twice: it maps to two genres. Matching is case-insensitive.
+const GENRE_ALIAS_PAIRS = [
+  // Fantasy
+  ['Fatasy', 'Fantasy'], ['แฟนตาซี', 'Fantasy'], ['แฟนตาชี', 'Fantasy'], ['แฟนซี', 'Fantasy'],
+  ['แนวเรื่องแฟนตาซี', 'Fantasy'], ['250 แฟนตาซี', 'Fantasy'], ['แฟนตาซีMI TAGAWA', 'Fantasy'],
+  // Action
+  ['แอ็คชั่น', 'Action'], ['แอคชั่น', 'Action'], ['แอ๊คชั่น', 'Action'], ['แอ็คชั้น', 'Action'],
+  ['แอ็คชั่นYOSUKE NAKAMARU', 'Action'], ['ต่อสู้', 'Action'], ['ยากุซ่า-นักเลง', 'Action'],
+  ['แอ็คชั่นไซไฟ', 'Action'], ['แอ็คชั่นไซไฟ', 'Science Fiction'],
+  // Comedy
+  ['ตลก', 'Comedy'], ['ตลกเฮฮา', 'Comedy'], ['ตกล', 'Comedy'], ['ตกลเฮฮา', 'Comedy'],
+  ['Love Comedy', 'Romantic Comedy'],
+  // Mystery
+  ['สืบสวน', 'Mystery'], ['นักสืบ', 'Mystery'], ['นักสืบ - สืบสวน', 'Mystery'], ['นักสืบ-สืบสวน', 'Mystery'],
+  ['ปริศนา สืบสวน', 'Mystery'],
+  // Drama
+  ['ดราม่า', 'Drama'], ['ดราม่่า', 'Drama'], ['ชีวิต', 'Drama'], ['ชีวติ', 'Drama'], ['ปรัชญา+สังคม', 'Drama'],
+  // Sport
+  ['กีฬา', 'Sport'], ['กี่ฬา', 'Sport'], ['สปอร์ต', 'Sport'],
+  // Horror / Sci-Fi / Supernatural / Psychological / Medical
+  ['สยองขวัญ', 'Horror'],
+  ['Sci-Fi', 'Science Fiction'], ['ไซไฟ', 'Science Fiction'], ['วิทยาศาสตร์', 'Science Fiction'], ['วิทยศาสตร์', 'Science Fiction'],
+  ['พลังจิต', 'Supernatural'], ['Psychology', 'Psychological'], ['แพทย์', 'Medical'],
+  // Romance / School
+  ['Love Romantic', 'Romance'], ['โรแมนติค', 'Romance'],
+  ['รัก+วัยรุ่น', 'Romance'], ['รัก+วัยรุ่น', 'School'], ['รัก + วัยรุ่น', 'Romance'], ['รัก + วัยรุ่น', 'School'],
+  ['รัก+วันรุ่น', 'Romance'], ['รัก+วันรุ่น', 'School'], ['แนวเรื่อง รัก + วัยรุ่น', 'Romance'], ['แนวเรื่อง รัก + วัยรุ่น', 'School'],
+  ['วัยรุ่น', 'School'], ['School Life', 'School'],
+  // Adventure
+  ['ผจญภัย', 'Adventure'], ['ผจญภัย + แฟนตาซี', 'Adventure'], ['ผจญภัย + แฟนตาซี', 'Fantasy'],
+  ['ผจญภัย แฟนตาซี', 'Adventure'], ['ผจญภัย แฟนตาซี', 'Fantasy'],
+  // Food / Harem / Shojo / Shounen / Yuri / Slice of life
+  ['อาหาร', 'Food'], ['อาหา', 'Food'], ['Cooking', 'Food'], ['ฮาเร็ม', 'Harem'],
+  ['Shoujo', 'Shojo'], ['โชโจ', 'Shojo'], ['shonen', 'Shounen'],
+  ['Lily', 'Yuri'], ["Girls' Love", 'Yuri'], ['Girls’ Love', 'Yuri'], ['Diary', 'Slice of Life'],
+  // Novel origin labels
+  ['นิยายจีนโบราณ', 'Chinese Novel'], ['นิยายแปล', 'Translated Novel'],
+  // Not genres: person names, a title, shop labels
+  ['ATSUSHI NAMIKIRI', null], ['Hosokawa Chieko', null], ['ISUKE UMADA', null], ['Kazuhiro Fujita', null],
+  ['KEN WAKUI', null], ['NANASHI', null], ['โจจิ โมริคาว่า', null], ['ADACHI MITSURU', null], ['MIX มิกซ์', null],
+  ['คุณชายวิปริตกับเมดสาวรอบจัด', null], ['How To', null], ['Magazine', null],
+]
+/** lowercased source genre -> canonical genre names, or null (drop). Same table as block S1 of the data clean-up. */
+export const GENRE_ALIASES = new Map()
+for (const [src, dst] of GENRE_ALIAS_PAIRS) {
+  const key = src.toLowerCase()
+  if (dst === null) GENRE_ALIASES.set(key, null)
+  else GENRE_ALIASES.set(key, [...(GENRE_ALIASES.get(key) ?? []), dst])
+}
+
+/** Genre names through GENRE_ALIASES: renamed, dropped, de-duplicated (case-insensitive), order kept. */
+export function normalizeGenres(list) {
+  const out = []
+  const seen = new Set()
+  for (const g of list ?? []) {
+    const mapped = GENRE_ALIASES.has(String(g).trim().toLowerCase()) ? GENRE_ALIASES.get(String(g).trim().toLowerCase()) : [g]
+    for (const name of mapped ?? []) {
+      const k = name.toLowerCase()
+      if (seen.has(k)) continue
+      seen.add(k)
+      out.push(name)
+    }
+  }
+  return out
+}
+
+const CREDIT_LABEL = /^\s*(?:โดย|เรื่อง|ภาพโดย|ภาพ|illustration|illust|art|manga|story)\s*:\s*/i
+// "ซุนงิคุ นากามุระ NAKAMURA Shungiku": Thai text followed by its romaji copy -> keep the Thai part
+const ROMAJI_COPY = /^([^A-Za-z]*[^\sA-Za-z])\s+[A-Za-z][A-Za-z .'-]*$/
+
+/**
+ * One credit field -> the clean names in it: the label ("โดย :", "ภาพ :", "Illustration :"), a trailing
+ * "(Other Work)" or " Illustrator" and everything after 📒 are cut; joined names are split on , • 、 & and " x ";
+ * a romaji copy after Thai text is dropped; digits, ISBNs, times and single characters are not people.
+ */
+export function normalizeCredit(name) {
+  const s = String(name ?? '')
+    .replace(CREDIT_LABEL, '')
+    .replace(/\s*📒.*$/su, '')
+    .replace(/\s+Illustrator$/i, '')
+    .replace(/\s*\([^()]*\)\s*$/, '')
+  const out = []
+  const seen = new Set()
+  for (const raw of s.split(/\s*(?:,|•|、|\s&\s|\sx\s)\s*/)) {
+    const part = squash(raw).replace(ROMAJI_COPY, '$1')
+    if (!part || [...part].length < 2 || /^[\d-]{6,}$/.test(part) || /^\d+$/.test(part) || /^\d{1,2}:\d{2}$/.test(part)) continue
+    if (seen.has(part.toLowerCase())) continue
+    seen.add(part.toLowerCase())
+    out.push(part)
+  }
+  return out
+}
+
+/**
+ * Leading lines of a synopsis that are a shop notice (pre-order window, shipping, "report a defective copy",
+ * order conditions), not the story. Same expression as block S3 of the data clean-up.
+ */
+export const SHOP_NOTICE = /^(?:[^\n]*(?:สินค้าพรีออเดอร์|เปิดพรีออเดอร์|PRE-ORDER|ทยอยจัดส่ง|โดยจะส่งให้|สามารถสั่งซื้อได้ตั้งแต่|เงื่อนไขการสั่งซื้อ|แจ้งเปลี่ยนสินค้าชำรุด|สินค้าโปรโมชั่น)[^\n]*(?:\r?\n|$)+)+/i
+export const stripShopNotice = (text) => String(text ?? '').replace(SHOP_NOTICE, '').trim()

@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { BookOpen, FileQuestion, Plus, Sparkles } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { formatDate, formatPrice, formatVolume } from '@/lib/utils'
+import { htmlToPlainText } from '@/lib/plainText'
 import { EDITION_LABEL, FORMAT_LABEL, bookCategory } from '@/lib/labels'
 import { adminApi, useAdminMutation, type BookInput } from '@/api/admin'
 import { usePublishers } from '@/api/catalog'
@@ -269,7 +270,7 @@ function BookForm({ existing, target, onClose }: { existing: ExistingBook | null
   )
   const [editionNotes, setEditionNotes] = useState(existing?.edition_notes ?? '')
   const [cover, setCover] = useState(existing?.cover_url ?? '')
-  const [synopsis, setSynopsis] = useState(existing?.synopsis ?? '')
+  const [synopsis, setSynopsis] = useState(htmlToPlainText(existing?.synopsis))
   const [price, setPrice] = useState(existing?.price != null ? String(existing.price) : '')
   const [currency, setCurrency] = useState(existing?.currency ?? 'THB')
   const [publisherId, setPublisherId] = useState<string | null>(existing?.publisher_id ?? null)

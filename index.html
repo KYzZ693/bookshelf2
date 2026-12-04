@@ -7,11 +7,20 @@
     <meta name="description" content="Book Shelf — a personal digital library for light novels, manga, novels, artbooks and collectibles." />
     <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
-    <!-- Open the connections the first screen needs while the scripts download:
-         the database (the shelves are the first request) and the two shops that host the covers. -->
+    <!-- Open the connections the first screen needs while the scripts download: the database (the shelves are the
+         first request) and the two hosts that serve most covers (Bongkoch: 51% of series covers; lnwfile du: the next
+         largest, and every lnwfile sub-domain is its own connection). The other cover hosts only get a DNS lookup:
+         a connection each would compete with the scripts. -->
     <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
-    <link rel="preconnect" href="https://www.luckpim.com" />
-    <link rel="preconnect" href="https://www.phoenixnext.com" />
+    <link rel="preconnect" href="https://www.bongkoch.com" />
+    <link rel="preconnect" href="https://du.lnwfile.com" />
+    <link rel="dns-prefetch" href="https://di.lnwfile.com" />
+    <link rel="dns-prefetch" href="https://cj.lnwfile.com" />
+    <link rel="dns-prefetch" href="https://fs.lnwfile.com" />
+    <link rel="dns-prefetch" href="https://www.phoenixnext.com" />
+    <link rel="dns-prefetch" href="https://images.www.jamsai.com" />
+    <link rel="dns-prefetch" href="https://www.luckpim.com" />
+    <link rel="dns-prefetch" href="https://amarinbooks.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Fonts must not block the first paint: the page shows in the system font, then swaps. -->

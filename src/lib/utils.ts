@@ -94,6 +94,16 @@ export function volumeCaption(
   return { primary: 'Vol. ' + vol, secondary: rest || null }
 }
 
+/**
+ * Heading size for a detail page by title length: a 210-character title at the normal size is a full
+ * screen of heading on a phone. Smaller, never truncated.
+ */
+export function titleSizeClass(title: string, scale: 'book' | 'series'): string {
+  const n = [...title].length
+  if (scale === 'book') return n <= 60 ? 'text-[1.9rem] sm:text-4xl' : n <= 110 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
+  return n <= 60 ? 'text-[2rem] sm:text-[2.6rem]' : n <= 110 ? 'text-[1.6rem] sm:text-[2rem]' : 'text-xl sm:text-2xl'
+}
+
 export function splitParagraphs(text: string | null | undefined): string[] {
   if (!text) return []
   return text
@@ -101,6 +111,34 @@ export function splitParagraphs(text: string | null | undefined): string[] {
     .split(/\n\s*\n/)
     .map((p) => p.trim())
     .filter(Boolean)
+}
+
+/**
+ * Round-robin over publishers: one row from each (the publisher whose newest row is newest goes first),
+ * then another round, at most `perPublisher` rows per publisher, `limit` rows in all. Rows must already be
+ * newest first; their order within a publisher is kept.
+ */
+export function interleaveByPublisher<T extends { publisher_name: string | null; created_at: string }>(
+  rows: T[],
+  limit: number,
+  perPublisher: number,
+): T[] {
+  const groups = new Map<string, T[]>()
+  for (const r of rows) {
+    const key = r.publisher_name ?? ''
+    const g = groups.get(key)
+    if (g) g.push(r)
+    else groups.set(key, [r])
+  }
+  const ordered = [...groups.values()].sort((a, b) => +new Date(b[0].created_at) - +new Date(a[0].created_at))
+  const out: T[] = []
+  for (let round = 0; round < perPublisher && out.length < limit; round++) {
+    for (const g of ordered) {
+      if (out.length >= limit) break
+      if (round < g.length) out.push(g[round])
+    }
+  }
+  return out
 }
 
 export function isValidHttpUrl(value: string) {

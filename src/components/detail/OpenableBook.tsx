@@ -1,9 +1,10 @@
-import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { BookOpen, BookOpenText, Pencil, X } from 'lucide-react'
 import { CoverImage } from '@/components/CoverImage'
-import { cn, splitParagraphs } from '@/lib/utils'
+import { cn } from '@/lib/utils'
+import { synopsisParagraphs } from '@/lib/plainText'
 import { COVER_PALETTE } from '@/lib/labels'
 import type { ItemCategory } from '@/types/db'
 
@@ -224,7 +225,11 @@ function ReaderOverlay({
     const t = window.setTimeout(() => setSettled(true), reduce ? 0 : 1100)
     return () => window.clearTimeout(t)
   }, [opened, reduce])
-  const paragraphs = splitParagraphs(synopsis)
+  const paragraphs = useMemo(() => synopsisParagraphs(synopsis), [synopsis])
+  // Phones: once the book is open and the cover has faded out, the cover layer (rotated to -112deg, opacity 0) and the
+  // 3D context around the page are taken out of the scene. An invisible rotated plane inside an active 3D context
+  // breaks touch scrolling / hit-testing in WebKit. Both come back as soon as the closing animation starts.
+  const flat = mobile && settled && opened
 
   // Size of one page (the closed book). Desktop: a two-page spread must fit the screen.
   const pageH = mobile ? Math.min(h - 72, (Math.min(w - 24, 440)) * 1.5) : Math.min(h - 112, 660, ((w - 96) / 2) * 1.5)
@@ -278,7 +283,7 @@ function ReaderOverlay({
     >
       <motion.div
         aria-hidden
-        className="absolute inset-0 bg-paper"
+        className="absolute inset-0 touch-none bg-paper"
         onClick={onClose}
         initial={{ opacity: 0 }}
         animate={{ opacity: leaving ? 0 : 1 }}
@@ -325,19 +330,22 @@ function ReaderOverlay({
         }
         onAnimationComplete={() => leaving && onLeft()}
       >
-        <div className="preserve-3d relative h-full w-full" style={{ perspective: 2400 }}>
+        <div className={cn('relative h-full w-full', !flat && 'preserve-3d')} style={{ perspective: flat ? 'none' : 2400 }}>
           {/* First page: the back-cover synopsis */}
           <div className="absolute inset-0 overflow-hidden rounded-md rounded-l-sm bg-[#fbf8f1] shadow-book dark:bg-[#1f1d19]">
             {!mobile && (
               <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-black/12 to-transparent" />
             )}
             <motion.div
-              className="relative flex h-full flex-col overflow-y-auto overscroll-contain px-6 pt-7 pb-5 sm:px-9 sm:pt-9"
+              className="relative flex h-full min-h-0 touch-pan-y flex-col overflow-y-auto overscroll-contain px-6 pt-7 pb-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/50 sm:px-9 sm:pt-9"
               initial={false}
               animate={{ opacity: opened ? 1 : 0 }}
               transition={{ delay: opened && !reduce ? 0.45 : 0, duration: 0.3 }}
               style={{ pointerEvents: opened ? 'auto' : 'none' }}
               aria-hidden={!opened}
+              role="region"
+              tabIndex={opened ? 0 : -1}
+              aria-label="เรื่องย่อ"
             >
               <h2 className="font-serif text-2xl leading-[1.3] text-ink sm:text-[1.7rem]">{title}</h2>
               {meta && <p className="mt-1 text-xs text-muted">{meta}</p>}
@@ -346,7 +354,7 @@ function ReaderOverlay({
               {paragraphs.length ? (
                 <div className="prose-reading space-y-4 text-[15px] leading-[1.85] text-ink">
                   {paragraphs.map((p, i) => (
-                    <p key={i} className={cn('whitespace-pre-line', i === 0 && 'first-letter:font-serif first-letter:text-[1.6em]')}>
+                    <p key={i} className={cn('whitespace-pre-line [overflow-wrap:anywhere]', i === 0 && 'first-letter:font-serif first-letter:text-[1.6em]')}>
                       {p}
                     </p>
                   ))}
@@ -370,7 +378,9 @@ function ReaderOverlay({
 
           {/* Page edges visible while the book is closed */}
           <motion.div
-            className="absolute inset-0"
+            // Faded out, not removed: without pointer-events-none this invisible layer sits on top of the page and
+            // swallows every touch / wheel event, so the synopsis could not be scrolled.
+            className="pointer-events-none absolute inset-0"
             animate={{ opacity: opened || phase === 'closing' ? 0 : 1 }}
             transition={{ duration: 0.2 }}
             aria-hidden
@@ -381,7 +391,7 @@ function ReaderOverlay({
           {/* The cover, hinged on the spine */}
           <motion.div
             className={cn('preserve-3d absolute inset-0', opened && 'pointer-events-none')}
-            style={{ transformOrigin: 'left center' }}
+            style={{ transformOrigin: 'left center', visibility: flat ? 'hidden' : 'visible' }}
             initial={false}
             animate={{ rotateY: reduce ? (opened ? -180 : 0) : coverAngle, opacity: (mobile || reduce) && opened ? 0 : 1 }}
             transition={{
@@ -409,7 +419,7 @@ function ReaderOverlay({
           </motion.div>
 
           {/* Admin: edit the book without leaving it */}
-          {renderEditor && settled && (
+          {renderEditor && settled && (editing || !mobile) && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -426,7 +436,7 @@ function ReaderOverlay({
                 <Suspense fallback={<p className="p-6 text-sm text-muted">Loading editor…</p>}>
                   {renderEditor(() => setEditing(false))}
                 </Suspense>
-              ) : mobile ? null : (
+              ) : (
                 <button
                   type="button"
                   onClick={() => setEditing(true)}

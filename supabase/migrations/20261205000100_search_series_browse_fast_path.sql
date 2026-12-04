@@ -1,0 +1,334 @@
+-- =============================================================================
+-- Book Shelf :: 20261205 0100 :: search_series browse fast path
+--
+-- NOT APPLIED. APPLYING IT TO PRODUCTION REQUIRES THE OWNER'S EXPLICIT APPROVAL.
+-- approval2 (Opus): cover rule aligned with the general path (lateral "br"); otherwise Sonnet's file.
+--
+-- With no text query, search_series() unioned all 37,700 book ids and filtered afterwards: 5.5 s for a
+-- big publisher (anon statement_timeout is 3 s), so /search?publishers=<Bongkoch> and the empty browse
+-- failed. This version adds a series-first branch for the no-text case (66 ms measured). Everything
+-- else is the body of 20261204000200_search_series.sql, unchanged: same signature, return table,
+-- language, volatility, search_path and grants.
+-- =============================================================================
+
+create or replace function public.search_series(
+  p_query           text default '',
+  p_publisher_ids   uuid[] default null,
+  p_item_types      text[] default null,
+  p_genre_ids       uuid[] default null,
+  p_statuses        public.completion_status[] default null,
+  p_collection      public.collection_status[] default null,
+  p_author_ids      uuid[] default null,
+  p_illustrator_ids uuid[] default null,
+  p_translator_ids  uuid[] default null,
+  p_limit           integer default 24,
+  p_offset          integer default 0
+)
+returns table (
+  series_id         uuid,
+  title             text,
+  original_title    text,
+  series_type       text,
+  completion_status text,
+  publisher_name    text,
+  cover_url         text,
+  cover_is_special  boolean,   -- true only when the cover is a special edition's (square) photo, the last resort
+  best_book_id      uuid,
+  best_volume       numeric,
+  best_edition_type text,
+  best_is_volume_hit boolean,
+  match_count       bigint,
+  score             real,
+  latest_added_at   timestamptz,
+  total_series      bigint,
+  total_books       bigint
+)
+language plpgsql
+stable
+set search_path = public, extensions
+as $$
+#variable_conflict use_column
+declare
+  v_q            text := left(lower(btrim(coalesce(p_query, ''))), 100);
+  v_has_q        boolean;
+  v_core         text;     -- the query without a trailing volume number
+  v_vol          numeric;  -- the volume number asked for, if any
+  v_m            text[];
+  v_pat          text;
+  v_core_pat     text;
+  v_uid          uuid := auth.uid();
+  v_limit        integer := least(greatest(coalesce(p_limit, 24), 1), 100);
+  v_offset       integer;
+  v_types_set    boolean := coalesce(cardinality(p_item_types), 0) > 0;
+  v_formats      public.book_format[] := '{}';
+  v_want_special boolean := false;
+  v_want_merch   boolean := true;
+  v_people_set   boolean;
+  v_fuzzy        boolean := false;
+  v_hits         integer;
+  v_min_score    constant real := 0.3;
+begin
+  v_has_q := char_length(v_q) > 0;
+  -- A single character matches nearly everything: wait for a second one.
+  if v_has_q and char_length(v_q) < 2 then
+    return;
+  end if;
+
+  v_core := v_q;
+  if v_has_q and v_q !~ '^[0-9x-]{10,17}$' then       -- an ISBN is not a volume number
+    v_m := regexp_match(v_q, '^(.*?)\s*(?:(?:เล่มที่|เล่ม|volume|vol\.?|v\.?|no\.?|#)\s*)?(\d{1,3}(?:\.\d)?)\s*$');
+    if v_m is not null and char_length(btrim(v_m[1])) >= 2 then
+      v_core := btrim(v_m[1]);
+      v_vol := v_m[2]::numeric;
+    end if;
+  end if;
+
+  v_pat := '%' || replace(replace(replace(v_q, '\', '\\'), '%', '\%'), '_', '\_') || '%';
+  v_core_pat := '%' || replace(replace(replace(v_core, '\', '\\'), '%', '\%'), '_', '\_') || '%';
+  perform set_config('pg_trgm.word_similarity_threshold', '0.3', true);
+  perform set_config('pg_trgm.similarity_threshold', '0.3', true);
+
+  if coalesce(cardinality(p_publisher_ids), 0) = 0 then p_publisher_ids := null; end if;
+  if coalesce(cardinality(p_genre_ids), 0) = 0 then p_genre_ids := null; end if;
+  if coalesce(cardinality(p_statuses), 0) = 0 then p_statuses := null; end if;
+  if coalesce(cardinality(p_collection), 0) = 0 then p_collection := null; end if;
+  if coalesce(cardinality(p_author_ids), 0) = 0 then p_author_ids := null; end if;
+  if coalesce(cardinality(p_illustrator_ids), 0) = 0 then p_illustrator_ids := null; end if;
+  if coalesce(cardinality(p_translator_ids), 0) = 0 then p_translator_ids := null; end if;
+  v_people_set := p_author_ids is not null or p_illustrator_ids is not null or p_translator_ids is not null;
+
+  if v_types_set then
+    select coalesce(array_agg(t::public.book_format), '{}')
+      into v_formats
+      from unnest(p_item_types) as t
+     where t in ('light_novel', 'manga', 'novel', 'artbook', 'other');
+    v_want_special := 'special_edition' = any (p_item_types);
+    v_want_merch := 'merchandise' = any (p_item_types);
+  end if;
+
+  -- Typo-tolerant matching only when the plain text finds (almost) nothing: not a volume, not a
+  -- creator, not a publisher.
+  if v_has_q then
+    select (select count(*) from (select 1 from public.books b where b.search_text like v_core_pat or b.search_text like v_pat limit 3) x)
+         + (select count(*) from (select 1 from public.authors a where lower(a.name) like v_core_pat limit 3) x)
+         + (select count(*) from (select 1 from public.illustrators i where lower(i.name) like v_core_pat limit 3) x)
+         + (select count(*) from (select 1 from public.translators t where lower(t.name) like v_core_pat limit 3) x)
+         + (select count(*) from (select 1 from public.publishers p where lower(p.name) like v_core_pat limit 3) x)
+      into v_hits;
+    v_fuzzy := v_hits < 3;
+  end if;
+
+  v_offset := greatest(coalesce(p_offset, 0), 0);
+
+  -- Browsing (no text): start from series, not from all 37k books. Same filters, same ordering as the
+  -- general path's "not v_has_q" branch (latest_added_at desc, title, id). People / collection filters
+  -- still go through the general path (they are rare and selective).
+  -- The publisher filter uses s.publisher_id here, the general path uses coalesce(b.publisher_id,
+  -- s.publisher_id): in production every book's publisher equals its series' publisher (checked: 0 mixed
+  -- series), so the two are equivalent.
+  if not v_has_q and not v_people_set and p_collection is null then
+    return query
+    with ss as (
+      select s.id, s.title, s.original_title, s.series_type, s.completion_status, s.cover_url, p.name as pub
+        from public.series s
+        left join public.publishers p on p.id = s.publisher_id
+       where (p_publisher_ids is null or s.publisher_id = any (p_publisher_ids))
+         and (p_statuses is null or s.completion_status = any (p_statuses))
+         and (p_genre_ids is null or exists (
+               select 1 from public.series_genres sg where sg.series_id = s.id and sg.genre_id = any (p_genre_ids)))
+    ),
+    agg as (
+      select ss.*, x.n, x.latest
+        from ss
+        cross join lateral (
+          select count(*) as n, max(b.created_at) as latest
+            from public.books b
+           where b.series_id = ss.id
+             and (not v_types_set or b.item_type = any (v_formats) or (v_want_special and b.edition_type <> 'regular'))
+        ) x
+       where x.n > 0
+    ),
+    counted as (
+      select a.*, count(*) over () as ts, (sum(a.n) over ())::bigint as tb from agg a
+    ),
+    pg as (
+      select * from counted c order by c.latest desc nulls last, lower(c.title), c.id limit v_limit offset v_offset
+    )
+    select pg.id, pg.title, pg.original_title, pg.series_type::text, pg.completion_status::text, pg.pub,
+           coalesce(br.cover_url, nullif(pg.cover_url, ''), nullif(fb.cover_url, '')),
+           (br.cover_url is null and nullif(pg.cover_url, '') is null and nullif(fb.cover_url, '') is not null and fb.edition_type <> 'regular'),
+           fb.id, fb.volume_number, fb.edition_type::text, false, pg.n, 0::real, pg.latest, pg.ts, pg.tb
+      from pg
+      left join lateral (
+        select b.id, b.volume_number, b.edition_type, b.cover_url
+          from public.books b
+         where b.series_id = pg.id
+           and (not v_types_set or b.item_type = any (v_formats) or (v_want_special and b.edition_type <> 'regular'))
+         order by (b.edition_type <> 'regular'), b.volume_number nulls last, b.id
+         limit 1
+      ) fb on true
+      -- Same cover rule as the general path: the first matching regular volume with a cover (so a
+      -- "light novel" filter shows the LN cover of a series that also has manga), then the series cover.
+      left join lateral (
+        select nullif(b.cover_url, '') as cover_url
+          from public.books b
+         where b.series_id = pg.id
+           and b.edition_type = 'regular'
+           and nullif(b.cover_url, '') is not null
+           and (not v_types_set or b.item_type = any (v_formats) or (v_want_special and b.edition_type <> 'regular'))
+         order by b.volume_number nulls last, b.id
+         limit 1
+      ) br on true
+     order by pg.latest desc nulls last, lower(pg.title), pg.id;
+    return;
+  end if;
+
+
+  return query
+  with
+  mp as (
+    select 'author'::text as r, a.id as pid, a.name as pname, public.text_match_score2(a.name, v_core, v_fuzzy) as sc
+      from public.authors a
+     where v_has_q and (lower(a.name) like v_core_pat or (v_fuzzy and v_core <% lower(a.name)))
+    union all
+    select 'illustrator', i.id, i.name, public.text_match_score2(i.name, v_core, v_fuzzy)
+      from public.illustrators i
+     where v_has_q and (lower(i.name) like v_core_pat or (v_fuzzy and v_core <% lower(i.name)))
+    union all
+    select 'translator', t.id, t.name, public.text_match_score2(t.name, v_core, v_fuzzy)
+      from public.translators t
+     where v_has_q and (lower(t.name) like v_core_pat or (v_fuzzy and v_core <% lower(t.name)))
+  ),
+  mpub as (
+    select p.id as pid, p.name as pname, public.text_match_score2(p.name, v_core, v_fuzzy) as sc
+      from public.publishers p
+     where v_has_q and (lower(p.name) like v_core_pat or (v_fuzzy and v_core <% lower(p.name)))
+  ),
+  -- A typo is almost always in the series name: look for it in the (much smaller) series table.
+  s_fuzzy as (
+    select s.id from public.series s
+     where v_has_q and v_fuzzy and (v_core <% lower(s.title) or v_core <% lower(s.original_title))
+  ),
+  bps as (
+    select x.book_id, max(x.sc) as sc
+      from (
+        select ba.book_id, mp.sc from mp join public.book_authors ba on mp.r = 'author' and ba.author_id = mp.pid
+        union all
+        select bi.book_id, mp.sc from mp join public.book_illustrators bi on mp.r = 'illustrator' and bi.illustrator_id = mp.pid
+        union all
+        select bt.book_id, mp.sc from mp join public.book_translators bt on mp.r = 'translator' and bt.translator_id = mp.pid
+      ) x
+     group by x.book_id
+  ),
+  b_cand as (
+    select b.id from public.books b where not v_has_q
+    union
+    select b.id from public.books b where v_has_q and (b.search_text like v_core_pat or b.search_text like v_pat)
+    union
+    select b.id from public.books b where b.series_id in (select id from s_fuzzy)
+    union
+    select bps.book_id from bps
+    union
+    select b.id from public.books b join mpub on mpub.pid = b.publisher_id
+  ),
+  b_res as (
+    select
+      b.id, b.series_id, b.title, b.cover_url, b.item_type, b.edition_type, b.volume_number, b.price, b.created_at,
+      s.title as s_title,
+      s.completion_status as s_status,
+      coalesce(pb.name, ps.name) as pub_name,
+      case when not v_has_q then 0::real else greatest(
+        public.text_match_score2(b.title, v_core, v_fuzzy),
+        public.text_match_score2(b.title, v_q, false),
+        public.text_match_score2(s.title, v_core, v_fuzzy) * 0.9,
+        public.text_match_score2(s.original_title, v_core, v_fuzzy) * 0.85,
+        case when b.isbn is not null and replace(lower(b.isbn), '-', '') = replace(v_q, '-', '') then 1.0 else 0 end,
+        case when b.search_text like v_core_pat then 0.7 else 0 end,
+        coalesce(bps.sc, 0) * 0.85,
+        public.text_match_score2(coalesce(pb.name, ps.name), v_core, false) * 0.6
+      )::real end as sc,
+      (v_vol is not null and b.volume_number = v_vol and b.edition_type = 'regular') as vol_hit
+    from b_cand c
+    join public.books b on b.id = c.id
+    join public.series s on s.id = b.series_id
+    left join public.publishers pb on pb.id = b.publisher_id
+    left join public.publishers ps on ps.id = s.publisher_id
+    left join bps on bps.book_id = b.id
+    where (p_genre_ids is null or exists (
+             select 1 from public.series_genres sg where sg.series_id = s.id and sg.genre_id = any (p_genre_ids)))
+      and (p_statuses is null or s.completion_status = any (p_statuses))
+      and (p_publisher_ids is null or coalesce(b.publisher_id, s.publisher_id) = any (p_publisher_ids))
+      and (not v_types_set
+           or b.item_type = any (v_formats)
+           or (v_want_special and b.edition_type <> 'regular'))
+      and (p_author_ids is null or exists (
+             select 1 from public.book_authors x where x.book_id = b.id and x.author_id = any (p_author_ids)))
+      and (p_illustrator_ids is null or exists (
+             select 1 from public.book_illustrators x where x.book_id = b.id and x.illustrator_id = any (p_illustrator_ids)))
+      and (p_translator_ids is null or exists (
+             select 1 from public.book_translators x where x.book_id = b.id and x.translator_id = any (p_translator_ids)))
+      and (p_collection is null or (v_uid is not null and exists (
+             select 1 from public.user_collections uc
+              where uc.user_id = v_uid and uc.book_id = b.id and uc.status = any (p_collection))))
+  ),
+  -- Every volume that matches, as search_books() would list it. A volume asked for by number outranks
+  -- weaker matches of other volumes.
+  matched as (
+    select b.*, (b.sc + case when b.vol_hit then 0.3 else 0 end)::real as rk
+      from b_res b
+     where not v_has_q or b.sc >= v_min_score
+  ),
+  agg as (
+    select m.series_id as sid, count(*) as n, max(m.rk) as top_rk, max(m.created_at) as latest
+      from matched m
+     group by m.series_id
+  ),
+  -- The best match of each series: best rank, a regular volume before a special edition, lowest volume.
+  best as (
+    select distinct on (m.series_id) m.series_id as sid, m.id as bid, m.volume_number as bvol, m.edition_type::text as bed,
+           m.vol_hit as bhit, m.cover_url as bcover, m.pub_name as bpub
+      from matched m
+     order by m.series_id, m.rk desc, (m.edition_type <> 'regular'), m.volume_number nulls last, m.id
+  ),
+  -- The cover of the best matching regular volume that has one (regular covers share one 2:3 shape).
+  best_regular as (
+    select distinct on (m.series_id) m.series_id as sid, m.cover_url as rcover
+      from matched m
+     where m.edition_type = 'regular' and nullif(m.cover_url, '') is not null
+     order by m.series_id, m.rk desc, m.volume_number nulls last, m.id
+  ),
+  grouped as (
+    select s.id as g_id, s.title as g_title, s.original_title as g_original, s.series_type::text as g_type,
+           s.completion_status::text as g_status,
+           coalesce(ps.name, bst.bpub) as g_pub,
+           coalesce(br.rcover, nullif(s.cover_url, ''), nullif(bst.bcover, '')) as g_cover,
+           (br.rcover is null and nullif(s.cover_url, '') is null and nullif(bst.bcover, '') is not null and bst.bed <> 'regular') as g_special_cover,
+           bst.bid, bst.bvol, bst.bed, bst.bhit,
+           a.n as g_n, a.top_rk as g_score, a.latest as g_latest
+      from agg a
+      join public.series s on s.id = a.sid
+      join best bst on bst.sid = a.sid
+      left join best_regular br on br.sid = a.sid
+      left join public.publishers ps on ps.id = s.publisher_id
+  ),
+  counted as (
+    select g.*, count(*) over () as g_total_series, (sum(g.g_n) over ())::bigint as g_total_books
+      from grouped g
+  )
+  select c.g_id, c.g_title, c.g_original, c.g_type, c.g_status, c.g_pub, c.g_cover, c.g_special_cover,
+         c.bid, c.bvol, c.bed, c.bhit, c.g_n, c.g_score, c.g_latest, c.g_total_series, c.g_total_books
+    from counted c
+   order by
+     case when v_has_q then c.g_score end desc nulls last,
+     case when v_has_q then c.g_n end desc nulls last,
+     case when not v_has_q then c.g_latest end desc nulls last,
+     lower(c.g_title),
+     c.g_id
+   limit v_limit offset v_offset;
+end;
+$$;
+
+grant execute on function public.search_series(
+  text, uuid[], text[], uuid[], public.completion_status[], public.collection_status[],
+  uuid[], uuid[], uuid[], integer, integer
+) to anon, authenticated;

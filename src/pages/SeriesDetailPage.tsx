@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { AlertCircle, ArrowRight, BookOpen, ChevronDown, ExternalLink, Gem } from 'lucide-react'
@@ -14,13 +14,18 @@ import { Button } from '@/components/ui/Button'
 import { PageContainer } from '@/components/layout/PageContainer'
 import NotFoundPage from './NotFoundPage'
 import { bookCategory, CATEGORY_DOT, CATEGORY_LABEL, EDITION_LABEL, STATUS_LABEL } from '@/lib/labels'
-import { cn, errorMessage, formatDate, pluralize, splitParagraphs, volumeCaption } from '@/lib/utils'
+import { cn, errorMessage, formatDate, pluralize, titleSizeClass, volumeCaption } from '@/lib/utils'
+import { synopsisParagraphs } from '@/lib/plainText'
+import { recordSeriesView } from '@/lib/recentViews'
 import type { BookListItem, SeriesOverview } from '@/types/db'
 
 export default function SeriesDetailPage() {
   const { id } = useParams()
   const series = useSeries(id)
   const books = useSeriesBooks(id)
+  useEffect(() => {
+    if (id) recordSeriesView(id)
+  }, [id])
 
   if (series.isPending) {
     return (
@@ -155,8 +160,8 @@ function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem
   const { user } = useAuth()
   const statuses = useStatusMap()
   const [expanded, setExpanded] = useState(false)
-  const paragraphs = splitParagraphs(s.description)
-  const long = (s.description?.length ?? 0) > 420
+  const paragraphs = useMemo(() => synopsisParagraphs(s.description), [s.description])
+  const long = paragraphs.reduce((n, p) => n + p.length, 0) > 420
 
   const owned = useMemo(() => {
     if (!statuses.data) return 0
@@ -175,7 +180,7 @@ function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem
         <nav aria-label="Breadcrumb" className="mb-1 text-xs text-muted">
           <Link to="/" className="inline-flex min-h-11 items-center hover:text-accent sm:min-h-8">Bookshelf</Link> <span className="text-faint">/</span> Series
         </nav>
-        <h1 className="font-serif text-[2rem] leading-[1.25] text-ink text-balance sm:text-[2.6rem]">{s.title}</h1>
+        <h1 className={cn('font-serif leading-[1.25] text-ink text-balance break-words', titleSizeClass(s.title, 'series'))}>{s.title}</h1>
         {s.original_title && <p className="mt-1 text-sm text-muted">{s.original_title}</p>}
 
         <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
@@ -209,7 +214,7 @@ function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem
           <div className="mt-5">
             <div className={cn('relative space-y-3 text-[15px] leading-relaxed text-ink/90', long && !expanded && 'max-h-36 overflow-hidden')}>
               {paragraphs.map((p, i) => (
-                <p key={i}>{p}</p>
+                <p key={i} className="whitespace-pre-line [overflow-wrap:anywhere]">{p}</p>
               ))}
               {long && !expanded && <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-paper to-transparent" />}
             </div>

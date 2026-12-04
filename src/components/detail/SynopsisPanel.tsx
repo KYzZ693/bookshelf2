@@ -1,5 +1,6 @@
+import { useMemo } from 'react'
 import { ArrowLeft, BookOpenText } from 'lucide-react'
-import { splitParagraphs } from '@/lib/utils'
+import { synopsisParagraphs } from '@/lib/plainText'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 
@@ -15,14 +16,14 @@ export function SynopsisPanel({
   label?: string
   onBack: () => void
 }) {
-  const paragraphs = splitParagraphs(text)
+  const paragraphs = useMemo(() => synopsisParagraphs(text), [text])
   return (
     <div>
       {paragraphs.length ? (
         <article className="max-w-[68ch]">
           <div className="prose-reading text-[15.5px] leading-[1.85] text-ink sm:text-base">
             {paragraphs.map((p, i) => (
-              <p key={i} className="whitespace-pre-line">
+              <p key={i} className="whitespace-pre-line [overflow-wrap:anywhere]">
                 {p}
               </p>
             ))}

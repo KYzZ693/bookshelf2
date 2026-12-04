@@ -10,11 +10,17 @@
     "preview": "vite preview",
     "test:db": "node supabase/tests/run.mjs",
     "test:animag": "node supabase/tests/animag.mjs",
+    "test:images": "node --test scripts/test-images.mjs",
+    "test:releases": "node scripts/test-releases.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "test:files": "node supabase/tests/files-adapter.mjs",
+    "bench:db": "node supabase/tests/bench.mjs",
     "import:phoenixnext": "node scripts/import.mjs --publisher=phoenixnext",
     "reconstruct:merch": "node scripts/reconstruct-merch.mjs",
     "import": "node scripts/import.mjs",
     "import:luckpim": "node scripts/import.mjs --publisher=luckpim",
     "import:animag": "node scripts/import.mjs --publisher=animag",
+    "import:files": "node scripts/import.mjs --publisher=files",
     "link:series": "node scripts/link-series.mjs"
   },
   "dependencies": {
@@ -38,6 +44,7 @@
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.0",
     "jpeg-js": "^0.4.4",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.8"

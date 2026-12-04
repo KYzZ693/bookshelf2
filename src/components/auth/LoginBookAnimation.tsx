@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { ArrowLeft, X } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { useStore } from '@/lib/store'
 import { authModal, authModalStore, type AuthView } from '@/lib/authModal'
 import { useAuth } from '@/contexts/AuthContext'
+import { useOverlayHistory } from '@/hooks/useOverlayHistory'
 import { cn } from '@/lib/utils'
 import { ForgotPasswordForm, LoginForm, SignUpForm } from './AuthForms'
 import './authBooks.css'
@@ -112,12 +114,33 @@ function placeFor(g: Geo, k: AuthView, pose: Pose, front: AuthView): Place {
 export function LoginBookAnimation() {
   const { open, initial, reason } = useStore(authModalStore)
   const { user } = useAuth()
-  const close = useCallback(() => authModal.close(), [])
+  const navigate = useNavigate()
+  const outcome = useRef<'cancel' | 'success'>('cancel')
+
+  // The overlay's history entry has been popped (Back, or our own navigate(-1)): this is the one place that closes it.
+  const finishClose = () => {
+    const { leaveOnCancel, opener } = authModalStore.get()
+    const signedIn = outcome.current === 'success'
+    outcome.current = 'cancel'
+    authModal.close()
+    if (opener && document.contains(opener)) opener.focus({ preventScroll: true })
+    if (leaveOnCancel && !signedIn) {
+      // Don't strand the user on the guarded page: previous in-app page if there is one, else home.
+      const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0
+      if (idx > 0) navigate(-1)
+      else navigate('/', { replace: true })
+    }
+  }
+  const closeViaHistory = useOverlayHistory(open, finishClose, 'authOverlay')
+  const succeed = useCallback(() => {
+    outcome.current = 'success'
+    closeViaHistory()
+  }, [closeViaHistory])
 
   // Signed in elsewhere (e.g. another tab) -> dismiss.
   useEffect(() => {
-    if (user && open) close()
-  }, [user, open, close])
+    if (user && open) succeed()
+  }, [user, open, succeed])
 
   return (
     <AnimatePresence>
@@ -133,14 +156,24 @@ export function LoginBookAnimation() {
           aria-modal="true"
           aria-label="Log in or create an account"
         >
-          <AuthBooks initial={initial} reason={reason} onClose={close} />
+          <AuthBooks initial={initial} reason={reason} onClose={closeViaHistory} onSuccess={succeed} />
         </motion.div>
       )}
     </AnimatePresence>
   )
 }
 
-function AuthBooks({ initial, reason, onClose }: { initial: AuthView | null; reason?: string; onClose: () => void }) {
+function AuthBooks({
+  initial,
+  reason,
+  onClose,
+  onSuccess,
+}: {
+  initial: AuthView | null
+  reason?: string
+  onClose: () => void
+  onSuccess: () => void
+}) {
   const reduce = !!useReducedMotion()
   const { w, h } = useViewport()
   const g = useMemo(() => geometry(w, h), [w, h])
@@ -331,12 +364,12 @@ function AuthBooks({ initial, reason, onClose }: { initial: AuthView | null; rea
                 {view === 'forgot' ? (
                   <ForgotPasswordForm onBack={() => setView('login')} />
                 ) : (
-                  <LoginForm onSuccess={onClose} onSwitch={() => open('signup')} onForgot={() => setView('forgot')} />
+                  <LoginForm onSuccess={onSuccess} onSwitch={() => open('signup')} onForgot={() => setView('forgot')} />
                 )}
               </BookPage>
             ) : (
               <BookPage view="signup" onShelf={putBack}>
-                <SignUpForm onSuccess={onClose} onSwitch={() => open('login')} />
+                <SignUpForm onSuccess={onSuccess} onSwitch={() => open('login')} />
               </BookPage>
             )}
           </Book>
@@ -344,7 +377,12 @@ function AuthBooks({ initial, reason, onClose }: { initial: AuthView | null; rea
       })}
 
       {reason && !openBook && (
-        <p className="absolute top-6 left-1/2 z-40 max-w-[calc(100%-6rem)] -translate-x-1/2 rounded-full bg-surface/85 px-4 py-2 text-center text-sm font-medium text-ink shadow-card">
+        <p
+          className={cn(
+            'absolute left-1/2 z-40 max-w-[calc(100%-6rem)] -translate-x-1/2 rounded-full bg-surface/85 px-4 py-2 text-center text-sm font-medium text-ink shadow-card',
+            g.mobile ? 'top-[calc(max(12px,env(safe-area-inset-top))+56px)]' : 'top-6',
+          )}
+        >
           {reason}
         </p>
       )}
@@ -357,13 +395,26 @@ function AuthBooks({ initial, reason, onClose }: { initial: AuthView | null; rea
         </p>
       )}
 
-      <button
-        onClick={onClose}
-        className="absolute top-3 right-3 z-50 grid size-10 place-items-center rounded-full bg-surface/85 text-muted shadow-card transition-[color,transform] duration-150 hover:text-ink active:scale-95 sm:top-5 sm:right-5"
-        aria-label="Close"
-      >
-        <X className="size-5" />
-      </button>
+      {g.mobile ? (
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute top-[max(12px,env(safe-area-inset-top))] left-[max(12px,env(safe-area-inset-left))] z-50 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-surface/90 pr-4 pl-3 font-medium text-ink shadow-card transition-transform duration-150 ease-out active:scale-[0.97]"
+          aria-label="กลับไปหน้าก่อนหน้า"
+        >
+          <ArrowLeft className="size-5" aria-hidden />
+          กลับ
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute top-[max(1.25rem,env(safe-area-inset-top))] right-[max(1.25rem,env(safe-area-inset-right))] z-50 grid size-11 place-items-center rounded-full bg-surface/85 text-muted shadow-card transition-[color,transform] duration-150 ease-out hover:text-ink active:scale-95"
+          aria-label="Close"
+        >
+          <X className="size-5" />
+        </button>
+      )}
     </div>
   )
 }
@@ -465,9 +516,9 @@ function BookPage({ view, reason, onShelf, children }: { view: View; reason?: st
         <button
           type="button"
           onClick={onShelf}
-          className="min-h-9 text-xs font-medium text-muted transition-colors duration-150 hover:text-ink"
+          className="-mx-3 min-h-11 px-3 text-sm font-medium text-muted transition-colors duration-150 hover:text-ink"
         >
-          Put the book back
+          วางหนังสือคืนชั้น
         </button>
       </div>
     </div>

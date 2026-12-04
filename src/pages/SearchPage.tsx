@@ -5,13 +5,15 @@ import { AlertCircle, Building2, ChevronDown, PenLine, SearchX, X } from 'lucide
 import {
   countActiveFilters,
   EMPTY_SEARCH,
+  FALLBACK_BOOK_LIMIT,
   MIN_QUERY_LENGTH,
+  matchStrength,
   parseSearchParams,
   toSearchParams,
   useCatalogSearch,
   type SearchParamsState,
 } from '@/api/search'
-import { useGenres, usePeople, usePublishers } from '@/api/catalog'
+import { useGenres, usePeopleByIds, usePublishers } from '@/api/catalog'
 import { useDebouncedValue } from '@/hooks/useDebounce'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { SearchBar } from '@/components/search/SearchBar'
@@ -19,6 +21,8 @@ import { FilterPanel } from '@/components/search/FilterPanel'
 import { Highlight } from '@/components/search/Highlight'
 import { resultHref } from '@/components/search/resultHref'
 import { BookCard, type ItemCardData } from '@/components/cards/BookCard'
+import { SeriesResultCard } from '@/components/search/SeriesResultCard'
+import { RecommendedRow } from '@/components/search/RecommendedRow'
 import { SkeletonGrid } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
@@ -36,6 +40,7 @@ export default function SearchPage() {
   const debounced = useDebouncedValue(text, 300)
   const lastPushed = useRef(state.q)
   const [limit, setLimit] = useState(PAGE)
+  const [merchLimit, setMerchLimit] = useState(PAGE)
   const isDesktop = useMediaQuery('(min-width: 768px)')
   const [filtersOpen, setFiltersOpen] = useState(() => countActiveFilters(state) > 0 && window.innerWidth >= 768)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -62,14 +67,21 @@ export default function SearchPage() {
 
   // Reset pagination whenever the question changes
   const signature = params.toString()
-  useEffect(() => setLimit(PAGE), [signature])
+  useEffect(() => {
+    setLimit(PAGE)
+    setMerchLimit(PAGE)
+  }, [signature])
 
-  const { data, isPending, isFetching, isError, error, refetch, isPlaceholderData } = useCatalogSearch(state, limit)
   const filterCount = countActiveFilters(state)
   const hasQuery = state.q.trim().length > 0
   const browsing = !hasQuery && filterCount === 0
-  const total = data ? data.totals.books + data.totals.merchandise : 0
   const tooShort = hasQuery && state.q.trim().length < MIN_QUERY_LENGTH
+  // One letter matches nearly everything: nothing is requested until there are two.
+  const { data, isPending, isFetching, isError, error, refetch, isPlaceholderData } = useCatalogSearch(state, limit, merchLimit, !tooShort)
+  const total = data ? data.totals.series + data.totals.merchandise : 0
+  // In fallback mode everything is already loaded and "Show more" just reveals it; in RPC mode the slices are no-ops.
+  const series = data ? data.series.slice(0, limit) : []
+  const merchandise = data ? data.merchandise.slice(0, merchLimit) : []
 
   function clearFilters() {
     // Keeps the current query text.
@@ -134,8 +146,12 @@ export default function SearchPage() {
         </Modal>
       )}
 
+      {browsing && <RecommendedRow />}
+
       <div className="mt-4">
-        {isPending ? (
+        {tooShort ? (
+          <EmptyState icon={SearchX} title="Keep typing…" description="Search starts at two characters, for example “witch watch 3”." />
+        ) : isPending ? (
           <SkeletonGrid count={12} />
         ) : isError ? (
           <EmptyState
@@ -144,8 +160,6 @@ export default function SearchPage() {
             description={errorMessage(error)}
             action={<Button onClick={() => refetch()}>Try again</Button>}
           />
-        ) : tooShort ? (
-          <EmptyState icon={SearchX} title="Keep typing…" description="Search starts at two characters, for example “witch watch 3”." />
         ) : total === 0 && data.people.length === 0 && data.publishers.length === 0 ? (
           <EmptyState
             icon={SearchX}
@@ -169,17 +183,11 @@ export default function SearchPage() {
         ) : (
           <div className={cn('space-y-12 transition-opacity', isPlaceholderData && 'opacity-60')}>
             <p className="text-sm text-muted" aria-live="polite">
-              {browsing ? (
-                <>Newest volumes first · <span className="font-medium text-ink">{data.totals.books.toLocaleString()}</span> books</>
-              ) : (
-                <>
-                  <span className="font-medium text-ink">{total.toLocaleString()}</span> {total === 1 ? 'result' : 'results'}
-                  {hasQuery && <> for “<span className="text-ink">{state.q}</span>”</>}
-                  {data.books[0]?.score !== undefined && data.books[0].score < 0.75 && hasQuery && (
-                    <span className="ml-1 text-faint">· showing closest matches</span>
-                  )}
-                </>
-              )}
+              <span className="font-medium text-ink">{data.totals.series.toLocaleString()}</span> series ·{' '}
+              <span className="font-medium text-ink">{data.totals.books.toLocaleString()}</span> {data.totals.books === 1 ? 'volume' : 'volumes'}
+              {browsing ? '' : ' matching'}
+              {hasQuery && <> for “<span className="text-ink">{state.q}</span>”</>}
+              {hasQuery && data.series[0] && matchStrength(data.series[0]) < 0.75 && <span className="ml-1 text-faint">· showing closest matches</span>}
             </p>
 
             {(data.people.length > 0 || data.publishers.length > 0) && (
@@ -197,13 +205,25 @@ export default function SearchPage() {
               </div>
             )}
 
-            {data.books.length > 0 && (
-              <ResultSection title={browsing ? "New arrivals" : "Books"} count={data.totals.books} more={data.totals.books > data.books.length} onMore={() => setLimit((l) => l + PAGE)} loadingMore={isFetching}>
+            {series.length > 0 && (
+              <ResultSection
+                title={browsing ? 'Recently updated' : 'Series'}
+                count={data.totals.series}
+                more={data.totals.series > series.length}
+                moreLabel="Show more"
+                onMore={() => setLimit((l) => l + PAGE)}
+                loadingMore={isFetching && !data.fallback}
+              >
                 <Grid>
-                  {data.books.map((r) => (
-                    <BookCard key={r.id} query={state.q} item={rowToItem(r)} />
+                  {series.map((s) => (
+                    <SeriesResultCard key={s.series_id} hit={s} query={state.q} browsing={browsing} />
                   ))}
                 </Grid>
+                {data.seriesCapped && (
+                  <p className="mt-5 text-center text-xs leading-[1.5] text-muted">
+                    Series grouped from the {FALLBACK_BOOK_LIMIT} best-matching volumes. Type a more specific query or use filters to see more.
+                  </p>
+                )}
               </ResultSection>
             )}
 
@@ -211,12 +231,12 @@ export default function SearchPage() {
               <ResultSection
                 title="Merchandise"
                 count={data.totals.merchandise}
-                more={data.totals.merchandise > data.merchandise.length}
-                onMore={() => setLimit((l) => l + PAGE)}
-                loadingMore={isFetching}
+                more={data.fallback ? data.merchandise.length > merchandise.length : data.totals.merchandise > merchandise.length}
+                onMore={() => setMerchLimit((l) => l + PAGE)}
+                loadingMore={isFetching && !data.fallback}
               >
                 <Grid>
-                  {data.merchandise.map((r) => (
+                  {merchandise.map((r) => (
                     <BookCard key={r.id} query={state.q} item={rowToItem(r)} />
                   ))}
                 </Grid>
@@ -258,6 +278,7 @@ function ResultSection({
   count,
   children,
   more,
+  moreLabel = 'Show more',
   onMore,
   loadingMore,
 }: {
@@ -265,6 +286,7 @@ function ResultSection({
   count: number
   children: ReactNode
   more?: boolean
+  moreLabel?: string
   onMore?: () => void
   loadingMore?: boolean
 }) {
@@ -277,7 +299,7 @@ function ResultSection({
       {more && onMore && (
         <div className="mt-6 flex justify-center">
           <Button variant="secondary" onClick={onMore} loading={loadingMore} rightIcon={<ChevronDown className="size-4" />}>
-            Show more
+            {moreLabel}
           </Button>
         </div>
       )}
@@ -320,9 +342,9 @@ function ActiveFilters({ state, onChange, onClear }: { state: SearchParamsState;
   const count = countActiveFilters(state)
   const publishers = usePublishers()
   const genres = useGenres()
-  const authors = usePeople('author', state.authors.length > 0)
-  const illustrators = usePeople('illustrator', state.illustrators.length > 0)
-  const translators = usePeople('translator', state.translators.length > 0)
+  const authors = usePeopleByIds('author', state.authors)
+  const illustrators = usePeopleByIds('illustrator', state.illustrators)
+  const translators = usePeopleByIds('translator', state.translators)
   if (!count) return null
 
   const name = (list: { id: string; name: string }[] | undefined, id: string) => list?.find((x) => x.id === id)?.name ?? '…'

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Building2, Loader2, PenLine, Search, X } from 'lucide-react'
-import { MIN_QUERY_LENGTH, useQuickSearch } from '@/api/search'
+import { MIN_QUERY_LENGTH, seriesToRow, useQuickSearch } from '@/api/search'
 import { useDebouncedValue } from '@/hooks/useDebounce'
 import { cn, formatVolume } from '@/lib/utils'
 import { MERCH_LABEL, ROLE_LABEL } from '@/lib/labels'
@@ -24,7 +24,7 @@ export function QuickSearch({ className }: { className?: string }) {
 
   const flat = useMemo<SearchRow[]>(() => {
     if (!data || !debounced.trim()) return []
-    return [...data.books.slice(0, 6), ...data.merchandise.slice(0, 2), ...data.people.slice(0, 3), ...data.publishers.slice(0, 2)]
+    return [...data.series.slice(0, 5).map(seriesToRow), ...data.merchandise.slice(0, 2), ...data.people.slice(0, 3), ...data.publishers.slice(0, 2)]
   }, [data, debounced])
 
   // "/" or Ctrl/Cmd+K focuses search from anywhere.
@@ -167,7 +167,8 @@ export function QuickSearch({ className }: { className?: string }) {
 function QuickRow({ row, query, active, onSelect }: { row: SearchRow; query: string; active: boolean; onSelect: () => void }) {
   const isPerson = row.kind === 'author' || row.kind === 'illustrator' || row.kind === 'translator'
   let meta = ''
-  if (row.kind === 'book')
+  if (row.kind === 'series') meta = `Series · ${Number(row.kind_total).toLocaleString()} matching volume${Number(row.kind_total) === 1 ? '' : 's'}`
+  else if (row.kind === 'book')
     meta = [row.series_title, row.volume_number != null ? `Vol. ${formatVolume(row.volume_number)}` : null].filter(Boolean).join(' · ')
   else if (row.kind === 'merchandise') meta = `${MERCH_LABEL[row.item_type as MerchType] ?? 'Merchandise'} · ${row.series_title ?? ''}`
   else if (isPerson) meta = `${ROLE_LABEL[row.kind as PersonRole]} · ${row.subtitle ?? 0} books`

@@ -32,9 +32,11 @@ If the env vars are missing, the app shows a "Connect your Supabase project" scr
 | `npm run dev` | Dev server |
 | `npm run build` | Typecheck + production build into `dist/` (also writes `dist/404.html` for SPA routing) |
 | `npm run typecheck` | TypeScript only |
-| `npm run test:db` | Runs all migrations + seed on PGlite (real PostgreSQL in WASM) and checks RLS, search, collections, admin functions, the importer and constraints (177 checks) |
+| `npm run test:db` | Runs all migrations + seed on PGlite (real PostgreSQL in WASM) and checks RLS, search, collections, admin functions, the importer and constraints (329 checks) |
+| `npm run test:animag` / `npm run test:files` | Parser tests of the Animag adapter and normalisation tests of the file-based adapter (no network, no database) |
 | `npm run reconstruct:merch` | Builds simulated 3D previews for merchandise (see [3D merchandise previews](#3d-merchandise-previews)) |
-| `npm run import` | Imports every publisher (`import:phoenixnext`, `import:luckpim`, `import:animag` for one). See [Importing publisher catalogs](#importing-publisher-catalogs) |
+| `npm run import` | Imports Phoenix Next, Luckpim and Animag (`import:phoenixnext`, `import:luckpim`, `import:animag` for one). See [Importing publisher catalogs](#importing-publisher-catalogs) |
+| `npm run import:files` | Imports every ready file-based publisher from `scripts/data/<key>.json` (or one: `npm run import -- --publisher=tama`). Add `--dry-run` first |
 
 ### Environment variables
 
@@ -63,6 +65,10 @@ All structure lives in `supabase/migrations/`. Apply the files in filename order
 | `…0600_reference_data.sql` | Initial publishers (Phoenix Next, Luckpim, Animag, …) and genres |
 | `20261125000100_merch_types.sql`, `…000200_special_editions_and_merch_preview.sql`, `…000300_import_extras_dates.sql` | New merchandise types; release dates and bonus items from importers; `regular_book_id` / `bonus_items` on books; 3D preview fields on merchandise; `models` bucket; merchandise-only series kept off the shelves |
 | `…0700_import_and_series_covers.sql` | `source_ref` import keys, automatic series covers (first regular volume), `import_catalog()` (service_role only) |
+| `20261204000100_clean_synopsis_html.sql` | `html_to_plain_text()` plus a trigger that stores synopses and descriptions as plain text, and a one-off clean-up of existing rows. **Not applied to production; needs owner approval** |
+| `20261204000200_search_series.sql` | `search_series()`: search results grouped by series, paged in the database. **Not applied to production; needs owner approval** (until then the search page groups the best 200 volumes in the browser) |
+| `20261204000300_weekly_additions.sql` | `get_recent_additions()` and the per-user `user_digest_state` table behind the weekly "new this week" pop-up. **Not applied to production; needs owner approval** (until then the pop-up stays off) |
+| `20261207000100_recommendations.sql` | `get_recommendations()` behind the "Recommended for you" / "New releases" block on the search page, plus `books_publication_date_idx`. **Not applied to production; needs owner approval** (until then the personal row is off and New releases is built in the browser from the catalog tables) |
 | `supabase/seed.sql` | *Optional* demo catalog: 8 **fictional** series with volumes, special editions and merchandise |
 
 **Option A: Supabase CLI (recommended)**
@@ -107,6 +113,7 @@ Reload the app and the **Admin** tab appears. The database enforces this on its 
 | Phoenix Next | Public Magento GraphQL API | ~45 requests for the whole catalog |
 | Luckpim | Product sitemap + product pages (no public API) | 1 page per second. The first run reads ~2,500 pages (≈45 min); weekly runs read only new products plus a rotating 1/12 of the known ones |
 | Animag | LnwShop sitemaps (one per category) + product pages | 1 page per second with a descriptive User-Agent. The first run reads ~1,250 pages (≈25 min); later runs read only pages whose sitemap `lastmod` changed. Pages are cached in `scripts/.cache/animag/` (git-ignored); `--offline` rebuilds from that cache and `ANIMAG_REPARSE=1` re-parses the saved HTML |
+| Amarin, BiTOMO, Burapat, DEX, First Page Pro, Gift Book, Hongsamut, Jamsai, Satapornbooks, Siam Inter, TAMA, Zenshu, Bongkoch, Vibulkij (file keys `amarin`, `bitomo`, `burapat`, `dex`, `firstpagepro`, `giftbook`, `hongsamut`, `jamsai`, `sataporn`, `siaminter`, `tama`, `zenshu`, `bongkoch`, `vibulkij`) | A JSON file per publisher in `scripts/data/<key>.json`, written by `scripts/scrapers/<key>.mjs` | No network. `scripts/import/files.mjs` validates and normalises the file (one cover URL, ISBN-13 with a valid check digit, no HTML left in titles / synopses, duplicate refs dropped; every change is counted in the warnings and every dropped row in `skipped`). `node scripts/import.mjs --publisher=<key> --dry-run` writes `scripts/.cache/<key>-preview.json`. `--publisher=files` means all 14 keys above (a key listed in `INTERIM` in `files.mjs` would be dry-run only; none is right now); `--publisher=all` (the default) still means only Phoenix Next, Luckpim and Animag. Publisher-specific rules from the scrape review (merging split series, retyping editions, dropping out-of-scope rows and repackaged sets, nulling watermarked or back-cover covers) live in the `RULES` table in `files.mjs`, and `scripts/cover-overrides.json` (`covers`: book ref to cover URL, e.g. `vibulkij:5602`, `dex:…`, `zenshu:…`) is applied after them on every run. A publisher missing from the database is created by `import_catalog()` under the name registered in `PUBLISHERS`. Tests: `npm run test:files` |
 
 To add a publisher, create `scripts/import/<name>.mjs` exporting `key`, `publisher` and `collect(options)`, register it in `scripts/import.mjs`, then dry-run it and review `scripts/.cache/<name>-preview.json`.
 
@@ -307,6 +314,14 @@ in each of those rows, but never twice in the same row. Within a row, series are
 (Author, Translator, Publisher or Illustrator), then by Author → Translator → Publisher → Illustrator → Title, with missing
 values last. Group dividers mark where each group starts.
 
+### Newer features
+
+- **Plain-text synopsis:** HTML tags and entities in synopses are removed when they are shown (`src/lib/plainText.ts`) and by the importer; the database twin is migration `…000100`.
+- **History-aware login back:** the login / sign-up screen is a history entry (`useOverlayHistory`), so the browser or phone Back button closes it instead of leaving the page.
+- **Search grouped by series:** the search page shows one card per series with the number of matching volumes (`search_series`, migration `…000200`).
+- **Weekly "new this week" pop-up:** signed-in users see the books added in the past 7 days, grouped by publisher and series, once per update (migration `…000300`).
+- **Recommendations on the search page** (while browsing, migration `…20261207000100`): signed-in readers and anyone with a device-local viewed list get one "Recommended for you" row built from owned, wanted and merchandise series plus the series viewed on this device (author, illustrator, genre matches and next / missing / new volumes). Everyone else gets "New releases": one row per publisher, newest release first. Release order uses `publication_date` only (never `created_at`, and there is no sales data); publishers without release dates are not listed. The viewed list stays in `localStorage` (`src/lib/recentViews.ts`), is cleared on sign-out and leaves the device only as the RPC argument. Until the migration is applied the New releases rows come from a bounded read of `books` in the browser. Dev only: `/search?rec-preview=1` shows the personal row with sample data.
+
 ### Loading UX
 
 - **Skeletons** match the size of each real component: covers, cards, shelves, detail pages, profile and lists.
@@ -326,12 +341,12 @@ src/
     detail/       ItemDetailLayout, OpenableBook (book that opens to its back-cover synopsis), SynopsisPanel, CollectionButtons
     layout/       AppLayout, Navbar, MobileNav, QuickSearch, UserMenu, Guards
     profile/      ProfileCard, ProfileEditor, CollectionGrid, CollectionStats
-    search/       SearchBar, FilterPanel, Highlight
+    search/       SearchBar, FilterPanel, Highlight, RecommendedRow, RecommendedCard
     admin/        AdminDashboard + tabs (series, books, merchandise, publishers, genres, people)
     ui/           Button, Badge, Field, Modal, ConfirmationDialog, Skeleton, EmptyState, Toaster
     GenreSection, HorizontalBookCarousel, CoverImage, LoadingProgressBar
   contexts/       AuthContext (session, profile, admin flag)
-  lib/            supabase client, query client, stores (toast, progress, auth modal), labels, utils
+  lib/            supabase client, query client, stores (toast, progress, auth modal), labels, utils, recentViews
   pages/          route components (lazy-loaded)
 supabase/
   migrations/     schema, RLS, functions, storage, reference data
@@ -343,4 +358,8 @@ scripts/
   import/phoenixnext.mjs   Phoenix Next adapter
   import/luckpim.mjs       Luckpim adapter
   import/animag.mjs        Animag adapter (LnwShop sitemaps + product pages)
+  import/files.mjs         generic adapter for scripts/data/<key>.json (validation + normalisation + per-publisher rules)
+  scrapers/<key>.mjs       scrapers that write scripts/data/<key>.json (file-based publishers)
+  data/<key>.json          scraped catalogs read by files.mjs
+  cover-overrides.json     book ref -> cover URL, applied after the file rules
 ```

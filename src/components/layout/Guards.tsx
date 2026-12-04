@@ -26,8 +26,8 @@ export function RequireAuth({ children, reason }: { children: ReactNode; reason?
           description={reason ?? 'Sign in to continue.'}
           action={
             <>
-              <Button onClick={() => authModal.open('login', reason)}>Log in</Button>
-              <Button variant="secondary" onClick={() => authModal.open('signup')}>
+              <Button onClick={() => authModal.open('login', reason, { leaveOnCancel: true })}>Log in</Button>
+              <Button variant="secondary" onClick={() => authModal.open('signup', undefined, { leaveOnCancel: true })}>
                 Create account
               </Button>
             </>

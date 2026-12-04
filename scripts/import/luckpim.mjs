@@ -11,7 +11,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
-import { ALL_TYPES, CACHE_DIR, cleanIsbn, decode, fail, merchType, norm, shortHash, sleep, splitNames, squash } from './core.mjs'
+import { ALL_TYPES, CACHE_DIR, cleanIsbn, decode, fail, merchType, norm, normalizeCredit, normalizeGenres, shortHash, sleep, splitNames, squash } from './core.mjs'
 
 export const key = 'luckpim'
 export const publisher = 'Luckpim'
@@ -238,10 +238,12 @@ export function toItem(id, p) {
   const { tags, bonuses, title } = cleanTitle(p.title)
   const { volume, range, base } = volumeOf(title)
   const { edition, notes } = editionOf(tags, bonuses, range)
-  const by = splitNames(p.by)
-  const art = splitNames(p.info['ภาพ'] ?? '')
-  const story = splitNames(p.info['เรื่องโดย'] ?? p.info['ผู้แต่ง'] ?? '')
-  const translators = splitNames(p.info['แปล'] ?? p.info['ผู้แปล'] ?? '')
+  // Credits go through normalizeCredit first (labels "โดย :" / "ภาพ :", romaji copies, "•" joins), like the file importers.
+  const names = (s) => [...new Set(normalizeCredit(s).flatMap(splitNames))]
+  const by = names(p.by ?? '')
+  const art = names(p.info['ภาพ'] ?? '')
+  const story = names(p.info['เรื่องโดย'] ?? p.info['ผู้แต่ง'] ?? '')
+  const translators = names(p.info['แปล'] ?? p.info['ผู้แปล'] ?? '')
   const authors = story.length ? story : by
   // The artist field often repeats the author (manga, and some novels): keep it only when it differs.
   const illustrators = art.filter((a) => !authors.some((x) => norm(x) === norm(a)))
@@ -249,7 +251,7 @@ export function toItem(id, p) {
   return {
     format,
     base: squash(base.replace(/[\s\-–:~]+$/, '')),
-    genres: [...new Set((p.genres ?? []).flatMap(mapGenre))].filter((g) => g && g.length <= 60),
+    genres: normalizeGenres([...new Set((p.genres ?? []).flatMap(mapGenre))].filter((g) => g && g.length <= 60)),
     book: {
       ref: `luckpim:${id}`,
       title: squash(p.title).slice(0, 300),

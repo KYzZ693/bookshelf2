@@ -4,6 +4,15 @@ import { responsiveImage, tinyImage } from '@/lib/images'
 import { COVER_PALETTE } from '@/lib/labels'
 import type { ItemCategory } from '@/types/db'
 
+// Only the first few eager covers of a page ask for high fetch priority (they are the LCP candidates); the rest of the
+// first screen still loads eagerly, but at normal priority so 16 big files do not fight each other.
+// AppLayout calls resetCoverPriority() when the route changes, so every page gets its own few.
+const HIGH_PRIORITY_COVERS = 4
+let highPrioritySlots = HIGH_PRIORITY_COVERS
+export function resetCoverPriority() {
+  highPrioritySlots = HIGH_PRIORITY_COVERS
+}
+
 /**
  * Book cover with lazy loading, fade-in and a typographic fallback cover
  * (generated from title + category) when no image exists or it fails to load.
@@ -38,17 +47,30 @@ export const CoverImage = memo(function CoverImage({
   /** No card background, shadow or blurred backdrop: for photos shown inside a frame. */
   plain?: boolean
 }) {
-  const [failed, setFailed] = useState(false)
+  // primary: the resized copy (flat / thumb URL, or the host's own size); original: the URL as stored, tried once
+  // when the copy is missing; failed: the generated cover.
+  const [stage, setStage] = useState<'primary' | 'original' | 'failed'>('primary')
   const [loaded, setLoaded] = useState(false)
-  const showImage = !!src && !failed
+  const [seenSrc, setSeenSrc] = useState(src)
+  const [high] = useState(() => !!eager && highPrioritySlots > 0 && highPrioritySlots-- > 0)
+  if (src !== seenSrc) {
+    setSeenSrc(src)
+    setStage('primary')
+    setLoaded(false)
+  }
+  const showImage = !!src && stage !== 'failed'
   const contain = fit === 'contain'
-  const img = src ? responsiveImage(src) : null
+  const img = src ? (stage === 'original' ? { src, srcSet: undefined } : responsiveImage(src)) : null
+  const onError = () => {
+    if (stage === 'primary' && src && img && img.src !== src) setStage('original')
+    else setStage('failed')
+  }
 
   return (
     <div className={cn('@container relative overflow-hidden', !plain && 'bg-surface-2 shadow-card', aspect, rounded, className)}>
       {showImage && contain && !plain && (
         <img
-          src={tinyImage(src!)}
+          src={stage === 'original' ? src! : tinyImage(src!)}
           alt=""
           width={320}
           height={480}
@@ -67,13 +89,13 @@ export const CoverImage = memo(function CoverImage({
           srcSet={img!.srcSet}
           alt={title}
           loading={eager ? 'eager' : 'lazy'}
-          fetchPriority={eager ? 'high' : 'auto'}
+          fetchPriority={high ? 'high' : 'auto'}
           decoding="async"
           sizes={sizes}
           width={320}
           height={480}
           onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
+          onError={onError}
           className={cn(
             'absolute inset-0 h-full w-full transition-opacity duration-500',
             contain ? 'object-contain' : 'object-cover',

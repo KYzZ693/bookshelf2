@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Check, ChevronDown, ChevronLeft, ChevronRight, ImagePlus, Link2, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { cn, errorMessage, isValidHttpUrl, unwrap } from '@/lib/utils'
@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/Button'
 import { FieldWrapper, inputClass } from '@/components/ui/Field'
 import { useDebouncedValue } from '@/hooks/useDebounce'
 import type { ItemCategory, Person, PersonRole } from '@/types/db'
-import { usePeople } from '@/api/catalog'
+import { normalizeName, personByNameOptions, usePeopleSearch } from '@/api/catalog'
 
 // ---------------------------------------------------------------------------
 // Validation helpers (mirror the database CHECK constraints)
@@ -369,6 +369,9 @@ export interface PersonPick {
   name: string
 }
 
+/** Names asked for at a time: 12 are shown, the rest leave room for the ones already picked. */
+const SUGGESTION_POOL = 20
+
 export function PeoplePicker({
   role,
   label,
@@ -381,20 +384,29 @@ export function PeoplePicker({
   onChange: (v: PersonPick[]) => void
 }) {
   const id = useId()
-  const { data: people = [], isPending } = usePeople(role)
+  const queryClient = useQueryClient()
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const ref = useRef<HTMLDivElement>(null)
 
+  // The database does the matching (there are thousands of people and PostgREST cuts a list at 1,000 rows,
+  // which would let a name that exists look new and get created twice): a debounced type-ahead, plus an
+  // exact, case-insensitive lookup that decides whether "Add" is offered.
+  const term = useDebouncedValue(query, 200)
+  const found = usePeopleSearch(role, term, { limit: SUGGESTION_POOL, allowEmpty: true, enabled: open })
+  const exactQuery = useQuery({ ...personByNameOptions(role, term), enabled: normalizeName(term).length > 0 })
+
   const chosen = new Set(value.map((p) => p.name.toLowerCase()))
-  const q = query.trim().toLowerCase()
+  const q = normalizeName(query).toLowerCase()
   const suggestions = useMemo(
-    () => people.filter((p) => !chosen.has(p.name.toLowerCase()) && (!q || p.name.toLowerCase().includes(q))).slice(0, 12),
-    [people, q, value], // `chosen` is derived from `value`
+    // Narrowing by the typed text here keeps the list in step with the keys while a new answer is on its way.
+    () => (found.data ?? []).filter((p) => !chosen.has(p.name.toLowerCase()) && (!q || p.name.toLowerCase().includes(q))).slice(0, 12),
+    [found.data, q, value], // `chosen` is derived from `value`
   )
-  const exact = people.find((p) => p.name.toLowerCase() === q)
-  const canCreate = q.length > 0 && !exact && !chosen.has(q) && q.length <= 160
+  // Offer "Add" only once the lookup has answered for what is typed now.
+  const exactKnown = normalizeName(term).toLowerCase() === q && exactQuery.isSuccess
+  const canCreate = q.length > 0 && exactKnown && !exactQuery.data && !chosen.has(q) && q.length <= 160
 
   useEffect(() => {
     if (!open) return
@@ -411,10 +423,12 @@ export function PeoplePicker({
     onChange([...value, p])
     setQuery('')
   }
-  function addFromQuery() {
-    const name = query.trim().replace(/\s+/g, ' ')
+  async function addFromQuery() {
+    const name = normalizeName(query)
     if (!name) return
-    const existing = people.find((p) => p.name.toLowerCase() === name.toLowerCase())
+    // Ask the database (the answer is usually cached already). If it cannot be reached, a new pick is still
+    // safe: saving looks the name up again (admin_ensure_person is find-or-create, case-insensitive).
+    const existing = await queryClient.fetchQuery(personByNameOptions(role, name)).catch(() => null)
     add(existing ? { id: existing.id, name: existing.name } : { id: null, name })
   }
 
@@ -478,7 +492,7 @@ export function PeoplePicker({
             placeholder={value.length ? '' : 'Type a name…'}
             className="min-w-28 flex-1 bg-transparent px-1 py-0.5 text-sm text-ink outline-none placeholder:text-faint"
           />
-          {isPending && <Loader2 className="size-3.5 animate-spin text-faint" />}
+          {open && found.isFetching && <Loader2 className="size-3.5 animate-spin text-faint" />}
         </div>
         {open && (suggestions.length > 0 || canCreate) && (
           <ul className="absolute z-30 mt-1 max-h-60 w-full overflow-y-auto rounded-xl border border-line bg-surface p-1 shadow-lift">

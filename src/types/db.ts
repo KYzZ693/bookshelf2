@@ -31,6 +31,8 @@ export interface Publisher {
   website_url: string | null
   created_at: string
   updated_at: string
+  /** Number of series (usePublishers only): public pages hide publishers that have none. */
+  series_count?: number
 }
 
 export interface Person {

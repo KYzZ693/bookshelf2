@@ -1,7 +1,8 @@
-import { useId, useMemo, useState } from 'react'
+import { useId, useState } from 'react'
 import { Plus, Users } from 'lucide-react'
 import { adminApi, useAdminMutation } from '@/api/admin'
-import { usePeople } from '@/api/catalog'
+import { usePeopleList } from '@/api/catalog'
+import { useDebouncedValue } from '@/hooks/useDebounce'
 import { ROLE_LABEL } from '@/lib/labels'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/Button'
@@ -18,16 +19,15 @@ const PAGE = 100
 
 export function PeopleAdmin() {
   const [role, setRole] = useState<PersonRole>('author')
-  const people = usePeople(role)
   const [search, setSearch] = useState('')
   const [limit, setLimit] = useState(PAGE)
+  // The database filters, counts and pages the list (a role can have thousands of people): only `limit` names are fetched.
+  const people = usePeopleList(role, useDebouncedValue(search, 250), limit)
   const [editing, setEditing] = useState<Person | 'new' | null>(null)
   const [deleting, setDeleting] = useState<Person | null>(null)
 
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase()
-    return (people.data ?? []).filter((p) => !q || p.name.toLowerCase().includes(q))
-  }, [people.data, search])
+  const rows = people.data?.rows ?? []
+  const total = people.data?.total ?? 0
 
   const del = useAdminMutation((id: string) => adminApi.deletePerson(role, id), {
     success: `${ROLE_LABEL[role]} deleted`,
@@ -76,7 +76,7 @@ export function PeopleAdmin() {
         <SkeletonRows rows={8} />
       ) : people.isError ? (
         <EmptyState icon={Users} title={`Could not load ${label}s`} action={<Button variant="secondary" onClick={() => people.refetch()}>Retry</Button>} />
-      ) : filtered.length === 0 ? (
+      ) : rows.length === 0 ? (
         <EmptyState
           icon={Users}
           title={search ? `No ${label}s match` : `No ${label}s yet`}
@@ -85,15 +85,15 @@ export function PeopleAdmin() {
       ) : (
         <>
           <ListCard>
-            {filtered.slice(0, limit).map((p) => (
+            {rows.map((p) => (
               <AdminRow key={p.id} title={p.name} onEdit={() => setEditing(p)} onDelete={() => setDeleting(p)} />
             ))}
           </ListCard>
           <div className="mt-4 flex items-center justify-between text-sm text-muted">
             <span>
-              Showing {Math.min(limit, filtered.length).toLocaleString()} of {filtered.length.toLocaleString()}
+              Showing {rows.length.toLocaleString()} of {total.toLocaleString()}
             </span>
-            {limit < filtered.length && (
+            {rows.length < total && (
               <Button variant="secondary" size="sm" onClick={() => setLimit((l) => l + PAGE)}>
                 Show more
               </Button>

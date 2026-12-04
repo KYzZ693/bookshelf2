@@ -1,9 +1,13 @@
 import { memo, type MouseEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 import { Bookmark, Check, Loader2, Sparkles } from 'lucide-react'
 import { CoverImage } from '@/components/CoverImage'
 import { Highlight } from '@/components/search/Highlight'
 import { useCollectionToggle } from '@/api/collection'
+import { prefetchBook } from '@/api/catalog'
+import { useHoverIntent } from '@/hooks/useHoverIntent'
+import { preloadBookPage } from '@/lib/preload'
 import { cn, formatPrice, formatVolume } from '@/lib/utils'
 import { CATEGORY_DOT, CATEGORY_LABEL, MERCH_LABEL } from '@/lib/labels'
 import type { CollectionStatus, ItemCategory, ItemKind, MerchType } from '@/types/db'
@@ -61,6 +65,13 @@ export const BookCard = memo(function BookCard({
   eager?: boolean
 }) {
   const { current, toggle, pendingFor } = useCollectionToggle(item.kind, item.id, item.title)
+  const queryClient = useQueryClient()
+  // Resting on a book card (or focusing it) starts loading the book page, code and data. Merchandise has its own page.
+  const warm = useHoverIntent(() => {
+    if (item.kind !== 'book') return
+    preloadBookPage()
+    void prefetchBook(queryClient, item.id)
+  })
   const isMerch = item.kind === 'merchandise'
   const isArtbook = item.kind === 'book' && item.category === 'artbook'
   const isSpecial = !isMerch && (item.category === 'special_edition' || !!item.edition_label)
@@ -195,7 +206,7 @@ export const BookCard = memo(function BookCard({
   const href = item.kind === 'book' ? `/book/${item.id}` : `/merch/${item.id}`
   return (
     <div className={cn('group relative w-full', className)}>
-      <Link to={href} className="block rounded-lg focus-visible:outline-offset-4">
+      <Link to={href} {...warm} className="block rounded-lg focus-visible:outline-offset-4">
         <div className="relative transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
           {picture}
           {!!item.special_count && (

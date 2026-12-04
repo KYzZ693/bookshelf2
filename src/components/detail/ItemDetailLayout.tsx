@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronRight, ExternalLink, Info, ScrollText } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { cn, titleSizeClass } from '@/lib/utils'
 import { SynopsisPanel } from './SynopsisPanel'
 
 export interface InfoRow {
@@ -103,7 +103,7 @@ export function ItemDetailLayout({
 
         <div className="min-w-0">
           {eyebrow && <div className="mb-2 text-sm text-muted">{eyebrow}</div>}
-          <h1 className="font-serif text-[1.9rem] leading-[1.3] text-ink text-balance sm:text-4xl">{title}</h1>
+          <h1 className={cn('font-serif leading-[1.3] text-ink text-balance break-words', titleSizeClass(title, 'book'))}>{title}</h1>
           {subtitle && <div className="mt-1.5 text-sm text-muted">{subtitle}</div>}
           {badges && <div className="mt-3 flex flex-wrap gap-1.5">{badges}</div>}
           {actions && <div className="mt-5">{actions}</div>}

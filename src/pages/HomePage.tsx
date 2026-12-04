@@ -2,12 +2,11 @@ import { useDeferredValue, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { AlertCircle, BookOpen, Search, ShieldCheck } from 'lucide-react'
-import { useGenreShelves, usePublishers, useRecentSeries, type ShelfGrouping } from '@/api/catalog'
+import { hasSeries, useGenreShelves, usePublishers, type ShelfGrouping } from '@/api/catalog'
 import { useCollectionStats } from '@/api/collection'
 import { useAuth } from '@/contexts/AuthContext'
 import { GenreSection } from '@/components/GenreSection'
-import { SeriesCard } from '@/components/cards/SeriesCard'
-import { CarouselItem, HorizontalBookCarousel } from '@/components/HorizontalBookCarousel'
+import { HomeNewRow } from '@/components/releases/HomeNewRow'
 import { Skeleton, SkeletonShelf } from '@/components/ui/Skeleton'
 import { LazyMount } from '@/components/ui/LazyMount'
 import { EmptyState } from '@/components/ui/EmptyState'
@@ -49,7 +48,6 @@ export default function HomePage() {
   const [picked, setPicked] = useState<ShelfGrouping>(readGrouping)
   const groupBy = useDeferredValue(picked)
   const shelves = useGenreShelves(groupBy)
-  const recent = useRecentSeries()
 
   function changeGrouping(g: ShelfGrouping) {
     setPicked(g)
@@ -61,6 +59,8 @@ export default function HomePage() {
   }
 
   const catalogEmpty = shelves.isSuccess && shelves.data.length === 0
+  // A failed refresh keeps the shelves we already have (saved or from the last fetch); the error page is only for "nothing at all".
+  const hasShelves = !!shelves.data?.length
 
   return (
     <div className="mx-auto max-w-[1600px] space-y-10 pb-10 sm:space-y-12">
@@ -72,22 +72,7 @@ export default function HomePage() {
         </div>
       ) : (
         <>
-          <section className="space-y-3" aria-labelledby="recent-heading">
-            <h2 id="recent-heading" className={cn(sectionTitle, 'px-4 sm:px-6 lg:px-8')}>
-              Recently added
-            </h2>
-            {recent.isPending ? (
-              <SkeletonShelf title={false} />
-            ) : recent.data?.length ? (
-              <HorizontalBookCarousel ariaLabel="Recently added series">
-                {recent.data.map((s, i) => (
-                  <CarouselItem key={s.id}>
-                    <SeriesCard series={s} eager={i < 8} />
-                  </CarouselItem>
-                ))}
-              </HorizontalBookCarousel>
-            ) : null}
-          </section>
+          <HomeNewRow />
 
           <div className="flex flex-col gap-3 border-t border-line px-4 pt-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <h2 className={sectionTitle}>Browse by genre</h2>
@@ -120,13 +105,13 @@ export default function HomePage() {
             </div>
           </div>
 
-          {shelves.isPending ? (
+          {shelves.isPending && !hasShelves ? (
             <div className="space-y-10">
               <SkeletonShelf />
               <SkeletonShelf />
               <SkeletonShelf />
             </div>
-          ) : shelves.isError ? (
+          ) : shelves.isError && !hasShelves ? (
             <div className="px-4 sm:px-6 lg:px-8">
               <EmptyState
                 icon={AlertCircle}
@@ -137,7 +122,20 @@ export default function HomePage() {
             </div>
           ) : (
             <div className={cn('space-y-10 transition-opacity sm:space-y-12', shelves.isPlaceholderData && 'opacity-60')}>
-              {shelves.data.map((shelf, i) =>
+              {shelves.isError && (
+                <p role="status" className="px-4 text-sm text-muted sm:px-6 lg:px-8">
+                  Couldn't refresh the shelves. Showing the last saved version.{' '}
+                  <button
+                    type="button"
+                    onClick={() => shelves.refetch()}
+                    disabled={shelves.isFetching}
+                    className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent disabled:opacity-50 sm:min-h-9"
+                  >
+                    Try again
+                  </button>
+                </p>
+              )}
+              {shelves.data?.map((shelf, i) =>
                 i < FIRST_SHELVES ? (
                   <GenreSection key={shelf.genre_slug} shelf={shelf} groupBy={groupBy} index={i} />
                 ) : (
@@ -228,7 +226,8 @@ function Intro() {
 }
 
 function Publishers() {
-  const { data, isPending } = usePublishers()
+  const { data: all, isPending } = usePublishers()
+  const data = all?.filter(hasSeries)
   if (!isPending && !data?.length) return null
   return (
     <nav aria-label="Browse by publisher" className="no-scrollbar mt-4 flex items-center gap-x-5 overflow-x-auto sm:flex-wrap sm:overflow-visible">

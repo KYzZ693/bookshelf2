@@ -25,10 +25,38 @@ export function readPersisted<T>(key: string): Entry<T> | undefined {
   }
 }
 
-export function writePersisted<T>(key: string, data: T): void {
-  try {
-    localStorage.setItem(PREFIX + key, JSON.stringify({ at: Date.now(), data } satisfies Entry<T>))
-  } catch {
-    /* storage full or unavailable: the page just loads from the network next time */
+// Writes are queued and done in idle time: stringifying the shelves (hundreds of KB) and writing localStorage
+// is synchronous, and it used to run inside the query function, in the middle of rendering the shelves.
+// A newer write to the same key replaces the queued one.
+const queued = new Map<string, Entry<unknown>>()
+let flushHandle = 0
+
+function flush() {
+  flushHandle = 0
+  for (const [key, entry] of queued) {
+    try {
+      localStorage.setItem(PREFIX + key, JSON.stringify(entry))
+    } catch {
+      /* storage full or unavailable: the page just loads from the network next time */
+    }
   }
+  queued.clear()
+}
+
+// A write still waiting when the tab is hidden or closed is done right then, not lost.
+let flushOnLeave = false
+function flushNow() {
+  if (flushHandle && typeof cancelIdleCallback === 'function') cancelIdleCallback(flushHandle)
+  flush()
+}
+
+export function writePersisted<T>(key: string, data: T): void {
+  queued.set(key, { at: Date.now(), data } satisfies Entry<T>)
+  if (!flushOnLeave) {
+    flushOnLeave = true
+    window.addEventListener('pagehide', flushNow)
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && flushNow())
+  }
+  if (flushHandle) return
+  flushHandle = typeof requestIdleCallback === 'function' ? requestIdleCallback(flush, { timeout: 3000 }) : setTimeout(flush, 300)
 }

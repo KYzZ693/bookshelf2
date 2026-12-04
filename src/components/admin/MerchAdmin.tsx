@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Package, Plus } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { errorMessage, formatDate, formatPrice } from '@/lib/utils'
+import { htmlToPlainText } from '@/lib/plainText'
 import { uploadModel } from '@/api/storage'
 import { MERCH_LABEL, MERCH_ORDER } from '@/lib/labels'
 import { adminApi, useAdminMutation, type MerchInput } from '@/api/admin'
@@ -170,7 +171,7 @@ function MerchForm({
   const [seriesId, setSeriesId] = useState<string | null>(initial?.series_id ?? defaultSeriesId)
   const [title, setTitle] = useState(initial?.title ?? '')
   const [merchType, setMerchType] = useState<MerchType>(initial?.merch_type ?? 'acrylic_stand')
-  const [description, setDescription] = useState(initial?.description ?? '')
+  const [description, setDescription] = useState(htmlToPlainText(initial?.description))
   const [image, setImage] = useState(initial?.image_url ?? '')
   const [price, setPrice] = useState(initial?.price != null ? String(initial.price) : '')
   const [currency, setCurrency] = useState(initial?.currency ?? 'THB')

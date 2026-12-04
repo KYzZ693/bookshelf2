@@ -5,6 +5,8 @@ import type { Merchandise, MerchType } from '@/types/db'
 import { MERCH_COLUMNS } from './catalog'
 
 export const MERCH_PAGE_SIZE = 40
+/** Rows per request when reading the whole table: PostgREST's max-rows. */
+const FACET_PAGE = 1000
 
 export type MerchSort = 'newest' | 'name' | 'price_asc' | 'price_desc' | 'series'
 
@@ -20,31 +22,60 @@ export type MerchListItem = Merchandise & {
   publisher: { id: string; name: string } | null
 }
 
-/** Light list of every merchandise item, for type counts and the series filter. */
+interface MerchFacets {
+  total: number
+  types: Map<MerchType, number>
+  series: { id: string; title: string; count: number }[]
+}
+
+/** get_merch_facets (migration 20261206000100) is missing until applied: PGRST202 sends the session to the paged read, once. */
+let hasMerchFacetsRpc = true
+
+async function readFacetsRpc(): Promise<MerchFacets | null> {
+  if (!hasMerchFacetsRpc) return null
+  const { data, error } = await supabase.rpc('get_merch_facets')
+  if (error) {
+    if (error.code !== 'PGRST202') throw error
+    hasMerchFacetsRpc = false
+    return null
+  }
+  const f = data as { total: number; types: Record<string, number>; series: MerchFacets['series'] }
+  return { total: Number(f.total), types: new Map(Object.entries(f.types) as [MerchType, number][]), series: f.series }
+}
+
+/** Fallback: PostgREST answers at most 1,000 rows per request (a bigger .limit() is silently cut), so read every page in a stable order. */
+async function readFacetsPaged(): Promise<MerchFacets> {
+  const rows: { merch_type: MerchType; series: { id: string; title: string } | null }[] = []
+  for (let from = 0; ; from += FACET_PAGE) {
+    const page = unwrap(
+      await supabase.from('merchandise').select('merch_type, series:series(id, title)').order('id').range(from, from + FACET_PAGE - 1),
+    ) as unknown as typeof rows
+    rows.push(...page)
+    if (page.length < FACET_PAGE) break
+  }
+  const types = new Map<MerchType, number>()
+  const series = new Map<string, { id: string; title: string; count: number }>()
+  for (const r of rows) {
+    types.set(r.merch_type, (types.get(r.merch_type) ?? 0) + 1)
+    if (r.series) {
+      const s = series.get(r.series.id) ?? { ...r.series, count: 0 }
+      s.count++
+      series.set(r.series.id, s)
+    }
+  }
+  return {
+    total: rows.length,
+    types,
+    series: [...series.values()].sort((a, b) => a.title.localeCompare(b.title, 'th')),
+  }
+}
+
+/** Type counts and the series filter for every merchandise item. */
 export function useMerchFacets() {
   return useQuery({
     queryKey: ['catalog', 'merch', 'facets'],
     staleTime: 5 * 60_000,
-    queryFn: async () => {
-      const rows = unwrap(
-        await supabase.from('merchandise').select('merch_type, series:series(id, title)').limit(10000),
-      ) as unknown as { merch_type: MerchType; series: { id: string; title: string } | null }[]
-      const types = new Map<MerchType, number>()
-      const series = new Map<string, { id: string; title: string; count: number }>()
-      for (const r of rows) {
-        types.set(r.merch_type, (types.get(r.merch_type) ?? 0) + 1)
-        if (r.series) {
-          const s = series.get(r.series.id) ?? { ...r.series, count: 0 }
-          s.count++
-          series.set(r.series.id, s)
-        }
-      }
-      return {
-        total: rows.length,
-        types,
-        series: [...series.values()].sort((a, b) => a.title.localeCompare(b.title, 'th')),
-      }
-    },
+    queryFn: async () => (await readFacetsRpc()) ?? readFacetsPaged(),
   })
 }
 

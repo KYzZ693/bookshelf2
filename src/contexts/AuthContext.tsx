@@ -1,3 +1,4 @@
+import { clearRecentSeries } from '@/lib/recentViews'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
 import { adminPreview } from '@/lib/adminPreview'
@@ -89,6 +90,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Local sign-out still happens when the server call fails (e.g. offline).
       await supabase.auth.signOut({ scope: 'local' })
     }
+    clearRecentSeries() // shared device: the viewed list goes with the session
     toast.success('Signed out')
   }, [])
 

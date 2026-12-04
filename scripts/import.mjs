@@ -6,7 +6,11 @@
 //   node scripts/import.mjs                                      every publisher (same as --publisher=all)
 //
 // Options:
-//   --publisher=a,b    phoenixnext, luckpim, animag or all (default: all)
+//   --publisher=a,b    phoenixnext, luckpim, animag (default: all of these three), or a file-based
+//                      publisher read from scripts/data/<key>.json: amarin, bitomo, burapat, dex,
+//                      firstpagepro, giftbook, hongsamut, jamsai, sataporn, siaminter, tama, zenshu,
+//                      bongkoch, vibulkij. `files` = all of them (a key listed in INTERIM in
+//                      scripts/import/files.mjs would be dry run only; none is right now)
 //   --dry-run          Do not touch the database. Writes scripts/.cache/<publisher>-preview.json
 //   --offline          Reuse the last download / cached pages (no requests to the publisher)
 //   --overwrite        Also overwrite titles, volume numbers, editions and series details that
@@ -27,12 +31,16 @@ import { ALL_TYPES, CACHE_DIR, ROOT, createDb, existingRefs, fail, loadEnv, pars
 import * as phoenixnext from './import/phoenixnext.mjs'
 import * as luckpim from './import/luckpim.mjs'
 import * as animag from './import/animag.mjs'
+import { INTERIM, PUBLISHERS as FILE_PUBLISHERS, createFileAdapter } from './import/files.mjs'
 
-const ADAPTERS = { phoenixnext, luckpim, animag }
+const NETWORK = { phoenixnext, luckpim, animag }
+const FILES = Object.fromEntries(Object.keys(FILE_PUBLISHERS).map((k) => [k, createFileAdapter(k)]))
+const ADAPTERS = { ...NETWORK, ...FILES }
+const READY_FILES = Object.keys(FILES).filter((k) => !INTERIM.has(k))
 
 const args = parseArgs(process.argv.slice(2))
 if (args.help || args.h) {
-  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 23).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'))
+  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 25).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'))
   process.exit(0)
 }
 const DRY_RUN = !!args['dry-run']
@@ -41,18 +49,22 @@ const OVERWRITE = !!args.overwrite
 const LIMIT = args.limit ? Math.max(1, Number(args.limit) || 0) : Infinity
 const TYPES = typeof args.types === 'string' ? args.types.split(',').map((s) => s.trim()) : ALL_TYPES
 for (const t of TYPES) if (!ALL_TYPES.includes(t)) fail(`Unknown type "${t}". Use: ${ALL_TYPES.join(', ')}`)
-const wanted = !args.publisher || args.publisher === true || args.publisher === 'all' ? Object.keys(ADAPTERS) : String(args.publisher).split(',')
-for (const p of wanted) if (!ADAPTERS[p]) fail(`Unknown publisher "${p}". Use: ${Object.keys(ADAPTERS).join(', ')} or all`)
+// "all" stays the three network adapters; file-based publishers are named explicitly (or with "files").
+const wanted = !args.publisher || args.publisher === true || args.publisher === 'all'
+  ? Object.keys(NETWORK)
+  : [...new Set(String(args.publisher).split(',').flatMap((p) => (p === 'files' ? READY_FILES : [p])))]
+for (const p of wanted) if (!ADAPTERS[p]) fail(`Unknown publisher "${p}". Use: ${Object.keys(ADAPTERS).join(', ')}, files or all`)
+if (!DRY_RUN) for (const p of wanted) if (ADAPTERS[p].interim) fail(`${p}: its data file is still being written. Only --dry-run is allowed for now.`)
 
 async function main() {
-  const env = loadEnv()
-  const db = createDb(env, { write: !DRY_RUN })
+  // A dry run of file-based publishers needs neither the database nor its keys.
+  const db = DRY_RUN && wanted.every((p) => ADAPTERS[p].local) ? null : createDb(loadEnv(), { write: !DRY_RUN })
 
   for (const name of wanted) {
     const adapter = ADAPTERS[name]
     console.log(`\nBook Shelf · ${adapter.publisher} import${DRY_RUN ? ' (dry run)' : ''}`)
-    const known = await existingRefs(db, adapter.key)
-    const { series: all, warnings, skipped } = await adapter.collect({
+    const known = adapter.local ? new Set() : await existingRefs(db, adapter.key)
+    const collected = await adapter.collect({
       offline: OFFLINE,
       types: TYPES,
       known,
@@ -60,12 +72,13 @@ async function main() {
       max: args['max-pages'] ? Number(args['max-pages']) : Infinity,
       ...(args.delay ? { delay: Math.max(0, Number(args.delay) || 0) } : {}),
     })
+    const { series: all, warnings, skipped } = collected
     const series = all.slice(0, LIMIT)
     const summary = summarize(series, warnings, skipped)
     console.log('  parsed:', summary)
     const preview = path.join(CACHE_DIR, `${adapter.key}-preview.json`)
     fs.mkdirSync(CACHE_DIR, { recursive: true })
-    fs.writeFileSync(preview, JSON.stringify({ summary, warnings, series }, null, 2))
+    fs.writeFileSync(preview, JSON.stringify({ summary, warnings, ...(adapter.local ? { skipped_refs: collected.skippedRefs, clashes: collected.pairs } : {}), series }, null, 2))
     console.log(`  preview written to ${path.relative(ROOT, preview)}`)
 
     if (DRY_RUN) {

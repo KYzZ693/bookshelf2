@@ -1,8 +1,9 @@
-import { lazy } from 'react'
+import { lazy, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, Gift, Sparkles } from 'lucide-react'
 import { creditNames, useBook, useRegularVolume, useSeriesVolumeNav, useSpecialEditions, type EditionBrief } from '@/api/catalog'
 import { CoverImage } from '@/components/CoverImage'
+import { recordSeriesView } from '@/lib/recentViews'
 import { ItemDetailLayout, PublisherLinkButton, type InfoRow } from '@/components/detail/ItemDetailLayout'
 import { CollectionButtons } from '@/components/detail/CollectionButtons'
 import { OpenableBook } from '@/components/detail/OpenableBook'
@@ -41,8 +42,13 @@ export default function BookDetailPage() {
   const { isAdmin } = useAuth()
   const { data: book, isPending, isError, error, refetch } = useBook(id)
   const nav = useSeriesVolumeNav(book?.series_id)
+  const viewedSeries = book?.series_id
+  useEffect(() => {
+    if (viewedSeries) recordSeriesView(viewedSeries)
+  }, [viewedSeries])
   const isRegular = book?.edition_type === 'regular'
-  const specials = useSpecialEditions(book?.id, !!book && isRegular)
+  // Needs only the id from the URL: starts with the book instead of after it.
+  const specials = useSpecialEditions(id)
   const parent = useRegularVolume(book && !isRegular ? book.regular_book_id : null)
 
   if (isPending) {
@@ -105,7 +111,8 @@ export default function BookDetailPage() {
     { label: 'Price', value: formatPrice(book.price, book.currency) },
     { label: 'Genre', value: genres.length ? genres.map((g) => g!.name).join(', ') : null },
     { label: 'Published', value: formatDate(book.publication_date, { dateStyle: 'long' }) },
-    { label: 'ISBN', value: book.isbn },
+    // Readers do not see the ISBN; admins still check it here (and edit it in BookQuickEdit / Admin).
+    { label: 'ISBN', value: isAdmin ? book.isbn : null },
     { label: 'Pages', value: book.page_count ? book.page_count.toLocaleString() : null },
   ]
 

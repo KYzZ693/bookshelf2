@@ -32,9 +32,11 @@ npm run dev                 # http://localhost:5173
 | `npm run dev` | เปิด dev server |
 | `npm run build` | ตรวจ TypeScript + build สำหรับ production ลงใน `dist/` (สร้าง `dist/404.html` สำหรับ SPA routing ด้วย) |
 | `npm run typecheck` | ตรวจ TypeScript อย่างเดียว |
-| `npm run test:db` | รัน migration ทั้งหมด + seed บน PGlite (PostgreSQL จริงที่คอมไพล์เป็น WASM) แล้วตรวจ RLS, การค้นหา, คอลเลกชัน, ฟังก์ชันแอดมิน ตัวนำเข้าข้อมูล และ constraint (177 รายการ) |
+| `npm run test:db` | รัน migration ทั้งหมด + seed บน PGlite (PostgreSQL จริงที่คอมไพล์เป็น WASM) แล้วตรวจ RLS, การค้นหา, คอลเลกชัน, ฟังก์ชันแอดมิน ตัวนำเข้าข้อมูล และ constraint (329 รายการ) |
+| `npm run test:animag` / `npm run test:files` | ทดสอบตัวแยกข้อมูลของ Animag และการปรับข้อมูลของ adapter แบบไฟล์ (ไม่ใช้เครือข่ายและฐานข้อมูล) |
 | `npm run reconstruct:merch` | สร้างตัวอย่าง 3D จำลองของสินค้า (ดู [ตัวอย่างโมเดล 3D ของสินค้า](#ตัวอย่างโมเดล-3d-ของสินค้า)) |
-| `npm run import` | นำเข้าทุกสำนักพิมพ์ (ใช้ `import:phoenixnext` `import:luckpim` หรือ `import:animag` ถ้าต้องการเจ้าเดียว) ดู [นำเข้าข้อมูลจากสำนักพิมพ์](#นำเข้าข้อมูลจากสำนักพิมพ์) |
+| `npm run import` | นำเข้า Phoenix Next, Luckpim และ Animag (ใช้ `import:phoenixnext` `import:luckpim` หรือ `import:animag` ถ้าต้องการเจ้าเดียว) ดู [นำเข้าข้อมูลจากสำนักพิมพ์](#นำเข้าข้อมูลจากสำนักพิมพ์) |
+| `npm run import:files` | นำเข้าทุกสำนักพิมพ์ที่พร้อมแล้วจากไฟล์ `scripts/data/<key>.json` (หรือเจ้าเดียว: `npm run import -- --publisher=tama`) รันด้วย `--dry-run` ก่อนเสมอ |
 
 ### Environment variables
 
@@ -63,6 +65,9 @@ npm run dev                 # http://localhost:5173
 | `…0600_reference_data.sql` | สำนักพิมพ์เริ่มต้น (Phoenix Next, Luckpim, Animag, …) และแนวหนังสือ |
 | `20261125000100_merch_types.sql`, `…000200_special_editions_and_merch_preview.sql`, `…000300_import_extras_dates.sql` | ประเภทสินค้าใหม่, วันวางขายและของแถมจากตัวนำเข้า, `regular_book_id` / `bonus_items` ในตาราง books, ฟิลด์ตัวอย่าง 3D ในตาราง merchandise, bucket `models`, ซ่อนซีรีส์ที่มีแต่สินค้าออกจากชั้นหน้าแรก |
 | `…0700_import_and_series_covers.sql` | คีย์ `source_ref` สำหรับนำเข้าข้อมูล, ปกซีรีส์อัตโนมัติ (จากเล่มปกติเล่มแรก), ฟังก์ชัน `import_catalog()` (เรียกได้เฉพาะ service_role) |
+| `20261204000100_clean_synopsis_html.sql` | ฟังก์ชัน `html_to_plain_text()` และ trigger ที่เก็บเรื่องย่อ/คำอธิบายเป็นข้อความล้วน พร้อมล้างแถวเดิมหนึ่งครั้ง **ยังไม่ได้ใช้กับ production ต้องได้รับอนุญาตจากเจ้าของก่อน** |
+| `20261204000200_search_series.sql` | `search_series()` ผลการค้นหาจัดกลุ่มตามซีรีส์และแบ่งหน้าในฐานข้อมูล **ยังไม่ได้ใช้กับ production ต้องได้รับอนุญาตจากเจ้าของก่อน** (ระหว่างนั้นหน้าค้นหาจะจัดกลุ่ม 200 เล่มที่ตรงที่สุดในเบราว์เซอร์แทน) |
+| `20261204000300_weekly_additions.sql` | `get_recent_additions()` และตาราง `user_digest_state` รายผู้ใช้ สำหรับป๊อปอัป "ใหม่สัปดาห์นี้" **ยังไม่ได้ใช้กับ production ต้องได้รับอนุญาตจากเจ้าของก่อน** (ระหว่างนั้นป๊อปอัปจะปิดอยู่) |
 | `supabase/seed.sql` | *ไม่บังคับ* แคตตาล็อกตัวอย่าง: ซีรีส์ **สมมติ** 8 เรื่อง พร้อมเล่มปกติ ฉบับพิเศษ และสินค้า |
 
 **วิธี A: Supabase CLI (แนะนำ)**
@@ -107,6 +112,7 @@ select id, 'admin' from auth.users where email = 'you@example.com';
 | Phoenix Next | GraphQL API สาธารณะของ Magento | ใช้ราว 45 request ได้ครบทั้งแคตตาล็อก |
 | Luckpim | sitemap สินค้า + หน้าสินค้า (ไม่มี API สาธารณะ) | อ่านวินาทีละ 1 หน้า รอบแรกอ่านราว 2,500 หน้า (≈45 นาที) รอบรายสัปดาห์อ่านเฉพาะสินค้าใหม่ และหมุนเวียนอัปเดตสินค้าเดิมสัปดาห์ละ 1 ใน 12 |
 | Animag | sitemap ของ LnwShop (แยกตามหมวด) + หน้าสินค้า | อ่านวินาทีละ 1 หน้า โดยระบุ User-Agent ชัดเจน รอบแรกอ่านราว 1,250 หน้า (≈25 นาที) รอบถัดไปอ่านเฉพาะหน้าที่ `lastmod` ใน sitemap เปลี่ยน หน้าที่อ่านแล้วเก็บไว้ใน `scripts/.cache/animag/` (git ไม่เก็บ) ใช้ `--offline` สร้างใหม่จากแคช และ `ANIMAG_REPARSE=1` เพื่อแยกข้อมูลจาก HTML ที่เก็บไว้ใหม่ |
+| Amarin, BiTOMO, Burapat, DEX, First Page Pro, Gift Book, Hongsamut, Jamsai, Satapornbooks, Siam Inter, TAMA, Zenshu, Bongkoch, Vibulkij (คีย์ไฟล์ `amarin` `bitomo` `burapat` `dex` `firstpagepro` `giftbook` `hongsamut` `jamsai` `sataporn` `siaminter` `tama` `zenshu` `bongkoch` `vibulkij`) | ไฟล์ JSON ต่อสำนักพิมพ์ที่ `scripts/data/<key>.json` เขียนโดย `scripts/scrapers/<key>.mjs` | ไม่ใช้เครือข่าย `scripts/import/files.mjs` ตรวจและปรับข้อมูล (เหลือ URL ปกเดียว ISBN-13 ที่เลขตรวจถูกต้อง ไม่มี HTML ค้างในชื่อ/เรื่องย่อ ตัด ref ซ้ำ) ทุกการแก้ไขนับไว้ใน warnings และแถวที่ตัดออกนับใน `skipped` ใช้ `node scripts/import.mjs --publisher=<key> --dry-run` เพื่อดู `scripts/.cache/<key>-preview.json` ส่วน `--publisher=files` คือทั้ง 14 คีย์ข้างบน (คีย์ที่ใส่ใน `INTERIM` ของ `files.mjs` จะใช้ได้เฉพาะ dry run ตอนนี้ไม่มี) ขณะที่ `--publisher=all` (ค่าเริ่มต้น) ยังหมายถึง Phoenix Next, Luckpim และ Animag เท่านั้น กฎเฉพาะสำนักพิมพ์จากรีวิวข้อมูล (รวมซีรีส์ที่ถูกแยก ปรับประเภทฉบับ ตัดแถวนอกขอบเขตและชุดที่แพ็กเล่มซ้ำ ลบปกที่มีลายน้ำหรือเป็นภาพหลังเล่ม) อยู่ในตาราง `RULES` ของ `files.mjs` และ `scripts/cover-overrides.json` (`covers`: ref ของหนังสือ → URL ปก เช่น `vibulkij:5602` `dex:…` `zenshu:…`) จะถูกใช้ต่อจากนั้นทุกครั้งที่รัน สำนักพิมพ์ที่ยังไม่มีในฐานข้อมูลจะถูก `import_catalog()` สร้างให้ด้วยชื่อใน `PUBLISHERS` ทดสอบด้วย `npm run test:files` |
 
 วิธีเพิ่มสำนักพิมพ์ใหม่: สร้างไฟล์ `scripts/import/<ชื่อ>.mjs` ที่ export `key`, `publisher` และ `collect(options)` ลงทะเบียนใน `scripts/import.mjs` แล้วลองรันแบบ dry-run และตรวจไฟล์ `scripts/.cache/<ชื่อ>-preview.json`
 
@@ -305,6 +311,13 @@ auth.users ─┬─ profiles (1:1, สร้างอัตโนมัติ)
 แต่จะไม่ซ้ำในแถวเดียวกัน ภายในแถวจะเรียงตามการจัดกลุ่มที่เลือก (ผู้แต่ง ผู้แปล สำนักพิมพ์ หรือนักวาด) แล้วเรียงต่อด้วย
 ผู้แต่ง → ผู้แปล → สำนักพิมพ์ → นักวาด → ชื่อเรื่อง โดยรายการที่ไม่มีค่าจะอยู่ท้ายสุด และมีเส้นแบ่งบอกจุดเริ่มของแต่ละกลุ่ม
 
+### ฟีเจอร์ใหม่
+
+- **เรื่องย่อเป็นข้อความล้วน:** แท็ก HTML และ entity ในเรื่องย่อจะถูกลบตอนแสดงผล (`src/lib/plainText.ts`) และตอนนำเข้า ส่วนฝั่งฐานข้อมูลคือ migration `…000100`
+- **ปุ่มย้อนกลับของหน้าล็อกอินตามประวัติเบราว์เซอร์:** หน้าล็อกอิน/สมัครสมาชิกเป็นหนึ่งรายการในประวัติ (`useOverlayHistory`) ปุ่มย้อนกลับของเบราว์เซอร์หรือมือถือจึงปิดหน้านี้ แทนที่จะออกจากเว็บ
+- **ค้นหาแบบจัดกลุ่มตามซีรีส์:** หน้าค้นหาแสดงหนึ่งการ์ดต่อหนึ่งซีรีส์ พร้อมจำนวนเล่มที่ตรงกับคำค้น (`search_series`, migration `…000200`)
+- **ป๊อปอัป "ใหม่สัปดาห์นี้":** ผู้ใช้ที่ล็อกอินจะเห็นหนังสือที่เพิ่มเข้ามาใน 7 วันที่ผ่านมา จัดกลุ่มตามสำนักพิมพ์และซีรีส์ แสดงครั้งเดียวต่อการอัปเดต (migration `…000300`)
+
 ### การแสดงผลระหว่างโหลด
 
 - **Skeleton** มีขนาดเท่ากับ component จริงทุกตัว: ปก การ์ด ชั้นหนังสือ หน้ารายละเอียด โปรไฟล์ และรายการ
@@ -341,4 +354,8 @@ scripts/
   import/phoenixnext.mjs   adapter ของ Phoenix Next
   import/luckpim.mjs       adapter ของ Luckpim
   import/animag.mjs        adapter ของ Animag (sitemap ของ LnwShop + หน้าสินค้า)
+  import/files.mjs         adapter กลางสำหรับ scripts/data/<key>.json (ตรวจ + ปรับข้อมูล + กฎเฉพาะสำนักพิมพ์)
+  scrapers/<key>.mjs       ตัวดึงข้อมูลที่เขียน scripts/data/<key>.json (สำนักพิมพ์แบบไฟล์)
+  data/<key>.json          แคตตาล็อกที่ดึงมาแล้ว ให้ files.mjs อ่าน
+  cover-overrides.json     ref ของหนังสือ → URL ปก ใช้ต่อจากกฎของไฟล์
 ```

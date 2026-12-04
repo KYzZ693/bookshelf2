@@ -1,8 +1,9 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Check, Lock, Plus, RotateCcw, Search, X } from 'lucide-react'
-import { useGenres, usePeople, usePublishers } from '@/api/catalog'
+import { hasSeries, useGenres, usePeopleByIds, usePeopleSearch, usePublishers } from '@/api/catalog'
 import { countActiveFilters, type SearchParamsState } from '@/api/search'
 import { useAuth } from '@/contexts/AuthContext'
+import { useDebouncedValue } from '@/hooks/useDebounce'
 import { openLogin } from '@/components/auth/openLogin'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { CATEGORY_LABEL, CATEGORY_ORDER, ROLE_LABEL, STATUS_LABEL, STATUS_ORDER } from '@/lib/labels'
@@ -45,7 +46,7 @@ export function FilterPanel({ state, onChange, onClear, resultCount }: { state: 
         {publishers.isPending ? (
           <ChipSkeletons />
         ) : (
-          publishers.data?.map((p) => (
+          publishers.data?.filter(hasSeries).map((p) => (
             <Chip key={p.id} active={state.publishers.includes(p.id)} onClick={() => onChange({ publishers: toggle(state.publishers, p.id) })}>
               {p.name}
             </Chip>
@@ -144,14 +145,15 @@ function ChipSkeletons() {
 
 /** Type-ahead multi-select for authors / illustrators / translators. */
 function PeopleFilter({ role, selected, onChange }: { role: PersonRole; selected: string[]; onChange: (ids: string[]) => void }) {
-  const { data, isPending } = usePeople(role)
   const [q, setQ] = useState('')
-  const byId = useMemo(() => new Map((data ?? []).map((p) => [p.id, p])), [data])
-  const matches = useMemo(() => {
-    const term = q.trim().toLowerCase()
-    if (!term || !data) return []
-    return data.filter((p) => !selected.includes(p.id) && p.name.toLowerCase().includes(term)).slice(0, 6)
-  }, [q, data, selected])
+  // The match runs in the database (thousands of names); wait for a pause in typing before asking.
+  const term = useDebouncedValue(q, 200)
+  const found = usePeopleSearch(role, term)
+  const selectedPeople = usePeopleByIds(role, selected)
+  const byId = new Map((selectedPeople.data ?? []).map((p) => [p.id, p]))
+  const typing = q.trim() !== term.trim() || found.isFetching
+  // keepPreviousData: while a new term loads, the old list stays; an emptied box shows nothing.
+  const matches = q.trim() ? (found.data ?? []).filter((p) => !selected.includes(p.id)).slice(0, 6) : []
 
   return (
     <div>
@@ -161,7 +163,7 @@ function PeopleFilter({ role, selected, onChange }: { role: PersonRole; selected
         <input
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={isPending ? 'Loading…' : `Find ${ROLE_LABEL[role].toLowerCase()}…`}
+          placeholder={`Find ${ROLE_LABEL[role].toLowerCase()}…`}
           aria-label={`Filter by ${ROLE_LABEL[role].toLowerCase()}`}
           className="h-11 w-full rounded-lg border border-line bg-surface pr-2 pl-8 text-[13px] text-ink placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none sm:h-9"
         />
@@ -182,7 +184,7 @@ function PeopleFilter({ role, selected, onChange }: { role: PersonRole; selected
             ))}
           </ul>
         )}
-        {q.trim() && !isPending && matches.length === 0 && (
+        {q.trim() && !typing && matches.length === 0 && (
           <p className="mt-1 text-[11px] text-faint">No matching {ROLE_LABEL[role].toLowerCase()}s.</p>
         )}
       </div>

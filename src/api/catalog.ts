@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useQuery, keepPreviousData, queryOptions, type QueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
-import { unwrap } from '@/lib/utils'
+import { interleaveByPublisher, unwrap } from '@/lib/utils'
 import { readPersisted, writePersisted } from '@/lib/persistedCache'
 import type {
   BookDetail,
@@ -47,28 +47,106 @@ export function useGenres() {
   })
 }
 
+/**
+ * Every publisher with its number of series (the public pages hide publishers that have none; the admin
+ * screens list them all). 'publishers:v2': rows cached before the count existed are not used.
+ */
 export function usePublishers() {
-  const saved = useMemo(() => readPersisted<Publisher[]>('publishers'), [])
+  const saved = useMemo(() => readPersisted<Publisher[]>('publishers:v2'), [])
   return useQuery({
     queryKey: qk.publishers,
     staleTime: 30 * 60_000,
     initialData: saved?.data,
     initialDataUpdatedAt: saved?.at,
     queryFn: async () => {
-      const rows = unwrap(await supabase.from('publishers').select('*').order('name')) as Publisher[]
-      writePersisted('publishers', rows)
+      // PostgREST answers series: [{ count: n }] for an embedded count.
+      const raw = unwrap(await supabase.from('publishers').select('*, series(count)').order('name')) as unknown as (Publisher & {
+        series: { count: number }[] | null
+      })[]
+      const rows: Publisher[] = raw.map(({ series, ...p }) => ({ ...p, series_count: series?.[0]?.count ?? 0 }))
+      writePersisted('publishers:v2', rows)
       return rows
     },
   })
 }
 
-export function usePeople(role: PersonRole, enabled = true) {
+/** Publishers worth showing on public pages: an unknown count counts as "has series". */
+export const hasSeries = (p: Publisher) => (p.series_count ?? 1) > 0
+
+/**
+ * Escape LIKE wildcards so a typed "%" or "_" is matched literally. PostgREST also reads "*" as a
+ * wildcard and has no way to escape it, so it becomes the one-character wildcard "_".
+ */
+const escapeLike = (term: string) => term.replace(/[\\%_]/g, (c) => `\\${c}`).replace(/\*/g, '_')
+
+/** Collapse runs of whitespace the way a saved name is. */
+export const normalizeName = (s: string) => s.trim().replace(/\s+/g, ' ')
+
+/**
+ * Type-ahead for the people filters and pickers. There are thousands of authors and PostgREST cuts a
+ * response at 1,000 rows, so the match runs in the database and only `limit` names come back. The request
+ * is aborted when the term changes. `allowEmpty` lists the first names alphabetically for an empty term.
+ */
+export function usePeopleSearch(
+  role: PersonRole,
+  term: string,
+  { limit = 8, allowEmpty = false, enabled = true }: { limit?: number; allowEmpty?: boolean; enabled?: boolean } = {},
+) {
+  const t = normalizeName(term)
   return useQuery({
-    queryKey: qk.people(role),
-    enabled,
+    queryKey: [...qk.people(role), 'search', t.toLowerCase(), limit],
+    enabled: enabled && (allowEmpty || t.length >= 1),
+    staleTime: 60_000,
+    placeholderData: keepPreviousData,
+    queryFn: async ({ signal }) => {
+      let q = supabase.from(PEOPLE_TABLE[role]).select('id, name')
+      if (t) q = q.ilike('name', `%${escapeLike(t)}%`)
+      return unwrap(await q.order('name').limit(limit).abortSignal(signal)) as Person[]
+    },
+  })
+}
+
+/** The person whose name equals `name` (case-insensitive), or null: asked of the database, not of a loaded page. */
+export const personByNameOptions = (role: PersonRole, name: string) => {
+  const n = normalizeName(name)
+  const lower = n.toLowerCase()
+  return queryOptions({
+    queryKey: [...qk.people(role), 'name', lower],
+    staleTime: 60_000,
+    queryFn: async ({ signal }) => {
+      const rows = unwrap(await supabase.from(PEOPLE_TABLE[role]).select('id, name').ilike('name', escapeLike(n)).limit(5).abortSignal(signal)) as Person[]
+      // "*" and unicode case folding can differ between the database and JS: confirm the match here.
+      return rows.find((p) => p.name.toLowerCase() === lower) ?? null
+    },
+  })
+}
+
+/** One page of people for the admin list: `limit` names from the top, filtered and counted by the database. */
+export function usePeopleList(role: PersonRole, search: string, limit: number) {
+  const t = normalizeName(search)
+  return useQuery<{ rows: Person[]; total: number }>({
+    queryKey: [...qk.people(role), 'list', t.toLowerCase(), limit],
+    staleTime: 60_000,
+    // Keep the rows while a longer page or a new search loads, but never another role's.
+    placeholderData: (previous, previousQuery) => (previousQuery?.queryKey[2] === role ? previous : undefined),
+    queryFn: async ({ signal }) => {
+      let q = supabase.from(PEOPLE_TABLE[role]).select('id, name', { count: 'exact' })
+      if (t) q = q.ilike('name', `%${escapeLike(t)}%`)
+      const res = await q.order('name').range(0, limit - 1).abortSignal(signal)
+      const rows = unwrap(res) as Person[]
+      return { rows, total: res.count ?? rows.length }
+    },
+  })
+}
+
+/** The selected people, to label their chips. */
+export function usePeopleByIds(role: PersonRole, ids: string[]) {
+  return useQuery({
+    queryKey: [...qk.people(role), 'ids', [...ids].sort()],
+    enabled: ids.length > 0,
     staleTime: 10 * 60_000,
-    queryFn: async () =>
-      unwrap(await supabase.from(PEOPLE_TABLE[role]).select('id, name').order('name').limit(2000)) as Person[],
+    placeholderData: keepPreviousData,
+    queryFn: async () => unwrap(await supabase.from(PEOPLE_TABLE[role]).select('id, name').in('id', ids)) as Person[],
   })
 }
 
@@ -87,6 +165,10 @@ export function useGenreShelves(groupBy: ShelfGrouping) {
     initialData: saved?.data,
     initialDataUpdatedAt: saved?.at,
     meta: { progress: true },
+    // The anon statement_timeout is 3 s and this query takes 2-4 s on the full catalog: a timeout is
+    // usually gone on the second try. unwrap() throws the PostgREST error itself, so its code is on err.code.
+    retry: (count, err) => count < 1 && (err as { code?: string } | null)?.code === '57014',
+    retryDelay: 800,
     queryFn: async () => {
       const shelves = unwrap(await supabase.rpc('get_genre_shelves', { p_per_genre: 30, p_group_by: groupBy })) as GenreShelf[]
       writePersisted(`shelves:${groupBy}`, shelves)
@@ -95,25 +177,43 @@ export function useGenreShelves(groupBy: ShelfGrouping) {
   })
 }
 
-export function useRecentSeries(limit = 16) {
+/** How many cards one publisher may take on the "Recently added" row. */
+const RECENT_PER_PUBLISHER = 3
+
+type RecentRow = RecentSeries & { created_at: string }
+
+/** `enabled` false = no request (the home page only needs it when the "New this week" row is unavailable). */
+export function useRecentSeries(limit = 16, enabled = true) {
   const saved = useMemo(() => readPersisted<RecentSeries[]>('recent'), [])
   return useQuery({
     queryKey: qk.recentSeries,
+    enabled,
     staleTime: 5 * 60_000,
     initialData: saved?.data,
     initialDataUpdatedAt: saved?.at,
     queryFn: async () => {
-      const rows = unwrap(
-        await supabase
+      // Newest first would let the last imported publisher fill the whole row: take a wider slice and
+      // mix the publishers (round-robin, newest publisher first).
+      const recent = () =>
+        supabase
           .from('series_overview')
           .select('id, title, original_title, cover_url, series_type, completion_status, regular_volume_count, special_volume_count, publisher_name, author_names, created_at')
           // merchandise-only series live in the Merchandise gallery, not on the shelf
           .or('regular_volume_count.gt.0,special_volume_count.gt.0')
           .order('created_at', { ascending: false })
-          .limit(limit),
-      ) as RecentSeries[]
+      const fetched = unwrap(await recent().limit(limit * 4)) as unknown as RecentRow[]
+      let rows = interleaveByPublisher(fetched, limit, RECENT_PER_PUBLISHER)
+      // A slice that came back short already holds every series, so no other publisher has anything to add.
+      if (rows.length < limit && fetched.length >= limit * 4) {
+        // One big import (4,000 series from one publisher) can fill the whole slice. Ask for the newest few of
+        // every publisher that is not in it yet: a handful of tiny parallel requests, only when needed.
+        const inSlice = new Set(fetched.map((r) => r.publisher_name))
+        const names = (unwrap(await supabase.from('publishers').select('name')) as { name: string }[]).map((p) => p.name).filter((n) => !inSlice.has(n))
+        const more = await Promise.all(names.map(async (n) => ((await recent().eq('publisher_name', n).limit(RECENT_PER_PUBLISHER)).data ?? []) as unknown as RecentRow[]))
+        rows = interleaveByPublisher([...fetched, ...more.flat()], limit, RECENT_PER_PUBLISHER)
+      }
       writePersisted('recent', rows)
-      return rows
+      return rows as RecentSeries[]
     },
   })
 }
@@ -174,10 +274,9 @@ export function useSeriesMerch(seriesId: string | undefined) {
 // ---------------------------------------------------------------------------
 // Items
 // ---------------------------------------------------------------------------
-export function useBook(id: string | undefined) {
-  return useQuery({
-    queryKey: qk.book(id ?? ''),
-    enabled: !!id,
+const bookOptions = (id: string) =>
+  queryOptions({
+    queryKey: qk.book(id),
     meta: { progress: true },
     queryFn: async () =>
       unwrap(
@@ -190,10 +289,13 @@ export function useBook(id: string | undefined) {
                publisher:publishers(id, name, website_url),
                series_genres(genre:genres(id, name, slug)))`,
           )
-          .eq('id', id!)
+          .eq('id', id)
           .maybeSingle(),
       ) as unknown as BookDetail | null,
   })
+
+export function useBook(id: string | undefined) {
+  return useQuery({ ...bookOptions(id ?? ''), enabled: !!id })
 }
 
 export function useMerch(id: string | undefined) {
@@ -222,47 +324,73 @@ export type EditionBrief = Pick<
 >
 const EDITION_BRIEF = 'id, title, volume_number, edition_type, edition_notes, cover_url, price, currency, bonus_items'
 
-/** Special editions packaging a regular volume (books.regular_book_id). */
-export function useSpecialEditions(regularId: string | undefined, enabled = true) {
-  return useQuery({
-    queryKey: [...qk.book(regularId ?? ''), 'specials'],
-    enabled: !!regularId && enabled,
+const specialEditionsOptions = (regularId: string) =>
+  queryOptions({
+    queryKey: [...qk.book(regularId), 'specials'],
     staleTime: 5 * 60_000,
     queryFn: async () =>
       unwrap(
-        await supabase.from('books').select(EDITION_BRIEF).eq('regular_book_id', regularId!).order('edition_type').order('title'),
+        await supabase.from('books').select(EDITION_BRIEF).eq('regular_book_id', regularId).order('edition_type').order('title'),
       ) as unknown as EditionBrief[],
   })
-}
 
-/** The regular volume a special edition belongs to. */
-export function useRegularVolume(id: string | null | undefined) {
-  return useQuery({
-    queryKey: [...qk.book(id ?? ''), 'brief'],
-    enabled: !!id,
+const regularVolumeOptions = (id: string) =>
+  queryOptions({
+    queryKey: [...qk.book(id), 'brief'],
     staleTime: 5 * 60_000,
-    queryFn: async () =>
-      unwrap(await supabase.from('books').select(EDITION_BRIEF).eq('id', id!).maybeSingle()) as unknown as EditionBrief | null,
+    queryFn: async () => unwrap(await supabase.from('books').select(EDITION_BRIEF).eq('id', id).maybeSingle()) as unknown as EditionBrief | null,
   })
-}
 
-/** Sibling volumes for prev / next navigation on the book page. */
-export function useSeriesVolumeNav(seriesId: string | undefined) {
-  return useQuery({
-    queryKey: [...qk.seriesBooks(seriesId ?? ''), 'nav'],
-    enabled: !!seriesId,
+const volumeNavOptions = (seriesId: string) =>
+  queryOptions({
+    queryKey: [...qk.seriesBooks(seriesId), 'nav'],
     staleTime: 5 * 60_000,
     queryFn: async () =>
       unwrap(
         await supabase
           .from('books')
           .select('id, title, volume_number, edition_type')
-          .eq('series_id', seriesId!)
+          .eq('series_id', seriesId)
           .eq('edition_type', 'regular')
           .order('volume_number', { ascending: true, nullsFirst: false })
           .order('publication_date', { ascending: true, nullsFirst: false }),
       ) as { id: string; title: string; volume_number: number | null; edition_type: string }[],
   })
+
+/**
+ * Special editions packaging a regular volume (books.regular_book_id). Needs only the id from the URL, so it
+ * runs beside useBook instead of after it; for a book that is not a regular volume it simply returns [].
+ */
+export function useSpecialEditions(regularId: string | undefined) {
+  return useQuery({ ...specialEditionsOptions(regularId ?? ''), enabled: !!regularId })
+}
+
+/** The regular volume a special edition belongs to. */
+export function useRegularVolume(id: string | null | undefined) {
+  return useQuery({ ...regularVolumeOptions(id ?? ''), enabled: !!id })
+}
+
+/** Sibling volumes for prev / next navigation on the book page. */
+export function useSeriesVolumeNav(seriesId: string | undefined) {
+  return useQuery({ ...volumeNavOptions(seriesId ?? ''), enabled: !!seriesId })
+}
+
+/**
+ * Start loading a book page's data (called when a card is hovered or focused): the book, then everything
+ * that depends on it (volume nav, special editions, the regular volume), so the page opens with all of it
+ * already cached. A failure is ignored: the page will ask again.
+ */
+export async function prefetchBook(client: QueryClient, id: string) {
+  void client.prefetchQuery(specialEditionsOptions(id))
+  try {
+    // No progress-bar meta: a hover must not flash the loading bar.
+    const book = await client.fetchQuery({ ...bookOptions(id), meta: undefined })
+    if (!book) return
+    if (book.series_id) void client.prefetchQuery(volumeNavOptions(book.series_id))
+    if (book.edition_type !== 'regular' && book.regular_book_id) void client.prefetchQuery(regularVolumeOptions(book.regular_book_id))
+  } catch {
+    /* ignored */
+  }
 }
 
 export function creditNames(item: BookListItem | BookDetail) {

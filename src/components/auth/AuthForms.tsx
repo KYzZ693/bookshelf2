@@ -3,12 +3,12 @@ import { useLocation } from 'react-router-dom'
 import { Check, Eye, EyeOff, Loader2, Lock, Mail, MailCheck, UserRound, X } from 'lucide-react'
 import { supabase, appUrl } from '@/lib/supabase'
 import { toast } from '@/lib/toast'
+import { RETURN_TO_KEY } from '@/lib/authModal'
 import { Button } from '@/components/ui/Button'
 import { TextField } from '@/components/ui/Field'
 import { isUsernameAvailable, USERNAME_RE } from '@/api/profile'
 import { useDebouncedValue } from '@/hooks/useDebounce'
 
-export const RETURN_TO_KEY = 'bookshelf-return-to'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function authError(message: string | undefined): string {
@@ -43,15 +43,17 @@ export function GoogleButton({ label }: { label: string }) {
     } catch {
       /* ignore */
     }
-    const { error } = await supabase.auth.signInWithOAuth({
+    const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: appUrl('auth/callback'), queryParams: { prompt: 'select_account' } },
+      options: { redirectTo: appUrl('auth/callback'), queryParams: { prompt: 'select_account' }, skipBrowserRedirect: true },
     })
-    if (error) {
+    if (error || !data?.url) {
       setLoading(false)
-      toast.error('Google sign-in failed', authError(error.message))
+      toast.error('Google sign-in failed', authError(error?.message ?? 'No sign-in address was returned.'))
+      return
     }
-    // On success the browser navigates to Google.
+    // Replace (not push) so the login overlay's history entry doesn't pile up under the Google page.
+    window.location.replace(data.url)
   }
   return (
     <Button variant="secondary" className="w-full" onClick={go} loading={loading} leftIcon={<GoogleIcon />}>

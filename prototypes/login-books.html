@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Login books · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans:wght@400;500;600&display=swap" />
+<style>
+:root {
+  --paper: #fbf8f1; --ink: #1a1814; --muted: #6b6457; --line: #e3dccb;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --out: cubic-bezier(0.23, 1, 0.32, 1);       /* entering, hover, press */
+  --inout: cubic-bezier(0.77, 0, 0.175, 1);    /* things moving across the screen */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { overflow: hidden; background: #efe9dd; color: var(--ink); font: 14px/1.5 'Noto Sans', system-ui, sans-serif; }
+#stage { position: fixed; inset: 0; overflow: hidden; }
+
+/* ---------- scenes ---------- */
+.scene { position: absolute; inset: 0; transform-origin: 50% 75%;
+  transition: filter 520ms var(--out), transform 520ms var(--out), opacity 520ms var(--out); }
+.scene.dim { filter: blur(3px) saturate(0.9); transform: scale(0.985); opacity: 0.6; }
+
+/* ---------- a book ---------- */
+.book { position: absolute; left: 0; top: 0; transform-origin: 0 0; outline: none;
+  transition: transform var(--dur, 650ms) var(--ease, var(--inout)), opacity 320ms var(--out); }
+.book[role=button] { cursor: pointer; }
+.book:focus-visible .page { box-shadow: 0 0 0 6px rgb(45 106 79 / 0.35); }
+.lift { width: 100%; height: 100%; perspective: 2600px; transform-origin: 50% 100%;
+  transition: transform 280ms var(--out); }
+@media (hover: hover) and (pointer: fine) {
+  .book[role=button]:hover .lift { transform: var(--hover); }
+}
+.book[role=button]:active .lift { transform: var(--hover, none) scale(0.97); transition-duration: 120ms; }
+.b3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+
+.page { position: absolute; inset: 0; background: var(--paper); border-radius: 4px 8px 8px 4px; overflow: hidden;
+  box-shadow: 0 34px 60px -24px rgb(50 36 12 / 0.45), 0 8px 16px rgb(50 36 12 / 0.12); }
+.gutter { position: absolute; inset: 0 auto 0 0; width: 22%; pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.16), transparent); }
+.edges { position: absolute; top: 1.5%; bottom: 1.5%; right: -3%; width: 6%; border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(90deg, #f3eee2 0 1px, #e1d9c6 1px 2px);
+  box-shadow: inset -2px 0 3px rgb(0 0 0 / 0.14); transition: opacity 240ms; }
+.opened .edges { opacity: 0; }
+
+.cover { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%;
+  transform: translateZ(1px) rotateY(0deg);
+  transition: transform 460ms var(--inout), opacity 240ms; }      /* closing: faster than opening */
+.opened .cover { transform: translateZ(1px) rotateY(-180deg); transition-duration: 950ms; }
+.face { container-type: inline-size; position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: 4px 8px 8px 4px; }
+.face.back { transform: rotateY(180deg); border-radius: 8px 4px 4px 8px; }
+.shade { position: absolute; inset: 0; background: #000; pointer-events: none; opacity: 0; transition: opacity 460ms var(--inout); }
+.opened .front .shade { opacity: 0.5; transition-duration: 950ms; }
+.back .shade { opacity: 0.5; }
+.opened .back .shade { opacity: 0; transition-duration: 950ms; }
+
+/* elastic band on the notebook: slides off before the cover opens */
+.band { position: absolute; top: -1%; bottom: -1%; right: 13%; width: 3.2%; background: linear-gradient(90deg, #3f3166, #6a58a0 50%, #3f3166);
+  transform: translateZ(3px); border-radius: 2px; transition: transform 220ms var(--out), opacity 220ms var(--out); }
+.unband .band, .opened .band { transform: translateZ(3px) translateX(260%) rotate(4deg); opacity: 0; }
+
+@media (max-width: 699px) {
+  .opened .cover { transform: translateZ(1px) rotateY(-120deg); opacity: 0;
+    transition: transform 800ms var(--inout), opacity 260ms 460ms; }
+}
+
+/* ---------- right-bound book (Log in): mirror the hinge, spine, page edges and gutter ---------- */
+.rh .cover { transform-origin: 100% 50%; }
+.rh.opened .cover { transform: translateZ(1px) rotateY(180deg); }
+.rh .edges { right: auto; left: -3%; border-radius: 3px 0 0 3px; box-shadow: inset 2px 0 3px rgb(0 0 0 / 0.14); }
+.rh .gutter { left: auto; right: 0; background: linear-gradient(270deg, rgb(0 0 0 / 0.16), transparent); }
+.rh .page, .rh .face.front { border-radius: 8px 4px 4px 8px; }
+.rh .face.back { border-radius: 4px 8px 8px 4px; }
+.rh .spine, .rh .fold, .rh .corner { transform: scaleX(-1); }
+.rh .spine { left: auto; right: 0; }
+.rh .fold { right: auto; left: 0; }
+.rh .corner { right: auto; left: 0; }
+@media (max-width: 699px) {
+  .rh.opened .cover { transform: translateZ(1px) rotateY(120deg); }
+}
+
+/* ---------- covers ---------- */
+.cv { color: #fff; container-type: inline-size; background: linear-gradient(155deg, var(--a), var(--b)); }
+.cv::before { content: ''; position: absolute; inset: 0; opacity: 0.5;
+  background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(0 0 0 / 0.03) 0 1px, transparent 1px 3px); }
+.frame { position: absolute; inset: 7%; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 2px; }
+.frame.in { inset: 9.5%; border-color: rgb(255 255 255 / 0.12); }
+.ct { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 17% 12%; text-align: center; }
+.brand { font-size: 5cqw; font-weight: 600; letter-spacing: 0.32em; color: rgb(255 255 255 / 0.7); }
+.rule { display: block; width: 34%; height: 1px; margin: 0 auto; background: rgb(255 255 255 / 0.45); }
+.ttl { font: 17cqw/1 var(--serif); margin: 9% 0; white-space: nowrap; letter-spacing: 0.02em; }
+.tag { font: italic 6.4cqw var(--serif); color: rgb(255 255 255 / 0.85); }
+.spine { position: absolute; inset: 0 auto 0 0; width: 7%; background: linear-gradient(90deg, rgb(0 0 0 / 0.42), transparent); }
+.spine::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: rgb(255 255 255 / 0.15); }
+.gloss { position: absolute; inset: 0; background: linear-gradient(135deg, rgb(255 255 255 / 0.16), transparent 45%, rgb(0 0 0 / 0.16)); }
+
+/* desk: member volume */
+.plate { position: absolute; left: 15%; right: 15%; top: 33%; padding: 8% 6% 7%; text-align: center; border-radius: 4px; color: #3b2d10;
+  background: linear-gradient(160deg, #f0dda4, #bd9750 60%, #a8823d); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 2px 4px rgb(0 0 0 / 0.4); }
+.plate small { display: block; font-size: 3.6cqw; letter-spacing: 0.24em; font-weight: 600; opacity: 0.75; }
+.plate b { display: block; font: 10cqw/1.05 var(--serif); font-weight: 400; margin: 6% 0 4%; }
+.corner { position: absolute; right: 0; width: 16%; aspect-ratio: 1; background: linear-gradient(135deg, #e6cf8e, #9c7836); }
+.corner.t { top: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.corner.b { bottom: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.stamp { position: absolute; left: 0; right: 0; bottom: 12%; text-align: center; font-size: 4cqw; letter-spacing: 0.2em; color: rgb(255 255 255 / 0.6); }
+/* desk: blank notebook */
+.kraft { container-type: inline-size; background: linear-gradient(160deg, #e4d2ad, #c9ad7c); color: #4a3a1c; }
+.kraft::before { content: ''; position: absolute; inset: 0; opacity: 0.35; background: radial-gradient(rgb(90 60 20 / 0.25) 0.8px, transparent 1px) 0 0 / 5px 5px; }
+.label { position: absolute; left: 13%; right: 26%; top: 30%; padding: 9% 7%; background: #fffdf6; border-radius: 3px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); text-align: center; color: #33285A; }
+.label i { display: block; font: italic 8cqw var(--serif); border-bottom: 1px dashed #8d80b5; padding-bottom: 6%; }
+.label small { display: block; margin-top: 7%; font-size: 4.2cqw; letter-spacing: 0.18em; font-weight: 600; }
+
+/* ---------- inside covers ---------- */
+.endpaper { position: absolute; inset: 4%; border-radius: 2px; background-color: var(--ep);
+  background-image: radial-gradient(rgb(0 0 0 / 0.07) 1.2px, transparent 1.3px); background-size: 14px 14px; }
+.exl { position: absolute; left: 11%; right: 11%; top: 50%; transform: translateY(-50%); container-type: inline-size;
+  background: #fffdf8; border: 1px solid color-mix(in srgb, var(--a) 30%, transparent); border-radius: 2px; padding: 9% 8%; }
+.exl .e { font: italic 7cqw var(--serif); color: var(--a); text-align: center; margin: 0; }
+.exl .w { font: 11.5cqw/1 var(--serif); text-align: center; margin: 3% 0 0; }
+.exl .w span { color: var(--a); }
+.exl hr { border: 0; height: 1px; width: 33%; margin: 8% auto; background: color-mix(in srgb, var(--a) 35%, transparent); }
+.exl li { font-size: 4.6cqw; color: #5d574c; margin: 4% 0; list-style: none; display: flex; gap: 4%; }
+.exl li::before { content: '✦'; color: var(--a); }
+.exl ul { margin: 0; padding: 0; }
+.fold { position: absolute; inset: 0 0 0 auto; width: 9%; background: linear-gradient(270deg, rgb(0 0 0 / 0.3), transparent); }
+.pocket { position: absolute; left: 12%; right: 12%; bottom: 9%; height: 34%; background: linear-gradient(170deg, #d9c49a, #c4a978);
+  border-radius: 2px 2px 6px 6px; box-shadow: 0 2px 4px rgb(0 0 0 / 0.15); container-type: inline-size; }
+.pocket::after { content: 'BOOK SHELF LIBRARY'; position: absolute; bottom: 14%; width: 100%; text-align: center; font-size: 4cqw; letter-spacing: 0.24em; color: #6b5328; }
+.card { position: absolute; left: 20%; right: 20%; bottom: 30%; height: 44%; background: #fffdf6; border-radius: 2px; box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  padding: 4% 5%; container-type: inline-size;
+  background-image: repeating-linear-gradient(transparent 0 calc(11cqw - 1px), #c9d7e6 calc(11cqw - 1px) 11cqw); background-position: 0 14cqw; }
+.card b { font: 8cqw var(--serif); font-weight: 400; color: #2D6A4F; }
+.lined { position: absolute; inset: 0; background: #fffdf6 repeating-linear-gradient(transparent 0 27px, #d6deea 27px 28px); container-type: inline-size; }
+.lined::before { content: ''; position: absolute; top: 0; bottom: 0; left: 14%; width: 1px; background: #e8a8a8; }
+.owner { position: absolute; left: 20%; right: 10%; top: 34%; font: italic 7cqw var(--serif); color: #5C4B8A; }
+.owner span { display: block; margin-top: 10%; border-bottom: 1.5px solid #5C4B8A; height: 9cqw; }
+
+/* ---------- the form page ---------- */
+.pc { position: absolute; inset: 0; overflow-y: auto; padding: 11% 11% 8%; display: flex; flex-direction: column; }
+.it { opacity: 0; transform: translateY(8px); filter: blur(2px);
+  transition: opacity 140ms ease, transform 140ms ease, filter 140ms ease; }           /* leaving: quick */
+.opened .it { opacity: 1; transform: none; filter: none;
+  transition: opacity 380ms var(--out), transform 380ms var(--out), filter 380ms var(--out);
+  transition-delay: calc(560ms + var(--i) * 45ms); }
+.pc h2 { font: 30px/1.2 var(--serif); font-weight: 400; margin: 0; }
+.pc .sub { color: var(--muted); margin: 6px 0 22px; }
+.pc label { display: block; font-size: 12.5px; font-weight: 500; margin: 0 0 5px; }
+.pc label a { float: right; font-weight: 400; }
+.pc input { width: 100%; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: #fff; padding: 0 12px; font: inherit; color: var(--ink);
+  transition: border-color 150ms ease, box-shadow 150ms ease; margin-bottom: 14px; }
+.pc input:focus { outline: none; border-color: var(--a); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a) 18%, transparent); }
+.pc .go { width: 100%; height: 44px; border: 0; border-radius: 10px; background: var(--a); color: #fff; font: 600 14px 'Noto Sans', sans-serif; cursor: pointer;
+  transition: transform 160ms var(--out), filter 150ms ease; margin-top: 6px; }
+.pc .go:hover { filter: brightness(1.08); }
+.pc .go:active { transform: scale(0.97); }
+.pc a { color: var(--a); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pc .it:last-child { margin-top: auto; }
+.pc .alt { margin: 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 13px; }
+
+/* ---------- chrome ---------- */
+.bar { position: fixed; z-index: 100; top: 14px; left: 14px; display: flex; gap: 4px; padding: 4px; border-radius: 12px;
+  background: rgb(255 255 255 / 0.82); backdrop-filter: blur(8px); box-shadow: 0 2px 10px rgb(0 0 0 / 0.08); align-items: center; }
+.bar button { border: 0; background: none; font: 500 13px 'Noto Sans', sans-serif; padding: 7px 12px; border-radius: 8px; color: var(--muted); cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 120ms var(--out); }
+.bar button:active { transform: scale(0.97); }
+.bar button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+.bar label { font-size: 12px; color: var(--muted); padding: 0 8px; display: flex; gap: 5px; align-items: center; }
+#close { position: fixed; z-index: 100; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.1); font-size: 18px; color: var(--muted); cursor: pointer;
+  opacity: 0; transform: scale(0.9); pointer-events: none; transition: opacity 200ms var(--out), transform 200ms var(--out); }
+#close.on { opacity: 1; transform: none; pointer-events: auto; }
+#close:active { transform: scale(0.95); }
+#hint { position: fixed; z-index: 90; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 13px; color: var(--muted);
+  background: rgb(255 255 255 / 0.7); padding: 6px 14px; border-radius: 99px; white-space: nowrap; transition: opacity 250ms var(--out); }
+
+/* reduced motion: no travel, no swing, just a fade */
+.rm .book, .rm .cover, .rm .lift, .rm .scene, .rm .band { transition-duration: 0ms !important; }
+.rm .opened .it { transition-delay: 0ms; filter: none; transform: none; }
+.rm .it { transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .book, .cover, .lift, .scene, .band { transition-duration: 0ms !important; }
+  .opened .it { transition-delay: 0ms; }
+}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="bar" role="group" aria-label="Concept">
+  <button data-c="F" aria-pressed="true">A + B (chosen)</button>
+  <button data-c="A" aria-pressed="false">A · Shelf</button>
+  <button data-c="B" aria-pressed="false">B · Desk</button>
+  <button data-c="C" aria-pressed="false">C · Stack</button>
+  <label><input type="checkbox" id="rm" /> Reduced motion</label>
+</div>
+<button id="close" aria-label="Close the book">✕</button>
+<div id="hint"></div>
+
+<script>
+const BOOKS = {
+  login:  { t: 'LOGIN',   tag: 'Return to your shelf',   a: '#2D6A4F', b: '#173D2C', ep: '#D8EFE3' },
+  signup: { t: 'SIGN UP', tag: 'Begin a new collection', a: '#5C4B8A', b: '#33285A', ep: '#EAE5F5' },
+}
+const other = (k) => (k === 'login' ? 'signup' : 'login')
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+const stage = document.getElementById('stage')
+const closeBtn = document.getElementById('close')
+const hint = document.getElementById('hint')
+
+let concept = 'F', open = null, gen = 0, front = 'login'
+let vw, vh, mobile, pageW, pageH, H0, W0, scene
+const el = {}
+// The chosen concept: A's shelf with B's two different books; on phones, C's stack.
+const layout = () => (concept === 'F' ? (mobile ? 'C' : 'A') : concept)
+const skin = () => (concept === 'F' || concept === 'C' ? 'B' : concept)
+// The Log in book is bound on the right: its cover opens to the right, so the form is on the left page.
+const rightBound = (k) => k === 'login'
+const reduced = () => document.body.classList.contains('rm') || matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function dims() {
+  vw = innerWidth; vh = innerHeight; mobile = vw < 700
+  if (mobile) { pageW = vw - 24; pageH = Math.min(vh - 84, pageW * 1.6) }
+  else { pageH = Math.min(vh * 0.84, 760); pageW = Math.min(pageH / 1.42, (vw - 300) / 2); pageH = Math.min(pageH, pageW * 1.5) }
+  const ratio = pageW / pageH
+  H0 = concept === 'F' && !mobile ? Math.min(vh * 0.4, 330) : layout() === 'A' ? Math.min(vh * 0.34, 290) : layout() === 'B' ? Math.min(vh * 0.44, 380) : Math.min(vh * 0.5, 420)
+  if (mobile) H0 = Math.min(H0, (vw / 2 - 30) / ratio)
+  W0 = H0 * ratio
+}
+
+// ---------- closed positions per concept ----------
+function slots() {
+  const s = {}
+  if (layout() === 'A') {
+    const shelfY = vh * 0.66
+    s.login  = { x: vw / 2 - W0 - 22, y: shelfY - H0, h: H0, r: 0, z: 10 }
+    s.signup = { x: vw / 2 + 22, y: shelfY - H0 * 1.06, h: H0 * 1.06, r: 0, z: 10 }
+  } else if (layout() === 'B') {
+    s.login  = { x: vw / 2 - W0 - (mobile ? 14 : 56), y: vh / 2 - H0 / 2 + 6, h: H0, r: -6, z: 10 }
+    s.signup = { x: vw / 2 + (mobile ? 18 : 48), y: vh / 2 - H0 / 2 - 14, h: H0, r: 5, z: 10 }
+  } else {
+    const fx = vw / 2 - W0 / 2 - (mobile ? 18 : 34), fy = vh / 2 - H0 / 2 + 10
+    s[front] = { x: fx, y: fy, h: H0, r: -3, z: 11 }
+    s[other(front)] = { x: fx + W0 * 0.42, y: fy - H0 * 0.07, h: H0, r: 7, z: 10 }
+  }
+  return s
+}
+function centre(k) {
+  return mobile ? { x: (vw - pageW) / 2, y: (vh - pageH) / 2 + 22, h: pageH, r: 0, z: 30 }
+                : { x: rightBound(k) ? vw / 2 - pageW : vw / 2, y: (vh - pageH) / 2 + 8, h: pageH, r: 0, z: 30 }
+}
+function peek() {
+  const h = H0 * 0.78, w = h * pageW / pageH
+  if (mobile) return { x: vw / 2 - w / 2, y: vh + 40, h, r: 0, z: 20, o: 0 }
+  if (layout() === 'C') return { x: vw / 2 + pageW - w * 0.5, y: (vh - pageH) / 2 - h * 0.12, h, r: 8, z: 20 }
+  // A / B: the other book waits at the right edge, half in view
+  return { x: vw - w * 0.62, y: vh - h - 34, h, r: -7, z: 20 }
+}
+
+function place(k, p, dur = 650, ease = 'var(--inout)') {
+  const b = el[k]
+  b.style.setProperty('--dur', (reduced() ? 0 : dur) + 'ms')
+  b.style.setProperty('--ease', ease)
+  b.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) rotate(${p.r}deg) scale(${p.h / pageH})`
+  b.style.zIndex = p.z
+  b.style.opacity = p.o ?? 1
+}
+
+// ---------- markup ----------
+function coverHTML(k) {
+  const b = BOOKS[k]
+  if (skin() === 'B' && k === 'login') return `
+    <div class="face front cv" style="--a:${b.a};--b:${b.b}">
+      <div class="corner t"></div><div class="corner b"></div>
+      <div class="plate"><small>MEMBERS' VOLUME</small><b>Welcome back</b><small>LOG IN</small></div>
+      <div class="stamp">BOOK SHELF · No. 0001</div>
+      <div class="spine"></div><div class="gloss"></div><div class="shade"></div></div>`
+  if (skin() === 'B') return `
+    <div class="face front kraft">
+      <div class="label"><i>Your name here</i><small>SIGN UP</small></div>
+      <div class="spine" style="opacity:.5"></div><div class="gloss" style="opacity:.6"></div><div class="shade"></div></div>`
+  return `
+    <div class="face front cv" style="--a:${b.a};--b:${b.b}">
+      <div class="frame"></div><div class="frame in"></div>
+      <div class="ct"><span class="brand">BOOK SHELF</span>
+        <div><i class="rule"></i><p class="ttl">${b.t}</p><i class="rule"></i></div>
+        <span class="tag">${b.tag}</span></div>
+      <div class="spine"></div><div class="gloss"></div><div class="shade"></div></div>`
+}
+function insideHTML(k) {
+  const b = BOOKS[k]
+  if (skin() === 'B' && k === 'login') return `
+    <div class="face back" style="background:${b.a};--ep:${b.ep}"><div class="endpaper"></div>
+      <div class="card"><b>Borrower's card</b></div><div class="pocket"></div>
+      <div class="fold"></div><div class="shade"></div></div>`
+  if (skin() === 'B') return `
+    <div class="face back"><div class="lined"></div>
+      <div class="owner">This shelf belongs to<span></span></div><div class="fold"></div><div class="shade"></div></div>`
+  return `
+    <div class="face back" style="background:${b.a};--a:${b.a};--ep:${b.ep}"><div class="endpaper"></div>
+      <div class="exl"><p class="e">Ex Libris</p><p class="w">Book<span>Shelf</span></p><hr />
+        <ul><li>Mark every volume you own</li><li>Keep a wishlist for what is next</li><li>Your shelf follows you anywhere</li></ul></div>
+      <div class="fold"></div><div class="shade"></div></div>`
+}
+function formHTML(k) {
+  const o = BOOKS[other(k)], colour = k === 'login' ? 'purple' : 'green'
+  const items = k === 'login'
+    ? [`<h2>Welcome back</h2>`, `<p class="sub">Log in to pick up where you left off.</p>`,
+       `<label>Email</label><input type="email" placeholder="you@example.com" />`,
+       `<label>Password <a>Forgot?</a></label><input type="password" />`,
+       `<button class="go" type="submit">Log in</button>`,
+       `<p class="alt">New here? <a data-swap>Take the ${colour} book</a></p>`]
+    : [`<h2>Start your shelf</h2>`, `<p class="sub">Free, and it takes a minute.</p>`,
+       `<label>Display name</label><input placeholder="Mira" />`,
+       `<label>Email</label><input type="email" placeholder="you@example.com" />`,
+       `<label>Password</label><input type="password" placeholder="At least 8 characters" />`,
+       `<button class="go" type="submit">Create account</button>`,
+       `<p class="alt">Already a member? <a data-swap>Take the ${colour} book</a></p>`]
+  return `<form class="pc" onsubmit="return false">${items.map((h, i) => `<div class="it" style="--i:${i}">${h}</div>`).join('')}</form>`
+}
+
+const HOVER = {
+  A: { closed: 'translateY(-14px) rotateX(10deg)', peek: 'translateX(-18px) rotate(-2deg)' },
+  B: { closed: 'translateY(-8px) scale(1.02)',     peek: 'translateX(-18px) rotate(-2deg)' },
+  C: { front: 'translateY(-6px)', back: 'translate(14px, -16px) rotate(2deg)', peek: 'translate(10px, -14px)' },
+}
+function setHover(k, kind) { el[k].style.setProperty('--hover', HOVER[layout()][kind] || 'none') }
+
+function sceneHTML() {
+  if (layout() === 'A') {
+    const shelfY = vh * 0.66, s = slots()
+    let spines = '', seed = 7
+    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280)
+    const cols = ['#8f5e4b', '#3d5a6c', '#b08b4f', '#6d6a5a', '#7b4a5e', '#4e6b52', '#a4704b', '#5b5778', '#94886c']
+    const run = (from, to, dir) => {
+      let x = from
+      while (dir > 0 ? x < to : x > to) {
+        const w = 16 + rnd() * 20, h = H0 * (0.62 + rnd() * 0.34), c = cols[Math.floor(rnd() * cols.length)]
+        const left = dir > 0 ? x : x - w
+        if (dir > 0 ? left + w > to : left < to) break
+        const lean = rnd() < 0.12 ? (dir > 0 ? 6 : -6) : 0
+        spines += `<div style="position:absolute;left:${left}px;top:${shelfY - h}px;width:${w}px;height:${h}px;background:linear-gradient(90deg,rgb(0 0 0/.18),transparent 30%,rgb(255 255 255/.08) 60%,rgb(0 0 0/.2)),${c};border-radius:2px 2px 0 0;transform:rotate(${lean}deg);transform-origin:bottom ${dir > 0 ? 'left' : 'right'}">
+          <i style="position:absolute;left:0;right:0;top:14%;height:3px;background:rgb(230 200 120/.55)"></i><i style="position:absolute;left:0;right:0;bottom:14%;height:3px;background:rgb(230 200 120/.4)"></i></div>`
+        x += dir * (w + 2)
+      }
+    }
+    run(s.login.x - 14, 20, -1)
+    run(s.signup.x + s.signup.h * pageW / pageH + 14, vw - 20, 1)
+    return `<div class="scene" style="background:repeating-linear-gradient(90deg,#efe8da 0 46px,#ebe3d3 46px 48px)">
+      <div style="position:absolute;left:0;right:0;top:${shelfY}px;height:18px;background:linear-gradient(#a27c55,#86623f);box-shadow:0 14px 26px rgb(60 40 20/.25)"></div>
+      <div style="position:absolute;left:0;right:0;top:${shelfY + 18}px;height:8px;background:#6e4f31"></div>
+      ${spines}</div>`
+  }
+  if (layout() === 'B') return `<div class="scene" style="background:radial-gradient(ellipse at 50% 35%,rgb(255 240 210/.35),transparent 60%),repeating-linear-gradient(178deg,rgb(0 0 0/.025) 0 2px,transparent 2px 9px),linear-gradient(#c49a6c,#a87d52)">
+      <div style="position:absolute;left:8%;bottom:12%;width:${Math.min(vw * 0.32, 260)}px;height:10px;border-radius:5px;background:linear-gradient(#f2c94c,#d9a826);transform:rotate(-16deg);box-shadow:0 6px 10px rgb(0 0 0/.2)">
+        <i style="position:absolute;right:-16px;top:0;border-left:16px solid #e9d2a8;border-top:5px solid transparent;border-bottom:5px solid transparent"></i></div>
+      <div style="position:absolute;right:9%;top:12%;width:110px;height:110px;border-radius:50%;border:6px solid rgb(90 55 25/.12)"></div></div>`
+  return `<div class="scene" style="background:radial-gradient(ellipse at 50% 58%,#faf6ee,#ece5d8 70%)">
+      <div style="position:absolute;left:50%;top:${vh / 2 + H0 / 2}px;width:${W0 * 2.6}px;height:46px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgb(60 40 20/.22),transparent 70%)"></div></div>`
+}
+
+function build() {
+  dims()
+  stage.innerHTML = sceneHTML()
+  scene = stage.querySelector('.scene')
+  for (const k of ['login', 'signup']) {
+    const b = document.createElement('div')
+    b.className = rightBound(k) ? 'book rh' : 'book'
+    b.style.width = pageW + 'px'; b.style.height = pageH + 'px'
+    b.style.setProperty('--a', BOOKS[k].a)
+    b.innerHTML = `<div class="lift"><div class="b3d">
+      <div class="page"><div class="gutter"></div>${formHTML(k)}</div>
+      <div class="edges"></div>
+      <div class="cover">${coverHTML(k)}${insideHTML(k)}</div>
+      ${skin() === 'B' && k === 'signup' ? '<div class="band"></div>' : ''}
+    </div></div>`
+    b.addEventListener('click', (e) => {
+      if (e.target.closest('[data-swap]')) { e.stopPropagation(); return openBook(other(k)) }
+      if (open === k) return
+      if (layout() === 'C' && !open && k !== front) return swapStack()
+      openBook(k)
+    })
+    b.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && b.getAttribute('role')) { e.preventDefault(); b.click() } })
+    stage.appendChild(b)
+    el[k] = b
+  }
+}
+
+function setInteractive() {
+  for (const k of ['login', 'signup']) {
+    const b = el[k], isOpen = open === k
+    if (isOpen) { b.removeAttribute('role'); b.removeAttribute('tabindex'); b.removeAttribute('aria-label') }
+    else { b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-label', k === 'login' ? 'Open the Log in book' : 'Open the Sign up book') }
+    b.querySelector('.pc').inert = !isOpen
+    if (open) setHover(k, isOpen ? 'none' : 'peek')
+    else if (layout() === 'C') setHover(k, k === front ? 'front' : 'back')
+    else setHover(k, 'closed')
+  }
+  closeBtn.classList.toggle('on', !!open)
+  hint.textContent = open
+    ? (mobile ? 'Use the link at the bottom of the page to switch' : `Or take the ${open === 'login' ? 'purple' : 'green'} book to ${open === 'login' ? 'sign up' : 'log in'}`)
+    : layout() === 'C' ? 'Tap a book to open it' : 'Pick a book'
+}
+
+function layoutClosed(dur, ease) {
+  const s = slots()
+  place('login', s.login, dur, ease); place('signup', s.signup, dur, ease)
+}
+
+// ---------- actions ----------
+async function openBook(k) {
+  const g = ++gen, o = other(k)
+  if (open && open !== k) {                    // switching books: shut this one first (fast), then trade places
+    el[open].classList.remove('opened')
+    await wait(reduced() ? 0 : 420); if (g !== gen) return
+  }
+  open = k
+  if (layout() === 'C') front = k
+  setInteractive()
+  if (el[k].querySelector('.band')) { el[k].classList.add('unband'); await wait(reduced() ? 0 : 200); if (g !== gen) return }
+  scene.classList.add('dim')
+  place(k, centre(k), 720)
+  place(o, peek(), 620, 'var(--out)')
+  if (el[o].querySelector('.band')) el[o].classList.remove('unband')
+  await wait(reduced() ? 0 : 520); if (g !== gen) return
+  el[k].classList.add('opened')
+  await wait(reduced() ? 0 : 820); if (g !== gen) return
+  el[k].querySelector('input')?.focus({ preventScroll: true })
+}
+
+async function closeBook() {
+  if (!open) return
+  const g = ++gen, k = open
+  el[k].classList.remove('opened')
+  await wait(reduced() ? 0 : 400); if (g !== gen) return
+  open = null
+  setInteractive()
+  scene.classList.remove('dim')
+  layoutClosed(560)
+  await wait(reduced() ? 0 : 560); if (g !== gen) return
+  el[k].classList.remove('unband')
+  el[k].focus({ preventScroll: true })
+}
+
+async function swapStack() {                   // C: the back book comes out to the side, lands in front and opens
+  const g = ++gen, back = other(front), s = slots()
+  const b = s[back]
+  place(back, { ...b, x: b.x + W0 * 0.75, y: b.y - H0 * 0.06, r: 13 }, 240, 'var(--out)')
+  await wait(reduced() ? 0 : 230); if (g !== gen) return
+  front = back
+  setInteractive()
+  layoutClosed(380)
+  // One click is enough: once it has nearly landed in front, open it (the moves blend, no stop).
+  await wait(reduced() ? 0 : 300); if (g !== gen) return
+  openBook(back)
+}
+
+// ---------- boot ----------
+function render(animateIn) {
+  gen++; open = null
+  build()
+  setInteractive()
+  const s = slots()
+  if (animateIn && !reduced()) {
+    for (const [i, k] of ['login', 'signup'].entries()) {
+      place(k, { ...s[k], y: s[k].y + 26, o: 0 }, 0)
+      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => place(k, s[k], 620, 'var(--out)'), i * 90)))
+    }
+  } else layoutClosed(0)
+}
+
+document.querySelectorAll('.bar [data-c]').forEach((btn) => btn.addEventListener('click', () => {
+  concept = btn.dataset.c; front = 'login'
+  document.querySelectorAll('.bar [data-c]').forEach((x) => x.setAttribute('aria-pressed', x === btn))
+  render(true)
+}))
+document.getElementById('rm').addEventListener('change', (e) => document.body.classList.toggle('rm', e.target.checked))
+closeBtn.addEventListener('click', closeBook)
+addEventListener('keydown', (e) => e.key === 'Escape' && closeBook())
+stage.addEventListener('click', (e) => { if (open && (e.target === stage || e.target.closest('.scene'))) closeBook() })
+let rz
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {
+  const was = open; render(false)
+  if (was) { open = was; setInteractive(); scene.classList.add('dim'); place(was, centre(was), 0); place(other(was), peek(), 0); el[was].classList.add('opened') }
+}, 120) })
+const q = new URLSearchParams(location.search).get('c')
+if (q && 'ABC'.includes(q)) document.querySelector(`.bar [data-c=${q}]`).click()
+else render(true)
+</script>
+</body>
+</html>

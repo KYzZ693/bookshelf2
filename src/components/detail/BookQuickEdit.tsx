@@ -1,5 +1,6 @@
 // Admin-only editor shown inside the opened book (lazy-loaded, so readers never download it).
 import { useState } from 'react'
+import { htmlToPlainText } from '@/lib/plainText'
 import { Button } from '@/components/ui/Button'
 import { TextArea, TextField } from '@/components/ui/Field'
 import { ImageUploadField, hasErrors, toNull, toNumber, validate, type Errors } from '@/components/admin/shared'
@@ -21,7 +22,7 @@ export default function BookQuickEdit({
   const [title, setTitle] = useState(book.title)
   const [volume, setVolume] = useState(book.volume_number != null ? String(book.volume_number) : '')
   const [cover, setCover] = useState(book.cover_url ?? '')
-  const [synopsis, setSynopsis] = useState(book.synopsis ?? '')
+  const [synopsis, setSynopsis] = useState(htmlToPlainText(book.synopsis))
   const [price, setPrice] = useState(book.price != null ? String(book.price) : '')
   const [isbn, setIsbn] = useState(book.isbn ?? '')
   const [pubDate, setPubDate] = useState(book.publication_date ?? '')
