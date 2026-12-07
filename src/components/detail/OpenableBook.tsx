@@ -133,7 +133,7 @@ export function OpenableBook({
             className="shadow-book"
             aspect={showcase ? 'aspect-square' : 'aspect-[2/3]'}
             fit={showcase ? 'contain' : 'cover'}
-            sizes="(min-width: 1024px) 320px, 260px"
+            sizes="(min-width: 1024px) 320px, (min-width: 768px) 260px, (min-width: 640px) 224px, 192px"
           />
           <span className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-center gap-1.5 rounded-lg bg-black/75 px-3 py-2 text-xs font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
             <BookOpen className="size-3.5" aria-hidden /> Open the book
