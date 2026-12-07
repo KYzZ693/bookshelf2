@@ -1,0 +1,953 @@
+{
+  "publisher": "Beyond Manga",
+  "key": "beyondmanga",
+  "source": "https://www.naiin.com/publisher/005573",
+  "sources": [
+    "https://web.archive.org/web/20210506152528id_/https://www.naiin.com/publisher/005573",
+    "https://web.archive.org/web/20200814193641id_/https://www.naiin.com/publisher/005573",
+    "https://web.archive.org/web/20191022210416id_/https://www.naiin.com/publisher/005573",
+    "https://web.archive.org/web/20191015215259id_/https://www.naiin.com/publisher/005573",
+    "https://web.archive.org/web/20250422230631id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20241204025921id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20240910105312id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20240526211921id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20231203141357id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20230728073028id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20230602220600id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20230127211433id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20221227115201id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0/all/feed/feed",
+    "https://web.archive.org/web/20221227110627id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20220929143209id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20220628214105id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20220122235207id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20211022132239id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20210802154810id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20210509014423id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20210301100418id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20210130032255id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20201124092315id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20201020225022id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0/all/feed",
+    "https://web.archive.org/web/20201020224209id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0?page=1",
+    "https://web.archive.org/web/20201015154225id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20200621190821id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0/all/feed",
+    "https://web.archive.org/web/20200531092841id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20200325095723id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0/all/feed",
+    "https://web.archive.org/web/20200302221755id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20191122101113id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20190921111846id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20190919185146id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0/all/feed",
+    "https://web.archive.org/web/20190818003452id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0?page=1",
+    "https://web.archive.org/web/20190724090109id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20190513180147id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0/all/feed",
+    "https://web.archive.org/web/20190513173331id_/https://www.phanpha.com/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20170114081358id_/http://www.phanpha.com:80/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20161123182610id_/http://www.phanpha.com:80/cartoon/Beyond-Manga---%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%8C-%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0"
+  ],
+  "generated_at": "2026-12-07T10:39:42.628Z",
+  "summary": {
+    "series": 12,
+    "books": 33,
+    "merchandise": 0,
+    "with_cover": 0,
+    "with_synopsis": 0,
+    "with_isbn": 33,
+    "with_price": 33,
+    "with_date": 0,
+    "with_authors": 32,
+    "series_with_genres": 8,
+    "naiin_products_listed": 32,
+    "archived_pages_read": 39
+  },
+  "warnings": [
+    "นางฟ้า 36.5 องศา เล่ม 1: product page never archived; title and author only (beyondmanga:naiin-211284)",
+    "Phanpha (archived /cartoon/Beyond-Manga, 35 pages, 36 items): 3 book(s) added, 30 existing book(s) completed (same ISBN, or same series and volume)",
+    "series \"ฉบับย่อ\" renamed to its full title \"NieR : Automata ฉบับย่อ\"",
+    "2 books dropped: ISBN 9786168076033, 9786168076026 are already on prod under DEX",
+    "Series merged over Naiin spelling differences: \"ขบวนเล่าร้อยอสูร\" -> \"ขบวนล่าร้อยอสูร\"; \"เข้าใจเรื่องอายุกรรมทางจิตเวช ด้วยมังงะ\" -> \"เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ\"; \"เข้าใจเรื่องอายุกรรมทางจิตเวชด้วยมังงะ\" -> \"เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ\"; \"เข้าใจเรื่องอายุรกรรมทางจิตเวชฯ\" -> \"เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ\"; \"อย่ามาแย่ง! ข้าวกล่องเมื้อเที่ยงของผมนะ\" -> \"อย่ามาแย่ง ข้าวกล่องมื้อเที่ยงของผมนะ\"",
+    "ISBN 9786168076033 (การแปลงโฉม ภาคผิวสวยสกินแคร์) and 9786168076026 (อายุรกรรมทางจิตเวช เล่ม 3) are also in scripts/data/dex.json (from the yumeyaclub.com shop); Naiin names Beyond Manga as their publisher and the whole 978-616-8076 run is Beyond's, so they were dropped here (already on prod under DEX)",
+    "เสียงกระซิบรักจากคนข้างห้อง: Naiin product 221609 has no volume number; set to 3 (inferred: vols 1, 2 and 4 are listed, the product id falls between vol 2 and vol 4)",
+    "Source: archived copies (web.archive.org) of naiin.com/publisher/005573 and its product pages; books Naiin never listed, or listed only between captures, are missing",
+    "no cover URL or synopsis is taken from Naiin or Phanpha: archived retailer pages are used for catalog facts only (coordinator decisions cr-4, cr-5); 33 unverified Phanpha image URLs are in cover_candidates for stage 3"
+  ],
+  "cover_candidates": {
+    "beyondmanga:naiin-211292": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076101.JPG",
+    "beyondmanga:naiin-211293": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076118.JPG",
+    "beyondmanga:naiin-221611": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076125.JPG",
+    "beyondmanga:naiin-221612": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076132.JPG",
+    "beyondmanga:naiin-221613": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076149.JPG",
+    "beyondmanga:naiin-211291": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076057.JPG",
+    "beyondmanga:naiin-211290": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076040.JPG",
+    "beyondmanga:naiin-211286": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076002.JPG",
+    "beyondmanga:naiin-211287": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076019.JPG",
+    "beyondmanga:naiin-218594": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076231.JPG",
+    "beyondmanga:naiin-221830": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076248.JPG",
+    "beyondmanga:naiin-225546": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076255.JPG",
+    "beyondmanga:naiin-478502": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076378.JPG",
+    "beyondmanga:naiin-225548": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076293.JPG",
+    "beyondmanga:phanpha-56015": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076354.JPG",
+    "beyondmanga:naiin-211284": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076156.JPG",
+    "beyondmanga:naiin-211285": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076163.JPG",
+    "beyondmanga:naiin-211281": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076064.JPG",
+    "beyondmanga:naiin-211282": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076071.JPG",
+    "beyondmanga:naiin-211283": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076088.JPG",
+    "beyondmanga:naiin-218593": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076200.JPG",
+    "beyondmanga:naiin-221610": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076217.JPG",
+    "beyondmanga:naiin-225545": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076224.JPG",
+    "beyondmanga:phanpha-54222": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076330.JPG",
+    "beyondmanga:phanpha-54223": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076347.JPG",
+    "beyondmanga:naiin-211280": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076170.JPG",
+    "beyondmanga:naiin-218592": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076187.JPG",
+    "beyondmanga:naiin-221609": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076194.JPG",
+    "beyondmanga:naiin-478505": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076361.JPG",
+    "beyondmanga:naiin-225547": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076262.JPG",
+    "beyondmanga:naiin-226814": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076279.JPG",
+    "beyondmanga:naiin-474113": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076286.JPG",
+    "beyondmanga:naiin-211279": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168076095.JPG"
+  },
+  "series": [
+    {
+      "ref": "beyondmanga:series:กุญแจลับแห่งคลาเว่",
+      "title": "กุญแจลับแห่งคลาเว่",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Fantasy"
+      ],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-211292",
+          "title": "กุญแจลับแห่งคลาเว่ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076101",
+          "product_url": "https://www.naiin.com/product/detail/211292",
+          "publication_date": null,
+          "authors": [
+            "ฮิโตมิ จิโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-211293",
+          "title": "กุญแจลับแห่ง คลาเว่ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076118",
+          "product_url": "https://www.naiin.com/product/detail/211293",
+          "publication_date": null,
+          "authors": [
+            "ฮิโตมิ จิโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:ขบวนล่าร้อยอสูร",
+      "title": "ขบวนล่าร้อยอสูร",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Supernatural"
+      ],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-221611",
+          "title": "ขบวนล่าร้อยอสูร เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076125",
+          "product_url": "https://www.naiin.com/product/detail/221611",
+          "publication_date": null,
+          "authors": [
+            "เคนทาโร่"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-221612",
+          "title": "ขบวนล่าร้อยอสูร เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076132",
+          "product_url": "https://www.naiin.com/product/detail/221612",
+          "publication_date": null,
+          "authors": [
+            "เคนทาโร่"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-221613",
+          "title": "ขบวนล่าร้อยอสูร เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076149",
+          "product_url": "https://www.naiin.com/product/detail/221613",
+          "publication_date": null,
+          "authors": [
+            "เคนทาโร่"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:เข้าใจเรื่องการแปลงโฉม-ด้วยมังงะ-ภาค-ควบคุมน้ำตาลลัทธิบริโภคเนื้อ",
+      "title": "เข้าใจเรื่องการแปลงโฉม ด้วยมังงะ ภาค ควบคุมน้ำตาลลัทธิบริโภคเนื้อ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Psychological"
+      ],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-211291",
+          "title": "เข้าใจเรื่องการแปลงโฉมด้วยมังงะ ภาคควบคุมน้ำตาล & ลัทธิบริโภคเนื้อ",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786168076057",
+          "product_url": "https://www.naiin.com/product/detail/211291",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ ยู,โซ"
+          ],
+          "illustrators": [
+            "โซ (Sou)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:เข้าใจเรื่องการแปลงโฉม-ด้วยมังงะ-ภาค-ควบคุมปริมาณน้ำตาล",
+      "title": "เข้าใจเรื่องการแปลงโฉม ด้วยมังงะ ภาค ควบคุมปริมาณน้ำตาล",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Psychological"
+      ],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-211290",
+          "title": "เข้าใจเรื่องการแปลงโฉมด้วยมังงะ ภาคควบคุมปริมาณน้ำตาล",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786168076040",
+          "product_url": "https://www.naiin.com/product/detail/211290",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ ยู,โซ"
+          ],
+          "illustrators": [
+            "โซ (Sou)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:เข้าใจเรื่องอายุรกรรมทางจิตเวช-ด้วยมังงะ",
+      "title": "เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Psychological"
+      ],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-211286",
+          "title": "เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786168076002",
+          "product_url": "https://www.naiin.com/product/detail/211286",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ ยู,โซ"
+          ],
+          "illustrators": [
+            "โซ (Sou)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-211287",
+          "title": "เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786168076019",
+          "product_url": "https://www.naiin.com/product/detail/211287",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ ยู,โซ"
+          ],
+          "illustrators": [
+            "โซ (Sou)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-218594",
+          "title": "เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786168076231",
+          "product_url": "https://www.naiin.com/product/detail/218594",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ ยู,โซ"
+          ],
+          "illustrators": [
+            "โซ (Sou)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-221830",
+          "title": "เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786168076248",
+          "product_url": "https://www.naiin.com/product/detail/221830",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ ยู,โซ"
+          ],
+          "illustrators": [
+            "โซ (Sou)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-225546",
+          "title": "เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786168076255",
+          "product_url": "https://www.naiin.com/product/detail/225546",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ ยู,โซ"
+          ],
+          "illustrators": [
+            "โซ (Sou)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-478502",
+          "title": "เข้าใจเรื่องอายุรกรรมทางจิตเวช ด้วยมังงะ เล่ม 7",
+          "volume_number": 7,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786168076378",
+          "product_url": "https://www.naiin.com/product/detail/478502",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ ยู,โซ"
+          ],
+          "illustrators": [
+            "โซ (Sou)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:คนกวนเกลียว-ไขปรัชญา",
+      "title": "คนกวนเกลียว ไขปรัชญา",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Drama"
+      ],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-225548",
+          "title": "คนกวนเกลียว ไขปรัชญา เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786168076293",
+          "product_url": "https://www.naiin.com/product/detail/225548",
+          "publication_date": null,
+          "authors": [
+            "ทามิกิ วากากิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:nier-automata-ฉบับย่อ",
+      "title": "NieR : Automata ฉบับย่อ",
+      "original_title": "NieR : Automata",
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "beyondmanga:phanpha-56015",
+          "title": "NieR : Automata ฉบับย่อ",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 265,
+          "currency": "THB",
+          "isbn": "9786168076354",
+          "product_url": "https://www.phanpha.com/item/nier-automata-ฉบับย่อ",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:นางฟ้า-36-5-องศา",
+      "title": "นางฟ้า 36.5 องศา",
+      "original_title": null,
+      "series_type": "light_novel",
+      "genres": [
+        "Drama",
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-211284",
+          "title": "นางฟ้า 36.5 องศา เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076156",
+          "product_url": "https://www.naiin.com/product/detail/211284",
+          "publication_date": null,
+          "authors": [
+            "เคนทาโร่"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-211285",
+          "title": "นางฟ้า 36.5 องศา เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076163",
+          "product_url": "https://www.naiin.com/product/detail/211285",
+          "publication_date": null,
+          "authors": [
+            "เคนทาโร่"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:บันทึกเหมียวๆ-ของโคอุเมะซัง",
+      "title": "บันทึกเหมียวๆ ของโคอุเมะซัง",
+      "original_title": "Kome si Belang",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-211281",
+          "title": "บันทึกเหมียวๆ ของโคอุเมะซัง เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076064",
+          "product_url": "https://www.naiin.com/product/detail/211281",
+          "publication_date": null,
+          "authors": [
+            "โฮชิโนะ นัตสึมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-211282",
+          "title": "บันทึกเหมียวๆ ของโคอุเมะซัง เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076071",
+          "product_url": "https://www.naiin.com/product/detail/211282",
+          "publication_date": null,
+          "authors": [
+            "โฮชิโนะ นัตสึมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-211283",
+          "title": "บันทึกเหมียวๆ ของโคอุเมะซัง เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076088",
+          "product_url": "https://www.naiin.com/product/detail/211283",
+          "publication_date": null,
+          "authors": [
+            "โฮชิโนะ นัตสึมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-218593",
+          "title": "บันทึกเหมียวๆ ของโคอุเมะซัง เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076200",
+          "product_url": "https://www.naiin.com/product/detail/218593",
+          "publication_date": null,
+          "authors": [
+            "โฮชิโนะ นัตสึมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-221610",
+          "title": "บันทึกเหมียวๆ ของโคอุเมะซัง เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076217",
+          "product_url": "https://www.naiin.com/product/detail/221610",
+          "publication_date": null,
+          "authors": [
+            "โฮชิโนะ นัตสึมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-225545",
+          "title": "บันทึกเหมียวๆ ของโคอุเมะซัง เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076224",
+          "product_url": "https://www.naiin.com/product/detail/225545",
+          "publication_date": null,
+          "authors": [
+            "โฮชิโนะ นัตสึมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:phanpha-54222",
+          "title": "บันทึกเหมียวๆของโคอุเมะซัง เล่ม 7",
+          "volume_number": 7,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076330",
+          "product_url": "https://www.phanpha.com/item/บันทึกเหมียวๆของโคอุเมะซัง-เล่ม-07",
+          "publication_date": null,
+          "authors": [
+            "โฮชิโนะ นัตสึมิ (Natsumi Hoshino)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:phanpha-54223",
+          "title": "บันทึกเหมียวๆของโคอุเมะซัง เล่ม 8",
+          "volume_number": 8,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076347",
+          "product_url": "https://www.phanpha.com/item/บันทึกเหมียวๆของโคอุเมะซัง-เล่ม-08",
+          "publication_date": null,
+          "authors": [
+            "โฮชิโนะ นัตสึมิ (Natsumi Hoshino)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:เสียงกระซิบรักจากคนข้างห้อง",
+      "title": "เสียงกระซิบรักจากคนข้างห้อง",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-211280",
+          "title": "เสียงกระซิบรักจากคนข้างห้อง เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076170",
+          "product_url": "https://www.naiin.com/product/detail/211280",
+          "publication_date": null,
+          "authors": [
+            "นาโอะนาริ โคจิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-218592",
+          "title": "เสียงกระซิบรักจากคนข้างห้อง เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076187",
+          "product_url": "https://www.naiin.com/product/detail/218592",
+          "publication_date": null,
+          "authors": [
+            "นาโอะนาริ โคจิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-221609",
+          "title": "เสียงกระซิบรักจากคนข้างห้อง เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076194",
+          "product_url": "https://www.naiin.com/product/detail/221609",
+          "publication_date": null,
+          "authors": [
+            "นาโอะนาริ โคจิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-478505",
+          "title": "เสียงกระซิบรักจากคนข้างห้อง เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076361",
+          "product_url": "https://www.naiin.com/product/detail/478505",
+          "publication_date": null,
+          "authors": [
+            "นาโอะนาริ โคจิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:อย่ามาแย่ง-ข้าวกล่องมื้อเที่ยงของผมนะ",
+      "title": "อย่ามาแย่ง ข้าวกล่องมื้อเที่ยงของผมนะ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-225547",
+          "title": "อย่ามาแย้ง! ข้าวกล่องมื้อเที่ยงของผมนะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076262",
+          "product_url": "https://www.naiin.com/product/detail/225547",
+          "publication_date": null,
+          "authors": [
+            "คาโฮะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-226814",
+          "title": "อย่ามาแย่ง ข้าวกล่องมื้อเที่ยงของผมนะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076279",
+          "product_url": "https://www.naiin.com/product/detail/226814",
+          "publication_date": null,
+          "authors": [
+            "คาโฮะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "beyondmanga:naiin-474113",
+          "title": "อย่ามาแย่ง ข้าวกล่องมื้อเที่ยงของผมนะ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076286",
+          "product_url": "https://www.naiin.com/product/detail/474113",
+          "publication_date": null,
+          "authors": [
+            "คาโฮะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "beyondmanga:series:อาโอะกับฮารุ",
+      "title": "อาโอะกับฮารุ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Drama"
+      ],
+      "books": [
+        {
+          "ref": "beyondmanga:naiin-211279",
+          "title": "อาโอะกับฮารุ",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168076095",
+          "product_url": "https://www.naiin.com/product/detail/211279",
+          "publication_date": null,
+          "authors": [
+            "ชิโอยะ เทรุโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

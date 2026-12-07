@@ -1,0 +1,725 @@
+{
+  "publisher": "Nida Publishing",
+  "key": "nida",
+  "source": "https://www.phanpha.com/cartoon/Nida",
+  "sources": [
+    "https://web.archive.org/web/20250517162723id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20250217080820id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20241106023610id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20240720224645id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20240518174138id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87/all/feed",
+    "https://web.archive.org/web/20240418144327id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20231220191223id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20231004040748id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20230530084148id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20230127084006id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20221227121612id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87/all/feed/feed",
+    "https://web.archive.org/web/20221227110619id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20221005093823id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20220527130451id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20211204085153id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20210916193027id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20210618061655id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20210413171553id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20210203071714id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87/all/feed",
+    "https://web.archive.org/web/20210129201016id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20201130023731id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87/all/feed",
+    "https://web.archive.org/web/20201030104940id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20200809025440id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20200612062339id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87/all/feed",
+    "https://web.archive.org/web/20200531072221id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20200401000848id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87/all/feed",
+    "https://web.archive.org/web/20200317170834id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20191119082123id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20190917090150id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20190722124117id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20190513095852id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87/all/feed",
+    "https://web.archive.org/web/20190513094222id_/https://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20170123030147id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20161123182845id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20161014215741id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20160815034801id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20160705064056id_/http://www.phanpha.com/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87/all/feed",
+    "https://web.archive.org/web/20160615183825id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20160416022329id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20160214171519id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20151209203829id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20151009133649id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20150806003521id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20150406223741id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20141115040145id_/http://www.phanpha.com:80/cartoon/Nida---%E0%B8%99%E0%B8%B4%E0%B8%94%E0%B8%B2%E0%B8%9E%E0%B8%B1%E0%B8%9A%E0%B8%A5%E0%B8%B4%E0%B8%8A%E0%B8%8A%E0%B8%B4%E0%B9%88%E0%B8%87",
+    "https://web.archive.org/web/20220704222233id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20220128172944id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20210924101112id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20210619225410id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20210412044834id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20210130004340id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20201012164418id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20200604210606id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20200318154726id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20191211174731id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20191021005619id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20190817180510id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20190513114425id_/https://www.phanpha.com/cartoon/PENTO/all/feed",
+    "https://web.archive.org/web/20190513113216id_/https://www.phanpha.com/cartoon/PENTO",
+    "https://web.archive.org/web/20170123030151id_/http://www.phanpha.com:80/cartoon/PENTO",
+    "https://web.archive.org/web/20161123182849id_/http://www.phanpha.com:80/cartoon/PENTO"
+  ],
+  "generated_at": "2026-12-07T10:21:14.171Z",
+  "summary": {
+    "series": 12,
+    "books": 22,
+    "merchandise": 0,
+    "with_cover": 0,
+    "with_synopsis": 0,
+    "with_isbn": 20,
+    "with_price": 22,
+    "with_date": 0,
+    "with_authors": 19,
+    "series_with_genres": 5,
+    "phanpha_items": 22,
+    "archived_pages_read": 61
+  },
+  "warnings": [
+    "แก๊งป่วน ก๊วนโคม่า: miimai shows 6 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "คู่แฝดพันธุ์นรก: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ชีวิตของผมมันวุ่นวายเพราะพวกยัยฮิคิโคโมริ: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "เซนต์เซย่า เซนต์เทียโช: miimai shows 2 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "น้องเหมียวสุดป่วนของนายอาชิยะ: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "นายน่ะ จงมาเป็นสไลม์ของชั้นซะ!: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "เมื่อผมตายแล้วเพื่อนเอาโดจิน18+ ไปประจาน เลยไปเกิดเป็นลูกมันซะเลยแต่ไหงเป็น...โลลิ ซะงั้นเนี่ย: miimai shows 2 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ห้องพยาบาลของอาจารย์ฮิโตมิ: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "อลวนวุ่นรักสาวคอสเพลย์: miimai shows 2 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "miimai (user-maintained collector database, ~2015-2019): 11 of 12 titles matched; 0 volume row(s) added from its volume list (title, number, author only: refs \"nida:<miimai id>:<n>\"), 0 new series, 6 row(s) completed",
+    "เพราะชั้นจนไงล่ะ: the item listed without a number is taken as volume 1 (inferred)",
+    "PENTO: its archived Phanpha pages listed no item of their own; any PENTO book Phanpha filed under Nida is included here, unmarked",
+    "Source: archived copies (web.archive.org) of phanpha.com/cartoon/Nida, /cartoon/PENTO (listing pages and RSS feeds) and of item pages; titles Phanpha never listed, or listed only between captures, are missing",
+    "price = Phanpha's list price (\"ปกติ\") or feed price; publication_date left null (Phanpha only shows the date the item was added to the shop)",
+    "synopsis left null: archived retailer pages give catalog facts only (coordinator decision cr-5); cover_url left null: Phanpha images are shop photos with no reuse permission; 22 unverified image URLs are in cover_candidates for stage 3"
+  ],
+  "cover_candidates": {
+    "nida:phanpha-37983": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169217831.JPG",
+    "nida:phanpha-33599": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9784253235938.JPG",
+    "nida:phanpha-37058": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169217886.JPG",
+    "nida:phanpha-37984": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169217893.JPG",
+    "nida:phanpha-35207": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169217824.JPG",
+    "nida:phanpha-39610": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169244400.JPG",
+    "nida:phanpha-44295": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169244448.JPG",
+    "nida:phanpha-46794": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169244462.JPG",
+    "nida:phanpha-51343": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168144015.JPG",
+    "nida:phanpha-55960": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168144046.JPG",
+    "nida:phanpha-35206": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169217817.JPG",
+    "nida:phanpha-49437": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168144008.JPG",
+    "nida:phanpha-33601": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9784253256568.JPG",
+    "nida:phanpha-39604": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169244417.JPG",
+    "nida:phanpha-33600": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169217800.JPG",
+    "nida:phanpha-37057": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169217862.JPG",
+    "nida:phanpha-39605": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169244424.JPG",
+    "nida:phanpha-44284": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169244455.JPG",
+    "nida:phanpha-46793": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169244479.JPG",
+    "nida:phanpha-54163": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786168144039.JPG",
+    "nida:phanpha-42272": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169244431.JPG",
+    "nida:phanpha-37059": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169217855.JPG"
+  },
+  "series": [
+    {
+      "ref": "nida:series:แก๊งป่วน-ก๊วนโคม่า",
+      "title": "แก๊งป่วน ก๊วนโคม่า",
+      "original_title": "LUNATIC AKOMA!",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "nida:phanpha-33600",
+          "title": "แก๊งป่วน ก๊วนโคม่า เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 60,
+          "currency": "THB",
+          "isbn": "9786169217800",
+          "product_url": "https://www.phanpha.com/item/lunatic-akoma-แก๊งป่วน-ก๊วนโคม่า-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Tale Glory"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-37057",
+          "title": "แก๊งป่วน ก๊วนโคม่า เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 60,
+          "currency": "THB",
+          "isbn": "9786169217862",
+          "product_url": "https://www.phanpha.com/item/lunatic-akoma-แก๊งป่วน-ก๊วนโคม่า-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "Tale Glory"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-39605",
+          "title": "แก๊งป่วน ก๊วนโคม่า เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 60,
+          "currency": "THB",
+          "isbn": "9786169244424",
+          "product_url": "https://www.phanpha.com/item/lunatic-akoma-แก๊งป่วน-ก๊วนโคม่า-เล่ม-03",
+          "publication_date": null,
+          "authors": [
+            "Tale Glory"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-44284",
+          "title": "แก๊งป่วน ก๊วนโคม่า เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786169244455",
+          "product_url": "https://www.phanpha.com/item/lunatic-akoma-แก๊งป่วน-ก๊วนโคม่า-เล่ม-04",
+          "publication_date": null,
+          "authors": [
+            "Tale Glory"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-46793",
+          "title": "แก๊งป่วน ก๊วนโคม่า เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786169244479",
+          "product_url": "https://www.phanpha.com/item/lunatic-akoma-แก๊งป่วน-ก๊วนโคม่า-เล่ม-05",
+          "publication_date": null,
+          "authors": [
+            "Tale Glory"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-54163",
+          "title": "แก๊งป่วน ก๊วนโคม่า เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 70,
+          "currency": "THB",
+          "isbn": "9786168144039",
+          "product_url": "https://www.phanpha.com/item/lunatic-akoma-แก๊งป่วน-ก๊วนโคม่า-เล่ม-06",
+          "publication_date": null,
+          "authors": [
+            "Tale Glory"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-42272",
+          "title": "แก๊งป่วน ก๊วนโคม่า AA (Alpha Alternative) Edition + Drama CD RIN STORY",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "special",
+          "edition_notes": "AA (Alpha Alternative) Edition + Drama CD RIN STORY",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169244431",
+          "product_url": "https://www.phanpha.com/item/lunatic-akoma-แก๊งป่วน-ก๊วนโคม่า-aa-alpha-alternative-edition-drama-cd-rin-story",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:คู่แฝดพันธุ์นรก",
+      "title": "คู่แฝดพันธุ์นรก",
+      "original_title": "RASHA X RASHA",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "nida:phanpha-37059",
+          "title": "คู่แฝดพันธุ์นรก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786169217855",
+          "product_url": "https://www.phanpha.com/item/rasha-x-rasha-คู่แฝดพันธุ์นรก-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "uchiumi bunzou"
+          ],
+          "illustrators": [
+            "nanakamado anno"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:ชีวิตของผมมันวุ่นวายเพราะพวกยัยฮิคิโคโมริ",
+      "title": "ชีวิตของผมมันวุ่นวายเพราะพวกยัยฮิคิโคโมริ",
+      "original_title": "Hikikomoritachi ni Ore no Seisyun ga Honrou Sareteiru",
+      "series_type": "light_novel",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "nida:phanpha-37983",
+          "title": "ชีวิตของผมมันวุ่นวายเพราะพวกยัยฮิคิโคโมริ",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169217831",
+          "product_url": "https://www.phanpha.com/item/ชีวิตของผมมันวุ่นวายเพราะพวกยัยฮิคิโคโมริ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yusuke Hitsugi"
+          ],
+          "illustrators": [
+            "Non"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:เซนต์เซย่า-เซนต์เทียโช",
+      "title": "เซนต์เซย่า เซนต์เทียโช",
+      "original_title": "Saint Seiya - Saintia Shō",
+      "series_type": "manga",
+      "genres": [
+        "Fantasy"
+      ],
+      "books": [
+        {
+          "ref": "nida:phanpha-33599",
+          "title": "เซนต์เซย่า เซนต์เทียโช เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.phanpha.com/item/เซนต์เซย่า-เซนต์เทียโช-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Masami Kurumada"
+          ],
+          "illustrators": [
+            "Chimaki Kuori"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-37058",
+          "title": "เซนต์เซย่า เซนต์เทียโช เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786169217886",
+          "product_url": "https://www.phanpha.com/item/เซนต์เซย่า-เซนต์เทียโช-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "Masami Kurumada"
+          ],
+          "illustrators": [
+            "Chimaki Kuori"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:น้องเหมียวสุดป่วนของนายอาชิยะ",
+      "title": "น้องเหมียวสุดป่วนของนายอาชิยะ",
+      "original_title": "Ashiya-san no Neko",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "nida:phanpha-37984",
+          "title": "น้องเหมียวสุดป่วนของนายอาชิยะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786169217893",
+          "product_url": "https://www.phanpha.com/item/น้องเหมียวสุดป่วนของนายอาชิยะ-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Hinako Seta"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:นายน่ะ-จงมาเป็นสไลม์ของชั้นซะ",
+      "title": "นายน่ะ จงมาเป็นสไลม์ของชั้นซะ!",
+      "original_title": "Watashi no Slime ni Narinasai!",
+      "series_type": "light_novel",
+      "genres": [
+        "Fantasy",
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "nida:phanpha-35207",
+          "title": "นายน่ะ จงมาเป็นสไลม์ของชั้นซะ!",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786169217824",
+          "product_url": "https://www.phanpha.com/item/นายน่ะ-จงมาเป็นสไลม์ของชั้นซะ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Itoo Shii"
+          ],
+          "illustrators": [
+            "Dancho"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:ป๊ะป๋า-พันธุ์-เนิร์ด-hard-nerd-daddy-ทำงานเข้า-โอตาคุ",
+      "title": "ป๊ะป๋า•พันธุ์•เนิร์ด HARD•NERD•DADDY —ทำงานเข้า! โอตาคุ!!—",
+      "original_title": "Hatarake! Otaku!! - Hard Nerd Daddy",
+      "series_type": "manga",
+      "genres": [
+        "Drama"
+      ],
+      "books": [
+        {
+          "ref": "nida:phanpha-39610",
+          "title": "ป๊ะป๋า•พันธุ์•เนิร์ด HARD•NERD•DADDY —ทำงานเข้า! โอตาคุ!!— เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786169244400",
+          "product_url": "https://www.phanpha.com/item/ป๊ะป๋า•พันธุ์•เนิร์ด-hard•nerd•daddy-—ทำงานเข้า-โอตาคุ-—",
+          "publication_date": null,
+          "authors": [
+            "NOZOMU TAMAKI"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:เพราะชั้นจนไงล่ะ",
+      "title": "เพราะชั้นจนไงล่ะ",
+      "original_title": "variety",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "nida:phanpha-44295",
+          "title": "เพราะชั้นจนไงล่ะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 250,
+          "currency": "THB",
+          "isbn": "9786169244448",
+          "product_url": "https://www.phanpha.com/item/เพราะชั้นจนไงล่ะ-variety",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-46794",
+          "title": "เพราะชั้นจนไงล่ะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 280,
+          "currency": "THB",
+          "isbn": "9786169244462",
+          "product_url": "https://www.phanpha.com/item/เพราะชั้นจนไงล่ะ-variety-เล่ม-02",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:เมื่อผมตายแล้วเพื่อนเอาโดจิน-18-ไปประจาน-เลยไปเกิดเป็นลูกมันซะเลย-แต่ไหงเป็นโลลิซะงั้นเนี่ย",
+      "title": "เมื่อผมตายแล้วเพื่อนเอาโดจิน 18+ ไปประจาน เลยไปเกิดเป็นลูกมันซะเลย แต่ไหงเป็นโลลิซะงั้นเนี่ย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "nida:phanpha-51343",
+          "title": "เมื่อผมตายแล้วเพื่อนเอาโดจิน 18+ ไปประจาน เลยไปเกิดเป็นลูกมันซะเลย แต่ไหงเป็นโลลิซะงั้นเนี่ย เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786168144015",
+          "product_url": "https://www.phanpha.com/item/เมื่อผมตายแล้วเพื่อนเอาโดจิน-18-ไปประจาน-เลยไปเกิดเป็นลูกมันซะเลย-แต่ไหงเป็นโลลิซะงั้นเนี่ย-เล่",
+          "publication_date": null,
+          "authors": [
+            "Talez Glory"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-55960",
+          "title": "เมื่อผมตายแล้วเพื่อนเอาโดจิน 18+ ไปประจาน เลยไปเกิดเป็นลูกมันซะเลย แต่ไหงเป็นโลลิซะงั้นเนี่ย เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786168144046",
+          "product_url": "https://www.phanpha.com/item/เมื่อผมตายแล้วเพื่อนเอาโดจิน-18-ไปประจาน-เลยไปเกิดเป็นลูกมันซะเลย-แต่ไหงเป็นโลลิซะงั้นเนี่ย-เ-0",
+          "publication_date": null,
+          "authors": [
+            "Talez Glory"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:ห้องพยาบาลของอาจารย์ฮิโตมิ",
+      "title": "ห้องพยาบาลของอาจารย์ฮิโตมิ",
+      "original_title": "Dr. Hitomi's Infirmary",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "nida:phanpha-35206",
+          "title": "ห้องพยาบาลของอาจารย์ฮิโตมิ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786169217817",
+          "product_url": "https://www.phanpha.com/item/ห้องพยาบาลของอาจารย์ฮิโตมิ-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "SHAKE - O"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:อลวนวุ่นรักสาวคอสเพลย์",
+      "title": "อลวนวุ่นรักสาวคอสเพลย์",
+      "original_title": "Cos-Chu",
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "nida:phanpha-33601",
+          "title": "อลวนวุ่นรักสาวคอสเพลย์ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.phanpha.com/item/cos-chu♥-อลวนวุ่นรักสาวคอสเพลย์-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ อาซึมะ (YUKI AZUMA)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "nida:phanpha-39604",
+          "title": "อลวนวุ่นรักสาวคอสเพลย์ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786169244417",
+          "product_url": "https://www.phanpha.com/item/cos-chu♥-อลวนวุ่นรักสาวคอสเพลย์-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "ยูกิ อาซึมะ (YUKI AZUMA)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "nida:series:akoma-0-เก๋ามาตั้งแต่รุ่นพ่อ",
+      "title": "AKOMA/0 เก๋ามาตั้งแต่รุ่นพ่อ",
+      "original_title": "AKOMA/0",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "nida:phanpha-49437",
+          "title": "AKOMA/0 เก๋ามาตั้งแต่รุ่นพ่อ",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 270,
+          "currency": "THB",
+          "isbn": "9786168144008",
+          "product_url": "https://www.phanpha.com/item/akoma-0-เก๋า-มาตั้งแต่รุ่นพ่อ",
+          "publication_date": null,
+          "authors": [
+            "ผู้การ F"
+          ],
+          "illustrators": [
+            "Tale Glory"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

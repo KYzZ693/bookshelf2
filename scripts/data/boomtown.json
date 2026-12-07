@@ -1,0 +1,721 @@
+{
+  "publisher": "Boomtown",
+  "key": "boomtown",
+  "source": "https://www.phanpha.com/cartoon/Boomtown-Commix",
+  "sources": [
+    "https://web.archive.org/web/20221005083437id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20220527120927id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20211204075259id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20210916182651id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20210619212643id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20210412032502id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20210130014540id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20201027225828id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20200804021253id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20200620005643id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20200602194905id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20200312064205id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20191119072022id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20190917082636id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20190722114647id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20190513171823id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20190513163957id_/https://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20161231063004id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20161123182621id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20160927161307id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20160826150613id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20160726092128id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20160704095459id_/http://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20160625170941id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20160505233722id_/http://www.phanpha.com/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20160416022315id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20160214171453id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20151211005239id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20151007174435id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20150807010747id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20150607042048id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20150407203721id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20141224104058id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20141010032048id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C",
+    "https://web.archive.org/web/20140622024921id_/http://www.phanpha.com:80/cartoon/Boomtown-Commix---%E0%B8%9A%E0%B8%B9%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C"
+  ],
+  "generated_at": "2026-12-07T10:32:39.648Z",
+  "summary": {
+    "series": 18,
+    "books": 20,
+    "merchandise": 0,
+    "with_cover": 0,
+    "with_synopsis": 0,
+    "with_isbn": 20,
+    "with_price": 20,
+    "with_date": 0,
+    "with_authors": 20,
+    "series_with_genres": 8,
+    "phanpha_items": 20,
+    "archived_pages_read": 35
+  },
+  "warnings": [
+    "ก๊วนเหมียว นักรบซามูไร: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ใกล้น้องสาวทีไร หัวใจรุ่มร้อน: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "เจ้าปีศาจพันธุ์จิ๊กโก๋: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ฉันชื่อโนโซมิ: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ชีวิตป่วนรักของสาวมอนสเตอร์: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ชีวิตสามัญของคุณหนูไฮโซ: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "นักล่าสาวรัตติกาล: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "บันทึกป่วนๆของสาวน้อยแมวเหมียว: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "บาลานซ์ โพลิซี: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ปริศนาลับสาวคัพ B: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ผีป่วนกวนสาวเปิ่น: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "พี่ชายคะของับหน่อย: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "รักนี้รส(ขนม)หวาน: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "รับน้องกระต่ายสักแก้วมั้ยคะ Is the order a rabbit?: miimai shows 2 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "โอกะจัง โลลิน่ายัก(ษ์): miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ฮาเร็มเบสบอลโรงเรียนคุณหนู: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ฮิเมะโกโตะ: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "miimai (user-maintained collector database, ~2015-2019): 18 of 18 titles matched; 0 volume row(s) added from its volume list (title, number, author only: refs \"boomtown:<miimai id>:<n>\"), 0 new series, 0 row(s) completed",
+    "Boomtown ISBNs run 978-616-7875-00 to -27 (title numbers 00-27, about 28 books); the archived shop pages show 20 of them",
+    "Source: archived copies (web.archive.org) of phanpha.com/cartoon/Boomtown-Commix (listing pages and RSS feeds) and of item pages; titles Phanpha never listed, or listed only between captures, are missing",
+    "price = Phanpha's list price (\"ปกติ\") or feed price; publication_date left null (Phanpha only shows the date the item was added to the shop)",
+    "synopsis left null: archived retailer pages give catalog facts only (coordinator decision cr-5); cover_url left null: Phanpha images are shop photos with no reuse permission; 20 unverified image URLs are in cover_candidates for stage 3"
+  ],
+  "cover_candidates": {
+    "boomtown:phanpha-32528": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875163.JPG",
+    "boomtown:phanpha-30699": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875057.JPG",
+    "boomtown:phanpha-31262": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875088.JPG",
+    "boomtown:phanpha-31339": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875095.JPG",
+    "boomtown:phanpha-32531": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875200.JPG",
+    "boomtown:phanpha-30694": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875033.JPG",
+    "boomtown:phanpha-31263": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875071.JPG",
+    "boomtown:phanpha-32529": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875149.JPG",
+    "boomtown:phanpha-32788": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875217.JPG",
+    "boomtown:phanpha-31340": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875101.JPG",
+    "boomtown:phanpha-30700": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875040.JPG",
+    "boomtown:phanpha-32905": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875231.JPG",
+    "boomtown:phanpha-31264": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875064.JPG",
+    "boomtown:phanpha-32787": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875262.JPG",
+    "boomtown:phanpha-31338": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875118.JPG",
+    "boomtown:phanpha-30936": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875019.JPG",
+    "boomtown:phanpha-32901": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875279.JPG",
+    "boomtown:phanpha-30937": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875002.JPG",
+    "boomtown:phanpha-30701": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875026.JPG",
+    "boomtown:phanpha-32530": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786167875125.JPG"
+  },
+  "series": [
+    {
+      "ref": "boomtown:series:ก๊วนเหมียว-นักรบซามูไร",
+      "title": "ก๊วนเหมียว นักรบซามูไร",
+      "original_title": "Nuko Nuko Shinsen-Gumi",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-32528",
+          "title": "ก๊วนเหมียว นักรบซามูไร เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875163",
+          "product_url": "https://www.phanpha.com/item/ก๊วนเหมียว-นักรบซามูไร-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "มิมิชิกิ (Mimishiki)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:ใกล้น้องสาวทีไร-หัวใจรุ่มร้อน",
+      "title": "ใกล้น้องสาวทีไร หัวใจรุ่มร้อน",
+      "original_title": "Peach Colored",
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-30699",
+          "title": "ใกล้น้องสาวทีไร หัวใจรุ่มร้อน เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875057",
+          "product_url": "https://www.phanpha.com/item/ใกล้น้องสาวทีไร-หัวใจรุ่มร้อน-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "ฟุคุดะ ชินอิจิ (Shinichi Fukuda)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:เจ้าปีศาจพันธุ์จิ๊กโก๋",
+      "title": "เจ้าปีศาจพันธุ์จิ๊กโก๋",
+      "original_title": "Yankee Quest",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-31262",
+          "title": "เจ้าปีศาจพันธุ์จิ๊กโก๋ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875088",
+          "product_url": "https://www.phanpha.com/item/เจ้าปีศาจพันธุ์จิ๊กโก๋-yankee-quest-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "มุราคามิ มาโกะโตะ (Makoto Murakami)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:ฉันชื่อโนโซมิ",
+      "title": "ฉันชื่อโนโซมิ",
+      "original_title": "Nozomu Nozomi",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-31339",
+          "title": "ฉันชื่อโนโซมิ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875095",
+          "product_url": "https://www.phanpha.com/item/ฉันชื่อโนโซมิ-nozomu-nozomi-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "นากาซึกิ มิโซกะ (Misoka Nagatsuki)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:ชีวิตป่วนรักของสาวมอนสเตอร์",
+      "title": "ชีวิตป่วนรักของสาวมอนสเตอร์",
+      "original_title": "Daily Life with a Monster Girl",
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-32531",
+          "title": "ชีวิตป่วนรักของสาวมอนสเตอร์ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875200",
+          "product_url": "https://www.phanpha.com/item/ชีวิตป่วนรักของสาวมอนสเตอร์-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "โอคายาโดะ (Okayado)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:ชีวิตสามัญของคุณหนูไฮโซ",
+      "title": "ชีวิตสามัญของคุณหนูไฮโซ",
+      "original_title": "P.S.Restart",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-30694",
+          "title": "ชีวิตสามัญของคุณหนูไฮโซ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875033",
+          "product_url": "https://www.phanpha.com/item/ชีวิตสามัญของคุณหนูไฮโซ-psrestart-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "คุวาชิมะ เรอิน (Rein Kuwashima)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:นักล่าสาวรัตติกาล",
+      "title": "นักล่าสาวรัตติกาล",
+      "original_title": "Night Walkers",
+      "series_type": "manga",
+      "genres": [
+        "Fantasy"
+      ],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-31263",
+          "title": "นักล่าสาวรัตติกาล เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875071",
+          "product_url": "https://www.phanpha.com/item/นักล่าสาวรัตติกาล-night-walkers-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Akazawa RED"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:บันทึกป่วนๆของสาวน้อยแมวเหมียว",
+      "title": "บันทึกป่วนๆของสาวน้อยแมวเหมียว",
+      "original_title": "Nekomusume Michikusa Nikki",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-32529",
+          "title": "บันทึกป่วนๆของสาวน้อยแมวเหมียว เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875149",
+          "product_url": "https://www.phanpha.com/item/บันทึกป่วนๆของสาวน้อยแมวเหมียว-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "IKE"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:บาลานซ์-โพลิซี",
+      "title": "บาลานซ์ โพลิซี",
+      "original_title": "Balance Policy",
+      "series_type": "manga",
+      "genres": [
+        "Drama"
+      ],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-32788",
+          "title": "บาลานซ์ โพลิซี เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875217",
+          "product_url": "https://www.phanpha.com/item/บาลานซ์-โพลิซี-balance-policy-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "โยชิโตมิ อากิฮิโตะ (Yoshitomi Akihito)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:ปริศนาลับสาวคัพ-b",
+      "title": "ปริศนาลับสาวคัพ B",
+      "original_title": "Emeth Meth",
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-31340",
+          "title": "ปริศนาลับสาวคัพ B เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875101",
+          "product_url": "https://www.phanpha.com/item/ปริศนาลับสาวคัพ-b-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "ฟูจิโมริ ยูยูคัง (Yuyukan Fujimori)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:ผีป่วนกวนสาวเปิ่น",
+      "title": "ผีป่วนกวนสาวเปิ่น",
+      "original_title": "Doron Cute",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-30700",
+          "title": "ผีป่วนกวนสาวเปิ่น เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 60,
+          "currency": "THB",
+          "isbn": "9786167875040",
+          "product_url": "https://www.phanpha.com/item/ผีป่วนกวนสาวเปิ่น-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "โยชิมูระ โยชิ (Yoshimura Yoshi)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:พี่ชายคะของับหน่อย",
+      "title": "พี่ชายคะของับหน่อย",
+      "original_title": "Mimiko Coming!",
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-32905",
+          "title": "พี่ชายคะของับหน่อย เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875231",
+          "product_url": "https://www.phanpha.com/item/พี่ชายคะของับหน่อย-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "รินริ คาซึกิ (Rinri Kazuki)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:รวมพลคนแอบรัก-หอพักอลวน",
+      "title": "รวมพลคนแอบรัก หอพักอลวน",
+      "original_title": "Bokura wa Minna Kawaisō",
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-31264",
+          "title": "รวมพลคนแอบรัก หอพักอลวน เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875064",
+          "product_url": "https://www.phanpha.com/item/รวมพลคนแอบรัก-หอพักอลวน-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "มิยาฮาระ รูริ (Miyahara Ruri)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "boomtown:phanpha-32787",
+          "title": "รวมพลคนแอบรัก หอพักอลวน เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875262",
+          "product_url": "https://www.phanpha.com/item/รวมพลคนแอบรัก-หอพักอลวน-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "มิยาฮาระ รูริ (Miyahara Ruri)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:รักนี้รส-ขนม-หวาน",
+      "title": "รักนี้รส(ขนม)หวาน",
+      "original_title": "Gymmen!",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-31338",
+          "title": "รักนี้รส(ขนม)หวาน เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 55,
+          "currency": "THB",
+          "isbn": "9786167875118",
+          "product_url": "https://www.phanpha.com/item/รักนี้รสขนมหวาน-gymmen-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "อิวากิ โซโยโกะ (Iwaki Soyogo)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:รับน้องกระต่ายสักแก้วมั้ยคะ",
+      "title": "รับน้องกระต่ายสักแก้วมั้ยคะ",
+      "original_title": "Is the order a rabbit?",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-30936",
+          "title": "รับน้องกระต่ายสักแก้วมั้ยคะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875019",
+          "product_url": "https://www.phanpha.com/item/รับน้องกระต่ายสักแก้วมั้ยคะ-the-order-rabbit-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Koi"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "boomtown:phanpha-32901",
+          "title": "รับน้องกระต่ายสักแก้วมั้ยคะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875279",
+          "product_url": "https://www.phanpha.com/item/รับน้องกระต่ายสักแก้วมั้ยคะ-the-order-rabbit-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "Koi"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:โอกะจัง-โลลิน่ายัก-ษ์",
+      "title": "โอกะจัง โลลิน่ายัก(ษ์)",
+      "original_title": "Ogre-chan.",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-30937",
+          "title": "โอกะจัง โลลิน่ายัก(ษ์) เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 60,
+          "currency": "THB",
+          "isbn": "9786167875002",
+          "product_url": "https://www.phanpha.com/item/โอกะจัง-โลลิน่ายักษ์-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Konno Tohiro"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:ฮาเร็มเบสบอลโรงเรียนคุณหนู",
+      "title": "ฮาเร็มเบสบอลโรงเรียนคุณหนู",
+      "original_title": "Kyujyo No Reijyo",
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-30701",
+          "title": "ฮาเร็มเบสบอลโรงเรียนคุณหนู เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875026",
+          "product_url": "https://www.phanpha.com/item/ฮาเร็มเบสบอลโรงเรียนคุณหนู-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "มาริลิน (Marilyn)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "boomtown:series:ฮิเมะโกโตะ",
+      "title": "ฮิเมะโกโตะ",
+      "original_title": "Hime Goto",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "boomtown:phanpha-32530",
+          "title": "ฮิเมะโกโตะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 65,
+          "currency": "THB",
+          "isbn": "9786167875125",
+          "product_url": "https://www.phanpha.com/item/ฮิเมะโกโตะ-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "สึคุดานิ โนริโอะ (Norio Tsukudani)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

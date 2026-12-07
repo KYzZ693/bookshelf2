@@ -36,6 +36,31 @@ export const PUBLISHERS = {
   zenshu: 'Zenshu',
   bongkoch: 'Bongkoch',
   vibulkij: 'Vibulkij',
+  palo: 'Palo Publishing',
+  punica: 'Punica',
+  salmonbooks: 'SALMON BOOKS',
+  tmcx: 'Tomorrow Comix',
+  p13357: '13357 Publishing',
+  animatejma: 'animate JMA',
+  cloverbook: 'Clover Book',
+  firstlovepro: 'FirstLove Pro',
+  lilyhouse: 'Lily House',
+  // levon: not imported. Its 5 series were already on the site under Amarin; on 2026-12-07 the owner had them
+  // moved to "Levon Publishing" and scripts/data/levon.json only supplied their ISBNs (.pipeline/tmp/levon-move.sql).
+  ned: 'NED Comics',
+  tko: 'TKO',
+  mangahouse: 'Manga House',
+  talent1: 'Talent1',
+  beyondmanga: 'Beyond Manga',
+  dangomanga: 'Dango Manga',
+  boomtown: 'Boomtown',
+  negibose: 'Negibose',
+  nida: 'Nida Publishing',
+  hachi: 'Hachi',
+  jamsailn: 'Jamsai', // Jamsai light-novel line, imports under the existing publisher
+  eln: 'Jamsai', // Enter Light Novel (Jamsai / Enter Books), same publisher
+  jbook: 'JBOOK',
+  seed: 'SE-ED',
 }
 export const INTERIM = new Set() // file publishers whose data is still being written: dry runs only (none right now)
 
@@ -167,6 +192,9 @@ const RULE_TEXT = {
   credit_normalised: 'credit field changed: label ("โดย :"), romaji copy, trailing "(Other Work)" removed, joined names split, digits / times dropped',
   synopsis_notice_removed: 'shop notice (pre-order, shipping, defect policy) removed from the start of a synopsis',
   range_set_boxset: 'regular "เล่ม 1-4" / "Combo Set" title without a volume number: stored as a boxset',
+  series_ref_to_prod: 'series pointed at an existing prod series of the same work (new volumes join it)',
+  amarin_move_missing: 'AMARIN_MOVES target series not found in this run (the book stays where the shop lists it)',
+  book_moved: 'book moved into its real series by a per-publisher rule (split-off series of the shop)',
   series_merged: 'series of the same type and normalised title merged (books moved into the larger one)',
   cover_override: 'cover taken from scripts/cover-overrides.json',
   series_merge_refused: 'series with the same normalised title NOT merged: they share a volume + edition (different works / parts)',
@@ -769,7 +797,162 @@ const bkVolumeOf = (title) => {
 }
 const TAMA_SPECIAL = { 'tama:11001027733000278:4': 'ชุดพิเศษ' } // regular listing of volume 4 priced 995 (a set)
 
+// Books the shop files under a split-off series (another spelling, a "พาร์ต" box), moved into the real series.
+// Merged on prod on 2026-12-07 (Levon Publishing titles); the empty split series are then dropped.
+const AMARIN_MOVES = {
+  'amarin:745309:3': { to: 'amarin:series:a92c9280f96a' }, // รีเซตชีวิตมาเป็นพนักงานใหม่ฯ เล่ม 3
+  'amarin:748595:1': { to: 'amarin:series:886cfe10de45', edition_type: 'boxset', volume_number: null }, // Vbox อันธพาลแห่งตระกูลเคานต์ พาร์ต 1
+  // ผมแค่อยากเป็นพนักงานธรรมดา แต่ดันเกิดมา(มี)ชะตาเป็นร่างทรง: vols 4-8 listed under a second spelling
+  'amarin:721058:4': { to: 'amarin:series:a831498c67cf' },
+  'amarin:721597:5': { to: 'amarin:series:a831498c67cf' },
+  'amarin:724928:6': { to: 'amarin:series:a831498c67cf' },
+  'amarin:727110:8': { to: 'amarin:series:a831498c67cf' },
+}
+function moveBooks(series, moves, ctx) {
+  const byRef = new Map(series.map((s) => [s.ref, s]))
+  for (const s of series) {
+    s.books = s.books.filter((b) => {
+      const m = moves[b.ref]
+      const target = m && byRef.get(m.to)
+      if (m && !target) ctx.note('amarin_move_missing', b.ref)
+      if (!target || target === s) return true
+      const { to, ...fields } = m
+      target.books.push(Object.assign(b, fields))
+      ctx.note('book_moved', b.ref)
+      return false
+    })
+  }
+}
+
+// Jamsai lists each Rick Riordan book as its own series. Owner 2026-12-07: group them as on prod
+// (.pipeline/tmp/percy-merge.sql). Each group keeps the prod series ref; volumes come from the book title.
+const RIORDAN = [
+  {
+    ref: 'jamsai:series:เพอร-ซ-ย-แจ-กส-น-ก-บสายฟ-าท-หายไป-ปกใหม-novel',
+    title: 'เพอร์ซีย์ แจ็กสัน',
+    original_title: 'Percy Jackson and the Olympians',
+    vols: [[/สายฟ้าที่หายไป/, 1], [/อาถรรพ์ทะเลปีศาจ/, 2], [/คำสาปแห่งไททัน/, 3], [/ปริศนาเขาวงกต/, 4], [/เทพองค์สุดท้าย/, 5], [/ถ้วยแห่งทวยเทพ/, 6], [/โทสะแห่งเทพีสามเศียร/, 7]],
+  },
+  {
+    ref: 'jamsai:series:the-heroes-of-olympus-1-ว-รบ-ร-ษผ-สาบส-ญ-novel',
+    title: 'The Heroes of Olympus',
+    original_title: 'The Heroes of Olympus',
+    vols: [[/วีรบุรุษผู้สา[บป]สูญ/, 1], [/บุตรแห่งสมุทรเทพ/, 2], [/รอยตราอาธีน่า/, 3], [/เคหาสน์แห่งฮาเดส/, 4], [/โลหิตแห่งโอลิมปัส/, 5]],
+  },
+  {
+    ref: 'jamsai:series:เพอร-ซ-ย-แจ-กส-น-ก-บเร-องเล-าของเหล-าเทพ-novel',
+    title: "Percy Jackson's Greek Gods",
+    original_title: "Percy Jackson's Greek Gods",
+    vols: [[/เรื่องเล่าของเหล่าเทพ/, 1], [/ตำนานยอดวีรชน/, 2]],
+  },
+]
+function groupJamsaiRiordan(series, ctx) {
+  for (const g of RIORDAN) {
+    const hits = []
+    for (const s of series) {
+      for (const b of s.books) {
+        const v = g.vols.find(([re]) => re.test(b.title))
+        if (v) hits.push({ s, b, vol: v[1] })
+      }
+    }
+    if (!hits.length) continue
+    const target = series.find((s) => s.ref === g.ref) ?? hits[0].s
+    target.ref = g.ref
+    target.title = g.title
+    target.original_title = g.original_title
+    for (const { s, b, vol } of hits) {
+      b.volume_number = vol
+      if (!b.edition_notes && /\(ปกอ่อน\)/.test(b.title)) b.edition_notes = 'ปกอ่อน'
+      if (s !== target) {
+        s.books = s.books.filter((x) => x !== b)
+        target.books.push(b)
+      }
+      ctx.note('book_moved', b.ref)
+    }
+    // one regular per volume: the older print stays regular, a "(ปกใหม่)" / "(New Edition)" reprint is "other";
+    // a volume known only by its new cover is the regular one
+    for (const vol of new Set(hits.map((h) => h.vol))) {
+      const books = target.books.filter((b) => b.volume_number === vol)
+      if (books.length === 1 && books[0].edition_type === 'other') books[0].edition_type = 'regular'
+    }
+  }
+}
+
+const SEED_NON_FICTION = {
+  'seed:series:การ์ตูนเมเปิ้ลสตอรี่-ทะลุมิติพิชิตภาษาอังกฤษ': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // การ์ตูนเมเปิ้ลสตอรี่ ทะลุมิติพิชิตภาษาอังกฤษ (4)
+  'seed:series:แซมกับบัดดี้-คู่ซี้เรียนอังกฤษ': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // แซมกับบัดดี้ คู่ซี้เรียนอังกฤษ (3)
+  'seed:series:สนทนาอังกฤษเก่งเว่อร์ไปกับการ์ตูนลายเส้นสุดชิก-image-english-for-better-conversation': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // สนทนาอังกฤษเก่งเว่อร์ไปกับการ์ตูนลายเส้นสุดชิก Image English for Better Conversation (3)
+  'seed:series:disney-english-let-s-sing': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Disney English Let's Sing! (3)
+  'seed:series:kim-and-the-phoenix-คิม-หนุ่มน้อยแสนกลกับนกสายฟ้าฟีนิกซ์': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Kim and the Phoenix คิม หนุ่มน้อยแสนกลกับนกสายฟ้าฟีนิกซ์ (1)
+  'seed:series:magic-english-อภินิหารการ์ดภาษาอังกฤษ-ถล่มโลกปีศาจ': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Magic English อภินิหารการ์ดภาษาอังกฤษ ถล่มโลกปีศาจ (1)
+  'seed:series:maple-story-ศึกอภินิหารพิชิตคำศัพท์จีน': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Maple Story ศึกอภินิหารพิชิตคำศัพท์จีน (12)
+  'seed:series:aladdin-and-the-magic-lamp-อะลาดินกับตะเกียงวิเศษ': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Aladdin and the Magic Lamp อะลาดินกับตะเกียงวิเศษ (1)
+  'seed:series:cinderella-ซินเดอเรลลา-เจ้าหญิงรองเท้าแก้ว': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Cinderella ซินเดอเรลลา เจ้าหญิงรองเท้าแก้ว (1)
+  'seed:series:hansel-and-gretel-ฮันเซลและเกรเทลผจญแม่มดร้าย': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Hansel and Gretel ฮันเซลและเกรเทลผจญแม่มดร้าย (1)
+  'seed:series:peter-pan-ปีเตอร์-แพนผจญกัปตันฮุก': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Peter Pan ปีเตอร์ แพนผจญกัปตันฮุก (1)
+  'seed:series:pinocchio-พินอคคิโอ-หุ่นไม้มหัศจรรย์': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Pinocchio พินอคคิโอ หุ่นไม้มหัศจรรย์ (1)
+  'seed:series:snow-white-เจ้าหญิงสโนว์ไวต์-ผู้เลอโฉมกับแม่มดใจร้าย': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Snow White เจ้าหญิงสโนว์ไวต์ ผู้เลอโฉมกับแม่มดใจร้าย (1)
+  'seed:series:the-adventures-of-tom-sawyer-ทอม-ซอว์เยอร์-เจ้าหนูจอมซนผจญภัย': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // The Adventures of Tom Sawyer ทอม ซอว์เยอร์ เจ้าหนูจอมซนผจญภัย (1)
+  'seed:series:the-little-match-girl-เด็กหญิงไม้ขีดไฟ': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // The Little Match Girl เด็กหญิงไม้ขีดไฟ (1)
+  'seed:series:the-little-mermaid-เจ้าหญิงเงือกน้อย': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // The Little Mermaid เจ้าหญิงเงือกน้อย (1)
+  'seed:series:the-little-prince-เจ้าชายน้อย': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // The Little Prince เจ้าชายน้อย (1)
+  'seed:series:the-snow-queen-ราชินีหิมะ': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // The Snow Queen ราชินีหิมะ (1)
+  'seed:series:thumbelina-การผจญภัยของสาวน้อยทัมเบลินา': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Thumbelina การผจญภัยของสาวน้อยทัมเบลินา (1)
+  'seed:series:treasure-island-เกาะมหาสมบัติ': 'English/Chinese-language-learning comic (Magic English, +CD, vocab)', // Treasure Island เกาะมหาสมบัติ (1)
+  'seed:series:กฎทองการค้าของเถาจูกง': 'finance / investing / business comic', // กฎทองการค้าของเถาจูกง (1)
+  'seed:series:พ่อจ๋า-แม่จ๋า-หนูอยากรวย': 'finance / investing / business comic', // พ่อจ๋า แม่จ๋า หนูอยากรวย (1)
+  'seed:series:เรียนรู้จากมังงะ-เทคนิคการลงทุนของเบนจามิน-เกรแฮม-ฉบับการ์ตูนญี่ปุ่น': 'finance / investing / business comic', // เรียนรู้จากมังงะ เทคนิคการลงทุนของเบนจามิน เกรแฮม ฉบับการ์ตูนญี่ปุ่น (1)
+  'seed:series:เรียนรู้จากมังงะ-เทคนิคการลงทุนของปีเตอร์-ลินช์-ฉบับการ์ตูนญี่ปุ่น': 'finance / investing / business comic', // เรียนรู้จากมังงะ เทคนิคการลงทุนของปีเตอร์ ลินช์ ฉบับการ์ตูนญี่ปุ่น (1)
+  'seed:series:เรียนรู้จากมังงะ-เทคนิคการลงทุนของวอร์เรน-บัฟเฟตต์-ฉบับการ์ตูนญี่ปุ่น': 'finance / investing / business comic', // เรียนรู้จากมังงะ เทคนิคการลงทุนของวอร์เรน บัฟเฟตต์ ฉบับการ์ตูนญี่ปุ่น (1)
+  'seed:series:เศรษฐีตัวน้อยร้อยล้าน': 'finance / investing / business comic', // เศรษฐีตัวน้อยร้อยล้าน (2)
+  'seed:series:ศิลปะแห่งการชนะใจมิตรและผู้คน-ใช้ชีวิตอย่างเป็นสุขเลิกกังวลตามแบบเดล-คาร์เนกี-ฉบับการ์ตูนญี่ปุ่น': 'self-help comic', // ศิลปะแห่งการชนะใจมิตรและผู้คน & ใช้ชีวิตอย่างเป็นสุขเลิกกังวลตามแบบเดล คาร์เนกี ฉบับการ์ตูนญี่ปุ่น (1)
+  'seed:series:atomic-habits-เพราะชีวิตดีได้กว่าที่เป็น-ฉบับการ์ตูนญี่ปุ่น': 'self-help comic', // Atomic Habits เพราะชีวิตดีได้กว่าที่เป็น ฉบับการ์ตูนญี่ปุ่น (1)
+  'seed:series:chicken-soup-for-the-soul-1-เรื่องเล่าซาบซึ้งบำรุงใจ': 'self-help comic', // Chicken Soup for the Soul 1 เรื่องเล่าซาบซึ้งบำรุงใจ (1)
+  'seed:series:ผจญพ่อมดคณิตศาสตร์': 'knowledge / science / study / career / biography comic for kids', // ผจญพ่อมดคณิตศาสตร์ (1)
+  'seed:series:มหัศจรรย์ความรู้กับจาดูขี้สงสัย': 'knowledge / science / study / career / biography comic for kids', // มหัศจรรย์ความรู้กับจาดูขี้สงสัย (3)
+  'seed:series:ยักษ์น้อยดิงดองชวนสนุกในโลกวิทยาศาสตร์': 'knowledge / science / study / career / biography comic for kids', // ยักษ์น้อยดิงดองชวนสนุกในโลกวิทยาศาสตร์ (4)
+  'seed:series:อัจฉริยะวิทยาศาสตร์': 'knowledge / science / study / career / biography comic for kids', // อัจฉริยะวิทยาศาสตร์ (9)
+  'seed:series:แอลเบิร์ต-ไอน์สไตน์-manga-jinbutsu-kagaku-no-rekishi': 'knowledge / science / study / career / biography comic for kids', // แอลเบิร์ต ไอน์สไตน์ : Manga Jinbutsu Kagaku No Rekishi (1)
+  'seed:series:เรียนประถมยังไงให้เก่งยืนหนึ่ง': 'knowledge / science / study / career / biography comic for kids', // เรียนประถมยังไงให้เก่งยืนหนึ่ง (2)
+  'seed:series:สาวน้อยมหัศจรรย์แนะนำอาชีพในฝัน': 'knowledge / science / study / career / biography comic for kids', // สาวน้อยมหัศจรรย์แนะนำอาชีพในฝัน (8)
+  'seed:series:บทสนทนาของสรรพสิ่ง': 'non-fiction (photobook / memoir / how-to)', // บทสนทนาของสรรพสิ่ง (1)
+  'seed:series:บันทึกศึกษา-หลักสูตรเร่ง-life': 'non-fiction (photobook / memoir / how-to)', // บันทึกศึกษา : หลักสูตรเร่ง Life (1)
+  'seed:series:เรื่องเล่าจากร้อยเวร-ตัวจริง-เสียงจริง': 'non-fiction (photobook / memoir / how-to)', // เรื่องเล่าจากร้อยเวร (ตัวจริง เสียงจริง) (1)
+}
+
 export const RULES = {
+  // Non-fiction exclusion decided on 2026-12-07 (Opus): the site is for story fiction. SE-ED's language-learning,
+  // knowledge/science/study, finance, self-help and other non-fiction comics/books are dropped by explicit series ref.
+  // Fiction, classics, BL/romance/Chinese novels and plainly fictional kids' comics are kept; doubtful ones stay (see review/seed.md).
+  seed: {
+    dropSeries: (s) => SEED_NON_FICTION[s.ref] || null,
+  },
+
+  // Coordinator 2026-12-07: travel zines, coffee books and a photobook are not part of the shelf (non-fiction).
+  talent1: {
+    dropSeries: (s) => (s.series_type === 'other' ? 'non-fiction (travel zine / coffee book / photobook)' : null),
+  },
+
+  // Coordinator 2026-12-07: two ELN series are already on prod under Jamsai (same work, other volumes).
+  // Point them at the prod series ref so the import adds the new volumes there instead of a second series.
+  eln: {
+    pre(series, ctx) {
+      const PROD = {
+        'eln:series:ซากุราดะ-รีเซ็ต-ภารกิจฆ่าเวลา': 'jamsai:series:ซาก-ราดะ-ร-เซ-ต-ภารก-จฆ-าเวลา-novel',
+        'eln:series:รัตติกาล-อันตราย': 'jamsai:series:no-hero-ร-ตต-กาล-อ-นตราย-novel',
+      }
+      for (const x of series) {
+        if (!PROD[x.ref]) continue
+        x.ref = PROD[x.ref]
+        // The prod series are novels (the jamsai rule turns these light novels into novels): match it, so the
+        // new volumes do not join as light_novel and the two imports do not flip the series type.
+        if (x.series_type === 'light_novel') x.series_type = 'novel'
+        for (const b of x.books) if (b.item_type === 'light_novel') b.item_type = 'novel'
+        ctx.note('series_ref_to_prod', x.ref)
+      }
+    },
+  },
+
   amarin: {
     dropGenre: IMPRINT_GENRE,
     dropMerch: (m, s, raw) => (Number(raw.price) === 0 || /^ของแถม/.test(m.title) ? 'free premium (price 0 / ของแถม), not a product' : null),
@@ -794,6 +977,7 @@ export const RULES = {
       return names
     },
     pre: (series, ctx) => retitle(series, (t) => strip(strip(t, PRE_ORDER), AMARIN_REVISED), 'amarin_title_cleaned', ctx),
+    post: (series, ctx) => moveBooks(series, AMARIN_MOVES, ctx),
   },
 
   bitomo: {
@@ -1264,6 +1448,7 @@ export const RULES = {
       }
     },
     post(series, ctx) {
+      groupJamsaiRiordan(series, ctx)
       // "(New Edition)" next to an older regular listing of the same volume
       const REVISED = /new edition|ฉบับพิมพ์ใหม่|ฉบับปรับปรุง(?:เนื้อหา)?/i
       const text = (x) => `${x.edition_notes ?? ''} ${x.title}`

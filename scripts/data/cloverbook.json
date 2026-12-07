@@ -1,0 +1,3299 @@
+{
+  "publisher": "Clover Book",
+  "key": "cloverbook",
+  "source": "https://www.cloverbookpublishing.com",
+  "generated_at": "2026-12-07T08:35:34.084Z",
+  "summary": {
+    "series": 36,
+    "books": 100,
+    "merchandise": 15,
+    "with_cover": 2,
+    "with_isbn": 0,
+    "with_synopsis": 63,
+    "series_with_genres": 30,
+    "with_authors": 97,
+    "products_in_sitemaps": 132,
+    "products_read": 126,
+    "images_checked": 96,
+    "skipped": {
+      "re-listing of a volume already listed (new print run / pre-order)": 1,
+      "defective-stock listing (มีตำหนิ)": 10
+    },
+    "notes": [
+      "price = the shop old (list) price when higher than the current price, else the current price",
+      "genres from the shop root category (BL / GL / ชายหญิง / แฟนตาซี) and genre-like tags; all categories and tags are kept in series.source_categories / source_tags",
+      "series_type manga = the comic categories (8 BL, 11 GL) or a comic prefix in the name (ม่านฮวา / หนังสือการ์ตูน / [คอมิก] ...); everything else is novel",
+      "cover_url is null throughout when the shop photo is a square 3D mock-up / promo image (the store has no flat front covers)",
+      "the store lists no ISBN; publication dates are not given",
+      "defective-stock (\"มีตำหนิ\") listings are skipped unless they are the only listing of a volume or set (then kept as a book with price null, with a warning)",
+      "sets / bundles are skipped when the series has its own single volumes; otherwise kept as one boxset book (title \"<series> เล่ม 1-N (ชุด)\")",
+      "\"Special set / PREMIUM SET ... เล่ม N\" = one volume sold with goods: edition_type special; goods listings are series merchandise",
+      "authors: the list most volumes of a series share is used for every volume (the shop field drifts); synopsis texts shared by two series are dropped"
+    ]
+  },
+  "warnings": [
+    "product 543 \"สแตนดี้อะคริลิก [คอมิก] อโยธยาเอยาวดี เล่ม 1\": page has no LnwShop product payload (variant / option product?); left out",
+    "product 633 \"สแตนดี้อะคริลิก [คอมิก] อโยธยาเอยาวดี เล่ม 2\": page has no LnwShop product payload (variant / option product?); left out",
+    "product 639 \"เสื้ออโยธยาเอยาวดี (ลายรอยสะบั้น)\": page has no LnwShop product payload (variant / option product?); left out",
+    "product 647 \"เสื้ออโยธยาเอยาวดี (ลายภวังค์ฝัน)\": page has no LnwShop product payload (variant / option product?); left out",
+    "product 797 \"[PRE ORDER] โปสการ์ดแอนิเมชัน อโยธยาเอยาวดี ver.1 รอบผลิตใหม่ สินค้าเหลือน้อย\": page has no LnwShop product payload (variant / option product?); left out",
+    "product 813 \"โปสการ์ดแอนิเมชัน อโยธยาเอยาวดี ver.2\": page has no LnwShop product payload (variant / option product?); left out",
+    "product 296 \"ชุด D ทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยายเล่มพิเศษ\": no volume number in the name; volume left empty (one-shot or extra volume)",
+    "product 484 \"หนังสือสาหร่ายทะเลยังมีค่ามากกว่าคนผู้นั้น รอบรีปริ้นท์\": no volume number in the name; volume left empty (one-shot or extra volume)",
+    "product 487 \"พี่แก้ว เขาหล่อ เขาเท่ เขาแสนดีแต่เขาแปลก\": no volume number in the name; volume left empty (one-shot or extra volume)",
+    "product 792 \"[PRE ORDER] [คอมิก] อโยธยาเอยาวดี เล่ม 4 รอบผลิตใหม่\": same volume and edition as product 709; left out as a re-listing",
+    "product 94 \"ชุดหนังสือ Accidental Mark เล่ม 1 - 2 ( หนังสือครบชุด 2 เล่มจบ )\": set / bundle whose volumes are not listed on their own; kept as one boxset book",
+    "product 730 \"ชุดหนังสือเมื่อยมทูตเดบิวต์เป็นเซ็นเตอร์ เล่ม 1 - 4 (จบ)\": set / bundle whose volumes are not listed on their own; kept as one boxset book",
+    "product 749 \"ชุดหนังสือ Killer star ซุป'ตาร์นักฆ่าคือผมเอง เล่ม 1-3 (จบ)\": set / bundle whose volumes are not listed on their own; kept as one boxset book",
+    "product 750 \"ชุดหนังสือ บทเฮงซวยนี้ไม่ขอรับไว้ 1-4 (จบ)\": set / bundle whose volumes are not listed on their own; kept as one boxset book",
+    "product 18 \"[มีตำหนิ] ชุดหนังสือนิยาย Necromancer เล่ม 1 - 2 ( 2 เล่มจบ )\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 31 \"[มีตำหนิเล็กน้อย] ชุดหนังสือ คุณลุง เล่ม 1 - 2 ( 2 เล่มจบ )\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 33 \"[มีตำหนิเล็กน้อย] ชุดหนังสือขอเหตุผลดีๆที่ทำให้ตุ๊ดวัย 21 ปี ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ เล่ม 1 - 2 ( 2 เล่มจบ )\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 39 \"[มีตำหนิ] ชุดหนังสือผมไม่ได้เป็นมนุษย์แล้วครับ เล่ม 1 - 3 ( หนังสือครบชุด 3 เล่มจบ )\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 50 \"[มีตำหนิ] ชุดหนังสือหวนคู่เคียงนิรันดร์ เล่ม 1 - 3 ( หนังสือครบชุด 3 เล่มจบ )\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 92 \"[มีตำหนิ] ชุดหนังสือ7Brothers นี่หรือ...คือน้องชายผม เล่ม 1 - 4 ( หนังสือครบชุด 4 เล่มจบ )\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 124 \"[มีตำหนิเล็กน้อย] ชุดหนังสือนิยาย คุณทนายของผมคือเครื่องปั๊มเงินครับ เล่ม 1-5 (จบ)\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 252 \"[มีตำหนิ] ชุดหนังสือคุนหนิง เล่ม 1-7 (จบ) พิมพ์ 2\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 293 \"ชุด A หนังสือทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยาย เล่ม 1 - 2 (จบ) รอบ Reprint [มีตำหนิ]\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 485 \"[มีตำหนิเล็กน้อย]ชุดหนังสือสวรรค์ท้าประลองอยากลองของก็ขึ้นมา! เล่ม 1-2 รอบรีปริ้นท์\": defective-stock set kept as one boxset book: the only listing of these volumes (price left null: the listed price is the defect-stock price)",
+    "product 796 \"สแตนดี้เจาะกุณฑล\": goods attached to series \"อโยธยาเอยาวดี\" by the product tag",
+    "product 808 \"พวงกุญแจอะคริลิค เดินเคียง (together arcrylic keychain)\": goods attached to series \"อโยธยาเอยาวดี\" by the product tag",
+    "product 809 \"พวงกุญแจคีย์แคป ไก่ต๊อก ๆ (Kaitoktok Key cap keychain)\": goods attached to series \"อโยธยาเอยาวดี\" by the product tag",
+    "product 810 \"ถุงเท้าเจ้าพี่ แพ็ก 3 คู่ sock 3 pair\": goods attached to series \"อโยธยาเอยาวดี\" by the product tag",
+    "product 811 \"พระนริศ Quicksand\": goods attached to series \"อโยธยาเอยาวดี\" by the product tag",
+    "product 812 \"เจ้าพี่ Quicksand\": goods attached to series \"อโยธยาเอยาวดี\" by the product tag",
+    "product 144 \"คู่มือสู่ความตายฉบับ BOSS เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 230 \"คู่มือสู่ความตายฉบับ BOSS เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 278 \"คู่มือสู่ความตายฉบับ BOSS เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 279 \"คู่มือสู่ความตายฉบับ BOSS เล่ม 4\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 399 \"คู่มือสู่ความตายฉบับ BOSS เล่ม 5\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 400 \"คู่มือสู่ความตายฉบับ BOSS เล่ม 6\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 401 \"คู่มือสู่ความตายฉบับ BOSS เล่ม 7\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 402 \"คู่มือสู่ความตายฉบับ BOSS เล่ม 8\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 158 \"คำสาบานแห่งพันธสัญญาเงือก เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 159 \"คำสาบานแห่งพันธสัญญาเงือก เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 199 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 242 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 286 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 428 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 4\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 429 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 5\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 520 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 6\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 547 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 7\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 629 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 8\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 671 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 9\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 687 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 10\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 760 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 11\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 786 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 12\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 223 \"ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 224 \"ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 424 \"ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 425 \"ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 4\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 628 \"ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 5\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 280 \"คู่มือการใช้งานผู้หวนคืน เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 281 \"คู่มือการใช้งานผู้หวนคืน เล่ม 1 (Special set)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 431 \"คู่มือการใช้งานผู้หวนคืน เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 432 \"คู่มือการใช้งานผู้หวนคืน เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 631 \"คู่มือการใช้งานผู้หวนคืน เล่ม 4\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 632 \"คู่มือการใช้งานผู้หวนคืน เล่ม 5\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 788 \"คู่มือการใช้งานผู้หวนคืน เล่ม 6\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 789 \"คู่มือการใช้งานผู้หวนคืน เล่ม 7\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 282 \"LILY ลิลี่ เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 296 \"ทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยาย (เล่มพิเศษ)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 293 \"ทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยาย เล่ม 1-2 (รอบ Reprint) (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 417: first image is not a flat portrait cover; used image #2 (2275x2976)",
+    "product 417 \"ใต้สมุทรไม่สิ้นแสง เล่ม 1\": cover is the flat print art with the spine strip on the left (not cropped to the front; checked by eye)",
+    "product 418: first image is not a flat portrait cover; used image #2 (2275x2976)",
+    "product 418 \"ใต้สมุทรไม่สิ้นแสง เล่ม 2\": cover is the flat print art with the spine strip on the left (not cropped to the front; checked by eye)",
+    "product 473 \"ใต้สมุทรไม่สิ้นแสง เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 546 \"ใต้สมุทรไม่สิ้นแสง เล่ม 4\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 630 \"ใต้สมุทรไม่สิ้นแสง เล่ม 5\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 670 \"ใต้สมุทรไม่สิ้นแสง เล่ม 6\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 685 \"ใต้สมุทรไม่สิ้นแสง เล่ม 7\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 759 \"ใต้สมุทรไม่สิ้นแสง เล่ม 8\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 787 \"ใต้สมุทรไม่สิ้นแสง เล่ม 9\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 419 \"กับดักสาวสเตรต เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 682 \"กับดักสาวสเตรต เล่ม 1 (Premium set)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 420 \"จอมลวงเสพโลหิต เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 421 \"ชาติหน้าอย่าได้เจอกันอีกเลย เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 422 \"ตัวประหลาดของฉัน KISS THE ABYSS เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 423 \"ตัวประหลาดของฉัน KISS THE ABYSS เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 426 \"ฟีโรโมนบอกว่าเรื่องของเราเป็นไปไม่ได้ เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 427 \"อาหารของฉันดูน่ารักสุด ๆ เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 474 \"หลังจากสุดยอดเพลเยอร์วางมือ เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 475 \"หลังจากสุดยอดเพลเยอร์วางมือ เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 626 \"หลังจากสุดยอดเพลเยอร์วางมือ เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 627 \"หลังจากสุดยอดเพลเยอร์วางมือ เล่ม 4\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 476 \"เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 477 \"เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 478 \"เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 680 \"เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 4\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 683 \"เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 5\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 479 \"Vampire company เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 480 \"Vampire company เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 481 \"Vampire company เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 616 \"Vampire Company เล่ม 4\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 617 \"Vampire Company เล่ม 5\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 618 \"Vampire Company เล่ม 6\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 484 \"สาหร่ายทะเลยังมีค่ามากกว่าคนผู้นั้น (รอบรีปริ้นท์)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 487 \"พี่แก้ว เขาหล่อ เขาเท่ เขาแสนดีแต่เขาแปลก\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 523 \"ขอเหตุผลดี ๆ ที่ทำให้ตุ๊ดวัย 21 ปี ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 620 \"ขอเหตุผลดี ๆ ที่ทำให้ตุ๊ดวัย 21 ปี ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 524 \"หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม...เปรตมันดุ เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 619 \"หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม...เปรตมันดุ เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 727 \"หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม...เปรตมันดุ เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 621 \"อโยธยาเอยาวดี เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 622 \"อโยธยาเอยาวดี เล่ม 2 (Special set)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 689 \"อโยธยาเอยาวดี เล่ม 3\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 690 \"อโยธยาเอยาวดี เล่ม 3 (Special set)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 709 \"อโยธยาเอยาวดี เล่ม 4\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 710 \"อโยธยาเอยาวดี เล่ม 4 (Special set)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 726 \"อโยธยาเอยาวดี เล่ม 1 (Special set)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 791 \"อโยธยาเอยาวดี เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 783 \"กิลด์รักข้ามรั้ว เล่ม 1\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 784 \"กิลด์รักข้ามรั้ว เล่ม 2\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 94 \"Accidental Mark เล่ม 1-2 (ชุด)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 730 \"เมื่อยมทูตเดบิวต์เป็นเซ็นเตอร์ เล่ม 1-4 (ชุด)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 749 \"Killer star ซุป'ตาร์นักฆ่าคือผมเอง เล่ม 1-3 (ชุด)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 750 \"บทเฮงซวยนี้ไม่ขอรับไว้ เล่ม 1-4 (ชุด)\": no flat portrait cover >= 300px (the shop photos are square 3D mock-ups / promo images); cover_url left null",
+    "product 18 \"Necromancer เล่ม 1-2 (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 31 \"คุณลุง เล่ม 1-2 (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 33 \"ขอเหตุผลดีๆที่ทำให้ตุ๊ดวัย 21 ปี ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ เล่ม 1-2 (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 39 \"ผมไม่ได้เป็นมนุษย์แล้วครับ เล่ม 1-3 (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 50 \"หวนคู่เคียงนิรันดร์ เล่ม 1-3 (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 92 \"7Brothers นี่หรือ...คือน้องชายผม เล่ม 1-4 (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 124 \"คุณทนายของผมคือเครื่องปั๊มเงินครับ เล่ม 1-5 (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 252 \"คุนหนิง เล่ม 1-7 (พิมพ์ 2) (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 485 \"สวรรค์ท้าประลองอยากลองของก็ขึ้นมา! เล่ม 1-2 (รอบรีปริ้นท์) (ชุด)\": defective-stock listing; its photos show the stock copies, not a flat cover; cover_url left null",
+    "product 547 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 7\": authors [\"Sookym (숙임)\"] set to the series majority [\"ซุกอิม (숙임)\"]",
+    "product 629 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 8\": authors (none) set to the series majority [\"ซุกอิม (숙임)\"]",
+    "product 671 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 9\": authors [\"Sookym\"] set to the series majority [\"ซุกอิม (숙임)\"]",
+    "product 687 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 10\": authors [\"Sookym\"] set to the series majority [\"ซุกอิม (숙임)\"]",
+    "product 760 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 11\": authors [\"ซุกอิม (숙임) Sookym\"] set to the series majority [\"ซุกอิม (숙임)\"]",
+    "product 786 \"ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 12\": authors [\"ซุกอิม (숙임) Sookym\"] set to the series majority [\"ซุกอิม (숙임)\"]",
+    "product 628 \"ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 5\": authors [\"ซางวั่ว\"] set to the series majority [\"มู่หั่วหราน\"]",
+    "product 474 \"หลังจากสุดยอดเพลเยอร์วางมือ เล่ม 1\": authors (none) set to the series majority [\"ซางวั่ว\"]",
+    "product 524 \"หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม...เปรตมันดุ เล่ม 1\": authors [\"lawliet30101979\"] set to the series majority [\"Lawliet30101979\"]",
+    "the same synopsis is listed for \"หลังจากสุดยอดเพลเยอร์วางมือ\" and \"Vampire Company\" (products 626, 627, 616, 617, 618): a shop copy-paste slip; synopsis left null on all of them"
+  ],
+  "series": [
+    {
+      "ref": "cloverbook:series:7brothers-นี่หรือ-คือน้องชายผม",
+      "title": "7Brothers นี่หรือ...คือน้องชายผม",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Fantasy"
+      ],
+      "source_categories": [
+        "แฟนตาซี"
+      ],
+      "source_tags": [
+        "#น้องๆของไอ"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:92",
+          "title": "7Brothers นี่หรือ...คือน้องชายผม เล่ม 1-4 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ชุดหนังสือ 7 Brothers นี่หรือคือน้องชายผม เรื่องราวของครอบครัว 7 พี่น้องต่างสายพันธุ์ ที่เปี่ยมไปด้วยความรัก ความอบอุ่นของครอบครัวอันน่าอมยิ้มเมื่อได้อ่าน ทว่า ท่ามกลางกาลเวลาและการเปลี่ยนแปลงที่พวกเขาต้องเผชิญยังมีความลับที่ถูกปิดซ่อนมาสามพันปีและความแค้นที่รอวันสะสาง\n\nชุดสินค้าประกอบไปด้วย\nหนังสือนิยาย 7 Brothers นี่หรือ...คือน้องชายผม เล่ม 1-4\nที่คั่นหนังสือและโปสการ์ด ของแถมในเล่ม",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/92/%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD7brothers-%E0%B8%99%E0%B8%B5%E0%B9%88%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD-%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%9C%E0%B8%A1-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-4-%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%8A%E0%B8%B8%E0%B8%94-4-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:กับดักสาวสเตรต",
+      "title": "กับดักสาวสเตรต",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Yuri"
+      ],
+      "source_categories": [
+        "หนังสือการ์ตูนประเภท-หญิงรักหญิง-gl"
+      ],
+      "source_tags": [
+        "กับดักสาวสเตรต",
+        "กับดักสาว"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:419:1",
+          "title": "กับดักสาวสเตรต เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "จั่นอิ้ง พนักงานออฟฟิศหัวใจดราม่าช่วงนี้ประสบปัญหาหน้าแดงใจเต้นที่ทำเอาเธอจนปัญญาเพราะจู่ ๆ ก็รู้สึกว่าโจวหย่วนโยว บอสราชินีจอมเย็นชาคนนั้นระยะนี้ใส่ใจเธอบ่อยจังเลย หรือจะชอบเธอกันล่ะเนี่ย?! บอสรู้สึกแบบนั้นจริง ๆ หรือว่าเป็นกับดักสาวสเตรตกันแน่นะ จั่นอิ้งยังไม่ทันคิดให้ละเอียดก็พบว่าตัวเองติดกับเข้าเสียแล้ว...",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/419/%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%94%E0%B8%B1%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%95-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "ลาเต้ 42องศา"
+          ],
+          "illustrators": [
+            "ชวี่ปิงเซียนเฉ่าตัง"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:682",
+          "title": "กับดักสาวสเตรต เล่ม 1 (Premium set)",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "special",
+          "edition_notes": "Premium set",
+          "cover_url": null,
+          "synopsis": "จ่านอิ้ง พนักงานออฟฟิศหัวใจดราม่าช่วงนี้ประสบปัญหาหน้าแดงใจเต้นที่ทำเอาเธอจนปัญญาเพราะจู่ ๆ ก็รู้สึกว่าโจวหย่วนโยว บอสราชินีจอมเย็นชาคนนั้นระยะนี้ใส่ใจเธอบ่อยจังเลย หรือจะชอบเธอกันล่ะเนี่ย?! บอสรู้สึกแบบนั้นจริง ๆ หรือว่าเป็นกับดักสาวสเตรตกันแน่นะ จ่านอิ้งยังไม่ทันคิดให้ละเอียดก็พบว่าตัวเองติดกับเข้าเสียแล้ว...",
+          "price": 700,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/682/premium-set-%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%94%E0%B8%B1%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%95-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "ลาเต้ 42องศา"
+          ],
+          "illustrators": [
+            "ชวี่ปิงเซียนเฉ่าตัง"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:กิลด์รักข้ามรั้ว",
+      "title": "กิลด์รักข้ามรั้ว",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:783:1",
+          "title": "กิลด์รักข้ามรั้ว เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 290,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/783/%E0%B8%81%E0%B8%B4%E0%B8%A5%E0%B8%94%E0%B9%8C%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%A7-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "허니트랩 (Honeytrap)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)",
+            "โฟโตการ์ด รอบสต็อกสุ่ม 1 ลาย"
+          ]
+        },
+        {
+          "ref": "cloverbook:784:2",
+          "title": "กิลด์รักข้ามรั้ว เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 290,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/784/%E0%B8%81%E0%B8%B4%E0%B8%A5%E0%B8%94%E0%B9%8C%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%A7-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2-5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "허니트랩 (Honeytrap)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)",
+            "โฟโตการ์ด รอบสต็อกสุ่ม 1 ลาย"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:ขอที-ผมคนนี้อยากหนีจากบทพระรอง",
+      "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Fantasy"
+      ],
+      "source_categories": [
+        "แฟนตาซี"
+      ],
+      "source_tags": [
+        "เจ้าชายเยเซอ",
+        "แฟนตาซี",
+        "ขอทีผมคนนี้อยากหนีจากบทพระรอง",
+        "นิยายแปลเกาหลี",
+        "โคลเวอร์วีค",
+        "นิยายแฟนตาซี",
+        "นิยายแปล",
+        "เยเซอ",
+        "섭남파업",
+        "TWSB",
+        "ขอที",
+        "พระรอง",
+        "ขอที ผมคนนี้อยากหนีจากบทพระรอง",
+        "นิยายแปล แฟนตาซี"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:199:1",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "วันหนึ่ง จู่ ๆ ผมก็ทะลุเข้าไปในนิยายแนวโรแมนติกแฟนตาซีที่น้องสาวกำลังติดหนึบ แถมยังกลายเป็นพระรองแทนที่จะเป็นพระเอกอีกต่างหาก ถ้าจำไม่ผิด พระรองคนนี้ถูกลิขิตให้ตกสู่วังวนแห่งสงครามและตายแทนพระเอกด้วยไม่ใช่เหรอโอเค ผมตัดสินใจแล้ว ผมจะอยู่ให้ห่างจากพวกตัวละครหลักและรักษาสุขภาพให้แข็งแรงจนกว่าจะหาทางกลับบ้านได้ดีกว่า",
+          "price": 420,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/199/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "พี่เลี้ยงแพนด้าแดง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:242:2",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/242/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "พี่เลี้ยงแพนด้าแดง"
+          ],
+          "bonus_items": [
+            "โปสการ์ดลายปก (ขนาด 4x6 นิ้ว) และที่คั่นหนังสือลายปกภายในเล่ม",
+            "เล่มละ 400+ หน้า"
+          ]
+        },
+        {
+          "ref": "cloverbook:286:3",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 3",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "มกุฎราชกุมารีเอลิเซอกำลังจะมาเยือนจักรวรรดิ\n\nผมถูกกักบริเวณเพื่อความปลอดภัยของตัวเอง แต่ถึงอย่างไรก็ไม่อาจเมินเฉยเรื่องราวของเซอร์เคนส์กับลูกชาย ต้องหาทางเข้าเฝ้าจักรพรรดินีโดยเร็วเพื่อหาทางออกที่ดีกว่าการส่งตัวเขาให้สันตะสำนัก\n\nอาจถือเป็นโชคดี...ปัจจุบันผมไม่โดดเดี่ยวเดียวดาย\n\nผมมีเพื่อนพ้องที่ไว้ใจได้ และทุกคนก็พร้อมทุ่มเทช่วยเหลืออย่างสุดกำลัง",
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/286/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:428:4",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 4",
+          "volume_number": 4,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/428/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:429:5",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 5",
+          "volume_number": 5,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/429/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-5",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:520:6",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 6",
+          "volume_number": 6,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/520/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-6",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "พี่เลี้ยงแพนด้าแดง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:547:7",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 7",
+          "volume_number": 7,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/547/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-7-%E0%B8%AA%E0%B8%95%E0%B8%B4%E0%B9%8A%E0%B8%81%E0%B9%80%E0%B8%81%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%96%E0%B8%A1%E0%B8%88%E0%B8%99%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%88%E0%B8%B0%E0%B8%AB%E0%B8%A1%E0%B8%94",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "พี่เลี้ยงแพนด้าแดง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:629:8",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 8",
+          "volume_number": 8,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ในที่สุดวันพิจารณาคดีครั้งสำคัญก็มาถึง\n\nเพลิงโทสะแห่งจักรพรรดินีลุกโชติช่วงกลางท้องพระโรงอันกว้างใหญ่ เล่ห์เพทุบายถูกเปิดโปง ชะตากรรมของไส้ศึกและคนทรยศถูกตัดสิน\n\nทว่าเรื่องน่ากังวลยังคงไม่จบสิ้น เพราะจดหมายยืนยันความปลอดภัยของผมคล้ายจะส่งไปไม่ถึงมกุฎราชกุมารีเอลิเซอผู้กำลังร้อนใจ\n\nอีกฝ่ายกำลังรอคอยอยู่ ณ เขตเป็นกลางระหว่างสองประเทศ ไม่ว่าอย่างไรผมก็อยากไปพบเธอด้วยตัวเอง",
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/629/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-8",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "โปสการ์ดลายเซอร์โยฮันและแคริต 1 ใบ (นอกเล่ม)"
+          ]
+        },
+        {
+          "ref": "cloverbook:671:9",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 9",
+          "volume_number": 9,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "บัดนี้ทิวทัศน์นอกหน้าต่างเกวียนคือทะเลทรายอันไพศาล\nสภาพแวดล้อมแปลกตานำพาการผจญภัยใหม่ ๆ มาเยือนระหว่างทาง พวกเราถึงกับได้เข้าไปสำรวจโบราณสถานพันปี สถานที่น่าขนลุกซึ่งเต็มไปด้วยวิญญาณร้าย\nแต่เป้าหมายหลักอย่างการไปเจรจาสันติภาพที่วิหารพรมแดนก็ยังไม่แปรเปลี่ยน\nผมยอมรับว่ามีจุดประสงค์ส่วนตัวแอบแฝง นั่นคืออยากเห็นถาดแห่งความปรารถนาสักครั้ง เบาะแสสำหรับกลับบ้านอาจอยู่ที่มัน โอกาสเพียงหนึ่งเดียวนี้จึงอยากคว้าเอาไว้\nไม่มีใครล่วงรู้เลยว่าในขณะเดียวกัน แวร์เนอร์ เฟเนชานก็กำลังตระเตรียมแผนการอย่างเงียบเชียบ",
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/671/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-9",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "เขียนโดย ซุกอิม (숙임)",
+            "แปลโดย พี่เลี้ยงแพนด้าแดง",
+            "ออกแบบปกโดย Va2000s, ย่ำรุ่ง และ Reine_beammer",
+            "ต้นฉบับเกาหลีจบแล้ว 920 ตอน",
+            "มี E-Book (ลงหลังจากจัดส่งรอบพรีออเดอร์)",
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)",
+            "การ์ดจิบิตัวละคร 3 ใบ"
+          ]
+        },
+        {
+          "ref": "cloverbook:687:10",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 10",
+          "volume_number": 10,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ตลอดหนึ่งปีที่ทะลุมิติเข้าไปในนิยาย ผมวางเป้าหมายเอาไว้ชัดเจนว่าต้องหาวิธีกลับบ้าน ระหว่างรวบรวมเบาะแสและทำความเข้าใจโลกอันไม่คุ้นเคย ผมก็ได้พบเหตุการณ์มหัศจรรย์มากมาย ได้รับความรักอย่างท่วมท้น ได้ผจญภัยไปพร้อมผองเพื่อน ...ได้ใช้ชีวิตในฐานะ ‘เจ้าชายเยเซอ’ มาบัดนี้เรื่องราวเหล่านั้นถึงคราวสิ้นสุดกะทันหัน ทั้งที่ความปรารถนาเป็นจริงแล้ว แต่ใจผมกลับวูบโหวง ทุกอย่างไม่ควรลงเอยแบบนี้เลย ผมไม่สมควรจากมาดื้อ ๆ โดยทิ้งเพื่อน ๆ เอาไว้ข้างหลังสิ ผมอยากกลับไปหาพวกเขาเหลือเกิน",
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/687/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-10",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:760:11",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 11",
+          "volume_number": 11,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/760/%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-11",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)",
+            "โปสการ์ดลายแคริต (ร่างโต) จำนวน 1 ลาย"
+          ]
+        },
+        {
+          "ref": "cloverbook:786:12",
+          "title": "ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 12",
+          "volume_number": 12,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/786/%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-12",
+          "publication_date": null,
+          "authors": [
+            "ซุกอิม (숙임)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)",
+            "โปสการ์ดลายแคริต (ร่างโต) จำนวน 1 ลาย"
+          ]
+        }
+      ],
+      "merchandise": [
+        {
+          "ref": "cloverbook:688",
+          "title": "Box เปล่าสำหรับใส่นิยาย ขอที ผมคนนี้อยากหนีจากบทพระรอง เล่ม 1-9 วันอันสงบสุข [Box for When the third wheel strikes back vol.1-9 Peaceful day ]",
+          "merch_type": "other",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/sq/u4/bq.jpg",
+          "price": 560,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/688/box-%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B9%88%E0%B8%B2%E0%B8%AA%E0%B8%B3%E0%B8%AB%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B9%83%E0%B8%AA%E0%B9%88%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%82%E0%B8%AD%E0%B8%97%E0%B8%B5-%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%97%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-9-%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%AD%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%87%E0%B8%9A%E0%B8%AA%E0%B8%B8%E0%B8%82-box-for-when-the-third-"
+        }
+      ]
+    },
+    {
+      "ref": "cloverbook:series:ขอเหตุผลดี-ๆ-ที่ทำให้ตุ๊ดวัย-21-ปี-ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ",
+      "title": "ขอเหตุผลดี ๆ ที่ทำให้ตุ๊ดวัย 21 ปี ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "source_categories": [
+        "ผลงานนักเขียน-lawliet30101979"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:523:1",
+          "title": "ขอเหตุผลดี ๆ ที่ทำให้ตุ๊ดวัย 21 ปี ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "\"เมื่อ 'น้อง' ตุ๊ดสาวสองที่มีความฝันอยากจะเฉาะเพื่อเป็นหญิงเต็มตัวดันถูกเวทีถล่มลงมาทับจนสู่ขิต รู้สึกตัวอีกทีก็อยู่กลางสนามรบในนิยายจีนสนองนี้ดของเพื่อนสาว 'ยุทธภพสีชมพู'ที่อุดมไปด้วยผู้ชายหล่อลากไส้แต่หลงรักนางเอกอย่างไร้สมองทุกคนในฐานะที่เขากลายเป็น 'ลู่หวังฟาง' บุรุษหนุ่มผู้ครองพิภพมารแสนโคตรเลวทรามชั่วช้าบัดซบ และหล่อร้ายเย็นชา แต่โสดซิงไร้เมียเขาจึงได้รับมอบหมาย ดัดสันดาน!! ทำอย่างไรก็ได้ให้ผู้ชายในนิยายเรื่องนี้มีเหตุผลไม่ใช่รุมหลงรักนางเอกกันเหมือนปลาดุกในขุมน้ำสวนหลวงแย่งกันตอดกินขนมปัง‘แต่ฉันเป็นตุ๊ด!’[แต่ก็เป็นประมุขพิภพมาร!] เจ้าระบบเสียงกระตุ๊งกระติ๊งตอบกลับมา[ถ้าหล่อนกล้าเล่นนอกบท หล่อนจะตายอย่างเขียด ผู้ก็จะไม่ได้ กีก็จะไม่มี ต้องตายทั้งๆ ที่เป็นชายชาตรีโสดบริสุทธิ์ไปตลอดกาล]แมนก็ต้องแอ๊บ สาวก็อยากสาว ผู้ชายในเรื่องก็แดรกไม่ได้ อิแม่ ฉันมาทำอะไรที่นี่",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/523/%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%82%E0%B8%AD%E0%B9%80%E0%B8%AB%E0%B8%95%E0%B8%B8%E0%B8%9C%E0%B8%A5%E0%B8%94%E0%B8%B5-%E0%B9%86-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%97%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%95%E0%B8%B8%E0%B9%8A%E0%B8%94%E0%B8%A7%E0%B8%B1%E0%B8%A2-21-%E0%B8%9B%E0%B8%B5-%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B8%A1%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A1%E0%B8%B8%E0%B8%82%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%84%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%84%E0%B9%88%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88",
+          "publication_date": null,
+          "authors": [
+            "lawliet30101979"
+          ],
+          "illustrators": [
+            "ร้านลับย่ำรุ่ง"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:620:2",
+          "title": "ขอเหตุผลดี ๆ ที่ทำให้ตุ๊ดวัย 21 ปี ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ชีวิตในฐานะประมุขพรรคมารลู่หวังฟางไม่ง่ายเอาซะเลย\n\nหลังจาก ‘น้อง’ พลั้งมือทำนางเอกตุยเย่หายวับไปจากเส้นเรื่องก็โดนบรรดาผู้ชายไร้สมองหันมาเพ่งเล็งด้วยความแค้น\n\nแถมระหว่างนั้นยังต้องแอ๊บแมนไม่ให้หลุดคาแรกเตอร์ชายโฉด\n\nนังระบบหยุดบังคับให้ต้องทำตัวใจร้ายใส่หนุ่มน้อยคิวท์บอยสักทีได้ไหม\n\nน้องอยากกรี๊ด! น้องจะแจ้ง!\n\nมิหนำซ้ำศึกนอกว่าเหนื่อยแล้ว ศึกในยังชวนละเหี่ยใจยิ่งกว่า\n\nในเมื่อขุนนางมารธาตุไฟเฉิงรุ่ยจ้องจะลอบสังหารกันอยู่ได้ทุกวี่ทุกวัน\n\nเห็นทีคงต้องไปขอความช่วยเหลือจากขุนนางมารอีกรายสองรายแบบไร้ทางเลือก\n\nแน่นอนว่าทุกอย่างย่อมราบรื่นดี…กับผีน่ะสิ!\n\nตัวละครเรื่องนี้ไม่มีใครจิตปกติเลยใช่ไหมหา!?",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/620/%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%82%E0%B8%AD%E0%B9%80%E0%B8%AB%E0%B8%95%E0%B8%B8%E0%B8%9C%E0%B8%A5%E0%B8%94%E0%B8%B5-%E0%B9%86-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%97%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%95%E0%B8%B8%E0%B9%8A%E0%B8%94%E0%B8%A7%E0%B8%B1%E0%B8%A2-21-%E0%B8%9B%E0%B8%B5-%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B8%A1%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A1%E0%B8%B8%E0%B8%82%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%84%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%84%E0%B9%88%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88-2",
+          "publication_date": null,
+          "authors": [
+            "lawliet30101979"
+          ],
+          "illustrators": [
+            "ร้านลับย่ำรุ่ง"
+          ],
+          "translators": [],
+          "bonus_items": [
+            "โปสการ์ดลายสงกรานต์ (สุ่ม) 1 ลาย (นอกเล่ม)"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:ขอเหตุผลดีๆที่ทำให้ตุ๊ดวัย-21-ปี-ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ-นิยาย",
+      "title": "ขอเหตุผลดีๆที่ทำให้ตุ๊ดวัย 21 ปี ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ (นิยาย)",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "#นิยายจีน",
+        "นิยายวาย"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:33",
+          "title": "ขอเหตุผลดีๆที่ทำให้ตุ๊ดวัย 21 ปี ทะลุมิติมาอยู่ในร่างชายชาตรีที่เป็นประมุขพรรคมารด้วยค่ะ เล่ม 1-2 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "'โดนเวทีประกวดสาวสองถล่มลงมาทับตายจนความฝันที่จะเฉาะกีต้องดับวูบว่าอนาถแล้ว ดันวาร์ปมาเกิดใหม่ในร่างประมุขมารโคตรคนเถื่อนพร้อมนังระบบเลวที่บังคับให้เขาต้องแอ๊บแมนและแก้สันดานผู้ชายจิตป่วยในเรื่องให้ได้'",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/33/%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A2-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%82%E0%B8%AD%E0%B9%80%E0%B8%AB%E0%B8%95%E0%B8%B8%E0%B8%9C%E0%B8%A5%E0%B8%94%E0%B8%B5%E0%B9%86%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%97%E0%B8%B3%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%95%E0%B8%B8%E0%B9%8A%E0%B8%94%E0%B8%A7%E0%B8%B1%E0%B8%A2-21-%E0%B8%9B%E0%B8%B5-%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B8%A1%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%A3%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A1%E0%B8%B8%E0%B8%82",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:คำสาบานแห่งพันธสัญญาเงือก",
+      "title": "คำสาบานแห่งพันธสัญญาเงือก",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love",
+        "Chinese Novel"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "คำสาบานแห่งพันธสัญญาเงือก",
+        "ฟักทองน้อยของพี่เงือก",
+        "นิยายวาย",
+        "นิยายแปลจีน",
+        "โคลเวอร์วีค"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:158:1",
+          "title": "คำสาบานแห่งพันธสัญญาเงือก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ตลอดเวลาที่ผ่านมา ฉีหนานรู้ดีว่าตัวเองไร้ค่าแค่ไหน พอไปเป็นทหารเกณฑ์จึงเนียนอู้งานตามคนอื่น แต่เขาไม่นึกเลยว่าตัวเองจะเป็นเหมือนแมวตาบอดที่โชคดีเจอหนูตายแบบกะทันหัน เพียงพริบตาเดียวก็ได้รับความดีความชอบเป็นล้นพ้น ทั้งยังได้รับสิทธิ์เลือกเงือกเป็นของตัวเอง! เรื่องดี ๆ แบบนี้มีด้วยเหรอ เขาจะมีเงือกเป็นของตัวเองเชียวนะ! แต่ใครก็ได้ช่วยบอกที เงือกที่มีพลังกายเหนือมนุษย์มนา ครอบครองพลังจิตสุดโกง แถมยังงอกขามาเดินเล่นได้อีกนี่มันอะไรกัน?!ลั่วซิวเจ๋อ : ข้าเป็นเงือกที่อ่อนไหวแถมบอบบางมากด้วยนะฉีหนาน : ...นี่คุณกำลังล้อผมเล่นใช่ไหม?",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/158/%E0%B8%84%E0%B8%B3%E0%B8%AA%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B8%AA%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2%E0%B9%80%E0%B8%87%E0%B8%B7%E0%B8%AD%E0%B8%81-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "เยียนเยี่ย"
+          ],
+          "illustrators": [],
+          "translators": [
+            "Rear"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:159:2",
+          "title": "คำสาบานแห่งพันธสัญญาเงือก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ตลอดเวลาที่ผ่านมา ฉีหนานรู้ดีว่าตัวเองไร้ค่าแค่ไหน พอไปเป็นทหารเกณฑ์จึงเนียนอู้งานตามคนอื่น แต่เขาไม่นึกเลยว่าตัวเองจะเป็นเหมือนแมวตาบอดที่โชคดีเจอหนูตายแบบกะทันหัน เพียงพริบตาเดียวก็ได้รับความดีความชอบเป็นล้นพ้น ทั้งยังได้รับสิทธิ์เลือกเงือกเป็นของตัวเอง! เรื่องดี ๆ แบบนี้มีด้วยเหรอ เขาจะมีเงือกเป็นของตัวเองเชียวนะ! แต่ใครก็ได้ช่วยบอกที เงือกที่มีพลังกายเหนือมนุษย์มนา ครอบครองพลังจิตสุดโกง แถมยังงอกขามาเดินเล่นได้อีกนี่มันอะไรกัน?!ลั่วซิวเจ๋อ : ข้าเป็นเงือกที่อ่อนไหวแถมบอบบางมากด้วยนะฉีหนาน : ...นี่คุณกำลังล้อผมเล่นใช่ไหม?",
+          "price": 430,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/159/%E0%B8%84%E0%B8%B3%E0%B8%AA%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B8%AA%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2%E0%B9%80%E0%B8%87%E0%B8%B7%E0%B8%AD%E0%B8%81-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2-5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "เยียนเยี่ย"
+          ],
+          "illustrators": [],
+          "translators": [
+            "Rear"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:คุณทนายของผมคือเครื่องปั๊มเงินครับ",
+      "title": "คุณทนายของผมคือเครื่องปั๊มเงินครับ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Romance"
+      ],
+      "source_categories": [
+        "นวนิยายรัก-ประเภทชายหญิง"
+      ],
+      "source_tags": [
+        "shi jing",
+        "คุณทนาย",
+        "#คุนหนิง"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:124",
+          "title": "คุณทนายของผมคือเครื่องปั๊มเงินครับ เล่ม 1-5 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/124/%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A2-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%97%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%A1%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%B1%E0%B9%8A%E0%B8%A1%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-5-%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "shi jing"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ชื่อจีน : 我的印钞机女友",
+            "ผู้เขียน : shi jing (ผู้เขียนเดียวกับนิยายเรื่อง #คุนหนิง)",
+            "แปล : Cocacola",
+            "แนวเรื่อง : รักวัยทำงาน / กฎหมาย / อาชีพทนายและนักเขียน"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:คุณลุง",
+      "title": "คุณลุง",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love",
+        "Chinese Novel"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "นิยายแปลจีน",
+        "นิยายวาย",
+        "คุณลุง",
+        "โคลเวอร์วีค"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:31",
+          "title": "คุณลุง เล่ม 1-2 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/31/%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A2-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD-%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A5%E0%B8%B8%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-2-2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "อวี้หยาง"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ยวี่หลิง"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:คุนหนิง",
+      "title": "คุนหนิง",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Romance"
+      ],
+      "source_categories": [
+        "นวนิยายรัก-ประเภทชายหญิง"
+      ],
+      "source_tags": [
+        "#คุนหนิง",
+        "shi jing",
+        "shijing",
+        "คุนหนิง1-7",
+        "คุนหนิงครบ7เล่มจบ",
+        "โคลเวอร์วีค"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:252",
+          "title": "คุนหนิง เล่ม 1-7 (พิมพ์ 2) (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": "พิมพ์ 2",
+          "cover_url": null,
+          "synopsis": "‘เจียงเสวี่ยหนิง’ เดิมนั้นมีหัวใจ\n\nเพียงแต่หัวใจดวงนี้ไม่เคยมอบให้ผู้ใดชาติก่อนนางหาใช่คนดี สองมือสองเท้าของนางบดขยี้และเหยียบย่ำความจริงใจของผู้คนมานับไม่ถ้วน ปลายทางของจุดหมายนั้นคือการได้ครอบครองตำแหน่งฮองเฮานางเป็นนายแห่งตำหนักคุนหนิงได้ไม่นาน กลุ่มกบฏภายใต้การนำของ ‘เซี่ยเวย’ ก็ไล่เข่นฆ่าสังหารเชื้อพระวงศ์จนหมดสิ้นกระนั้นก่อนสิ้นลม เจียงเสวี่ยหนิงกลับยินดีใช้ชีวิตของตนเองเพื่อขอชีวิตให้คนผู้หนึ่งในวันที่ดวงตะวันเจิดจ้า สาดส่องทาบทอผืนหิมะ ตําหนักคุนหนิงกลายเป็นหลุมฝังศพของนาง\n\nเจียงเสวี่ยหนิงลืมตาขึ้นมาอีกครั้งในฤดูสารทปีที่ตนอายุได้สิบแปดเรื่องราวบางอย่างก็ดำเนินไปแล้ว ทว่าเรื่องราวบางอย่างยังไม่ได้เริ่มต้นขึ้น ย่อมยังไม่สายที่จะแก้ไขหลบเลี่ยงนางจึงต้องลอบเปลี่ยนแปลงชะตาชีวิตของทั้งตนเองและผู้อื่นอย่างระมัดระวังแต่ไม่นะ...ไยความเจ้าเล่ห์มากแผนการนั้นกลับถูกเซี่ยเวยค้นพบอยู่ร่ำไปเล่า? อีกทั้งชาตินี้นางก็ตั้งปณิธานไว้ว่าจะไม่ขอเข้าวังอีกต่อไปแล้วแท้ๆ ไฉนสุดท้ายรั้วกำแพงวังสีชาดก็ยังเพรียกหานางกัน!",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/252/%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%84%E0%B8%B8%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B8%B4%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-7-%E0%B8%88%E0%B8%9A-%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B9%8C-2",
+          "publication_date": null,
+          "authors": [
+            "Shi Jing"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:คู่มือการใช้งานผู้หวนคืน",
+      "title": "คู่มือการใช้งานผู้หวนคืน",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Fantasy"
+      ],
+      "source_categories": [
+        "แฟนตาซี"
+      ],
+      "source_tags": [
+        "#คู่มือการใช้งานผู้หวนคืน ผู้หวนคืน กียอง",
+        "คู่มือการผู้หวนคืน",
+        "กียอง",
+        "หวนคืน",
+        "ผู้หวนคืน",
+        "การ์ตูน",
+        "คู่มือการใช้งานผู้หวนคืน"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:280:1",
+          "title": "คู่มือการใช้งานผู้หวนคืน เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 350,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/280/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "Domi",
+            "Wooden Spoon"
+          ],
+          "illustrators": [
+            "Midnight Studio"
+          ],
+          "translators": [
+            "Malila Monday",
+            "บยอลซาทัง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:281",
+          "title": "คู่มือการใช้งานผู้หวนคืน เล่ม 1 (Special set)",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "special",
+          "edition_notes": "Special set",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 800,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/281/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-special-set-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "Domi",
+            "Wooden Spoon"
+          ],
+          "illustrators": [
+            "Midnight Studio"
+          ],
+          "translators": [
+            "Malila Monday",
+            "บยอลซาทัง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:431:2",
+          "title": "คู่มือการใช้งานผู้หวนคืน เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ในระหว่างสำรวจดันเจี้ยน\n\nกียองรู้สึกสังหรณ์ใจกับพฤติกรรมที่แปลกไปของฮายัน\n\nเขาตัดสินใจทดสอบ\n\nก่อนจะพบว่ามันอยู่เหนือความคาดหมายจากแผนการที่วางไว้\n\nไหนจะฮเยยองที่คอยมาสร้างความวุ่นวายอีก\n\nกียองจะรับมือกับการเปลี่ยนแปลงนี้อย่างไร…",
+          "price": 350,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/431/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2",
+          "publication_date": null,
+          "authors": [
+            "Domi",
+            "Wooden Spoon"
+          ],
+          "illustrators": [
+            "Midnight Studio"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:432:3",
+          "title": "คู่มือการใช้งานผู้หวนคืน เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ในระหว่างสำรวจดันเจี้ยน\n\nกียองรู้สึกสังหรณ์ใจกับพฤติกรรมที่แปลกไปของฮายัน\n\nเขาตัดสินใจทดสอบ\n\nก่อนจะพบว่ามันอยู่เหนือความคาดหมายจากแผนการที่วางไว้\n\nไหนจะฮเยยองที่คอยมาสร้างความวุ่นวายอีก\n\nกียองจะรับมือกับการเปลี่ยนแปลงนี้อย่างไร…",
+          "price": 350,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/432/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3",
+          "publication_date": null,
+          "authors": [
+            "Domi",
+            "Wooden Spoon"
+          ],
+          "illustrators": [
+            "Midnight Studio"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:631:4",
+          "title": "คู่มือการใช้งานผู้หวนคืน เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "การเจรจากับราชินีแห่งทหารรับจ้างสีชาดครั้งนี้ทำให้กียองได้รับฉายาแรกมาจนได้ แต่เขาควรจะรู้สึกอย่างไรกับฉายานั้นดีนี่สิ...\n\nหลังจากได้เข้าไปใช้ชีวิตในรินเดล ฮยอนซองเอาแต่หายเข้าไปในสลัมทุกวี่ทุกวันเพื่อออกตามหาสมาชิกใหม่หน้าเก่า\n\nนี่แหละ! เห็นทีคงได้เวลาที่พี่ชายกียองคนนี้จะต้องทำคะแนนด้วยการแบ่งเบาภาระและช่วยเหลือผู้หวนคืนสุดน่ารักของเราหน่อยแล้ว\n\nว่าแต่สมาชิกใหม่ของปาร์ตี้เราจะเป็นคนที่เจ๋งขนาดไหนกันนะ",
+          "price": 350,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/631/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4",
+          "publication_date": null,
+          "authors": [
+            "Domi",
+            "Wooden Spoon"
+          ],
+          "illustrators": [
+            "Midnight Studio"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:632:5",
+          "title": "คู่มือการใช้งานผู้หวนคืน เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "การเจรจากับราชินีแห่งทหารรับจ้างสีชาดครั้งนี้ทำให้กียองได้รับฉายาแรกมาจนได้ แต่เขาควรจะรู้สึกอย่างไรกับฉายานั้นดีนี่สิ...\n\nหลังจากได้เข้าไปใช้ชีวิตในรินเดล ฮยอนซองเอาแต่หายเข้าไปในสลัมทุกวี่ทุกวันเพื่อออกตามหาสมาชิกใหม่หน้าเก่า\n\nนี่แหละ! เห็นทีคงได้เวลาที่พี่ชายกียองคนนี้จะต้องทำคะแนนด้วยการแบ่งเบาภาระและช่วยเหลือผู้หวนคืนสุดน่ารักของเราหน่อยแล้ว\n\nว่าแต่สมาชิกใหม่ของปาร์ตี้เราจะเป็นคนที่เจ๋งขนาดไหนกันนะ",
+          "price": 350,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/632/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-5",
+          "publication_date": null,
+          "authors": [
+            "Domi",
+            "Wooden Spoon"
+          ],
+          "illustrators": [
+            "Midnight Studio"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:788:6",
+          "title": "คู่มือการใช้งานผู้หวนคืน เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 350,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/788/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-6",
+          "publication_date": null,
+          "authors": [
+            "Domi",
+            "Wooden Spoon"
+          ],
+          "illustrators": [
+            "Midnight Studio"
+          ],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)"
+          ]
+        },
+        {
+          "ref": "cloverbook:789:7",
+          "title": "คู่มือการใช้งานผู้หวนคืน เล่ม 7",
+          "volume_number": 7,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 350,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/789/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-7",
+          "publication_date": null,
+          "authors": [
+            "Domi",
+            "Wooden Spoon"
+          ],
+          "illustrators": [
+            "Midnight Studio"
+          ],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:คู่มือสู่ความตายฉบับ-boss",
+      "title": "คู่มือสู่ความตายฉบับ BOSS",
+      "original_title": "BOSS作死指南",
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love",
+        "Chinese Novel"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "คู่มือสู่ความตายฉบับBOSS",
+        "นิยายแปลจีน",
+        "นิยายวาย",
+        "โคลเวอร์วีค",
+        "Yaoi",
+        "บอส",
+        "เนี่ยอี้",
+        "ฉีจิ่งเฉิน",
+        "BOSS"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:144:1",
+          "title": "คู่มือสู่ความตายฉบับ BOSS เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "สิบปีนับจากวันสิ้นโลกมาเยือน ซอมบี้และพลังมืดปกคลุมทั่วแผ่นดิน ไม่มีสรรพสิ่งหรือมนุษย์คนใดเหลือรอดอีก ยกเว้นเพียง ‘ฉีจิ่งเฉิน’ ผู้ถูกขนานนามว่าบอสแห่งความมืดที่ทุกคนหวาดกลัว\n\nแต่แม้บอสอย่างเขาจะยืนหยัดมาได้เป็นคนสุดท้าย ก็ยังหนีไม่พ้นชะตากรรมต้องตาย ฉีจิ่งเฉินเผชิญวาระสุดท้ายด้วยใจสิ้นหวังโดยสิ้นเชิง\n\nทว่าเมื่อสติมืดดับ เขากลับพบว่าตัวเองย้อนกลับมายังวันที่วันสิ้นโลกเริ่มต้นอีกครั้ง\n\nเหตุการณ์ทุกอย่างดำเนินซ้ำรอย ต่างไปเพียงครั้งนี้ฉีจิ่งเฉินไม่พยายามเอาตัวรอดอีก\n\nในเมื่อสุดท้ายทุกคนต้องตาย งั้นจะกระเสือกกระสนไปทำไม?\n\nแต่ถึงเขาไม่สนใจชีวิตตัวเองอีก ทว่า ‘เนี่ยอี้’ ลูกน้องคนสนิทผู้ภักดีในชาติก่อนของเขากลับไม่ปล่อยให้เป็นแบบนั้น\n\nคนหนึ่งเฝ้ามองหาความตาย อีกคนทำทุกทางให้อีกฝ่ายคงอยู่\n\nท่ามกลางโลกที่ล่มสลายไปแล้วครั้งหนึ่ง...บางทีคราวนี้อาจมีแสงแห่งความหวังเรื่อเรืองตรงปลายทาง\n⚠️Trigger Warning\n\nBlood มีฉากบรรยายเลือด / Cannibalism การกินเนื้อคน / Depression ภาวะโรคซึมเศร้า / Murder ฆาตกรรม / Suicidal thought การมีความคิดฆ่าตัวตาย / Suicide การฆ่าตัวตาย / Violence มีฉากใช้ความรุนแรง",
+          "price": 420,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/144/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A-boss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-boss%E4%BD%9C%E6%AD%BB%E6%8C%87%E5%8D%97-8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Jué Jué (เจวี๋ยเจวี๋ย)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:230:2",
+          "title": "คู่มือสู่ความตายฉบับ BOSS เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "เป้าหมายการเดินทางครั้งใหม่คือช่วยเหลือผู้คนของเขตปลอดภัยขนาดเล็กทางทิศตะวันตก\n\nเนี่ยอี้มองว่าหากต้องการความปลอดภัยและความมั่นคงในโลกที่พวกซอมบี้วิวัฒนาการเร็วกว่าชาติก่อน ตนต้องสั่งสมกำลังคนเพิ่ม และนี่เป็นโอกาสดีทีเดียวที่จะฝึกฝนกลุ่มคนใหม่ ๆ หากไม่กล้าหาญพอจะเผชิญโลกภายนอกก็ไม่มีคุณสมบัติมาติดตามพวกเขาหรอก\n\nขณะเดียวกันเขาก็ลอบไม่พอใจหน่อย ๆ ที่ฉีจิ่งเฉินออกปากให้มองหาลูกน้องอีกคนในชาติก่อนอย่างชีอั้น\n\nพลังมิติของเจ้าเด็กนั่นมีประโยชน์มากจริง ๆ นั่นแหละ แต่ทำไงได้ล่ะ เขาไม่ชอบเวลาเห็นฉีจิ่งเฉินสนใจใครอื่นที่ไม่ใช่ตนนี่นา",
+          "price": 420,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/230/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A-boss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2-boss%E4%BD%9C%E6%AD%BB%E6%8C%87%E5%8D%97-8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Jué Jué (เจวี๋ยเจวี๋ย)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:278:3",
+          "title": "คู่มือสู่ความตายฉบับ BOSS เล่ม 3",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "พลังพิเศษของเนี่ยอี้บรรลุถึงขั้นสามแล้ว กองกำลังเฉินกวงเองก็ยิ่งแข็งแกร่งเกรียงไกร\n\nอย่างไรก็ตาม ระหว่างปักหลักอยู่อำเภอ Z ชั่วคราวกลับพบเจอเรื่องไม่น่าอภิรมย์นัก พ่อบังเกิดเกล้าและน้องสาวต่างมารดาของฉีจิ่งเฉินหวังจะได้อานิสงส์กินหรูอยู่สบาย ไม่ละความพยายามจะเข้าหาเนี่ยอี้ ถึงกับวางแผนให้สาวน้อยคนนั้นมีลูกกับเจ้าตัวอีกต่างหาก\n\nแต่แน่นอน เนี่ยอี้ผู้สายตามีเพียงฉีจิ่งเฉินไม่เหลือบแลด้วยซ้ำ\n\nเป้าหมายถัดไปของเขาคือพาทุกคนออกเดินทางไปสร้างฐานปลอดภัยที่เขาต้าเปี๋ย บริเวณนั้นคือทำเลทองอันดีเลิศซึ่งเขาเคยรู้จักเมื่อชาติก่อน\n\nไม่นึกเลยว่าเพียงเริ่มต้น ตัวเขากับฉีจิ่งเฉินกลับพบเจอเหตุลอบจู่โจมไม่คาดฝัน\n\nนอกจากนี้ศัตรูลึกลับผู้อยู่เบื้องหลัง...สันนิษฐานว่าอาจเป็นคนที่ย้อนกลับมาเกิดใหม่เช่นกัน!",
+          "price": 420,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/278/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A-boss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3-boss%E4%BD%9C%E6%AD%BB%E6%8C%87%E5%8D%97-8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Jué Jué (เจวี๋ยเจวี๋ย)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ลู่ซีซินฮวาหลิง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:279:4",
+          "title": "คู่มือสู่ความตายฉบับ BOSS เล่ม 4",
+          "volume_number": 4,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "พลังพิเศษของเนี่ยอี้บรรลุถึงขั้นสามแล้ว กองกำลังเฉินกวงเองก็ยิ่งแข็งแกร่งเกรียงไกร\n\nอย่างไรก็ตาม ระหว่างปักหลักอยู่อำเภอ Z ชั่วคราวกลับพบเจอเรื่องไม่น่าอภิรมย์นัก พ่อบังเกิดเกล้าและน้องสาวต่างมารดาของฉีจิ่งเฉินหวังจะได้อานิสงส์กินหรูอยู่สบาย ไม่ละความพยายามจะเข้าหาเนี่ยอี้ ถึงกับวางแผนให้สาวน้อยคนนั้นมีลูกกับเจ้าตัวอีกต่างหาก\n\nแต่แน่นอน เนี่ยอี้ผู้สายตามีเพียงฉีจิ่งเฉินไม่เหลือบแลด้วยซ้ำ\n\nเป้าหมายถัดไปของเขาคือพาทุกคนออกเดินทางไปสร้างฐานปลอดภัยที่เขาต้าเปี๋ย บริเวณนั้นคือทำเลทองอันดีเลิศซึ่งเขาเคยรู้จักเมื่อชาติก่อน\n\nไม่นึกเลยว่าเพียงเริ่มต้น ตัวเขากับฉีจิ่งเฉินกลับพบเจอเหตุลอบจู่โจมไม่คาดฝัน\n\nนอกจากนี้ศัตรูลึกลับผู้อยู่เบื้องหลัง...สันนิษฐานว่าอาจเป็นคนที่ย้อนกลับมาเกิดใหม่เช่นกัน!",
+          "price": 420,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/279/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A-boss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4-boss%E4%BD%9C%E6%AD%BB%E6%8C%87%E5%8D%97-8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Jué Jué (เจวี๋ยเจวี๋ย)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ลู่ซีซินฮวาหลิง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:399:5",
+          "title": "คู่มือสู่ความตายฉบับ BOSS เล่ม 5",
+          "volume_number": 5,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 420,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/399/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A-boss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-5-boss%E4%BD%9C%E6%AD%BB%E6%8C%87%E5%8D%97-8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Jué Jué (เจวี๋ยเจวี๋ย)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ลู่ซีซินฮวาหลิง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:400:6",
+          "title": "คู่มือสู่ความตายฉบับ BOSS เล่ม 6",
+          "volume_number": 6,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 420,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/400/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A-boss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-6-boss%E4%BD%9C%E6%AD%BB%E6%8C%87%E5%8D%97-8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Jué Jué (เจวี๋ยเจวี๋ย)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ลู่ซีซินฮวาหลิง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:401:7",
+          "title": "คู่มือสู่ความตายฉบับ BOSS เล่ม 7",
+          "volume_number": 7,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 420,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/401/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A-boss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-7-boss%E4%BD%9C%E6%AD%BB%E6%8C%87%E5%8D%97-8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Jué Jué (เจวี๋ยเจวี๋ย)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ลู่ซีซินฮวาหลิง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:402:8",
+          "title": "คู่มือสู่ความตายฉบับ BOSS เล่ม 8",
+          "volume_number": 8,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 420,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/402/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A-boss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-8-boss%E4%BD%9C%E6%AD%BB%E6%8C%87%E5%8D%97-8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Jué Jué (เจวี๋ยเจวี๋ย)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ลู่ซีซินฮวาหลิง"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น",
+      "title": "เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:476:1",
+          "title": "เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "เมื่อครึ่งปีก่อน เขา ‘ไป๋อี้หลิง’ ถูกเข้าสิงโดยหมอดูเก๊ที่มีชื่อว่าหานเซี่ยน เจ้าหมอนี่ท่าทางลึกลับซับซ้อน ชอบทำนายดวงชะตา ยามว่างมักจะตั้งแผงอยู่หน้าประตูวัด คอยแก้ปัญหาสารพัดโรคให้แก่ประชาชนในเมืองหลวงเป็นประจำ\n\nเก็บเงินล่วงหน้าครั้งละสิบตำลึง ทายแม่นหรือไม่ล้วนต้องจ่าย อีกทั้งเรียกตัวเองว่าซินแสหาน\n\nตลอดครึ่งปีมานี้ จิตสำนึกของไป๋อี้หลิงถูกคนผู้นั้นสะกดไว้ ข้อดีคือได้รับความทรงจำในปัจจุบันทั้งหมดของผู้สวมร่าง ได้เพิ่มพูนความรู้และประสบการณ์ ทว่าข้อเสียคือถูกคนอื่นขโมยร่างกายไปเขาย่อมรู้สึกอึดอัด\n\nทว่าในที่สุดเขาก็ใช้จิตสำนึกของตนขับไล่จิตสำนึกของผู้สวมร่างและแย่งชิงร่างกายกลับคืนมาได้สำเร็จ...\n\nและเก็บจิ้งจอกบาดเจ็บมาได้ตัวหนึ่ง",
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/476/%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B8%81%E0%B8%8A%E0%B8%B0%E0%B8%95%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B4%E0%B8%82%E0%B8%B4%E0%B8%95%E0%B8%9F%E0%B9%89%E0%B8%B2%E0%B8%88%E0%B8%B3%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-3-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "จุ้ยโย่วเหอฝาง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:477:2",
+          "title": "เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "เมื่อครึ่งปีก่อน เขา ‘ไป๋อี้หลิง’ ถูกเข้าสิงโดยหมอดูเก๊ที่มีชื่อว่าหานเซี่ยน เจ้าหมอนี่ท่าทางลึกลับซับซ้อน ชอบทำนายดวงชะตา ยามว่างมักจะตั้งแผงอยู่หน้าประตูวัด คอยแก้ปัญหาสารพัดโรคให้แก่ประชาชนในเมืองหลวงเป็นประจำ\n\nเก็บเงินล่วงหน้าครั้งละสิบตำลึง ทายแม่นหรือไม่ล้วนต้องจ่าย อีกทั้งเรียกตัวเองว่าซินแสหาน\n\nตลอดครึ่งปีมานี้ จิตสำนึกของไป๋อี้หลิงถูกคนผู้นั้นสะกดไว้ ข้อดีคือได้รับความทรงจำในปัจจุบันทั้งหมดของผู้สวมร่าง ได้เพิ่มพูนความรู้และประสบการณ์ ทว่าข้อเสียคือถูกคนอื่นขโมยร่างกายไปเขาย่อมรู้สึกอึดอัด\n\nทว่าในที่สุดเขาก็ใช้จิตสำนึกของตนขับไล่จิตสำนึกของผู้สวมร่างและแย่งชิงร่างกายกลับคืนมาได้สำเร็จ...\n\nและเก็บจิ้งจอกบาดเจ็บมาได้ตัวหนึ่ง",
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/477/%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B8%81%E0%B8%8A%E0%B8%B0%E0%B8%95%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B4%E0%B8%82%E0%B8%B4%E0%B8%95%E0%B8%9F%E0%B9%89%E0%B8%B2%E0%B8%88%E0%B8%B3%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2-5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-3-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "จุ้ยโย่วเหอฝาง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:478:3",
+          "title": "เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 3",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "เมื่อครึ่งปีก่อน เขา ‘ไป๋อี้หลิง’ ถูกเข้าสิงโดยหมอดูเก๊ที่มีชื่อว่าหานเซี่ยน เจ้าหมอนี่ท่าทางลึกลับซับซ้อน ชอบทำนายดวงชะตา ยามว่างมักจะตั้งแผงอยู่หน้าประตูวัด คอยแก้ปัญหาสารพัดโรคให้แก่ประชาชนในเมืองหลวงเป็นประจำ\n\nเก็บเงินล่วงหน้าครั้งละสิบตำลึง ทายแม่นหรือไม่ล้วนต้องจ่าย อีกทั้งเรียกตัวเองว่าซินแสหาน\n\nตลอดครึ่งปีมานี้ จิตสำนึกของไป๋อี้หลิงถูกคนผู้นั้นสะกดไว้ ข้อดีคือได้รับความทรงจำในปัจจุบันทั้งหมดของผู้สวมร่าง ได้เพิ่มพูนความรู้และประสบการณ์ ทว่าข้อเสียคือถูกคนอื่นขโมยร่างกายไปเขาย่อมรู้สึกอึดอัด\n\nทว่าในที่สุดเขาก็ใช้จิตสำนึกของตนขับไล่จิตสำนึกของผู้สวมร่างและแย่งชิงร่างกายกลับคืนมาได้สำเร็จ...\n\nและเก็บจิ้งจอกบาดเจ็บมาได้ตัวหนึ่ง",
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/478/%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B8%81%E0%B8%8A%E0%B8%B0%E0%B8%95%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B4%E0%B8%82%E0%B8%B4%E0%B8%95%E0%B8%9F%E0%B9%89%E0%B8%B2%E0%B8%88%E0%B8%B3%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3-5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-3-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "จุ้ยโย่วเหอฝาง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:680:4",
+          "title": "เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 4",
+          "volume_number": 4,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "แม้ยศถาบรรดาศักดิ์จะเปลี่ยนแปลงหลังชาติกำเนิดอันแท้จริงถูกเปิดเผย ผู้บังคับการไป๋ก็ยังคงทำหน้าที่ได้อย่างซื่อตรงไม่มีข้อแม้ ทว่าคดีไฟไหม้โรงพักม้า ยิ่งค้นหาเบาะแสกลับยิ่งสาวถึงคนใกล้ตัว ไป๋อี้หลิงจะยังจัดการรับมือได้อย่างราบรื่นดังเคยหรือไม่ ยังมีเบื้องลึกเบื้องหลังอีกมากมายที่ไป๋อี้หลิงและเจ้าจิ้งจอกน้อยลู่อวี่ต้องเผชิญ!!",
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/680/%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B8%81%E0%B8%8A%E0%B8%B0%E0%B8%95%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B4%E0%B8%82%E0%B8%B4%E0%B8%95%E0%B8%9F%E0%B9%89%E0%B8%B2%E0%B8%88%E0%B8%B3%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4-5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "จุ้ยโย่วเหอฝาง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:683:5",
+          "title": "เคล็ดพลิกชะตาของผู้อ่านลิขิตฟ้าจำเป็น เล่ม 5",
+          "volume_number": 5,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ไป๋อี้หลิงรู้สึกว่าภารกิจของตนสำเร็จลุล่วงไปแล้วกว่าครึ่ง ความคืบหน้าค่อนข้างน่าพึงพอใจ ในขณะเดียวกันเนื้อเรื่องและตัวละครมากมายก็แปรเปลี่ยน จนอดขบคิดมิได้ว่าอนาคตนับจากนี้ที่ไม่มีผู้ใดล่วงรู้จะเป็นอย่างไรหนอ ณ ปลายทางแห่งความรัก ความชัง และการแก่งแย่งชิงดีทั้งหลาย บทสรุปสุดท้ายกำลังจะมาถึงแล้ว",
+          "price": 450,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/683/%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B9%87%E0%B8%94%E0%B8%9E%E0%B8%A5%E0%B8%B4%E0%B8%81%E0%B8%8A%E0%B8%B0%E0%B8%95%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A5%E0%B8%B4%E0%B8%82%E0%B8%B4%E0%B8%95%E0%B8%9F%E0%B9%89%E0%B8%B2%E0%B8%88%E0%B8%B3%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-5-5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "จุ้ยโย่วเหอฝาง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:จอมลวงเสพโลหิต",
+      "title": "จอมลวงเสพโลหิต",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "หนังสือการ์ตูนประเภท-ชายรักชาย-bl"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:420:1",
+          "title": "จอมลวงเสพโลหิต เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ฟางลั่วอานเป็นลูกครึ่งแวร์วูล์ฟที่พ่อถูกสังหารตั้งแต่เขาอายุเพียงห้าขวบและถูกแวมไพร์ฟางเยี่ยนเฉินรับมาอุปถัมภ์เลี้ยงดู ทว่าสิบสองปีหลังจากนั้น ฟางลั่วอานที่กำลังจะเข้าสู่วัยผู้ใหญ่กลับเริ่มแสดงนิสัยแบบแวร์วูล์ฟ ความรู้สึกที่ไม่ยินยอมให้ใครควบคุมรวมถึงพลังเหนือมนุษย์ส่งผลให้เขาประสบพบเจอปัญหารุมเร้าแสนสาหัส และตัวเขาไม่เคยนึกฝันเลยว่า ฟางเยี่ยนเฉินที่ใช้ชีวิตร่วมกันมาคือศัตรูที่ฆ่าพ่อของเขาเอง...",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/420/%E0%B8%88%E0%B8%AD%E0%B8%A1%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%9E%E0%B9%82%E0%B8%A5%E0%B8%AB%E0%B8%B4%E0%B8%95-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "อวิ๋นจง"
+          ],
+          "illustrators": [
+            "อวิ๋นจง"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:ชาติหน้าอย่าได้เจอกันอีกเลย",
+      "title": "ชาติหน้าอย่าได้เจอกันอีกเลย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "หนังสือการ์ตูนประเภท-ชายรักชาย-bl"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:421:1",
+          "title": "ชาติหน้าอย่าได้เจอกันอีกเลย เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ชาติก่อน ซย่าหลินทุ่มเทให้ซ่งเหยียนหมดทั้งใจแต่ไม่เคยหลุดพ้นจากโชคชะตาของการเป็นตัวสำรองได้เลย พอมีชีวิตใหม่อีกครั้งหนึ่ง ซย่าหลินจึงตัดสินใจตัดขาดจากความสัมพันธ์คู่เวรคู่กรรมนี่แล้วอยู่ให้ไกลจากซ่งเหยียน...",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/421/%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%80%E0%B8%88%E0%B8%AD%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%AD%E0%B8%B5%E0%B8%81%E0%B9%80%E0%B8%A5%E0%B8%A2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "เทียนสี",
+            "กู่ลามั่นเซ่อ"
+          ],
+          "illustrators": [
+            "กู่ลามั่นเซ่อ"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:ตัวประหลาดของฉัน-kiss-the-abyss",
+      "title": "ตัวประหลาดของฉัน KISS THE ABYSS",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "หนังสือการ์ตูนประเภท-ชายรักชาย-bl"
+      ],
+      "source_tags": [
+        "การ์ตูนวาย",
+        "ตัวประหลาดของฉัน",
+        "ตัวประหลาด"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:422:1",
+          "title": "ตัวประหลาดของฉัน KISS THE ABYSS เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "หวังจื่อซิน นักออกแบบเกมฝีมือกาก ๆ คิดไม่ถึงเลยว่าจะถูกพระเอกภายในเกมเล่นงานซะชีวิตแขวนอยู่บนเส้นด้าย และวิธีเดียวที่จะหลบหนีออกจากวงล้อมแห่งความตายได้คือการทะลุมิติเข้าไปในเกมเพื่อเลี้ยงดูพระเอกอย่างอาบีสให้เติบโตแข็งแรง\n\nหวังจื่อซิน : ไม่ใช่แค่ต้องทะลุเข้าไปเอาตัวรอดในเกม! แต่ยังต้องเลี้ยงเด็กอีก???นี่มันงานให้มนุษย์ทำที่ไหนกันล่ะโว้ย (:з」∠* )",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/422/%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AB%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99-kiss-the-abyss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "มู่หั่วหราน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:423:2",
+          "title": "ตัวประหลาดของฉัน KISS THE ABYSS เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "หวังจื่อซิน นักออกแบบเกมฝีมือกาก ๆ คิดไม่ถึงเลยว่าจะถูกพระเอกภายในเกมเล่นงานซะชีวิตแขวนอยู่บนเส้นด้าย และวิธีเดียวที่จะหลบหนีออกจากวงล้อมแห่งความตายได้คือการทะลุมิติเข้าไปในเกมเพื่อเลี้ยงดูพระเอกอย่างอาบีสให้เติบโตแข็งแรง\n\nหวังจื่อซิน : ไม่ใช่แค่ต้องทะลุเข้าไปเอาตัวรอดในเกม! แต่ยังต้องเลี้ยงเด็กอีก???นี่มันงานให้มนุษย์ทำที่ไหนกันล่ะโว้ย (:з」∠* )",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/423/%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AB%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99-kiss-the-abyss-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2",
+          "publication_date": null,
+          "authors": [
+            "มู่หั่วหราน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:ใต้สมุทรไม่สิ้นแสง",
+      "title": "ใต้สมุทรไม่สิ้นแสง",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Fantasy"
+      ],
+      "source_categories": [
+        "แฟนตาซี"
+      ],
+      "source_tags": [
+        "ใต้สมุทรไม่สิ้นแสง",
+        "ออบาดึง",
+        "นิยายแปล",
+        "เกาหลี",
+        "แฟนตาซี",
+        "ใต้สมุทร",
+        "หมอมู",
+        "ไม่สิ้นแสง"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:417:1",
+          "title": "ใต้สมุทรไม่สิ้นแสง เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://gf.lnwfile.com/_/gf/_raw/4f/m9/ks.jpg",
+          "synopsis": "เมื่ออุบัติภัยในสถานีใต้ทะเลลึกสามพันเมตรคืบคลานเข้ามา\n\nหากคุณพบสัตว์เลี้ยงไร้เจ้าของอย่างแมวและงู\n\nหากคุณพบเด็กกำลังหมดสติ\n\nหากคนที่คุณเพิ่งรู้จักถูกขังและร้องขอความช่วยเหลือ\n\nหากคนที่เคยช่วยคุณไว้เกิดได้รับบาดเจ็บ\n\nหากคุณพบกลุ่มคนที่เมาหลับเพราะฤทธิ์เหล้า\n\nหากคุณได้เจอคนที่คุณรังเกียจ\n\nเป็นคุณจะทำอย่างไร\n\nพัคมูฮยอนเข้าทำงานในฐานะทันตแพทย์ในสถานีใต้ทะเลระดับความลึกสามพันเมตรได้เพียงห้าวันก็เกิดเหตุน้ำรั่ว\n\nนี่คือเรื่องราวของบุคคลผู้เป็นดั่งแสงตะเกียงใต้ทะเลลึก สถานที่ซึ่งเต็มไปด้วยอุบัติเหตุและเภทภัยใหญ่หลวงนานัปการ",
+          "price": 290,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/417/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-10-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Softcoral"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:418:2",
+          "title": "ใต้สมุทรไม่สิ้นแสง เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://gf.lnwfile.com/_/gf/_raw/5j/sy/b4.jpg",
+          "synopsis": "เมื่ออุบัติภัยในสถานีใต้ทะเลลึกสามพันเมตรคืบคลานเข้ามา\n\nหากคุณพบสัตว์เลี้ยงไร้เจ้าของอย่างแมวและงู\n\nหากคุณพบเด็กกำลังหมดสติ\n\nหากคนที่คุณเพิ่งรู้จักถูกขังและร้องขอความช่วยเหลือ\n\nหากคนที่เคยช่วยคุณไว้เกิดได้รับบาดเจ็บ\n\nหากคุณพบกลุ่มคนที่เมาหลับเพราะฤทธิ์เหล้า\n\nหากคุณได้เจอคนที่คุณรังเกียจ\n\nเป็นคุณจะทำอย่างไร\n\nพัคมูฮยอนเข้าทำงานในฐานะทันตแพทย์ในสถานีใต้ทะเลระดับความลึกสามพันเมตรได้เพียงห้าวันก็เกิดเหตุน้ำรั่ว\n\nนี่คือเรื่องราวของบุคคลผู้เป็นดั่งแสงตะเกียงใต้ทะเลลึก สถานที่ซึ่งเต็มไปด้วยอุบัติเหตุและเภทภัยใหญ่หลวงนานัปการ",
+          "price": 290,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/418/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2-10-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Softcoral"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:473:3",
+          "title": "ใต้สมุทรไม่สิ้นแสง เล่ม 3",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "เมื่ออุบัติภัยในสถานีใต้ทะเลลึกสามพันเมตรคืบคลานเข้ามา\n\nหากคุณพบสัตว์เลี้ยงไร้เจ้าของอย่างแมวและงู\n\nหากคุณพบเด็กกำลังหมดสติ\n\nหากคนที่คุณเพิ่งรู้จักถูกขังและร้องขอความช่วยเหลือ\n\nหากคนที่เคยช่วยคุณไว้เกิดได้รับบาดเจ็บ\n\nหากคุณพบกลุ่มคนที่เมาหลับเพราะฤทธิ์เหล้า\n\nหากคุณได้เจอคนที่คุณรังเกียจ\n\nเป็นคุณจะทำอย่างไร\n\nพัคมูฮยอนเข้าทำงานในฐานะทันตแพทย์ในสถานีใต้ทะเลระดับความลึกสามพันเมตรได้เพียงห้าวันก็เกิดเหตุน้ำรั่ว\n\nนี่คือเรื่องราวของบุคคลผู้เป็นดั่งแสงตะเกียงใต้ทะเลลึก สถานที่ซึ่งเต็มไปด้วยอุบัติเหตุและเภทภัยใหญ่หลวงนานัปการ",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/473/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3-10-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Softcoral"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:546:4",
+          "title": "ใต้สมุทรไม่สิ้นแสง เล่ม 4",
+          "volume_number": 4,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/546/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4-10-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Softcoral"
+          ],
+          "illustrators": [],
+          "translators": [
+            "Jina Jeong"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:630:5",
+          "title": "ใต้สมุทรไม่สิ้นแสง เล่ม 5",
+          "volume_number": 5,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ในสภาวะวิกฤติ จิตใจคนรอบข้างยากเกินหยั่งถึง\n\nการเพียรรักษามโนธรรมไม่ให้เหือดหายอาจต้องจ่ายด้วยราคาแสนสาหัส\n\nแต่ถึงอย่างนั้น คนเราสมควรละทิ้งความเป็นมนุษย์ไปง่าย ๆ จริงหรือ\n\nถ้าช่วยเหลือเกื้อกูลกัน ก็ยังมีหวังว่าจะออกจากสถานที่อันเลวร้ายแห่งนี้ได้\n\nแสงสว่างเหนือผิวน้ำรอคอยอยู่ตรงนั้นแล้ว...ใกล้เพียงเอื้อมมือหา",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/630/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-5-10-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Softcoral"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นลายซอจีฮยอก (ในเล่ม)",
+            "โฟโตการ์ดจิบิ (นอกเล่ม) จำนวน 2 ลาย"
+          ]
+        },
+        {
+          "ref": "cloverbook:670:6",
+          "title": "ใต้สมุทรไม่สิ้นแสง เล่ม 6",
+          "volume_number": 6,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ทุกอย่างช่างมากเกินไป ชวนสับสนจนเกินไป\nเกินรับไหวไปหมดทุกสิ่ง ไม่ว่าจะดอกไม้ อัญมณี หรือสาวกลัทธิอนันต์\nรอบด้านเต็มไปด้วยเสียงร่ำร้องจากผู้คนมากหน้าหลายตา\nพวกเขากำลังอธิษฐาน วอนขอความช่วยเหลือจากผู้มาโปรด\nแต่ไม่มีใครถามความสมัครใจของบุคคลซึ่งต้องมายืนตรงจุดนี้เลย",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/670/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-6-10-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Softcoral"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "เขียนโดย Softcoral",
+            "แปลโดย Jina Jeong",
+            "ออกแบบปกโดย SiriusAB_Design",
+            "จำนวนหน้า 360 หน้า",
+            "มี E-Book (ลงหลังจากจัดส่งรอบพรีออเดอร์)",
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)",
+            "เทรดดิ้งการ์ด ลายหมอมูแปรงฟัน 1 ใบ"
+          ]
+        },
+        {
+          "ref": "cloverbook:685:7",
+          "title": "ใต้สมุทรไม่สิ้นแสง เล่ม 7",
+          "volume_number": 7,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ตัวเลือกให้หลบหนีจากสถานีใต้ทะเลเหลือไม่มากนัก แสงไฟเรือดำน้ำตัดผ่านความมืดมิดใต้สมุทร เผยโลกใหม่สู่สายตา แต่มันจะพามุ่งสู่สวรรค์อันเต็มไปด้วยแสงสว่าง หรือจมสู่นรกอันธการนิรันดร์อีกครา ...ใครเล่าจะรู้",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/685/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-7-10-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-be-a-light-in-the-dark-sea-vol-7",
+          "publication_date": null,
+          "authors": [
+            "Softcoral"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:759:8",
+          "title": "ใต้สมุทรไม่สิ้นแสง เล่ม 8",
+          "volume_number": 8,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ทางออกสู่ท้องทะเลถูกปิดไปแล้ว\n\nระดับน้ำภายในอาเปปค่อย ๆ ลดลง แต่ความสับสนกลับไม่ลดเลย\n\nเหตุการณ์ก่อนหน้านี้คืออะไร ทำไมเกิดเรื่องพิศวงแบบนั้น\n\nข้อจำกัดที่ทำให้ออกจากสถานีใต้ทะเลไม่สำเร็จเกี่ยวข้องกับอัญมณีด้วยใช่หรือเปล่า\n\nสร้อยคอลาพิสลาซูลีนอนแน่นิ่งในอุ้งมือ ไม่ได้มอบคำตอบอะไรกลับมา\n\n.",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/759/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-8",
+          "publication_date": null,
+          "authors": [
+            "Softcoral"
+          ],
+          "illustrators": [],
+          "translators": [
+            "Jina Jeong"
+          ],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)",
+            "การ์ดลายซอจีฮยอกแหกกฎ (นอกเล่ม) จำนวน 1 ใบ"
+          ]
+        },
+        {
+          "ref": "cloverbook:787:9",
+          "title": "ใต้สมุทรไม่สิ้นแสง เล่ม 9",
+          "volume_number": 9,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/787/%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%83%E0%B8%95%E0%B9%89%E0%B8%AA%E0%B8%A1%E0%B8%B8%E0%B8%97%E0%B8%A3%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-9",
+          "publication_date": null,
+          "authors": [
+            "Softcoral"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นลายคิมแจฮี (ในเล่ม)"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:ทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยาย",
+      "title": "ทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยาย",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "พี่อวี้สามีคุณ",
+        "นิยายวาย",
+        "นิยายวายแปลจีน"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:293",
+          "title": "ทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยาย เล่ม 1-2 (รอบ Reprint) (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": "รอบ Reprint",
+          "cover_url": null,
+          "synopsis": "‘พันธนาการแสนหวาน’ เป็นนิยายวายเซ็ตติงยุคปัจจุบัน\n\nที่ติดแท็กซาโดมาโซคิสม์และบังคับขู่เข็ญ\n\nตัวเอกของนิยายเรื่องนี้ชื่อเซี่ยสุย เป็นบุตรรักแห่งสวรรค์ ถือสันโดษไว้ตัว\n\nดึงดูดให้กลุ่มคน (จิตป่วย) มาตามจีบ\n\nไล่ตั้งแต่รุ่นพี่ผู้อ่อนโยน ท่านประธานจอมดื้อด้าน และศัตรูคู่แค้นสายซึนเดเระ\n\nเจ้าพวกนักธุรกิจมหาเศรษฐีที่เรียกลมเรียกฝนได้เหล่านี้ต่างหลงเซี่ยสุยหัวปักหัวปำ\n\nหลังจากทรมานเซี่ยสุยอย่างต่อเนื่องทั้งกายใจแล้ว\n\nทั้งสามก็ตัดสินใจร่วมมือกันโค่นล้มตระกูลเซี่ย กักขังหน่วงเหนี่ยวเซี่ยสุย\n\nทำลายสิ้นซึ่งความหยิ่งยโส และเปลี่ยนให้เจ้าตัวกลายเป็นสัตว์เลี้ยงที่ต้องพึ่งพาพวกเขา\n\nนักอ่านกลุ่มหนึ่งพากันกรีดร้อง “งื้อออ โคตรอิน!”\n\nแต่ซ่งอวี้กลับโมโหแทบบ้า ไม่อยากอ่านไอ้นิยายแสลงลูกตาพรรค์นี้อีก\n\nเขาสบถด่าว่า “ไอ้พวกงั่ง” คำหนึ่งแล้วปิดหน้านิยาย\n\nผลคือพอได้สติอีกที เขาก็ทะลุมิติมาในนิยายซะแล้ว\n\nเขากลายมาเป็นคุณชายสามตระกูลซ่ง\n\nนิยายเขียนถึงตัวละครนี้ไว้นิดหน่อยว่าเป็นเพื่อนสมัยเด็กของเซี่ยสุย\n\nที่จะตายด้วยโรคร้ายในภายภาคหน้า\n\nซ่งอวี้เซ็งสุดขีด แต่ขณะเดียวกันก็ตัดสินใจแล้ว...\n\nไอ้สวะสามตัวนั่น อย่าหวังว่าจะได้เข้าใกล้เพื่อนสมัยเด็กของเขาเลย!",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/293/%E0%B8%8A%E0%B8%B8%E0%B8%94-a-%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%A2%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B2%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%83%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-2-%E0%B8%88%E0%B8%9A-%E0%B8%A3%E0%B8%AD%E0%B8%9A-reprint-%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4",
+          "publication_date": null,
+          "authors": [
+            "เชี่ยไจ้ซานหยาง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:296",
+          "title": "ทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยาย (เล่มพิเศษ)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "special",
+          "edition_notes": "เล่มพิเศษ",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/296/%E0%B8%8A%E0%B8%B8%E0%B8%94-d-%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%A2%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B2%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%83%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9",
+          "publication_date": null,
+          "authors": [
+            "เชี่ยไจ้ซานหยาง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ตอนพิเศษ: หากไม่มีระบบเข้ามาสร้างความวุ่นวาย (27 หน้า)",
+            "การ์ตูนขาวดำ: รวมฉากน่าประทับใจในนิยาย (36 หน้า)",
+            "ภาพปกนิยายเล่ม 1-2 ฉบับตีพิมพ์ใหม่ (ภาพสี)"
+          ]
+        }
+      ],
+      "merchandise": [
+        {
+          "ref": "cloverbook:297",
+          "title": "ชุด E ปกแจ็กเก็ตทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยาย",
+          "merch_type": "other",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/4e/4h/pt.jpg",
+          "price": 199,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/297/%E0%B8%8A%E0%B8%B8%E0%B8%94-e-%E0%B8%9B%E0%B8%81%E0%B9%81%E0%B8%88%E0%B9%87%E0%B8%81%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%95%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%A2%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B2%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%83%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2"
+        },
+        {
+          "ref": "cloverbook:758",
+          "title": "สแตนดี้ทะลุมิติไปเป็นเพื่อนสมัยเด็กของหวานใจในนิยาย",
+          "merch_type": "acrylic_stand",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/7q/7x/l2.jpg",
+          "price": 390,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/758/%E0%B8%AA%E0%B9%81%E0%B8%95%E0%B8%99%E0%B8%94%E0%B8%B5%E0%B9%89%E0%B8%97%E0%B8%B0%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B9%84%E0%B8%9B%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%A2%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B2%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%83%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2"
+        }
+      ]
+    },
+    {
+      "ref": "cloverbook:series:บทเฮงซวยนี้ไม่ขอรับไว้",
+      "title": "บทเฮงซวยนี้ไม่ขอรับไว้",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:750",
+          "title": "บทเฮงซวยนี้ไม่ขอรับไว้ เล่ม 1-4 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "เจี่ยนหวาก็ไม่รู้เหมือนกันว่าชีวิตสตันต์แมนไร้ตัวตนอย่างเขามันมาถึงจุดนี้ได้ยังไง\n\nไปไหนก็เจอแต่เรื่อง นับตั้งแต่เกิดเหตุการณ์ประหลาดที่อยู่ดี ๆ เวลาก็หยุดนิ่ง คนบนโลกหายตัวไปหมด จากนั้นพอหลุดพ้นออกมาได้ก็มีเรื่องวุ่นวายตามมาเป็นพรวน หนึ่งในนั้นคือการพบว่าตัวเองมีพลังแปลก ๆ เกี่ยวกับ ‘เห็ด’ ไหนจะมีพันตรีหน่วยสืบราชการลับระดับประเทศมาเคาะห้อง บอกว่าโลกนี้แท้จริงแล้วเป็นเพียงนิยายเรื่องหนึ่ง\n\nและเจี่ยนหวาในนิยายเป็นลาสต์บอสชั่วร้ายผู้อยากครองโลก\n\nขอโทษทีเถอะ โลกน่าเบื่อพรรค์นี้มันมีอะไรน่ายึดครองนักเรอะ ต่อให้มันบึ้มไปเลยเขายังไม่แคร์ด้วยซ้ำ!\n\nแต่ด้วยความบังเอิญหรืออะไรก็ไม่อาจทราบ จักรพรรดิจอเงินหลี่เฟยซึ่งจ้างเขาไปเป็นสตันต์แมนส่วนตัวก็ตกอยู่ในสถานการณ์เดียวกัน กลายเป็นผู้มีพลังวิเศษแบบไม่รู้เรื่องรู้ราว จุดร่วมพิสดารเช่นนี้ทำให้คนรักสันโดษเว้นระยะห่างจากผู้อื่นอย่างเจี่ยนหวาได้สนิทสนมกับอีกฝ่ายมากขึ้น ช่วยกันเอาชีวิตรอดในโลกที่เวลาหยุดนิ่ง จัดการสัตว์ประหลาดจากต่างมิติ และช่วยกันระวังกลุ่มคนแปลก ๆ ที่คล้ายจะทะลุมิติเข้ามาในโลกของพวกเขา\n\nโดยที่เจี่ยนหวาไม่เคยรู้ตัวเลยว่าหลี่เฟยผู้ยิ้มแย้มอัธยาศัยดีคนนั้น...ความจริงแล้วแอบชอบตนอยู่\n\n****จักรพรรดิจอเงินหลี่เฟยxสตันต์แมนเจี่ยนหวา****",
+          "price": 1630,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/750/%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD-%E0%B8%9A%E0%B8%97%E0%B9%80%E0%B8%AE%E0%B8%87%E0%B8%8B%E0%B8%A7%E0%B8%A2%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%82%E0%B8%AD%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B9%84%E0%B8%A7%E0%B9%89-1-4-%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "天堂放逐者"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:ปฏิบัติการกู้ชีวิตฉบับวายร้าย",
+      "title": "ปฏิบัติการกู้ชีวิตฉบับวายร้าย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love",
+        "Manhua"
+      ],
+      "source_categories": [
+        "หนังสือการ์ตูนประเภท-ชายรักชาย-bl"
+      ],
+      "source_tags": [
+        "ปฏิบัติการกู้ชีวิตฉบับวายร้าย",
+        "หวังอี้ต้องแกล้งร้าย",
+        "พี่อี้น้องฉิน",
+        "ม่านฮวาวาย",
+        "การ์ตูนแปลจีน",
+        "ม่านฮวาจีน",
+        "โคลเวอร์วีค",
+        "พี่อี้",
+        "ฉินเซียน",
+        "วายร้าย"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:223:1",
+          "title": "ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "วายร้ายตัวจริงต้องโหดเหี้ยม! ชั่วช้า! วอนหาเรื่อง! และเดินออกจากฉากอย่างสง่างามท่ามกลางระเบิดตู้มต้ามหลังทรมานพระเอกจนยับเยิน หวังอี้มุ่งมั่นจะแสดงเป็นตัวร้ายให้ได้แบบนี้ แต่เสียดายที่...ตัวเอกดันอ่านใจได้ (:з)∠*)\n\n“ไอ้ขยะ!” หวังอี้ยิ้มเยาะ เหลือบมองต่ำใส่พระเอกนิยาย ทันใดนั้นก็มีกรอบความคิดโผล่มาว่า : นายน่ารักจัง ...พร้อมอีโมติคอนน่ารัก (⁄ ⁄ ⁄ω⁄ ⁄ ⁄)\n\nฉินเซี่ยนมึนงง : ??",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/223/%E0%B8%A1%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%AE%E0%B8%A7%E0%B8%B2-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B8%88%E0%B8%B5%E0%B8%99-%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B9%E0%B9%89%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%A2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "มู่หั่วหราน"
+          ],
+          "illustrators": [
+            "อวิ๋นจง"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:224:2",
+          "title": "ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "วายร้ายตัวจริงต้องโหดเหี้ยม! ชั่วช้า! วอนหาเรื่อง! และเดินออกจากฉากอย่างสง่างามท่ามกลางระเบิดตู้มต้ามหลังทรมานพระเอกจนยับเยิน หวังอี้มุ่งมั่นจะแสดงเป็นตัวร้ายให้ได้แบบนี้ แต่เสียดายที่...ตัวเอกดันอ่านใจได้ (:з)∠*)\n\n“ไอ้ขยะ!” หวังอี้ยิ้มเยาะ เหลือบมองต่ำใส่พระเอกนิยาย ทันใดนั้นก็มีกรอบความคิดโผล่มาว่า : นายน่ารักจัง ...พร้อมอีโมติคอนน่ารัก (⁄ ⁄ ⁄ω⁄ ⁄ ⁄)\n\nฉินเซี่ยนมึนงง : ??",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/224/%E0%B8%A1%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%AE%E0%B8%A7%E0%B8%B2-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B8%88%E0%B8%B5%E0%B8%99-%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B9%E0%B9%89%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%A2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2",
+          "publication_date": null,
+          "authors": [
+            "มู่หั่วหราน"
+          ],
+          "illustrators": [
+            "อวิ๋นจง"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:424:3",
+          "title": "ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "หวังอี้ตัดสินใจลาจากโลก ‘หนุ่มฮอตสุดเย็นชาของโรงเรียนตกหลุมรักฉัน’ และเข้าสู่โลกนิยายใบใหม่\n\nอะไรนะ ซอมบี้? วันสิ้นโลก?\n\nแถมฉันยังต้องยิงพระเอกของโลกนี้กลางดงซอมบี้ตามเนื้อเรื่องด้วยงั้นเหรอ?",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/424/%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B9%E0%B9%89%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%A2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3",
+          "publication_date": null,
+          "authors": [
+            "มู่หั่วหราน"
+          ],
+          "illustrators": [
+            "อวิ๋นจง"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:425:4",
+          "title": "ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "หวังอี้ตัดสินใจลาจากโลก ‘หนุ่มฮอตสุดเย็นชาของโรงเรียนตกหลุมรักฉัน’ และเข้าสู่โลกนิยายใบใหม่\n\nอะไรนะ ซอมบี้? วันสิ้นโลก?\n\nแถมฉันยังต้องยิงพระเอกของโลกนี้กลางดงซอมบี้ตามเนื้อเรื่องด้วยงั้นเหรอ?",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/425/%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B9%E0%B9%89%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%A2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4",
+          "publication_date": null,
+          "authors": [
+            "มู่หั่วหราน"
+          ],
+          "illustrators": [
+            "อวิ๋นจง"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:628:5",
+          "title": "ปฏิบัติการกู้ชีวิตฉบับวายร้าย เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "แผนลอบสังหารเจ้าเมืองหวังมีแนวโน้มจะเกิดขึ้นเร็วกว่าที่ควร\n\nเพราะนางเอกนิยายซึ่งเป็นผู้ข้ามมิติ ตั้งใจจะเร่งกระบวนการเพื่อรีบสำเร็จภารกิจ\n\nฉินเซี่ยนค่อนข้างลำบากใจ เขาไม่สมควรใจอ่อน\n\nแต่หลังจากใกล้ชิดหวังอี้คนนี้มากเข้าก็บังเกิดความลังเล\n\nหากกระตุ้นให้อีกฝ่ายเผยธาตุแท้อันเลวทราม\n\nเท่านี้เขาก็มีเหตุผลที่จะลงมือฆ่าแล้วใช่ไหมนะ",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/628/%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%81%E0%B8%B9%E0%B9%89%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%A2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-5",
+          "publication_date": null,
+          "authors": [
+            "มู่หั่วหราน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "โปสการ์ดลายพิเศษ(สุ่ม) 1 ลาย"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:ผมไม่ได้เป็นมนุษย์แล้วครับ",
+      "title": "ผมไม่ได้เป็นมนุษย์แล้วครับ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:39",
+          "title": "ผมไม่ได้เป็นมนุษย์แล้วครับ เล่ม 1-3 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/39/%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%9C%E0%B8%A1%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%A1%E0%B8%99%E0%B8%B8%E0%B8%A9%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-3-%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%8A%E0%B8%B8%E0%B8%94-3-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "จิ๋วอี่"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "คอมมิกแก๊กสั้น 11 หน้า (เป็นเนื้อเรื่องในนิยายไม่ได้มีการแต่งเพิ่ม) เฉพาะรอบพรีออเดอร์และตีพิมพ์ 1 เท่านั้น (ซีลรวมกับเล่มสาม)",
+            "ที่คั่นและโปสการ์ดลายปกในเล่ม"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:พี่แก้ว-เขาหล่อ-เขาเท่-เขาแสนดีแต่เขาแปลก",
+      "title": "พี่แก้ว เขาหล่อ เขาเท่ เขาแสนดีแต่เขาแปลก",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "source_categories": [
+        "ผลงานนักเขียน-lawliet30101979"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:487",
+          "title": "พี่แก้ว เขาหล่อ เขาเท่ เขาแสนดีแต่เขาแปลก",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "\"พินทอง\" องค์ชายผู้เอาแต่ใจแห่งเมืองมิถิลา หนีออกจากวังมาเล่นว่าวอยู่ดีๆ ก็ถูก \"พี่แก้ว\" ชายหนุ่มปริศนาสวมหัวม้ามาหมายปอง อีกฝ่ายหลงรักเขายิ่งนัก ทำทุกวิถีทางเพื่อแสดงความจริงใจให้ได้องค์ชายน้อยมาครอบครอง พิสูจน์ตัวตนดีถึงขั้นพินทองตกกระไดพลอยโจนได้แต่งงานกัน!\n\nพินทองกลุ้มใจมาก อยากหย่านายหัวม้าใจจะขาด กระนั้นไม่ว่าจะทำตัวแย่อย่างไร ก็ดูเหมือนมีแต่จะทำให้พี่แก้วหลงรักเขาหัวปักหัวปำกว่าเก่า เช่นนั้นก็มีทางเดียว...นั่นคือหาทางถอดหน้ากากหัวม้าออกมาซะ",
+          "price": 150,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/487/%E0%B8%9E%E0%B8%B5%E0%B9%88%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7-%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%AB%E0%B8%A5%E0%B9%88%E0%B8%AD-%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B9%80%E0%B8%97%E0%B9%88-%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B9%81%E0%B8%AA%E0%B8%99%E0%B8%94%E0%B8%B5%E0%B9%81%E0%B8%95%E0%B9%88%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B8%81",
+          "publication_date": null,
+          "authors": [
+            "Lawliet30101979"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:ฟีโรโมนบอกว่าเรื่องของเราเป็นไปไม่ได้",
+      "title": "ฟีโรโมนบอกว่าเรื่องของเราเป็นไปไม่ได้",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "หนังสือการ์ตูนประเภท-ชายรักชาย-bl"
+      ],
+      "source_tags": [
+        "ฟีโรโมน",
+        "การ์ตูนวาย",
+        "ฟีโรโมนของฉัน"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:426:1",
+          "title": "ฟีโรโมนบอกว่าเรื่องของเราเป็นไปไม่ได้ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ลั่วจืออวี่เจ้าของฟีโรโมนกลิ่นพีชกับเซียวเยี่ยนผู้มีฟีโรโมนกลิ่นส้มนั้นชังน้ำหน้ากันเองตั้งแต่สมัยยังเป็นเด็กน้อยอายุสามขวบ ระดับความเข้ากันได้ของฟีโรโมนสองคนนี้เท่ากับ 0% ถ้วนด้วยซ้ำ แต่ไหงพอมีเวลาว่างทีไรกลับไปไหนมาไหนด้วยกันซะงั้นล่ะ จนกระทั่งเรียนจบทุกคนถึงค่อยพบว่า พวกเขาถูกความเชื่อมั่นในวิทยาศาสตร์ปิดหูปิดตามาตลอด...",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/426/%E0%B8%9F%E0%B8%B5%E0%B9%82%E0%B8%A3%E0%B9%82%E0%B8%A1%E0%B8%99%E0%B8%9A%E0%B8%AD%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%84%E0%B8%9B%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "เหมาฉิวฉิว",
+            "เอ้อร์ซานจิ่วลู่สตูดิโอ - เฟินกู"
+          ],
+          "illustrators": [
+            "เอ้อร์ซานจิ่วลู่สตูดิโอ - ติงปู้เหมี่ยน"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:เมื่อยมทูตเดบิวต์เป็นเซ็นเตอร์",
+      "title": "เมื่อยมทูตเดบิวต์เป็นเซ็นเตอร์",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "ออเดอร์ของท่านลู่",
+        "ยมทูตเดบิวต์"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:730",
+          "title": "เมื่อยมทูตเดบิวต์เป็นเซ็นเตอร์ เล่ม 1-4 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "มนุษย์ธรรมดาไม่อาจอยู่ยงค้ำฟ้า สักวันย่อมต้องสิ้นอายุขัย แต่จะช้าหรือเร็วนั้นขึ้นอยู่กับโชคชะตาส่วนหนึ่งและการดูแลสุขภาพอีกส่วนหนึ่ง\n\nบัดนี้ไอความตายของฟ่านเจิงผู้โหมงานหนักเข้มข้นขึ้นทุกขณะ ลู่ซวี่รู้ จี้ซิวเหนียนก็รู้\n\nลู่ซวี่ไม่มีปัญหาหรอกหากต้องพาวิญญาณฟ่านเจิงไปยมโลกด้วยตัวเอง เพียงนึกเสียดายโอกาสแทนเหล่าเด็กฝึกของรายการกำเนิดใหม่ไอดอลซึ่งอาจต้องปิดตัวก็เท่านั้น แต่ในฐานะยมทูต เขาไม่อาจแทรกแซงความตาย และจะไม่ทำด้วย\n\nทว่าจี้ซิวเหนียนกระสับกระส่ายเหลือเกิน\n\nเห็นตำตาว่าคนสนิทจวนลาโลก จะไม่พยายามหาทางช่วยได้ลงคอหรือ\n\nแน่นอนว่าลู่ซวี่ไม่หือไม่อือไม่ให้ความร่วมมือใด ๆ แต่ตราบที่จี้ซิวเหนียนไม่ล้ำเส้น เขาก็ไม่คิดจะไปขัดขวาง\n\nตราบที่ไม่ล้ำเส้นละก็นะ\n\n***จักรพรรดิจอเงินผู้วนเวียนเฉียดตายทุกวี่วัน (แต่ก็ยังรอดมาได้ทุกที) x ยมทูตผู้ (ไม่ได้) นั่งรอรับวิญญาณทุกค่ำคืน (ขนาดนั้นแล้ว)***",
+          "price": 1620,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/730/%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A2%E0%B8%A1%E0%B8%97%E0%B8%B9%E0%B8%95%E0%B9%80%E0%B8%94%E0%B8%9A%E0%B8%B4%E0%B8%A7%E0%B8%95%E0%B9%8C%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-4-%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "จินเฝ่ย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:สวรรค์ท้าประลองอยากลองของก็ขึ้นมา",
+      "title": "สวรรค์ท้าประลองอยากลองของก็ขึ้นมา!",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "source_categories": [
+        "ผลงานนักเขียน-lawliet30101979"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:485",
+          "title": "สวรรค์ท้าประลองอยากลองของก็ขึ้นมา! เล่ม 1-2 (รอบรีปริ้นท์) (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": "รอบรีปริ้นท์",
+          "cover_url": null,
+          "synopsis": "“ฮ่าๆๆ ไงล่ะซาตาน ถ้ามีปัญญาแน่จริงก็บินขึ้นมาบนนี้ให้ได้สิ!”\n\nด้วยความปากสุนัขไม่รับประทานของ ‘ปาโมกข์’ เทวดาไทยหนุ่มรูปงามตัวกระจิริดราวกับหมาชิวาว่า ที่มีงานอดิเรกคือบูลลี่ชาวนรกไม่เลือกโซนศาสนาอย่างคะนองปาก คิดไม่ถึงเลยว่าวันหนึ่งบุญวาสนาที่ทำไว้จะมีอันหมดลงกะทันหัน…\n\n“ว่าอย่างไร เรียกข้าอยู่รึ”\n\nเจ้าซาตานตัวบะเริ่มเทิ่มที่ปาโมกข์นินทาอย่างสนุกสนานมาหลายวัน วันดีคืนดีอยู่ๆ ก็บินขึ้นมาหาถึงหน้าต่างวิมาน\n\n“เจ้าพูดถึงข้าตลอดเวลาเลยนี่…ชอบข้าขนาดนั้นเชียว”\n\nหลังจากพิจารณาดูกล้ามแขนอีกฝ่ายที่มีขนาดเท่าศีรษะตัวเอง…สิ่งเดียวที่แวบเข้ามาในหัวก็คือ ถ้าบอกว่าไม่ใช่ขึ้นมา ซาตานยุโรปตัวใหญ่เป็นควายป่าคนนี้ขวิดเขาตายแหงๆ\n\nเอาละ ฉิบหายแล้ว…",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/485/%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%99%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%84%E0%B9%8C%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B9%87%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99%E0%B8%A1%E0%B8%B2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-2-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B8%A3%E0%B8%B5%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B8%97%E0%B9%8C",
+          "publication_date": null,
+          "authors": [
+            "Lawliet30101979"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:สาหร่ายทะเลยังมีค่ามากกว่าคนผู้นั้น",
+      "title": "สาหร่ายทะเลยังมีค่ามากกว่าคนผู้นั้น",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "source_categories": [
+        "ผลงานนักเขียน-lawliet30101979"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:484",
+          "title": "สาหร่ายทะเลยังมีค่ามากกว่าคนผู้นั้น (รอบรีปริ้นท์)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "รอบรีปริ้นท์",
+          "cover_url": null,
+          "synopsis": "“เจ้าชายริค” เจ้าชายผู้หลงตัวเองเข้าขั้นน่ารำคาญ\n\nชอบมาป้วนเปี้ยนแถวชายหาดเพราะอยากกินเนื้อนางเงือก\n\nแถมยังมั่นหน้าว่าความหล่อใสของตนจะตกเงือกมาทำซาชิมิได้สักตนสองตน\n\nเลยพยายามจะโยนข้าวของ (ขยะ) ของตัวเองลงทะเล\n\nโดยหารู้ไม่ว่า “แอช” เจ้าชายเงือกหัวปลาผู้มีเสียงหล่อเท่นั้นรำคาญแทบเกล็ดหลุด\n\nจนถึงกัับต้องขึ้นบกมาสั่งสอนสักที!\n\nตอนแรกก็อยากกินแบบเอาเข้าปากแล้วเคี้ยว แต่ทำไมไปๆ มาๆ…อยากกินแบบอื่นซะอย่างนั้น\n\nใครจะไปห้ามใจไหว ก็เธอแซ่บยิ่งกว่าน้ำจิ้มซีฟู้ด",
+          "price": 200,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/484/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B2%E0%B8%AB%E0%B8%A3%E0%B9%88%E0%B8%B2%E0%B8%A2%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%A5%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B8%A1%E0%B8%B5%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B8%A1%E0%B8%B2%E0%B8%81%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%84%E0%B8%99%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%99%E0%B8%B1%E0%B9%89%E0%B8%99-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B8%A3%E0%B8%B5%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B8%97%E0%B9%8C",
+          "publication_date": null,
+          "authors": [
+            "Lawliet30101979"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม-เปรตมันดุ",
+      "title": "หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม...เปรตมันดุ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "source_categories": [
+        "ผลงานนักเขียน-lawliet30101979"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:524:1",
+          "title": "หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม...เปรตมันดุ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ฝ่ายสี : Phesca, KEER\n\nเอฟเฟ็กต์ : iroirona\n\nอักษร : A→Z, ShinRTK\n\n'พารัก' เด็กหนุ่มเลือดร้อนผู้สดใสที่ใคร ๆ ต่างรู้จักเขากันดีในฐานะเด็กแว้นประจำซอยแม้พื้นเพนิสัยจะเป็นเด็กดีไม่น้อย แต่อีกด้านหนึ่งก็เป็นภาระสังคมอยู่พอสมควร แว้นรถเสียงดังจนใครๆ ก็ส่ายหน้าจนกระทั่งวันหนึ่งเพื่อนในแก๊งดันแหกโค้งดับคาที่ งานซิ่งรอบเมรุส่งท้ายให้เพื่อนผู้ล่วงลับจึงต้องมาเบิ้ลเครื่องกันตึงๆ ตอนตีสาม ทว่าคราวนี้ขากลับดันมีคนซ้อนท้ายกลับบ้านไปด้วยแต่ไอ้คนซ้อนท้ายมันดันไม่ใช่มนุษย์เนี่ยสิ...หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม ถ้ามันไม่ฟัง ให้เจอผีสักทีก็ดีเหมือนกัน!",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/524/%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B8%95%E0%B8%B2%E0%B8%9A%E0%B8%AD%E0%B8%81%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B9%81%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%95%E0%B8%B5%E0%B8%AA%E0%B8%B2%E0%B8%A1-%E0%B9%80%E0%B8%9B%E0%B8%A3%E0%B8%95%E0%B8%A1%E0%B8%B1%E0%B8%99%E0%B8%94%E0%B8%B8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "Lawliet30101979"
+          ],
+          "illustrators": [
+            "K O R N"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:619:2",
+          "title": "หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม...เปรตมันดุ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "เกิดเรื่องลี้ลับมากมายชวนหวาดหวั่น\n\nมิหนำซ้ำพารักยังถูกทักว่ามีผีเปรตตาม\n\nเขาไม่เข้าใจว่าเกิดอะไรขึ้นกับตัวเองกันแน่\n\nแต่เพราะแบบนั้นเองจึงตามตื๊อรุ่นน้องผู้มองเห็นสิ่งลี้ลับให้ช่วยเหลือ\n\nต่อมาเขาก็ได้ข้อสันนิษฐาน\n\nถ้าเปรตตนนั้นไม่ได้มาร้ายล่ะ\n\nถ้าแท้จริงแล้วอีกฝ่ายคอยปกป้องเขาล่ะ\n\nความรู้สึกมากมายผสมปนเป\n\nเขาถึงขับมอเตอร์ไซค์คู่ใจออกไปพิสูจน์อีกครั้ง\n\nแต่ใครจะไปนึกล่ะว่า\n\nนับจากนั้นตีสามก็กลายเป็นเวลาที่พารักรอคอย\n\nเพราะเขามีนัดกับใครบางคน\n\nไม่สิ… ‘พี่เปรต’ ไม่นับเป็นคนหรอกมั้ง",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/619/%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B8%95%E0%B8%B2%E0%B8%9A%E0%B8%AD%E0%B8%81%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B9%81%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%95%E0%B8%B5%E0%B8%AA%E0%B8%B2%E0%B8%A1-%E0%B9%80%E0%B8%9B%E0%B8%A3%E0%B8%95%E0%B8%A1%E0%B8%B1%E0%B8%99%E0%B8%94%E0%B8%B8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2",
+          "publication_date": null,
+          "authors": [
+            "Lawliet30101979"
+          ],
+          "illustrators": [
+            "K O R N"
+          ],
+          "translators": [],
+          "bonus_items": [
+            "โปสการ์ด พี่เปรต หรือ เต จำนวน 1 ใบ (สุ่มลาย)"
+          ]
+        },
+        {
+          "ref": "cloverbook:727:3",
+          "title": "หลวงตาบอกแล้วอย่าออกแว้นตอนตีสาม...เปรตมันดุ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "'ยิ่งเวลาผ่านไป พารักก็สนิทกับพี่เปรตมากขึ้นเรื่อย ๆ\n\nเขานำรถมอเตอร์ไซค์ไปต่อพ่วงข้างพาอีกฝ่ายออกเที่ยวด้วยกัน\n\nและพยายามสะสมแต้มบุญส่งให้\n\nนอกจากจะทำเพื่อพี่เปรตแล้ว\n\nยังทำเพื่อเตที่ยังไม่ไปสู่สุขคติด้วย\n\nพารักตระหนักดีว่าพอเป็นเรื่องเกี่ยวกับเต\n\nเขียวจะอ่อนไหวง่ายกว่าปกติเสมอ\n\nเขาไม่อยากให้เพื่อนทำอะไรบุ่มบ่าม\n\nเหมือนตอนท้าทายผีสางเทวดาหน้าวัดอีก\n\nรวมทั้งอยากช่วยโฬมอธิบายเหตุผลที่เข้ามาห้ามเมื่อคราวนั้น\n\nในที่สุดพารักจึงตัดสินใจว่า\n\nจะบอกเรื่องพี่เปรตให้เพื่อน ๆ รับรู้",
+          "price": 360,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/727/%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B8%95%E0%B8%B2%E0%B8%9A%E0%B8%AD%E0%B8%81%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B9%81%E0%B8%A7%E0%B9%89%E0%B8%99%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%95%E0%B8%B5%E0%B8%AA%E0%B8%B2%E0%B8%A1-%E0%B9%80%E0%B8%9B%E0%B8%A3%E0%B8%95%E0%B8%A1%E0%B8%B1%E0%B8%99%E0%B8%94%E0%B8%B8-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3",
+          "publication_date": null,
+          "authors": [
+            "Lawliet30101979"
+          ],
+          "illustrators": [
+            "K O R N"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:หลังจากสุดยอดเพลเยอร์วางมือ",
+      "title": "หลังจากสุดยอดเพลเยอร์วางมือ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "เยี่ยจยาวางมือ",
+        "เพลเยอร์วางมือ",
+        "หลังจากสุดยอดเพลเยอร์วางมือ"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:474:1",
+          "title": "หลังจากสุดยอดเพลเยอร์วางมือ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ยี่ยจยามีฐานะเป็นท่านเทพผู้ร้ายกาจชื่อก้องในเกม ‘เอาชีวิตรอดในโลกไร้สิ้นสุด’หลังเคลียร์ด่านสำเร็จ เขาพยายามเก็บงำความแข็งแกร่งสุดฤทธิ์แล้วหางานตำแหน่งว่าง ๆ ในแผนกธุรการของกรมควบคุมดูแลปรากฏการณ์เหนือธรรมชาติมาได้ เดิมทีเขานึกว่าทำเช่นนี้จะได้กลับไปใช้ชีวิตง่าย ๆ สบาย ๆ เฉื่อยแฉะอีกครั้งแต่แล้วก็เกิดเหตุไม่คาดฝันเมื่อโลกเกมต่างมิติแห่งนั้นพังทลาย ภูตผีปีศาจนับไม่ถ้วนซึ่งถูกขังไว้ด้านในหลุดจากพันธนาการมาสร้างหายนะในโลกมนุษย์ มีแค่เยี่ยจยาซึ่งเคลียร์ด่านมาหมดแล้วที่รู้ความจริงก็ภูตผีแต่ละตัว...คุ้นหน้าคุ้นตาสุด ๆ ไปเลยนี่นา",
+          "price": 410,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/474/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%A2%E0%B8%AD%E0%B8%94%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B9%80%E0%B8%A2%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-4-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-2-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ซางวั่ว"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:475:2",
+          "title": "หลังจากสุดยอดเพลเยอร์วางมือ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ยี่ยจยามีฐานะเป็นท่านเทพผู้ร้ายกาจชื่อก้องในเกม ‘เอาชีวิตรอดในโลกไร้สิ้นสุด’หลังเคลียร์ด่านสำเร็จ เขาพยายามเก็บงำความแข็งแกร่งสุดฤทธิ์แล้วหางานตำแหน่งว่าง ๆ ในแผนกธุรการของกรมควบคุมดูแลปรากฏการณ์เหนือธรรมชาติมาได้ เดิมทีเขานึกว่าทำเช่นนี้จะได้กลับไปใช้ชีวิตง่าย ๆ สบาย ๆ เฉื่อยแฉะอีกครั้งแต่แล้วก็เกิดเหตุไม่คาดฝันเมื่อโลกเกมต่างมิติแห่งนั้นพังทลาย ภูตผีปีศาจนับไม่ถ้วนซึ่งถูกขังไว้ด้านในหลุดจากพันธนาการมาสร้างหายนะในโลกมนุษย์ มีแค่เยี่ยจยาซึ่งเคลียร์ด่านมาหมดแล้วที่รู้ความจริงก็ภูตผีแต่ละตัว...คุ้นหน้าคุ้นตาสุด ๆ ไปเลยนี่นา",
+          "price": 410,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/475/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%A2%E0%B8%AD%E0%B8%94%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B9%80%E0%B8%A2%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2-4-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-2-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ซางวั่ว"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:626:3",
+          "title": "หลังจากสุดยอดเพลเยอร์วางมือ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 410,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/626/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%A2%E0%B8%AD%E0%B8%94%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B9%80%E0%B8%A2%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3-4-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ซางวั่ว"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)"
+          ]
+        },
+        {
+          "ref": "cloverbook:627:4",
+          "title": "หลังจากสุดยอดเพลเยอร์วางมือ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 410,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/627/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%A2%E0%B8%AD%E0%B8%94%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B9%80%E0%B8%A2%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%A7%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B7%E0%B8%AD-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4-4-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ซางวั่ว"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:หวนคู่เคียงนิรันดร์",
+      "title": "หวนคู่เคียงนิรันดร์",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love",
+        "Chinese Novel"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "นิยายวาย",
+        "นิยายแปลจีน",
+        "โคลเวอร์วีค"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:50",
+          "title": "หวนคู่เคียงนิรันดร์ เล่ม 1-3 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ในนิยายก็ไม่เหมือนเดิมอีกต่อไป\n\nประมุขมารเซวียนหลีคืนชีพงั้นหรือ\n\nไหนจะพระเอกที่สมควรเฉิดฉาย แต่กลับตรอมใจจนมีสภาพดูไม่ได้\n\nนี่มันเกิดอะไรขึ้นกันแน่? หากเจ้าเสียใจถึงเพียงนั้น\n\nแล้ววันนั้นเหตุใดจึงแทงกระบี่ลงมาเล่า อวิ๋นเซีย",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/50/%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%AB%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B9%80%E0%B8%84%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%99%E0%B8%B4%E0%B8%A3%E0%B8%B1%E0%B8%99%E0%B8%94%E0%B8%A3%E0%B9%8C-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-3-%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%8A%E0%B8%B8%E0%B8%94-3-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Zuiyouhefan"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:อโยธยาเอยาวดี",
+      "title": "อโยธยาเอยาวดี",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "source_categories": [
+        "ผลงานนักเขียน-amulin"
+      ],
+      "source_tags": [
+        "อโยธยาเอยาวดี",
+        "อำดง",
+        "จี้เพ่า",
+        "อโย",
+        "เจ้าพี่",
+        "โยยา"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:726",
+          "title": "อโยธยาเอยาวดี เล่ม 1 (Special set)",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "special",
+          "edition_notes": "Special set",
+          "cover_url": null,
+          "synopsis": "\"หัวเมืองฝ่ายเหนือแตกพ่าย ผู้แพ้จำต้องส่งเชลยศึกไปยังหงสาวดี แม้กระทั่งบุตรชายคนโตของเจ้าฟ้าเมืองสองแควก็ไม่ได้รับการละเว้น ทว่าหลังจากได้พบบุตรชายวังหน้าแห่งหงสาฯ โยงใยแห่งโชคชะตาก็เริ่มผูกพันพัลวัน จากสองเจ้าฟ้าน้อยเมืองศัตรู สู่มิตรสหายวัยเยาว์ในเงื้อมเงาสงคราม\n\nมิตรภาพที่ผลิบานระหว่างสองแผ่นดินซึ่งไม่อาจรวมเป็นหนึ่งจะถึงคราวสิ้นสุดในวันใด เมื่อวันที่ทั้งสองหันคมดาบเข้าหากัน ห้ำหั่นในฐานะศัตรู มิตรภาพในวันวานจะคงอยู่ หรือถึงคราวร่วงโรย?\"",
+          "price": 380,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/726/special-set-%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9",
+          "publication_date": null,
+          "authors": [
+            "Amulin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "โพลาลอยด์ ลายเซ็นนักเขียน",
+            "เล่มพิเศษ (ฉากที่ถูกตัดออก)",
+            "โฟโตการ์ด 2 ลาย",
+            "โปสการ์ดลายปก ที่คั่นหนังสือ (ในเล่ม)",
+            "โปสการ์ดสุ่ม 1 ลาย (นอกเล่ม)"
+          ]
+        },
+        {
+          "ref": "cloverbook:791:1",
+          "title": "อโยธยาเอยาวดี เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 190,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/791/pre-order-%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",
+          "publication_date": null,
+          "authors": [
+            "Amulin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม) (Bookmark and Cover Art Postcard (Included Inside the Book))",
+            "โปสการ์ดลายพิเศษ (นอกเล่ม) สุ่ม 1 ลาย (Special Illustration Postcard (Included Separately, 1 of 2 Designs Randomly Selected))"
+          ]
+        },
+        {
+          "ref": "cloverbook:621:2",
+          "title": "อโยธยาเอยาวดี เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 190,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/621/%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2",
+          "publication_date": null,
+          "authors": [
+            "Amulin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:622",
+          "title": "อโยธยาเอยาวดี เล่ม 2 (Special set)",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "special",
+          "edition_notes": "Special set",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 380,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/622/special-set-%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9",
+          "publication_date": null,
+          "authors": [
+            "Amulin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:689:3",
+          "title": "อโยธยาเอยาวดี เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 190,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/689/%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3",
+          "publication_date": null,
+          "authors": [
+            "Amulin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:690",
+          "title": "อโยธยาเอยาวดี เล่ม 3 (Special set)",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "special",
+          "edition_notes": "Special set",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 380,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/690/special-set-%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9",
+          "publication_date": null,
+          "authors": [
+            "Amulin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:709:4",
+          "title": "อโยธยาเอยาวดี เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 190,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/709/%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4",
+          "publication_date": null,
+          "authors": [
+            "Amulin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:710",
+          "title": "อโยธยาเอยาวดี เล่ม 4 (Special set)",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "special",
+          "edition_notes": "Special set",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 380,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/710/special-set-%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%B4%E0%B8%81-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9",
+          "publication_date": null,
+          "authors": [
+            "Amulin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [
+        {
+          "ref": "cloverbook:711",
+          "title": "สแตนดี้ ยุทธหัตถี อโยธยาเอยาวดี เล่ม 4",
+          "merch_type": "acrylic_stand",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/l2/94/so.png",
+          "price": 690,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/711/%E0%B8%AA%E0%B9%81%E0%B8%95%E0%B8%99%E0%B8%94%E0%B8%B5%E0%B9%89-%E0%B8%A2%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%AB%E0%B8%B1%E0%B8%95%E0%B8%96%E0%B8%B5-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4"
+        },
+        {
+          "ref": "cloverbook:712",
+          "title": "บ็อกซ์เปล่าอโยธยาเอยาวดี",
+          "merch_type": "other",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/dy/ij/yy.png",
+          "price": 580,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/712/%E0%B8%9A%E0%B9%87%E0%B8%AD%E0%B8%81%E0%B8%8B%E0%B9%8C%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B9%88%E0%B8%B2%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5"
+        },
+        {
+          "ref": "cloverbook:714",
+          "title": "การ์ด ภาพสุดท้าย [อโยธยาเอยาวดี] (เลนติคูลาร์ 3 มิติ)",
+          "merch_type": "collectible",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/ut/ls/5j.png",
+          "price": 139,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/714/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B9%80%E0%B8%A5%E0%B8%99%E0%B8%95%E0%B8%B4%E0%B8%84%E0%B8%B9%E0%B8%A5%E0%B8%B2%E0%B8%A3%E0%B9%8C-3-%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4"
+        },
+        {
+          "ref": "cloverbook:793",
+          "title": "บ็อกซ์แม่เหล็ก อโยธยาเอยาวดี",
+          "merch_type": "other",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/xb/xb/p3.png",
+          "price": 580,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/793/pre-order-%E0%B8%9A%E0%B9%87%E0%B8%AD%E0%B8%81%E0%B8%8B%E0%B9%8C%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B9%87%E0%B8%81-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88"
+        },
+        {
+          "ref": "cloverbook:794",
+          "title": "การ์ด 3 มิติ ลาลับ [อโยธยาเอยาวดี]",
+          "merch_type": "collectible",
+          "description": "🍂 การ์ดลาลับ (lenticular 3D card)\n- ขนาด 6.3 × 8.8 ซม.\n💸ราคาใบละ 129 บ.",
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/fa/tt/hv.png",
+          "price": 129,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/794/pre-order-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-3-%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4-%E0%B8%A5%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%9A-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88"
+        },
+        {
+          "ref": "cloverbook:795",
+          "title": "การ์ด 3 มิติ ภาพสุดท้าย [อโยธยาเอยาวดี]",
+          "merch_type": "collectible",
+          "description": "🖤 การ์ดภาพสุดท้าย (lenticular 3D card)\n- ขนาด 5 × 13 ซม.\n💸ราคาใบละ 139 บ.",
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/p0/kw/qu.png",
+          "price": 139,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/795/pre-order-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-3-%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4-%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2-%E0%B8%AD%E0%B9%82%E0%B8%A2%E0%B8%98%E0%B8%A2%E0%B8%B2%E0%B9%80%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B8%94%E0%B8%B5-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88"
+        },
+        {
+          "ref": "cloverbook:796",
+          "title": "สแตนดี้เจาะกุณฑล",
+          "merch_type": "acrylic_stand",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/pm/vk/df.png",
+          "price": 590,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/796/pre-order-%E0%B8%AA%E0%B9%81%E0%B8%95%E0%B8%99%E0%B8%94%E0%B8%B5%E0%B9%89%E0%B9%80%E0%B8%88%E0%B8%B2%E0%B8%B0%E0%B8%81%E0%B8%B8%E0%B8%93%E0%B8%91%E0%B8%A5-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%A1%E0%B8%94-%E0%B8%A3%E0%B8%AD%E0%B8%9A%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88"
+        },
+        {
+          "ref": "cloverbook:808",
+          "title": "พวงกุญแจอะคริลิค เดินเคียง (together arcrylic keychain)",
+          "merch_type": "acrylic_stand",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/eb/il/fb.png",
+          "price": 390,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/808/pre-order-%E0%B8%9E%E0%B8%A7%E0%B8%87%E0%B8%81%E0%B8%B8%E0%B8%8D%E0%B9%81%E0%B8%88%E0%B8%AD%E0%B8%B0%E0%B8%84%E0%B8%A3%E0%B8%B4%E0%B8%A5%E0%B8%B4%E0%B8%84-%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%B5%E0%B8%A2%E0%B8%87-together-arcrylic-keychain"
+        },
+        {
+          "ref": "cloverbook:809",
+          "title": "พวงกุญแจคีย์แคป ไก่ต๊อก ๆ (Kaitoktok Key cap keychain)",
+          "merch_type": "keychain",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/l5/5i/fg.png",
+          "price": 390,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/809/pre-order-%E0%B8%9E%E0%B8%A7%E0%B8%87%E0%B8%81%E0%B8%B8%E0%B8%8D%E0%B9%81%E0%B8%88%E0%B8%84%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B9%81%E0%B8%84%E0%B8%9B-%E0%B9%84%E0%B8%81%E0%B9%88%E0%B8%95%E0%B9%8A%E0%B8%AD%E0%B8%81-%E0%B9%86-kaitoktok-key-cap-keychain"
+        },
+        {
+          "ref": "cloverbook:810",
+          "title": "ถุงเท้าเจ้าพี่ แพ็ก 3 คู่ sock 3 pair",
+          "merch_type": "character_goods",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/cn/ca/es.png",
+          "price": 459,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/810/pre-order-%E0%B8%96%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%9E%E0%B8%B5%E0%B9%88-%E0%B9%81%E0%B8%9E%E0%B9%87%E0%B8%81-3-%E0%B8%84%E0%B8%B9%E0%B9%88-sock-3-pair"
+        },
+        {
+          "ref": "cloverbook:811",
+          "title": "พระนริศ Quicksand",
+          "merch_type": "character_goods",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/w2/w6/mz.png",
+          "price": 450,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/811/pre-order-%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%99%E0%B8%A3%E0%B8%B4%E0%B8%A8-quicksand"
+        },
+        {
+          "ref": "cloverbook:812",
+          "title": "เจ้าพี่ Quicksand",
+          "merch_type": "character_goods",
+          "description": null,
+          "image_url": "https://gf.lnwfile.com/_/gf/_raw/6f/44/2d.png",
+          "price": 450,
+          "currency": "THB",
+          "product_url": "https://www.cloverbookpublishing.com/product/812/pre-order-%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%9E%E0%B8%B5%E0%B9%88-quicksand"
+        }
+      ]
+    },
+    {
+      "ref": "cloverbook:series:อาหารของฉันดูน่ารักสุด-ๆ",
+      "title": "อาหารของฉันดูน่ารักสุด ๆ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Yuri"
+      ],
+      "source_categories": [
+        "หนังสือการ์ตูนประเภท-หญิงรักหญิง-gl"
+      ],
+      "source_tags": [
+        "อาหารของฉัน",
+        "อาหาร",
+        "ดูน่ารักสุด ๆ"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:427:1",
+          "title": "อาหารของฉันดูน่ารักสุด ๆ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "มารียา แวมไพร์ที่หลับลึกไปเกือบสองร้อยปี ถูกซิงหลาน สาวน้อยมนุษย์หมาป่าซึ่งผ่านทางมาปลุกให้ตื่นจากนิทราโดยไม่ได้ตั้งใจ วินาทีที่เปิดโลงศพคำสาปก็ตกใส่ตัวซิงหลาน ทว่าซิงหลานผู้ไร้เดียงสาไม่เพียงไม่หวาดกลัวแม้แต่น้อย เธอกลับรู้สึกว่าตัวเองได้เจอเพื่อนที่ดีอีกต่างหากเมื่อทั้งสองออกเดินทางมุ่งหน้าเข้าเมือง เรื่องราวจึงเริ่มต้นด้วยประการฉะนี้",
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/427/%E0%B8%AD%E0%B8%B2%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%89%E0%B8%B1%E0%B8%99%E0%B8%94%E0%B8%B9%E0%B8%99%E0%B9%88%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%AA%E0%B8%B8%E0%B8%94-%E0%B9%86-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [
+            "ซีหลิงหลัวปอ"
+          ],
+          "illustrators": [
+            "เฮยเก๋อจื่อL"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:accidental-mark",
+      "title": "Accidental Mark",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love",
+        "Chinese Novel"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "#AccidentalMark",
+        "นิยายแปลจีน",
+        "นิยายวาย",
+        "โคลเวอร์วีค"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:94",
+          "title": "Accidental Mark เล่ม 1-2 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "เผยเซ่าเจ๋อได้ยินเรื่องเกี่ยวกับนิยาย Accidental Mark โดยบังเอิญ ตื่นมาอีกทีก็พบว่าตนทะลุมิติมาอยู่ในร่าง ‘เผยเซ่าเจ๋อ’ อัลฟ่าสารเลวประจำนิยายเรื่องนั้นเข้าแล้ว\n\nเนื้อเรื่องเดิม ฟีโรโมนของ ‘เฉิงซย่า’ ตัวเอกโอเมก้าในเรื่องหลุดการควบคุม เศษสวะเผยเซ่าเจ๋อในนิยายจึงฉวยโอกาสทำพันธะ แต่ไม่จบแค่นั้น เจ้าหมอนี่ยังเป็นต้นเหตุให้พ่อแม่ของเฉิงซย่าเสียชีวิต ทำร้ายจนเด็กหนุ่มสูญเสียทั้งชื่อเสียงและเกียรติยศ จากนั้นห้าปีให้หลัง เฉิงซย่าก็เทิร์นดาร์กโดยสมบูรณ์และกลับประเทศมาแทงเผยเซ่าเจ๋อตายในมีดเดียว...\n\nเผยเซ่าเจ๋อ “...”\n\nพล็อตน้ำเน่านี่มันอะไรกัน...ตัวเองเป็นผู้บริหารแท้ ๆ ช่วยไปโฟกัสการลงทุนสร้างซีรีส์ไม่ได้หรือไง สมองดันคิดแต่จะทารุณตัวเอก ถูกแทงก็ไม่แปลกหรอก\n\nดังนั้นเขาจึงส่งเฉิงซย่ากลับบ้านอย่างเอาใจใส่ ทั้งยังช่วยเลือกซีรีส์ให้เฉิงซย่าเรื่องหนึ่งด้วย\n\n“ซีรีส์เรื่องนี้มีแววดังเหมาะกับเฉิงซย่า”\n\nผลคือดังจริง ๆ\n\nเฉิงซย่า “ขอบคุณประธานเผยมากเลยครับ!”\n\n“อยากลองซีรีส์เรื่องนี้ไหม ฉันคิดว่าเธอมีพรสวรรค์ บทยาก ๆ แบบนี้น่าจะเอาอยู่”\n\nในงานประกาศรางวัล “คนที่ผมรู้สึกขอบคุณที่สุดก็คือประธานเผยครับ!”\n\nงานแสดงทุกเรื่องที่เฉิงซย่าแสดงมีเผยเซ่าเจ๋อเป็นโปรดิวเซอร์ทั้งหมด บรรดาแฟนคลับพากันออกความเห็นว่า อัลฟ่าแบบนี้เรารับได้ ซย่าซย่า จีบให้ไวเลยลูก!\n\nเฉิงซย่า “จีบติดแล้วละครับ : )”",
+          "price": 880,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/94/%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD-accidental-mark-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-2-%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%8A%E0%B8%B8%E0%B8%94-2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Die Zhiling (蝶之靈)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:killer-star-ซุป-ตาร์นักฆ่าคือผมเอง",
+      "title": "Killer star ซุป'ตาร์นักฆ่าคือผมเอง",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "#น้องควินน์เด็กคีธ",
+        "ไหน้อยลูเซีย",
+        "ซุป'ตาร์นักฆ่า"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:749",
+          "title": "Killer star ซุป'ตาร์นักฆ่าคือผมเอง เล่ม 1-3 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "ควินน์ เฮย์เดน นักฆ่ามือหนึ่งระดับทวีปถูกเก็บหลังสำเร็จภารกิจ\n\nแต่วิญญาณกลับมาเข้าร่าง ควินน์ รามิเลซ นายแบบหนุ่มน้อย รูปงาม ตกอับ บ้านยากจน\n\nควินน์ตัดสินใจแล้วว่าเขาจะเลิกเป็นนายแบบ...แต่จะเป็นนักแสดงที่เจิดจรัส เป็นซูเปอร์สตาร์\n\n...ทว่าเหมือนโชคชะตาจะไม่เป็นใจเท่าไหร่นะ\n\nทำไมถึงต้องส่งเขาไปเจอ คีธ แคมป์เบลล์ ซูเปอร์โมเดลในตำนานนั่นด้วย!?",
+          "price": 1500,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/749/%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD-killer-star-%E0%B8%8B%E0%B8%B8%E0%B8%9B%E0%B8%95%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%86%E0%B9%88%E0%B8%B2%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%9C%E0%B8%A1%E0%B9%80%E0%B8%AD%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-3-%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ไหน้อยลูเซีย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:lily-ลิลี่",
+      "title": "LILY ลิลี่",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Yuri"
+      ],
+      "source_categories": [
+        "หนังสือการ์ตูนประเภท-หญิงรักหญิง-gl"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:282:1",
+          "title": "LILY ลิลี่ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 400,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/282/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-lily-%E0%B8%A5%E0%B8%B4%E0%B8%A5%E0%B8%B5%E0%B9%88-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:necromancer",
+      "title": "Necromancer",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายรักประเภท-ชายรักชาย"
+      ],
+      "source_tags": [
+        "โคลเวอร์วีค"
+      ],
+      "books": [
+        {
+          "ref": "cloverbook:18",
+          "title": "Necromancer เล่ม 1-2 (ชุด)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "boxset",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/18/%E0%B8%A1%E0%B8%B5%E0%B8%95%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%B4-%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B8%A2%E0%B8%B2%E0%B8%A2-necromancer-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-2-2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "Fe-PinK"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "cloverbook:series:vampire-company",
+      "title": "Vampire Company",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Fantasy"
+      ],
+      "source_categories": [
+        "แฟนตาซี"
+      ],
+      "source_tags": [],
+      "books": [
+        {
+          "ref": "cloverbook:479:1",
+          "title": "Vampire Company เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "Welcome to Vampire Company\n\nข้อความสีแดงสดบนป้ายไม้เก่า ๆ บริเวณตึกร้างใจกลางเมืองเขียนเอาไว้เช่นนั้น\n\nเจ้าของบริษัทแปลกประหลาดแห่งนี้คือ ‘เจนีส ซาลซ์’ แวมไพร์ผู้รอดชีวิตจากเหตุกวาดล้างเผาทำลายปราสาทเมื่อสองร้อยปีก่อน ปัจจุบันเขาแฝงตัวในสังคมมนุษย์อย่างสบายอกสบายใจ รับปราบปีศาจโดยเรียกสิ่งตอบแทนเป็นเลือดนิด ๆ หน่อย ๆ มาประทังชีพโดยไม่ต้องทำร้ายผู้คน\n\nทว่าเหนือความคาดหมาย...อยู่มาวันหนึ่ง ‘เซโง เอนคาร์’ สมาชิกตระกูลแวมไพร์ฮันเตอร์ที่สมควรล่มสลายไปตั้งแต่ร้อยห้าสิบปีก่อนดันมาปรากฏตัวต่อหน้าเขา แถมยังเอาปากกระบอกปืนเงินแท้เล็งหัวกันตรง ๆ อีก\n\nว้าก! ค่อยพูดค่อยจาก็ได้ ฉันน่ะเป็นแวมไพร์แสนดีที่โลกรักและรักโลกนะ!!",
+          "price": 280,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/479/vampire-company-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-6-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-3-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ZerzeS"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:480:2",
+          "title": "Vampire Company เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "Welcome to Vampire Company\n\nข้อความสีแดงสดบนป้ายไม้เก่า ๆ บริเวณตึกร้างใจกลางเมืองเขียนเอาไว้เช่นนั้น\n\nเจ้าของบริษัทแปลกประหลาดแห่งนี้คือ ‘เจนีส ซาลซ์’ แวมไพร์ผู้รอดชีวิตจากเหตุกวาดล้างเผาทำลายปราสาทเมื่อสองร้อยปีก่อน ปัจจุบันเขาแฝงตัวในสังคมมนุษย์อย่างสบายอกสบายใจ รับปราบปีศาจโดยเรียกสิ่งตอบแทนเป็นเลือดนิด ๆ หน่อย ๆ มาประทังชีพโดยไม่ต้องทำร้ายผู้คน\n\nทว่าเหนือความคาดหมาย...อยู่มาวันหนึ่ง ‘เซโง เอนคาร์’ สมาชิกตระกูลแวมไพร์ฮันเตอร์ที่สมควรล่มสลายไปตั้งแต่ร้อยห้าสิบปีก่อนดันมาปรากฏตัวต่อหน้าเขา แถมยังเอาปากกระบอกปืนเงินแท้เล็งหัวกันตรง ๆ อีก\n\nว้าก! ค่อยพูดค่อยจาก็ได้ ฉันน่ะเป็นแวมไพร์แสนดีที่โลกรักและรักโลกนะ!!",
+          "price": 310,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/480/vampire-company-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2-6-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-3-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ZerzeS"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:481:3",
+          "title": "Vampire Company เล่ม 3",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "Welcome to Vampire Company\n\nข้อความสีแดงสดบนป้ายไม้เก่า ๆ บริเวณตึกร้างใจกลางเมืองเขียนเอาไว้เช่นนั้น\n\nเจ้าของบริษัทแปลกประหลาดแห่งนี้คือ ‘เจนีส ซาลซ์’ แวมไพร์ผู้รอดชีวิตจากเหตุกวาดล้างเผาทำลายปราสาทเมื่อสองร้อยปีก่อน ปัจจุบันเขาแฝงตัวในสังคมมนุษย์อย่างสบายอกสบายใจ รับปราบปีศาจโดยเรียกสิ่งตอบแทนเป็นเลือดนิด ๆ หน่อย ๆ มาประทังชีพโดยไม่ต้องทำร้ายผู้คน\n\nทว่าเหนือความคาดหมาย...อยู่มาวันหนึ่ง ‘เซโง เอนคาร์’ สมาชิกตระกูลแวมไพร์ฮันเตอร์ที่สมควรล่มสลายไปตั้งแต่ร้อยห้าสิบปีก่อนดันมาปรากฏตัวต่อหน้าเขา แถมยังเอาปากกระบอกปืนเงินแท้เล็งหัวกันตรง ๆ อีก\n\nว้าก! ค่อยพูดค่อยจาก็ได้ ฉันน่ะเป็นแวมไพร์แสนดีที่โลกรักและรักโลกนะ!!",
+          "price": 260,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/481/vampire-company-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3-6-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A-%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-3-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%AA%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%94-1-%E0%B9%83%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ZerzeS"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "cloverbook:616:4",
+          "title": "Vampire Company เล่ม 4",
+          "volume_number": 4,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 320,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/616/vampire-company-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4-6-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ZerzeS"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)"
+          ]
+        },
+        {
+          "ref": "cloverbook:617:5",
+          "title": "Vampire Company เล่ม 5",
+          "volume_number": 5,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 320,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/617/vampire-company-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-5-6-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ZerzeS"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)"
+          ]
+        },
+        {
+          "ref": "cloverbook:618:6",
+          "title": "Vampire Company เล่ม 6",
+          "volume_number": 6,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 320,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.cloverbookpublishing.com/product/618/vampire-company-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-6-6-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "ZerzeS"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นและโปสการ์ดลายปก (ในเล่ม)"
+          ]
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}
