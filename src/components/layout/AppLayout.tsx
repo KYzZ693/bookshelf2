@@ -11,6 +11,7 @@ import { SideNewBook } from '@/components/newbook/SideNewBook'
 import { resetCoverPriority } from '@/components/CoverImage'
 import { useAuth } from '@/contexts/AuthContext'
 import { preloadCommonRoutes } from '@/lib/preload'
+import { resetWarmBudget } from '@/lib/viewportWarm'
 
 export function AppLayout() {
   const { pathname } = useLocation()
@@ -20,6 +21,7 @@ export function AppLayout() {
   if (seenPath !== pathname) {
     setSeenPath(pathname)
     resetCoverPriority()
+    resetWarmBudget()
   }
 
   // New page -> top; Back/Forward -> that entry's saved position; search param changes keep position.

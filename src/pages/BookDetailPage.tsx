@@ -1,4 +1,4 @@
-import { lazy, useEffect } from 'react'
+import { lazy, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, Gift, Sparkles } from 'lucide-react'
 import { creditNames, useBook, useRegularVolume, useSeriesVolumeNav, useSpecialEditions, type EditionBrief } from '@/api/catalog'
@@ -52,10 +52,11 @@ function ArtbookCover({ url, title }: { url: string | null; title: string }) {
 }
 
 /**
- * The book's own query is still running. The same layout as the loaded page (so nothing moves when it answers),
+ * The book's own query is still running. A plain function (not a component) called from BookDetailPage's return, so the
+ * layout element stays at the same place in the tree when the data arrives and nothing remounts. The same layout as the loaded page (so nothing moves when it answers),
  * with the title, cover and volume that the clicked card already knew, and placeholders for everything else.
  */
-function BookLoading({ seed }: { seed: ReturnType<typeof bookSeed> }) {
+function bookLoading(seed: ReturnType<typeof bookSeed>) {
   const vol = formatVolume(seed?.volume_number)
   const artbook = seed?.category === 'artbook'
   return (
@@ -90,6 +91,16 @@ function BookLoading({ seed }: { seed: ReturnType<typeof bookSeed> }) {
           </div>
         )
       }
+      eyebrow={
+        seed?.series_id && seed.series_title ? (
+          <Link to={`/series/${seed.series_id}`} className="font-medium text-accent hover:underline">
+            {seed.series_title}
+          </Link>
+        ) : (
+          <Skeleton className="h-5 w-32" />
+        )
+      }
+      subtitle={<Skeleton className="h-5 w-40" />}
       title={seed?.title ?? ''}
       badges={seed ? <>
         <CategoryBadge category={seed.category} />
@@ -104,8 +115,15 @@ function BookLoading({ seed }: { seed: ReturnType<typeof bookSeed> }) {
 
 export default function BookDetailPage() {
   const { id } = useParams()
+  // One instance per book, so per-visit state (startedPending) does not carry over to the next one.
+  return <BookDetail key={id} id={id} />
+}
+
+function BookDetail({ id }: { id: string | undefined }) {
   const { isAdmin } = useAuth()
   const { data: book, isPending, isError, error, refetch } = useBook(id)
+  // This visit started on the placeholder: the page must not replay its entrance animation when the data arrives.
+  const [startedPending] = useState(isPending)
   // What the card that was clicked already knew: paints in the first frame, and gives the series id so the volume
   // list is asked for beside the book instead of after it.
   const seed = bookSeed(id)
@@ -119,7 +137,7 @@ export default function BookDetailPage() {
   const specials = useSpecialEditions(id)
   const parent = useRegularVolume(book && !isRegular ? book.regular_book_id : null)
 
-  if (isPending) return <BookLoading seed={seed} />
+  if (isPending) return bookLoading(seed)
   if (isError) {
     return (
       <PageContainer>
@@ -186,6 +204,7 @@ export default function BookDetailPage() {
 
   return (
     <ItemDetailLayout
+      instant={startedPending}
       crumbs={[
         { label: 'Bookshelf', to: '/' },
         ...(book.series ? [{ label: book.series.title, to: `/series/${book.series.id}` }] : []),

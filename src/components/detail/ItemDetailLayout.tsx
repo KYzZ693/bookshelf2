@@ -38,7 +38,10 @@ export function ItemDetailLayout({
   footer,
   wideCover = false,
   loading = false,
+  instant = false,
 }: {
+  /** No entrance animation (the cover column was already on screen from the loading state). */
+  instant?: boolean
   /** The item's own query has not answered: what is known paints, the information rows are placeholders of the same size. */
   loading?: boolean
   /** Larger media column (merchandise 3D preview / gallery). */
@@ -98,7 +101,7 @@ export function ItemDetailLayout({
         )}
       >
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={instant ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           className={cn(
             wideCover ? 'w-full lg:sticky lg:top-24 lg:self-start' : 'mx-auto w-48 sm:w-56 md:sticky md:top-24 md:w-full md:self-start',

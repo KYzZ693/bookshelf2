@@ -1,4 +1,4 @@
-import { memo, useEffect, useState, type SyntheticEvent } from 'react'
+import { memo, useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import { cn, hashString } from '@/lib/utils'
 import { responsiveImage, tinyImage } from '@/lib/images'
 import { COVER_PALETTE } from '@/lib/labels'
@@ -73,10 +73,32 @@ export const CoverImage = memo(function CoverImage({
   const contain = fit === 'contain'
   const img = src ? (stage === 'original' ? { src, srcSet: undefined } : responsiveImage(src)) : null
   // Show the picture only once it is decoded, so it appears whole instead of painting in line by line.
+  // A decode() that never settles must not hide the picture (1.5 s), and a result for a picture that has since been
+  // replaced (src changed) is ignored.
+  const current = useRef(src)
+  current.current = src
   const onLoad = (e: SyntheticEvent<HTMLImageElement>) => {
     const el = e.currentTarget
-    if (typeof el.decode === 'function') el.decode().catch(() => {}).finally(() => setLoaded(true))
-    else setLoaded(true)
+    const forSrc = src
+    let done = false
+    const show = () => {
+      if (done || current.current !== forSrc) return
+      done = true
+      setLoaded(true)
+    }
+    if (typeof el.decode !== 'function') return show()
+    const t = window.setTimeout(show, 1500)
+    el.decode().catch(() => {}).finally(() => {
+      window.clearTimeout(t)
+      show()
+    })
+  }
+  // Already in the browser's cache and decoded when it mounts (a page swapping from its loading state): no fade.
+  const onMount = (el: HTMLImageElement | null) => {
+    if (el && el.complete && el.naturalWidth > 0 && !loaded) {
+      setLoaded(true)
+      setSettled(true)
+    }
   }
   const onError = () => {
     if (stage === 'primary' && src && img && img.src !== src) setStage('original')
@@ -113,6 +135,7 @@ export const CoverImage = memo(function CoverImage({
           sizes={sizes}
           width={320}
           height={480}
+          ref={onMount}
           onLoad={onLoad}
           onError={onError}
           className={cn(

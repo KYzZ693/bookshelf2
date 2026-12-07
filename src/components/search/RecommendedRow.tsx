@@ -29,7 +29,16 @@ export function RecommendedRow() {
   return <LiveRecommendations />
 }
 
+/**
+ * The query only exists once auth has settled: its key (and the saved generic copy) depend on who is signed in, and
+ * a query built earlier would ignore the saved rows for good.
+ */
 function LiveRecommendations() {
+  const { initializing } = useAuth()
+  return initializing ? <RecommendedSkeleton /> : <ResolvedRecommendations />
+}
+
+function ResolvedRecommendations() {
   const [viewed] = useState(readRecentSeries) // one snapshot per mount: viewing a series does not refetch mid-page
   const { user } = useAuth()
   const { data, isPending, isError, refetch } = useRecommendations(viewed, true)

@@ -10,7 +10,8 @@ import type { BookFormat, ItemCategory } from '@/types/db'
 export interface SeriesSeed {
   id: string
   title: string
-  cover_url: string | null
+  /** Only the series' own cover. Left out (undefined) when the card shows a volume's cover: the page then shows a cover placeholder. */
+  cover_url?: string | null
   series_type: BookFormat
   original_title?: string | null
   regular_volume_count?: number

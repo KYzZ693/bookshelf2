@@ -45,7 +45,7 @@ export const SeriesResultCard = memo(function SeriesResultCard({
     rememberSeries({
       id: hit.series_id,
       title: hit.title,
-      cover_url: hit.cover_url,
+      // no cover: the hit's cover is the best-matching volume's, not the series' own
       original_title: hit.original_title,
       series_type: (FORMATS.includes(hit.series_type ?? '') ? hit.series_type : 'other') as BookFormat,
       publisher_name: hit.publisher_name,

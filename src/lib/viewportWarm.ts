@@ -5,6 +5,12 @@ import { canWarm, whenIdle } from './preload'
 
 const DWELL_MS = 300
 const MAX_IN_FLIGHT = 6
+/** Cards warmed per page in total (a long scroll must not warm hundreds); AppLayout resets it on navigation. */
+const MAX_PER_PAGE = 24
+let budget = MAX_PER_PAGE
+export function resetWarmBudget() {
+  budget = MAX_PER_PAGE
+}
 
 const actions = new WeakMap<Element, () => Promise<unknown> | void>()
 const dwelling = new Map<Element, number>()
@@ -21,6 +27,11 @@ function pump() {
     const el = waiting.shift()!
     const action = actions.get(el)
     if (!action || done.has(el)) continue
+    if (budget <= 0) {
+      waiting.length = 0
+      break
+    }
+    budget--
     inFlight++
     scheduled.set(
       el,

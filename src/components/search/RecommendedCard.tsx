@@ -96,7 +96,7 @@ export const RecommendedCard = memo(function RecommendedCard({
     rememberSeries({
       id: row.series_id,
       title: row.title,
-      cover_url: row.cover_url,
+      cover_url: row.cover_url ?? undefined,
       original_title: row.original_title,
       series_type: (FORMATS.includes(row.series_type ?? '') ? row.series_type : 'other') as BookFormat,
     })

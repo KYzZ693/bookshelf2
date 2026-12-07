@@ -39,7 +39,7 @@ export const ReleaseCard = memo(function ReleaseCard({
       void prefetchBook(queryClient, item.bookId)
     } else {
       preloadSeriesPage()
-      rememberSeries({ id: item.seriesId, title: item.title, cover_url: item.coverUrl, series_type: item.category as BookFormat })
+      rememberSeries({ id: item.seriesId, title: item.title, series_type: item.category as BookFormat })
       void prefetchSeries(queryClient, item.seriesId)
     }
   })

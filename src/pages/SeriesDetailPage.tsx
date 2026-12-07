@@ -24,6 +24,11 @@ const PAGE = 'mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8'
 
 export default function SeriesDetailPage() {
   const { id } = useParams()
+  // One instance per series: the expanded synopsis and the "started pending" flag must not carry over to the next one.
+  return <SeriesDetail key={id} id={id} />
+}
+
+function SeriesDetail({ id }: { id: string | undefined }) {
   const series = useSeries(id)
   const books = useSeriesBooks(id)
   useEffect(() => {
@@ -179,7 +184,7 @@ function bookToCard(b: SeriesBookRow, s: SeriesOverview, specials: number, capti
 }
 
 /** The header's fields. Before the series query answers only the ones a card knew are present (see lib/seeds.ts). */
-type HeaderData = Pick<SeriesOverview, 'id' | 'title' | 'cover_url' | 'series_type'> & Partial<SeriesOverview>
+type HeaderData = Pick<SeriesOverview, 'id' | 'title' | 'series_type'> & Partial<SeriesOverview>
 
 function SeriesHeader({ s, ready, regular, instant }: { s: HeaderData | null; ready: boolean; regular: SeriesBookRow[]; instant: boolean }) {
   const { user } = useAuth()
@@ -203,7 +208,7 @@ function SeriesHeader({ s, ready, regular, instant }: { s: HeaderData | null; re
     <header className="grid gap-7 md:grid-cols-[240px_1fr] md:gap-10 lg:grid-cols-[280px_1fr]">
       {/* No entrance animation when the same cover was already painted from the card's data: it would blink. */}
       <motion.div initial={instant || !ready ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mx-auto w-44 sm:w-52 md:w-full">
-        {s ? (
+        {s && s.cover_url !== undefined ? (
           <CoverImage src={s.cover_url} title={s.title} subtitle={authors[0]} category={s.series_type} eager rounded="rounded-xl" sizes="(min-width: 1024px) 280px, (min-width: 768px) 240px, (min-width: 640px) 208px, 176px" />
         ) : (
           <Skeleton className="aspect-[2/3] w-full rounded-xl" />
