@@ -1,0 +1,1092 @@
+{
+  "publisher": "SALMON BOOKS",
+  "key": "salmonbooks",
+  "source": "https://salmonbooks.net",
+  "generated_at": "2026-12-07T08:34:12.814Z",
+  "summary": {
+    "series": 28,
+    "books": 31,
+    "merchandise": 0,
+    "with_cover": 30,
+    "with_synopsis": 31,
+    "with_isbn": 15,
+    "with_price": 31,
+    "with_date": 0,
+    "with_authors": 0,
+    "series_with_genres": 9,
+    "products_listed": 31,
+    "products_read": 31
+  },
+  "warnings": [
+    "salmonbooks:11657 หมาแก่ผจญภัย: no flat front cover >= 300px (260320-หมาแก่ผจญภัย-Salmon-1-scaled.png: 2560x2560 not a flat-cover shape; 260320-หมาแก่ผจญภัย-Salmon-Jacket-1-scaled.png: 2560x2560 not a flat-cover shape; 260320-หมาแก่ผจญภัย-Salmon-2-scaled.png: 2560x2560 not a flat-cover shape; 260320-หมาแก่ผจญภัย-Salmon-3-scaled.png: 2560x2560 not a flat-cover shape; 260320-หมาแก่ผจญภัย-Salmon-4-scaled.png: 2560x2560 not a flat-cover shape); cover_url left null",
+    "salmonbooks:632:1 กลับหลังหัน: no number in the title but the series has volume 2; set to volume 1",
+    "5 covers are the flat cover on a white 3:4 canvas (\"MNM\" files; trim the margin when rehosting): salmonbooks:436, salmonbooks:384, salmonbooks:285, salmonbooks:356, salmonbooks:287",
+    "authors not collected: the source has no structured credits (descriptions name them in free text only)",
+    "publication_date not collected: the shop gives only the date the product was posted (bulk upload 2019 for most)"
+  ],
+  "series": [
+    {
+      "ref": "salmonbooks:series:100-ขั้นตอนสู่การเลิกรา",
+      "title": "100 ขั้นตอนสู่การเลิกรา",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "salmonbooks:616",
+          "title": "100 ขั้นตอนสู่การเลิกรา",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/COVER_100เลิก.png",
+          "synopsis": "100 ขั้นตอนสู่การเลิกรา’ ฮาวทูประหลาดโลก โดย แชมป์–ทีปกร วุฒิพิทยามงคล (เจ้าของเดียวกับ ‘100 ขั้นตอนสู่ความล้มเหลว’) ซึ่งครั้งนี้เขาจะมาเผยเคล็ดลับวิธีทำอย่างไรให้ความรักของคุณพังทลายลงในชั่วพริบตา",
+          "price": 220,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/100-breakup/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic Essay",
+        "breakup",
+        "Comics-Illustration",
+        "concept",
+        "howto",
+        "idea",
+        "love",
+        "teepagorn"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:100-ขั้นตอนสู่ความล้มเหลว",
+      "title": "100 ขั้นตอนสู่ความล้มเหลว",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:643",
+          "title": "100 ขั้นตอนสู่ความล้มเหลว",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/COVER_100fail.png",
+          "synopsis": "’100 ขั้นตอนสู่ความล้มเหลว’ เหมาะสำหรับบุคคลที่อยากจะสำเร็จเสร็จสิ้นอะไรสักอย่างหนึ่งในชีวิต (โดยเห็นว่าความสำเร็จในความล้มเหลวก็คือความสำเร็จนี่นา!) พบหนังสือฮาวทูสู่ความล้มเหลวที่จะรวมสารพัดขั้นตอนสุดเสียดสีที่จะพาคุณล้มละลายไปพร้อมๆ กัน",
+          "price": 220,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/100-step-to-fail/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic Essay",
+        "Comics-Illustration",
+        "concept",
+        "fail",
+        "howto",
+        "idea",
+        "teepagorn"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:10-things-i-hate-about-maohai-บ้านนี้หมาไม่เห่า",
+      "title": "10 THINGS I HATE ABOUT MAOHAI บ้านนี้หมาไม่เห่า",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:2225",
+          "title": "10 THINGS I HATE ABOUT MAOHAI บ้านนี้หมาไม่เห่า",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2022/03/02_COVER_10-THINGS-I-HATE-ABOUT-MAOHAI-scaled.jpg",
+          "synopsis": "เรื่องราวในบ้านที่ไม่เคยเงียบเหงา หลังจากคุณพ่อพา ‘เม่าไห่’ หมาพันธุ์บาเซนจิที่ซุกซนเกินต้าน บ้าพลังเกินร้อยเข้ามาเป็นหนึ่งในสมาชิก ความอลหม่าน วุ่นวาย ปั่นป่วนก็บังเกิด จนเหล่ามนุษย์ได้แต่กุมขมับไม่เว้นวัน เป็นเหตุให้ ‘บะหมี่—พลอยจะเพลิน เผ่าพันเลิด’ ขอออกโรงประกาศความแสบ เปิดโปงความซ่าของหมาตัวนี้ให้สาแก่ใจ\n\n‘10 THINGS I HATE ABOUT MAOHAI บ้านนี้หมาไม่เห่า’ บันทึกวีรกรรมแสบซ่าบ้าบอของหมาหนึ่งตัวที่ไม่เคยมีคำว่ากลัวอยู่ในพจนานุกรม ตั้งแต่เป็นจอมโจรขโมยของ นักวิ่งบ้าพลัง นักผูกมิตรกับคนแปลกหน้า นักแสดงหญิงยอดเยี่ยม นักก่อกวนอันดับหนึ่ง และอีกหลายสิ่งที่หมาตัวหนึ่งจะทำได้ (ยกเว้นอยู่นิ่งๆ และเห่าแบบหมาตัวอื่น…) บอกเล่าความในใจโดยมนุษย์คู่ปรับตลอดกาล ผู้ต้องคอยเลี้ยงดูด้วยความจำเป็น ด้วยความห่วงใย และด้วยความร้ากกกก (?) เกินร้อย",
+          "price": 255,
+          "currency": "THB",
+          "isbn": "9786162985393",
+          "product_url": "https://salmonbooks.net/product/maohai/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "comic",
+        "dog"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:กลับหลังหัน",
+      "title": "กลับหลังหัน",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:632:1",
+          "title": "กลับหลังหัน",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/09_COVER_กลับหลังหัน1-scaled.jpg",
+          "synopsis": "การ์ตูนรวมประสบการณ์ในวัยเด็ก ผลงานสดใหม่ของ ART JEENO นักวาดชาวเชียงใหม่ที่หยิบเอาเรื่องราวส่วนตัวมาตีแผ่ได้ครอบคลุมจนเมื่อใครได้อ่านเป็นต้องหัวเราะน้ำตาไหลถึงชีวิตที่ผ่านมาของตัวเอง",
+          "price": 175,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/back/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "salmonbooks:610:2",
+          "title": "กลับหลังหัน ๒",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/05_COVER_กลับหลังหัน2-scaled.jpg",
+          "synopsis": "ART JEENO กลับมาชวนเจาะอดีตย้อนกลับไปหาสมัยวัยเกรียนกันอีกครั้งกับ ‘กลับหลังหัน ๒’ ที่จะป่วนหนัก ฮาแตก เพี้ยนจัดหนักแค่ไหน ต้องตามไปดูวีรกรรมย้อนหลังของเขา รับรองว่าขำจนลืมวันลืมคืน!",
+          "price": 175,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/back2/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "artjeeno",
+        "childhood",
+        "Comics-Illustration",
+        "memoir",
+        "nostalgia"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:กูลิโกะ",
+      "title": "กูลิโกะ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:436",
+          "title": "กูลิโกะ",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/MNM_GULIKO.png",
+          "synopsis": "การ์ตูนว่าด้วยเรื่องราวของ ‘กูลิโกะ’ หุ่นยนต์ตัวหนึ่งที่อุตริปิดสวิตช์ตัวเองแล้วตื่นขึ้นมาในโลกร้อยกว่าปีข้างหน้า แล้วมาพบกับลูกหลานตระกูล ‘นาบิโตะ’ ที่กำลังทำการทดลองว่าประตูแห่งกาลเวลามีจริงมั้ย ภารกิจส่งหุ่นยนต์กลับอดีตจึงเกิดขึ้น กูลิโกะจะได้กลับไปยังช่วงเวลาที่เขาเคยอยู่หรือเปล่า พบคำตอบได้ใน ‘GOOLIKO’ การ์ตูนเบาสมองแห่งโลกไร้อนาคต",
+          "price": 195,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/gooliko/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic Parody",
+        "Comics-Illustration",
+        "sahredtoy"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:ความรักประมาณนี้",
+      "title": "ความรักประมาณนี้",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:580",
+          "title": "ความรักประมาณนี้",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/02_COVER_ความรักประมาณนี้-scaled.jpg",
+          "synopsis": "‘PICTURING MY LOVE ความรักประมาณนี้’ กราฟิกโนเวลสัญชาติจีน ผลงานของนักเขียนหนุ่ม Anthony และนักวาดภาพประกอบสาว echo ที่เล่าเรื่องราวของกระต่ายอกหักผู้ล่วงรู้ความหมายของความรักจากการออกเดินทางตามหาต้นไม้ที่อดีตคนรักของเขาอยากหาให้เจอ",
+          "price": 195,
+          "currency": "THB",
+          "isbn": "9786162980589",
+          "product_url": "https://salmonbooks.net/product/picturing-my-love/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Graphic Novel"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:ชีวิต-175-ซม",
+      "title": "ชีวิต 175 ซม.",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:548",
+          "title": "ชีวิต 175 ซม.",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/COVER_175.png",
+          "synopsis": "ชีวิต 175 ซม.’ COMIC-ESSAY เล่มใหม่ผลงาน Plariex นักเขียนสาวร่างโย่งที่จะมาระบายความในใจเกี่ยวกับปัญหาของสาวประเภทสูง เช่น ถูกเพื่อนใช้เป็นที่บังแดด, หาเสื้อผ้าใส่ยาก, ตัดผมสั้นก็ถูกหาว่าเป็นทอม, เวลาไปดูหนังก็กลัวนั่งบังคนอื่น และที่สำคัญหาแฟนยากด้วยนะเธอ (ร้องไห้)",
+          "price": 175,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/175cm/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic Essay",
+        "comic",
+        "Comics-Illustration",
+        "girl",
+        "perspective",
+        "plariex"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:ชีวิตดีดี-ที่ลงตัว-life-is-better",
+      "title": "ชีวิตดีดี ที่ลงตัว LIFE IS BETTER",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:384",
+          "title": "ชีวิตดีดี ที่ลงตัว LIFE IS BETTER",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/04/MNM-ชีวิตดีๆ.png",
+          "synopsis": "รวมการ์ตูนแก๊กสะท้อนสังคมจาก ‘สะอาด’ นักเขียนการ์ตูนช่างสังเกตผู้หยิบเหตุการณ์ในชีวิตประจำวันมาเสียดสีอย่างแสบสัน ชวนให้นึกไปถึงชีวิต หน้าที่การงาน สิ่งแวดล้อม การเดินทาง รวมถึงกิจวัตรประจำวันในสังคมเมืองที่ก่อให้เกิดคำถามว่าทุกวันนี้ ‘ชีวิตดีๆ ที่ลงตัว’ แล้วหรือยัง",
+          "price": 265,
+          "currency": "THB",
+          "isbn": "9786162983313",
+          "product_url": "https://salmonbooks.net/product/life-is-better/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "bangkok",
+        "comic",
+        "life"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:ใต้แสงธูป",
+      "title": "ใต้แสงธูป",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Horror"
+      ],
+      "books": [
+        {
+          "ref": "salmonbooks:461",
+          "title": "ใต้แสงธูป",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/05_COVER_ใต้แสงธูป.jpg",
+          "synopsis": "การ์ตูนเซอร์เรียลกึ่งโรแมนติกว่าด้วยชีวิตของวัยรุ่นสาวที่อาศัยอยู่ในห้องพักเดียวกับผี! ผลงานเรื่องยาวเล่มแรกจาก ‘จัง’ นักวาดที่จะทำให้เราเกิดคำถามว่า ‘คน’ กับ ‘ผี’ อยู่ร่วมกันได้มั้ย",
+          "price": 170,
+          "currency": "THB",
+          "isbn": "9786162982538",
+          "product_url": "https://salmonbooks.net/product/incense-light/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "ghost",
+        "jung"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:ทีมขี้เกียจ",
+      "title": "#ทีมขี้เกียจ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:285",
+          "title": "#ทีมขี้เกียจ",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/03/240212_MNM-LAZY.png",
+          "synopsis": "คู่มือการขี้เกียจให้เกิดประโยชน์จาก ‘ทีปกร วุฒิพิทยามงคล’ มนุษย์ผู้นั่งแยกประเภทความขี้เกียจในตัว เรียนรู้ที่จะอยู่มัน และฝึกฝนให้รู้ทัน เพื่อให้เกิดหนทางไปสู่ความขี้เกียจได้อย่างสบายใจ นำเสนอผ่านบทความกึ่งจริงจังกึ่งขำๆ ตบท้ายด้วย ‘แมวเย้’ การ์ตูนสี่ช่องที่จะมาชวนให้คุณเป็น #ทีมขี้เกียจ หน้าตาเฉย",
+          "price": 325,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/lazy/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "comic",
+        "แมวเย้"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:ในสายตาของเธอ-เห็นฉันเป็นตัวอะไร",
+      "title": "ในสายตาของเธอ เห็นฉันเป็นตัวอะไร",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:511",
+          "title": "ในสายตาของเธอ เห็นฉันเป็นตัวอะไร",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/COVER_ในสายตาเธอ.png",
+          "synopsis": "เรื่องราวความรักของเหล่าสรรพสัตว์ที่ถูกถ่ายทอดผ่านภาพวาดมากรายละเอียด และถ้อยคำสั้นกระชับที่พร้อมจะสะเทือนจิตใจของมนุษย์ทุกเพศทุกวัยเมื่อได้อ่าน",
+          "price": 230,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/in-your-eyes/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Graphic Novel",
+        "Comics-Illustration",
+        "jung"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:พูดอะไรไม่ได้ให้หมีเขี่ย-ฉบับ-คุย-คุ้ย-เขี่ย",
+      "title": "พูดอะไรไม่ได้ให้หมีเขี่ย ฉบับ คุย คุ้ย เขี่ย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:546",
+          "title": "พูดอะไรไม่ได้ให้หมีเขี่ย ฉบับ คุย คุ้ย เขี่ย",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/15_COVER_พูดอะไรไม่ได้ให้หมีเขี่ย-scaled.jpg",
+          "synopsis": "พูดอะไรไม่ได้ให้หมีเขี่ย’ ฉบับ คุย คุ้ย เขี่ย การ์ตูนเสียดสีสังคม ว่าด้วยหมีเล็ก หมีใหญ่ สองหมีปากจัดที่ทำเนียนประกาศตนเป็นผู้สื่อข่าวหยิบเอาปัญหาที่เราพบอยู่ทุกเมื่อเชื่อวันในโลกใบนี้มาตีแผ่ จิกกัด และเสียดสี จนเราเลือกไม่ถูกว่าควรจะขำกับเรื่องแต่งในหน้ากระดาษ หรือคิดสงสารตัวเองที่ต้องอยู่ในสังคมบิดๆ เบี้ยวๆ แบบนี้กันดี",
+          "price": 50,
+          "currency": "THB",
+          "isbn": "9786162981012",
+          "product_url": "https://salmonbooks.net/product/bear/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "Comics-Illustration",
+        "Culture-History",
+        "thaiculture",
+        "หนังสือเกรดB"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:เมจิคัลเกิน-นันทพร",
+      "title": "เมจิคัลเกิน นันทพร",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Fantasy"
+      ],
+      "books": [
+        {
+          "ref": "salmonbooks:428",
+          "title": "เมจิคัลเกิน นันทพร",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/04_COVER_MAGICALGIRL.jpg",
+          "synopsis": "‘เมจิคัลเกิน นันทพร’ การ์ตูนเล่มเดียวจบผลงานของ ‘toma’ (โต๋มะ) นักวาดการ์ตูนสาวที่หยิบเอาเรื่องราวในรั้วโรงเรียนและสาวน้อยเวทมนตร์มายั่วล้อจนกลายเป็นเรื่องราวของ ‘นันทพร’ เด็กสาวมัธยมปลายสุดจืดผู้มีความฝันอยากมีพลังวิเศษและได้อยู่ในโลกเวทมนตร์แฟนตาซีสุดมุ้งมิ้ง จนเมื่อได้พบกับ ‘คาปิบาบาร่า’ เจ้าหญิงจากต่างดาวที่หน้าตาเหมือนฮิปโปยักษ์ และมีคฑารูปก้นเพี้ยนๆ เป็นอาวุธประจำกาย นับแต่นั้นมา ชีวิตแสนจืดชืดและยืดยาดของนันทพรก็เปลี่ยนไปราวตีลังกากลับหลัง…",
+          "price": 265,
+          "currency": "THB",
+          "isbn": "9786162982828",
+          "product_url": "https://salmonbooks.net/product/magical/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "comic",
+        "fantasy",
+        "student"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:หมาแก่ผจญภัย",
+      "title": "หมาแก่ผจญภัย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:11657",
+          "title": "หมาแก่ผจญภัย",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": "เรื่องราวการผจญภัยของหมาจรตัวหนึ่งที่เคยใช้ชีวิตโลดแล่นผจญภัยโดยไม่กังวลใดๆ ก่อนได้พบกับหญิงสาวคนหนึ่งที่ทำให้มันเริ่มคิดว่าการผจญภัยของมันจะมีความหมายและน่าจดจำกว่า หากทำให้หญิงสาวคนนี้มีความสุขได้ นิทานที่ได้รับแรงบันดาลใจจากภาพยนตร์ โกฮัง..หัวใจโกโฮม\n\nแต่งเรื่องราวโดย อัตตา เหมวดี หนึ่งในผู้กำกับภาพยนตร์ และวาดภาพโดย Chickenmew",
+          "price": 235,
+          "currency": "THB",
+          "isbn": "9786162986901",
+          "product_url": "https://salmonbooks.net/product/gohan/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Graphic Novel"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:best-before",
+      "title": "BEST BEFORE",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "salmonbooks:440",
+          "title": "BEST BEFORE",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/21_COVER_BEST-BEFORE-scaled.jpg",
+          "synopsis": "จะเกิดอะไรขึ้น เมื่อ ‘เอียน’ ใช้เครื่องไทม์แมชชีนข้ามเวลาไป 6 สัปดาห์ข้างหน้าแล้วเห็นตัวเองกำลังโดน ‘มาร์โก้’ แฟนสาวบอกเลิก เมื่อกลับมาเวลาปัจจุบัน เขาจะเปลี่ยนแปลงตัวเองได้มั้ย หรือการกระทำเพียงเล็กน้อยจะทำให้เรื่องราวอีก 6 สัปดาห์ไม่เหมือนเดิมได้หรือเปล่า",
+          "price": 250,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/best-before/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "Comics-Illustration",
+        "love",
+        "relationship",
+        "tuna",
+        "หนังสือเกรดB"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:discovery-love",
+      "title": "DISCOVERY LOVE",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "salmonbooks:637",
+          "title": "DISCOVERY LOVE",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/07_COVER_DISCOVERY-LOVE-scaled.jpg",
+          "synopsis": "‘Discovery Love’ หรือชื่อเดิม ‘โลมาหลงรักกาแฟร้อน’ เป็นหนังสือเล่มแรกในชีวิตของ ENZO นักวาดหนุ่มวัย 37 ปี ที่ถ่ายทอดมุมมองของความรักผ่านเรื่องราวของสัตว์นานาชนิดที่ทำให้คนมีรัก (หรือเคยมีความรัก) ต้องหวั่นไหวเมื่อได้อ่าน",
+          "price": 159,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/discovery-love/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Graphic Novel",
+        "animal",
+        "Comics-Illustration",
+        "Fiction-Literature",
+        "graphic",
+        "love"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:have-a-good-die-วันนี้คือวันตายของเจ้า",
+      "title": "HAVE A GOOD DIE วันนี้คือวันตายของเจ้า!",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Comedy"
+      ],
+      "books": [
+        {
+          "ref": "salmonbooks:2069",
+          "title": "HAVE A GOOD DIE วันนี้คือวันตายของเจ้า!",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2021/10/03_DIE-01.png",
+          "synopsis": "ระทึกและหฤหรรษ์ไปกับความตายที่อยู่รอบตัวของ ‘พี่โป้ง’ (PPONG) คาแรกเตอร์การ์ตูนที่ไม่รู้ว่าวันสุดท้ายของชีวิตจะมาถึงเมื่อไหร่ และมาแบบไหนก็ไม่รู้ อาจตายเพราะโดนสัตว์เขมือบ ตายไปพร้อมๆ กับเพื่อนรัก ตายเพราะสิ่งลี้ลับพิศวง งานรัดตัวตาย ภูเขาไฟระเบิด เจ้าพ่อยากูซ่าสั่งฆ่า ยักษ์จับโยนลงหม้อชาบู หรือมนุษย์ต่างดาวลักพาตัวไปทดลองก็ได้ วาดโดยเจ้าของเพจเฟซบุ๊ก PPONG 4KOMA Everyday ผู้ได้แรงบันดาลใจจากการสูญเสียและอยากบอกเล่าความธรรมดาแห่งชีวิต",
+          "price": 215,
+          "currency": "THB",
+          "isbn": "9786162985300",
+          "product_url": "https://salmonbooks.net/product/have-a-good-die/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "comic",
+        "Humour",
+        "life"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:hormones-the-series-ฉบับ-act-art",
+      "title": "HORMONES THE SERIES ฉบับ ACT-ART",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:540",
+          "title": "HORMONES THE SERIES ฉบับ ACT-ART",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/03_COVER_HORMONES-scaled.jpg",
+          "synopsis": "HORMONES THE SERIES’ ฉบับ ‘ACT-ART’ ว่าด้วยเรื่องราวของ สมพงษ์ ตัวละครสุดเนิร์ดที่จะถูก ART JEENO นำมาตีความใหม่ ปรุงแต่งที่มาที่ไปว่าเหตุการณ์ว้าวุ่นที่เกิดขึ้นในรั้วโรงเรียนน.ด.บ. เกี่ยวข้องอะไรกับเด็กแว่นคนนี้?!HORMONES THE SERIES’ ฉบับ ‘ACT-ART’ ว่าด้วยเรื่องราวของ สมพงษ์ ตัวละครสุดเนิร์ดที่จะถูก ART JEENO นำมาตีความใหม่ ปรุงแต่งที่มาที่ไปว่าเหตุการณ์ว้าวุ่นที่เกิดขึ้นในรั้วโรงเรียนน.ด.บ. เกี่ยวข้องอะไรกับเด็กแว่นคนนี้?!",
+          "price": 165,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/act-art/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "artjeeno",
+        "Comics-Illustration",
+        "hormone",
+        "hormonetheseries",
+        "หนังสือเกรดB"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:i-like-like-you",
+      "title": "I LIKE LIKE YOU",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "salmonbooks:545",
+          "title": "I LIKE LIKE YOU",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/16_COVER_I-LIKE-LIKE-YOU-scaled.jpg",
+          "synopsis": "วัยรุ่น’ กับ ‘ไฮสคูล’ คือส่วนผสมสำคัญใน ‘I LIKE LIKE YOU’ การ์ตูนรสชาติละมุน ผลงานเล่มแรกของ TUNA Dunn นักวาดสาวหน้าใหม่ของชาวแซลมอนที่หยิบเรื่องราวกวนใจวัยรุ่นทุกยุคสมัยอย่าง ‘ความรัก’ และ ‘การหาตัวตน’ มานำเสนอในมุมมองของตัวละครหลากมิติที่ต่างก็เวียนวนอยู่กับการหาคำตอบของปัญหาเหล่านี้",
+          "price": 175,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/i-like-like-you/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "Comics-Illustration",
+        "like",
+        "love",
+        "tuna"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:juice",
+      "title": "JUICE",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Comedy"
+      ],
+      "books": [
+        {
+          "ref": "salmonbooks:568:1",
+          "title": "JUICE #1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/10_COVER_JUICE1-scaled.jpg",
+          "synopsis": "การ์ตูนขนาดยาวเล่มแรกของ ART JEENO ว่าด้วยเรื่องราวการตามหาตัวตนของ ‘ม่อน’ เด็กม.ปลายที่อยากมีชีวิตหลุดกรอบจากความเป็นติ๋ม และ ‘ทิม’ รุ่นพี่หัวแข็งที่ขบถต่อทุกสิ่ง",
+          "price": 195,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/juice-1/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "salmonbooks:458:2",
+          "title": "JUICE: YOUNG BLOOD",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2023/09/c_1438595369-e1717755583373.jpg",
+          "synopsis": "‘จุ๊ย #2’ ว่าด้วยเรื่องราวของ ‘ม่อน’ ที่ตั้งหน้าตั้งตาซ้อมกลองอย่างหนักหน่วง เพื่อจะทำให้ความฝันอยากมีวงดนตรีของ ‘ทิม’ รุ่นพี่ตัวเองเคารพได้เป็นจริง แต่ความสัมพันธ์ของทั้งสองกำลังจะเปลี่ยนไป เมื่อทิมดันไปคบกับหญิงสาวที่ม่อนหลงรัก",
+          "price": 210,
+          "currency": "THB",
+          "isbn": "9786162982521",
+          "product_url": "https://salmonbooks.net/product/juice-young-blood/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "salmonbooks:957:3",
+          "title": "JUICE: ARRIVALS",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2023/09/c_1569917915.jpg",
+          "synopsis": "บทสรุปการเคว้งคว้างกับเรื่องราวในวัยเปลี่ยนผ่านของ ‘ทิม’ เด็กหนุ่มหัวขบถกับรอยต่อในช่วงปีสุดท้ายของวัยมัธยม กับ ‘ม่อน’ เด็กหนุ่มผู้มีแต่ความสับสน ทั้งเรื่องของมิตรภาพและความสัมพันธ์ที่เขาไม่เคยเข้าใจ",
+          "price": 295,
+          "currency": "THB",
+          "isbn": "9786162984822",
+          "product_url": "https://salmonbooks.net/product/juice-arrivals/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "artjeeno",
+        "juice",
+        "Comics-Illustration",
+        "Humour"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:missed",
+      "title": "MISSED",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:515",
+          "title": "MISSED",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/14_COVER_MISSED-scaled.jpg",
+          "synopsis": "‘MISSED’ การ์ตูนขนาดยาวเรื่องแรกของ TUNA Dunn นักวาดลายเส้นมินิมอล ว่าด้วยเรื่องราวระหว่างตัดสินใจฆ่าตัวตายของ ‘ลีออน’ ชายหนุ่มที่ป่วยเป็นมะเร็งปอดและอยากบอกลา ‘จูดิธ’ หญิงสาวผู้ติดอยู่ในใจเขามาเสมอ",
+          "price": 165,
+          "currency": "THB",
+          "isbn": "9786167623184",
+          "product_url": "https://salmonbooks.net/product/missed/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "Comics-Illustration",
+        "tuna"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:now",
+      "title": "NOW",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:571",
+          "title": "NOW",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/08_COVER_NOW-scaled.jpg",
+          "synopsis": "NOW’ คือโปรเจ็กต์งานทดลองของ ART JEENO ที่เกิดจากการวาดการ์ตูนติดต่อกันเป็นเวลา 100 วันโดยไม่คิดเรื่องเตรียมไว้ก่อน กลายเป็นการ์ตูนแนวทดลองที่เซอร์เรียล แหวกแปลกกว่างานชิ้นก่อนๆ ของเจ้าตัว ว่าด้วยชีวิตของหญิงสาวที่ต้องการทำความเข้าใจกับเหตุการณ์ที่เกิดขึ้นตรงหน้า",
+          "price": 150,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/now/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "artjeeno",
+        "Comics-Illustration",
+        "now"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:office-sista",
+      "title": "OFFICE SISTA",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:578",
+          "title": "OFFICE SISTA",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/COVER_OFFICESISTA-01.png",
+          "synopsis": "รวมเรื่องเมาท์ชีวิตสาวออฟฟิซ คอมมิกเอสเสเล่มใหม่ฝีมือ PLARIEX ที่จะมาแบไต๋เทคนิคการลาหยุด หลบภัยหนาว ตีซี้รุ่นพี่ และอีกสารพัดเหตุการณ์ยุ่งเหยิงที่เกิดขึ้นได้ทุกวันทำงานตั้งแต่ 8 โมงเช้าถึง 5 โมงเย็น",
+          "price": 180,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/office-sista/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic Essay",
+        "girl",
+        "office",
+        "perspective",
+        "plariex",
+        "work"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:quarter-life-crisis",
+      "title": "QUARTER-LIFE CRISIS",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "salmonbooks:356",
+          "title": "QUARTER-LIFE CRISIS",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/03/MNM_QUARTER.png",
+          "synopsis": "100 เรื่องราวสุข เศร้า เหงา ป่วงในช่วงมึนๆ งงๆ ของชีวิต โดย ‘TUNA DUNN’ ศิลปินผู้ตกอยู่ในห้วงเวลาดังกล่าว แต่กลับมองมันด้วยความขำขันและขำขื่น",
+          "price": 230,
+          "currency": "THB",
+          "isbn": "9786162983856",
+          "product_url": "https://salmonbooks.net/product/quarter-life-crisis/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "comic",
+        "emotional",
+        "love",
+        "relationship"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:talaboo",
+      "title": "TALABOO",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:628:1",
+          "title": "TALABOO ISSUE 01",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/11_COVER_TALABOO-scaled.jpg",
+          "synopsis": "บันทึกการเดินทางสุดป่วนบนโลกมนุษย์สุดจอแจของมนุษย์ต่างดาวชาวไปป์ และแพนด้ายักษ์ผู้กร้านโลก พร้อมตัวละครสุดฮาอย่างโจรโฉดผู้อาภัพ นักประดิษฐ์ ผู้พันนักล่ายูเอฟโอ อีวัน อีทู (ที่เป็นอีที!) และหุ่นยนต์ผู้โหยหาถ่านสองเอ",
+          "price": 150,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://salmonbooks.net/product/talaboo-issue-01/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "Comics-Illustration",
+        "sahredtoy"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:uninspired-by-current-events-sorry-stories",
+      "title": "uninspired by current events: sorry stories",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:2461",
+          "title": "uninspired by current events: sorry stories",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2022/07/08_COVER_UNINSPIRED-scaled.jpg",
+          "synopsis": "นิทานภาพแสนเศร้าที่ไม่อิงกับบุคคล เหตุการณ์ หรือสถานที่ใด โดยศิลปินเจ้าของเพจคอนเทนต์ภาพสามมิติแนวเซอร์เรียล ‘uninspired by current events’ ที่คัดสรรผลงานฮิต 50 ภาพ และสร้างสรรค์ขึ้นใหม่อีก 10 ภาพ พร้อมแต่งนิทานสั้นประกอบภาพทั้งไทย-อังกฤษ เปิดมุมมองให้ตีความแบบแสบๆ คันๆ ยิ่งกว่าเดิม",
+          "price": 250,
+          "currency": "THB",
+          "isbn": "9786162985492",
+          "product_url": "https://salmonbooks.net/product/uninspired-by-current-events-sorry-stories/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Graphic Novel",
+        "politics",
+        "uninspired by current events"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:vancouver-wanderland",
+      "title": "VANCOUVER WANDERLAND",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:287",
+          "title": "VANCOUVER WANDERLAND",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/03/240313_MNM-VAN.png",
+          "synopsis": "การ์ตูนกึ่งไกด์บุ๊กการผจญภัยในเมืองที่ชื่อคุ้นหู แต่ไม่รู้ว่ามีดีอะไรของ ‘toma’ นักวาดผู้เตรียมไปร่ำเรียนต่อที่แวนคูเวอร์ เมืองที่ไม่มีไกด์บุ๊กขาย รีวิวก็หายาก จนเจ้าตัวตั้งปณิธานว่าจะนำประสบการณ์พบเจอแรคคูน พายุหิมะ เข้าร่วมงานเทศกาล แชร์บ้านกับคนท้องถิ่น และการกิน เที่ยว เล่นสไตล์แวนคูเวอร์ตลอด 1 ปีเต็มมาเขียนเป็นเล่มให้ได้!",
+          "price": 250,
+          "currency": "THB",
+          "isbn": "9786162984303",
+          "product_url": "https://salmonbooks.net/product/vancouver-wanderland/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic Essay",
+        "canada",
+        "vancouver"
+      ]
+    },
+    {
+      "ref": "salmonbooks:series:yayyayyay",
+      "title": "YAYYAYYAY",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "salmonbooks:641:1",
+          "title": "YAYYAYYAY VOL.1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://salmonbooks.net/wp-content/uploads/2019/05/06_COVER_YAYYAYYAY-scaled.jpg",
+          "synopsis": "บุ๊กกาซีนรายไตรมาสว่าด้วยการ์ตูนเรื่องยาวขนาดสั้นจากนักเขียนรุ่นใหม่ระดับแนวหน้า 13 ชีวิต ที่มาพร้อมลายเส้นการ์ตูนเนื้อหาหนักแน่น แต่ขี้เล่นน่าเอ็นดู จากฝีมือของ Puck, wazin, jiranarong, champ, Error blog, khom, 3Land และอีกมากหน้าหลายตาที่จะกระหน่ำความสนุกจนผู้อ่านต้องร้อง ‘เย’ ซ้ำๆ!",
+          "price": 50,
+          "currency": "THB",
+          "isbn": "9786169084259",
+          "product_url": "https://salmonbooks.net/product/yayyayyay-vol-1/",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": [],
+      "source_labels": [
+        "Comic",
+        "Comics-Illustration",
+        "yayyayyay",
+        "หนังสือเกรดB"
+      ]
+    }
+  ]
+}

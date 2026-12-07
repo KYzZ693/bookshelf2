@@ -283,6 +283,9 @@ function buildCatalog(products) {
     // Paging by name can return the same product twice when the catalog changes mid-download.
     if (seen.has(p.sku)) continue
     seen.add(p.sku)
+    // "LNLH…", "MGLH…": Lily House titles that the Phoenix Next shop also sells. Lily House is imported from its
+    // own shop (scripts/data/lilyhouse.json), so they are not Phoenix Next books (owner, 7 Dec 2026).
+    if (/^[A-Z]{2}LH\d/i.test(p.sku ?? '')) { skip('Lily House title (sold by the Phoenix Next shop)'); continue }
     const { prefix, rest, tags } = splitPrefix(p.name ?? '')
     const kind = prefix ? PREFIX_TYPE[prefix] : null
     if (!kind) { skip(tags.length ? `prefix (${tags.join(')(')})` : 'no prefix (tests, bags, codes)'); continue }

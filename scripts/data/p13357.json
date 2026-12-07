@@ -1,0 +1,1892 @@
+{
+  "publisher": "13357 Publishing",
+  "key": "p13357",
+  "source": "https://www.13357.co",
+  "generated_at": "2026-12-07T07:47:12.240Z",
+  "summary": {
+    "series": 39,
+    "books": 54,
+    "merchandise": 0,
+    "with_cover": 53,
+    "with_isbn": 51,
+    "with_synopsis": 49,
+    "series_with_genres": 35,
+    "with_authors": 54,
+    "products_read": 78,
+    "products_in_sitemap": 78,
+    "images_checked": 56,
+    "skipped": {
+      "non-fiction (ความเรียงบันทึกประสบการณ์)": 9,
+      "defective-stock listing (สินค้ามีตำหนิ)": 1,
+      "non-fiction (การเงิน การลงทุน)": 6,
+      "non-fiction (สารคดีการเดินทาง)": 1,
+      "non-fiction (พัฒนาตนเอง)": 1,
+      "detective puzzle / game book (เกมสืบสวน), not narrative fiction": 3,
+      "box set repackaging volumes already listed": 3
+    },
+    "notes": [
+      "price = the cover price (\"ราคาปก\") in the description, else the list (crossed-out) price on the category page, else the sale price (listed in a warning)",
+      "genres mapped from shop categories to existing genre names; every shop category is kept in series.source_categories",
+      "reprints / new covers / editor’s editions are regular books with edition_notes; spray-edge copies are special; the English translation is edition_type other"
+    ]
+  },
+  "warnings": [
+    "category page not available: https://www.13357.co/category/3377/จิตวิทยาและพัฒนาตัวเอง",
+    "product 29981 \"BoxSet Dear Dopamine ลุ่มหลงจงรัก\": only shop categories (Box Set); kept as fiction (guess)",
+    "product 30554 \"Boxset เกียร์สีขาวกับกาวน์สีฝุ่น\": only shop categories (Box Set); kept as fiction (guess)",
+    "product 30566 \"BoxSet สามฤดูเป็นหนึ่งเรา\": only shop categories (Box Set); kept as fiction (guess)",
+    "product 30898 \"สามฤดูเป็นหนึ่งเรา Box เปล่า + เล่มพิเศษ\": only shop categories (Box Set); kept as fiction (guess)",
+    "product 38659 \"กาสักอังก์ฆาต ฉบับมังงะ (เล่ม 1, 2)\": one product holds volumes 1-2; kept as one set (edition boxset), not split",
+    "product 30898 \"สามฤดูเป็นหนึ่งเรา Box เปล่า + เล่มพิเศษ\": no flat portrait cover >= 300px in the gallery; cover_url left null",
+    "product 30898: sku \"7986169354451490\" is not a valid ISBN-13; isbn left null",
+    "product 37828: sku \"9786168296069\" is not a valid ISBN-13; isbn left null",
+    "product 38052: sku \"998877665544\" is not a valid ISBN-13; isbn left null",
+    "product 38196: cover price 280 in the description but list price 300 on the category page; kept 280",
+    "product 38659: cover is gallery image #3 (checked by eye: #1 is a landscape promo of both volumes, #2 the volume 2 cover, #3 the volume 1 cover)",
+    "product 38659: image size unknown for https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/1791561368522.jpg",
+    "product 38659: first gallery image is not a portrait cover; used image #3 (501x715)",
+    "product 38672 \"The Raven’s Execution (กาสักอังก์ฆาต ฉบับแปลภาษาอังกฤษ)\": no author line",
+    "p13357:38660 \"คิมหันต์สุดท้ายของเจ้าชายจิ้งจอก\": shop credit \"กิตติศักดิ์ คงคา\" differs from the first edition p13357:34004 (\"นายพินต้า\"); used the first edition's author (guess)",
+    "p13357:38672 \"The Raven’s Execution (กาสักอังก์ฆาต ฉบับแปลภาษาอังกฤษ)\": shop credit \"(none)\" differs from the first edition p13357:36340 (\"กิตติศักดิ์ คงคา\"); used the first edition's author (guess)"
+  ],
+  "series": [
+    {
+      "ref": "p13357:series:กาสักอังก์ฆาต",
+      "title": "กาสักอังก์ฆาต",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "source_categories": [
+        "การ์ตูน",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38659",
+          "title": "กาสักอังก์ฆาต ฉบับมังงะ (เล่ม 1, 2)",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "boxset",
+          "edition_notes": "เล่ม 1-2 (ชุด)",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/1791561378320.jpg",
+          "synopsis": "นักสืบซินแคลร์ตัดสินใจบวชที่วัดป่าบนเกาะร้างแต่กลับต้องมาเจอคดีปริศนาฆาตกรรมห้อง “เปิด” ตาย\nเหยื่อถูกฆ่าอย่างอิสระ แต่ฆาตกรถูกขังในห้องปิด\n\n“ศาสตราจารย์ซินแคลร์” นักสืบหนุ่มตัดสินใจหนีความรู้สึกผิดในใจด้วยการไปบวชที่วัดป่าบนเกาะร้างห่างไกลไร้สัญญาณโทรศัพท์มือถือ\nแทนที่จะได้สงบ แต่กลับต้องไปเจอคดีฆาตกรรมแสนประหลาดเพราะผู้ต้องสงสัยทุกคนถูกขังอยู่ในหอสำนึกตน\nแต่ผู้ตายกลับถูกฆ่าอยู่ข้างนอกคนเดียว งานนี้นักสืบหนุ่มต้องยืมมือพี่ชายฝาแฝดอย่าง “สารวัตรเดเมียน”\nมาช่วยคลี่คลายคดีแสนซับซ้อนเสียแล้ว",
+          "price": 378,
+          "currency": "THB",
+          "isbn": "9786168296738",
+          "product_url": "https://www.13357.co/product/38659-44180/%E0%B8%81%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%81%E0%B8%AD%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B9%8C%E0%B8%86%E0%B8%B2%E0%B8%95-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-2",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:กาสักอังก์ฆาต-นิยาย",
+      "title": "กาสักอังก์ฆาต (นิยาย)",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Mystery"
+      ],
+      "source_categories": [
+        "นวนิยายสืบสวน",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:36340",
+          "title": "กาสักอังก์ฆาต",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%81%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%81%E0%B8%AD%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B9%8C%E0%B8%86%E0%B8%B2%E0%B8%95_font.jpg",
+          "synopsis": "“ศาสตราจารย์ซินแคลร์” นักสืบหนุ่มตัดสินใจหนีความรู้สึกผิดในใจด้วยการไปบวชที่วัดป่าบนเกาะร้างห่างไกลไร้สัญญาณโทรศัพท์มือถือ แทนที่จะได้สงบ แต่กลับต้องไปเจอคดีฆาตกรรมแสนประหลาดเพราะผู้ต้องสงสัยทุกคนถูกขังอยู่ในหอสำนึกตน แต่ผู้ตายกลับถูกฆ่าอยู่ข้างนอกคนเดียว งานนี้นักสืบหนุ่มต้องยืมมือพี่ชายฝาแฝดอย่าง “สารวัตรเดเมียน” มาช่วยคลี่คลายคดีแสนซับซ้อนเสียแล้ว...",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296271",
+          "product_url": "https://www.13357.co/product/36340-40774/%E0%B8%81%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%81%E0%B8%AD%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B9%8C%E0%B8%86%E0%B8%B2%E0%B8%95",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        },
+        {
+          "ref": "p13357:38657",
+          "title": "กาสักอังก์ฆาต (ฉบับบรรณาธิการใหม่ 2026)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ฉบับบรรณาธิการใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%9B%E0%B8%81%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1_%E0%B8%81%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%81%E0%B8%AD%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B9%8C%E0%B8%86%E0%B8%B2%E0%B8%95_2026_edit_2_font.png",
+          "synopsis": "นักสืบซินแคลร์ตัดสินใจบวชที่วัดป่าบนเกาะร้างแต่กลับต้องมาเจอคดีปริศนาฆาตกรรมห้อง “เปิด” ตาย เหยื่อถูกฆ่าอย่างอิสระ แต่ฆาตกรถูกขังในห้องปิด\n\n“ศาสตราจารย์ซินแคลร์” นักสืบหนุ่มตัดสินใจหนีความรู้สึกผิดในใจด้วยการไปบวชที่วัดป่าบนเกาะร้างห่างไกลไร้สัญญาณโทรศัพท์มือถือ แทนที่จะได้สงบ แต่กลับต้องไปเจอคดีฆาตกรรมแสนประหลาดเพราะผู้ต้องสงสัยทุกคนถูกขังอยู่ในหอสำนึกตน แต่ผู้ตายกลับถูกฆ่าอยู่ข้างนอกคนเดียว งานนี้นักสืบหนุ่มต้องยืมมือพี่ชายฝาแฝดอย่าง “สารวัตรเดเมียน” มาช่วยคลี่คลายคดีแสนซับซ้อนเสียแล้ว\n--------------------------------------------------------------",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786168296639",
+          "product_url": "https://www.13357.co/product/38657-44178/%E0%B8%81%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%81%E0%B8%AD%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B9%8C%E0%B8%86%E0%B8%B2%E0%B8%95-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-2026",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        },
+        {
+          "ref": "p13357:38672",
+          "title": "The Raven’s Execution (กาสักอังก์ฆาต ฉบับแปลภาษาอังกฤษ)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "other",
+          "edition_notes": "ฉบับแปลภาษาอังกฤษ (The Raven’s Execution)",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/The_Raven_s_Execution_rs_font.png",
+          "synopsis": "Professor Sinclair, a young detective,\ndecides to escape his guilt by ordaining as a monk at a remote monastery on a deserted island with no cell phone signal.\nInstead of finding peace, he stumbles upon a bizarre murder case.\nAll the suspects are confined to the Hall of Contemplation,\nwhile the victim is killed outside, alone. Under these curious circumstances,\nthe young detective is forced to enlist the help of his twin brother, Inspector Damian, to solve this complex case…",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786168296646",
+          "product_url": "https://www.13357.co/product/38672-44193/the-ravens-execution-%E0%B8%81%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%81%E0%B8%AD%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B9%8C%E0%B8%86%E0%B8%B2%E0%B8%95-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B8%AD%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B8%A4%E0%B8%A9",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:เกียร์สีขาวกับกาวน์สีฝุ่น",
+      "title": "เกียร์สีขาวกับกาวน์สีฝุ่น",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายวาย"
+      ],
+      "books": [
+        {
+          "ref": "p13357:31273:1",
+          "title": "เกียร์สีขาวกับกาวน์สีฝุ่น ภาค 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ฉบับรีไรท์",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/BookCover_whitegear_font.jpg",
+          "synopsis": null,
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296042",
+          "product_url": "https://www.13357.co/product/31273-31491/%E0%B9%80%E0%B8%81%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%B5%E0%B8%82%E0%B8%B2%E0%B8%A7%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B8%AA%E0%B8%B5%E0%B8%9D%E0%B8%B8%E0%B9%88%E0%B8%99-%E0%B8%A0%E0%B8%B2%E0%B8%84-1",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "p13357:31274:2",
+          "title": "เกียร์สีขาวกับกาวน์สีฝุ่น ภาค 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ฉบับรีไรท์",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/BookCover_whitegear02_font.jpg",
+          "synopsis": null,
+          "price": 350,
+          "currency": "THB",
+          "isbn": "9786168296035",
+          "product_url": "https://www.13357.co/product/31274-31492/%E0%B9%80%E0%B8%81%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%B5%E0%B8%82%E0%B8%B2%E0%B8%A7%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B8%AA%E0%B8%B5%E0%B8%9D%E0%B8%B8%E0%B9%88%E0%B8%99-%E0%B8%A0%E0%B8%B2%E0%B8%84-2",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "p13357:31275:3",
+          "title": "เกียร์สีขาวกับกาวน์สีฝุ่น ภาค 3",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ฉบับรีไรท์",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/BookCover_whitegear03_font.jpg",
+          "synopsis": null,
+          "price": 350,
+          "currency": "THB",
+          "isbn": "9786168296028",
+          "product_url": "https://www.13357.co/product/31275-31493/%E0%B9%80%E0%B8%81%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%B5%E0%B8%82%E0%B8%B2%E0%B8%A7%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B8%AA%E0%B8%B5%E0%B8%9D%E0%B8%B8%E0%B9%88%E0%B8%99-%E0%B8%A0%E0%B8%B2%E0%B8%84-3",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:คดีสมคบคิด-ทฤษฎีหักมุม-ภาคอีกด้านของเรื่องลวงโลก",
+      "title": "คดีสมคบคิด ทฤษฎีหักมุม ภาคอีกด้านของเรื่องลวงโลก",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38670",
+          "title": "คดีสมคบคิด ทฤษฎีหักมุม ภาคอีกด้านของเรื่องลวงโลก",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B8%AA%E0%B8%A1%E0%B8%84%E0%B8%9A%E0%B8%84%E0%B8%B4%E0%B8%94_%E0%B8%97%E0%B8%A4%E0%B8%A9%E0%B8%8E%E0%B8%B5%E0%B8%AB%E0%B8%B1%E0%B8%81%E0%B8%A1%E0%B8%B8%E0%B8%A1_rs_font.png",
+          "synopsis": "10 คดีสมคบคิด 10 เรื่องสะท้านโลกที่รอการค้นพบเฉลย\n\nมหาพีระมิดคิดไม่ตก | ลายเส้นจากสวรรค์ | ตำนานแหวนทะเล\nสุสานต้องสาป | สามเหลี่ยมอาถรรพ์ | นครทองคำ | ความตายกลางหิมะ\nเงาดำใต้ทะเลสาบ | วงกลมปริศนากลางทุ่ง | ปฏิบัติการเหยียบจันทร์\n\nเรื่องใดจริง เรื่องใดเท็จ ถึงเวลานำมาคลี่คลาย ตีแผ่ ค้นคว้า\nร่วมหาคำตอบสุดระทึกไปด้วยกันกับ คดีสมคบคิด ทฤษฎีหักมุม เล่มนี้",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786168296806",
+          "product_url": "https://www.13357.co/product/38670-44191/%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B8%AA%E0%B8%A1%E0%B8%84%E0%B8%9A%E0%B8%84%E0%B8%B4%E0%B8%94-%E0%B8%97%E0%B8%A4%E0%B8%A9%E0%B8%8E%E0%B8%B5%E0%B8%AB%E0%B8%B1%E0%B8%81%E0%B8%A1%E0%B8%B8%E0%B8%A1-%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%AD%E0%B8%B5%E0%B8%81%E0%B8%94%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A5%E0%B8%A7%E0%B8%87%E0%B9%82%E0%B8%A5%E0%B8%81",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา",
+            "ไดมอนด์-ฝน ลึกลับจับมาเล่า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:คิมหันต์สุดท้ายของเจ้าชายจิ้งจอก",
+      "title": "คิมหันต์สุดท้ายของเจ้าชายจิ้งจอก",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love",
+        "Romance"
+      ],
+      "source_categories": [
+        "นิยายวาย",
+        "หนังสือใหม่",
+        "นิยายรักโรแมนติก"
+      ],
+      "books": [
+        {
+          "ref": "p13357:34004",
+          "title": "คิมหันต์สุดท้ายของเจ้าชายจิ้งจอก",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%9B%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2_2.jpg",
+          "synopsis": "ก่อนฤดูร้อนนี้จะสิ้นสุดลง เขาจะต้องทำภารกิจสุดท้ายที่โลกมนุษย์ให้สำเร็จเพื่อขึ้นเป็นราชาแห่งโลกจิ้งจอก\n\n“คิมหันต์” สัตว์แพทย์หนุ่มใจดีได้ช่วยเหลือสุนัขจิ้งจอกที่โดนรถชนบนถนน เขาพามันกลับมารักษาที่คลินิกของตัวเอง แต่ก็ต้องตกใจสุดขีดเมื่อพบว่าร่างที่นอนอยู่บนเตียงผ่าตัดกลับกลายเป็นชายหนุ่มรูปงามในเช้าวันรุ่งขึ้น เด็กหนุ่มนั่นบอกว่าตัวเองเป็นเจ้าชายชื่อ “ชินอิจิ” แถมยังพูดคุยกับสัตว์เลี้ยงทุกตัวในคลินิกของเขารู้เรื่อง เจ้าชายจิ้งจอกปริศนายังขอความช่วยเหลือในการทำภารกิจสุดท้ายเพื่อขึ้นเป็นราชาก่อนฤดูร้อนจะสิ้นสุดลงอีกด้วย ...นี่มันอะไรกันเนี่ย!?\n\nพิมพ์ครั้งที่ 1\nปกอ่อน\nจำนวนหน้า : 288 หน้า\nขนาด : 13.1 x 18.5 x 1.7 CM",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296110",
+          "product_url": "https://www.13357.co/product/34004-35761/%E0%B8%84%E0%B8%B4%E0%B8%A1%E0%B8%AB%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B4%E0%B9%89%E0%B8%87%E0%B8%88%E0%B8%AD%E0%B8%81",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "p13357:38660",
+          "title": "คิมหันต์สุดท้ายของเจ้าชายจิ้งจอก",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ฉบับปกใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%84%E0%B8%B4%E0%B8%A1%E0%B8%AB%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B4%E0%B9%89%E0%B8%87%E0%B8%88%E0%B8%AD%E0%B8%81_rs_font.png",
+          "synopsis": "“คิมหันต์” สัตวแพทย์หนุ่มใจดีได้ช่วยเหลือสุนัขจิ้งจอกที่โดนรถชนบนถนน\nเขาพามันกลับมารักษาที่คลินิกของตัวเอง แต่ก็ต้องตกใจสุดขีดเมื่อพบว่า\nร่างที่นอนอยู่บนเตียงผ่าตัดกลับกลายเป็นชายหนุ่มรูปงามในเช้าวันรุ่งขึ้น\nเด็กหนุ่มบอกว่าตัวเองเป็นเจ้าชายชื่อ “ชินอิจิ” แถมยังพูดคุยกับสัตว์เลี้ยงทุกตัวในคลินิกของเขารู้เรื่อง\nเจ้าชายจิ้งจอกปริศนายังขอความช่วยเหลือในการทำภารกิจสุดท้ายเพื่อขึ้นเป็นราชาก่อนฤดูร้อนจะสิ้นสุดลงอีกด้วย...\nนี่มันอะไรกันเนี่ย!?",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786168296653",
+          "product_url": "https://www.13357.co/product/38660-44181/%E0%B8%84%E0%B8%B4%E0%B8%A1%E0%B8%AB%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%88%E0%B8%B4%E0%B9%89%E0%B8%87%E0%B8%88%E0%B8%AD%E0%B8%81",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ใครคืออองชองเต",
+      "title": "ใครคืออองชองเต",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายวาย"
+      ],
+      "books": [
+        {
+          "ref": "p13357:29960",
+          "title": "ใครคืออองชองเต",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%9B%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2.png",
+          "synopsis": "นวนิยายรักที่มาพร้อมสายลมหนาวและงานเต้นรำ\n“ทิว” เด็กชายลูกครึ่งไทยฝรั่งเศสที่จำเป็นต้องกลับมาเรียนต่อที่ประเทศไทยเพื่อโอนหน่วยกิตสอบเข้ามหาวิทยาลัย ทั้งเวลาเริ่มเรียนที่ผิดแปลก ทั้งภาษาไทยที่ยังไม่ค่อยแข็งแรง ทำให้เด็กชายลูกครึ่งนัยน์ตาสีฟ้าไม่ค่อยจะมีเพื่อนนัก\n\n“อองชองเต” บุรุษปริศนาที่เขียนจดหมายพูดคุยกับเขาผ่านทางหนังสือเรียนในห้องสมุดเป็นเพียงความสุขหนึ่งเดียวของเขา ทิวตั้งใจจะสารภาพรักกับอองชองเตจึงนัดอองชองเตออกมาพบ แต่ปรากฎว่ามีผู้ชายถึง 4 คนที่โผล่ออกมาในวันนัดและบอกว่าตัวเองเป็นอองชองเต!\n\nทั้ง “ภูผา” พี่รหัสคนเก่งที่คอยแนะนำเขาเรื่องวิชาเรียน “สายฟ้า” นักร้องนำวงดนตรีที่มีแฟนคลับเป็นกองทัพ “วาโย” นักกีฬาฟุตบอลสุดหล่อประจำทีมโรงเรียน และ “นที” หัวหน้าชมรมศิลปะผู้ลึกลับและเงียบขรึม งานนี้ทิวจึงจำเป็นต้องขอแรงจาก “อัคค์” เพื่อนคนเดียวที่เขาพอจะมีในโรงเรียนนี้ให้ช่วยค้นหาคำตอบของเรื่องราวสุดปวดหัวของมนุษย์ปริศนาคนนี้ให้ได้\n\nใครกันแน่คือคนในความลับ\n\nใครกันแน่ที่ขโมยเอาหัวใจของเขาไป\n\nใครกันแน่\n\nใครคือ... อองชองเต!\n\nขนาดเล่ม 13.1 X 18.5 ซม. ปกอ่อน\n\nจำนวนหน้า 365 หน้า",
+          "price": 350,
+          "currency": "THB",
+          "isbn": "9786169354451",
+          "product_url": "https://www.13357.co/product/29960-29264/%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%AD%E0%B8%AD%E0%B8%87%E0%B8%8A%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%95",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ใครตายก่อนชนะ",
+      "title": "ใครตายก่อนชนะ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Mystery"
+      ],
+      "source_categories": [
+        "นวนิยายสืบสวน",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38673",
+          "title": "ใครตายก่อนชนะ",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%8A%E0%B8%99%E0%B8%B0_rs_font.png",
+          "synopsis": "หากคุณแน่... เราท้าคุณมาชิงเงินรางวัล 100,000,000 บาท!\nนี่คือเกม “ใครตายก่อนชนะ” สุดยอดรายการ REALITY SHOW แห่งปี\n\nกฎข้อที่ 1 : ใครถูกคนอื่นฆ่า... ชนะ\nกฎข้อที่ 2 : ใครฆ่าคนอื่น... แพ้\nกฎข้อที่ 3 : ใครฆ่าตัวตาย... แพ้\nกฎข้อที่ 4 : ใครตายเอง... แพ้\nกฎข้อที่ 5 : ใครอยู่รอดเป็นคนสุดท้าย... ชนะ\n\nบนเกาะร้างห่างไกลที่ไม่มีกฎหมายจากประเทศใดควบคุม\nคุณปลดปล่อยสัญชาตญาณดิบได้เต็มที่\nออกฆ่า ล่าเหยื่อ ทุกวิธีประทุษกรรม\nคุณชนะ... คุณได้เงินรางวัลมหาศาลและเกียรติยศชั่วนิรันดร์!",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786168296677",
+          "product_url": "https://www.13357.co/product/38673-44194/%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%8A%E0%B8%99%E0%B8%B0",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:จวบจนสิ้นแสงแดงดาว",
+      "title": "จวบจนสิ้นแสงแดงดาว",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Literary Fiction"
+      ],
+      "source_categories": [
+        "วรรณกรรมทั่วไป",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:31717",
+          "title": "จวบจนสิ้นแสงแดงดาว",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%9B%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2_1.png",
+          "synopsis": "นวนิยายอิงประวัติศาสตร์ ที่มีพื้นหลังอยู่ในช่วงยุคสมัยการฆ่าล้างเผ่าพันธุ์เขมรแดงในประเทศกัมพูชา เรื่องราวของ “รุธิระ ธีรวงศ์” ชายหนุ่มสมาชิกตระกูลชนชั้นสูงของพนมเปญ เขาได้ตัดสินใจรับชายคนหนึ่งนาม “อุทิศ” มาเป็นผู้ดูแลความเรียบร้อยภายในบ้าน จนกระทั่งเกือบขวบปีผ่าน เพลิงโหมแห่งคอมมิวนิวต์ก็รุกเร้าเร่งเข้ามาในพนมเปญมากขึ้นทุกที สองนายบ่าวกึ่งคุ้นเคยกึ่งแปลกหน้าจึงต้องพากันระหกระเหเร่ร่อนหนีภัยสงคราม โดยมีจุดมุ่งหมายอยู่ที่สุดเขตข้ามเทือกเขาบรรทัดไปยังฝั่งประเทศไทย\n\n“บางตื่นบางฝัน ผู้ยังความทรงจำลุกขึ้นร้องไห้ แม้จะอยากลืมเลือนแค่ไหน แต่บางสิ่งที่ประทับไว้ไม่อาจลบล้างได้โดยง่าย กาลครั้งหนึ่งเมื่อไม่กี่สิบปีที่ผ่านมา นิทานแห่งความดำมืดของยุคสมัยถูกบรรเลงท่วงทำนองอันไร้ซึ่งอารยธรรมขึ้นที่นี่ วาทยากรผู้โหดร้ายไม่เคยแสดงตัวจากเงามืด โลกไม่อาจซุกโศกนาฎกรรมไว้ได้แต่ใต้พรม มนุษย์จำต้องเรียนรู้ มองเห็น หวาดกลัวความหวาดกลัวที่ดำรงอยู่ในกาลก่อนหน้า...ความทรงจำจำต้องถูกจดจำ”",
+          "price": 250,
+          "currency": "THB",
+          "isbn": "9786168296066",
+          "product_url": "https://www.13357.co/product/31717-32268/%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%88%E0%B8%99%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87%E0%B9%81%E0%B8%94%E0%B8%87%E0%B8%94%E0%B8%B2%E0%B8%A7",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสการ์ด"
+          ]
+        },
+        {
+          "ref": "p13357:37828",
+          "title": "จวบจนสิ้นแสงแดงดาว (ฉบับตีพิมพ์ใหม่)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ฉบับพิมพ์ใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/DaengDao_cover_front.jpg",
+          "synopsis": "ในโมงยามที่สงครามเย็นกำลังกัดกินเอเชียอาคเนย์ถึงขีดสุด 'รุธิระ' ได้ตัดสินใจรับชายคนหนึ่งนาม 'อุทิศ' มาเป็นผู้ดูแลความเรียบร้อยในบ้านจนเกือบขวบปีผ่าน เพลิงโหมแห่งคอมมิวนิสต์ก็รุกเร่งเข้ามาในพนมเปญทุกที นวนิยายอิงประวัติศาสตร์ สองนายบ่าวกึ่งคุ้นเคยกึ่งแปลกหน้าจึงต้องพากันระหกระเหเร่ร่อนหนีภัยสงคราม โดยมีจุดมุ่งหมายของการเดินทางอยู่ที่สุดเขตเทือกเขาบรรทัดข้ามไปยังฝั่งประเทศไทยอันเหมือนความหวังริบหรี่ไกลแสนไกล",
+          "price": 280,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.13357.co/product/37828-42965/%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%88%E0%B8%99%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87%E0%B9%81%E0%B8%94%E0%B8%87%E0%B8%94%E0%B8%B2%E0%B8%A7-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%95%E0%B8%B5%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "p13357:38658",
+          "title": "จวบจนสิ้นแสงแดงดาว (ฉบับ Spray Edge 2026)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "special",
+          "edition_notes": "spray edge, ฉบับปกใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%88%E0%B8%99%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87%E0%B9%81%E0%B8%94%E0%B8%87%E0%B8%94%E0%B8%B2%E0%B8%A7_font_m.png",
+          "synopsis": "เรียบเรียงใหม่ และเพิ่มเชิงอรรถเผยความลับในเล่ม\n\nราชวงศ์หนุ่มต้องลี้ภัยสงคราม\nโดยมีบ่าวคนสนิทต่างดวงตามองโลกทั้งใบ\n.\nชีวิตสร้างจากความหวังหรือความหวังสร้างจากชีวิต ?\nในโมงยามที่สงครามเย็นกำลังกัดกินเอเชียอาคเนย์ถึงขีดสุด\nรุธิระได้ตัดสินใจรับชายคนหนึ่งนามอุทิศมาเป็นผู้ดูแลความเรียบร้อยในบ้าน\nจนเกือบขวบปีผ่าน เพลิงโหมแห่งคอมมิวนิสต์ก็รุกเร่งเข้ามาในพนมเปญทุกที\nสองนายบ่าวกึ่งคุ้นเคยกึ่งแปลกหน้าจึงต้องพากันระหกระเหเร่ร่อนหนีภัยสงคราม\nโดยมีจุดมุ่งหมายของการเดินทางอยู่ที่สุดเขตเทือกเขาบรรทัด\nข้ามไปยังฝั่งประเทศไทยอันเหมือนความหวังริบหรี่ไกลแสนไกล",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786168296622",
+          "product_url": "https://www.13357.co/product/38658-44179/%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%88%E0%B8%99%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%AA%E0%B8%87%E0%B9%81%E0%B8%94%E0%B8%87%E0%B8%94%E0%B8%B2%E0%B8%A7-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A-spray-edge-2026",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:เจ้าหญิงตัวใหญ่ในเมืองคนแคระ",
+      "title": "เจ้าหญิงตัวใหญ่ในเมืองคนแคระ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "source_categories": [
+        "นิทาน"
+      ],
+      "books": [
+        {
+          "ref": "p13357:34645",
+          "title": "เจ้าหญิงตัวใหญ่ในเมืองคนแคระ",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/font_Cover_Princess.jpg",
+          "synopsis": null,
+          "price": 200,
+          "currency": "THB",
+          "isbn": "9786168296172",
+          "product_url": "https://www.13357.co/product/34645-37472/%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%8D%E0%B8%B4%E0%B8%87%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%99%E0%B9%81%E0%B8%84%E0%B8%A3%E0%B8%B0",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [
+            "ภัทรสุดา รัตนจัง"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:เจาะคดีลับจับคดีจริง-ภาคเชือดชำแหละชิม",
+      "title": "เจาะคดีลับจับคดีจริง ภาคเชือดชำแหละชิม",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38668",
+          "title": "เจาะคดีลับจับคดีจริง ภาคเชือดชำแหละชิม",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B9%80%E0%B8%88%E0%B8%B2%E0%B8%B0%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B8%A5%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87_%E0%B8%9B%E0%B8%81%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1_rs_font.png",
+          "synopsis": "เจาะคดีลับ กับ 8 เบาะแส 8 เรื่องเล่าสมมติ....จากเรื่องจริง!\nจับคดีจริง หลังจาก 8 อาชญากรรม...หลากรสหลายบรรยากาศ\nเชือด ฆาตกรด้วยหลักฐานนิติเวชศาสตร์และปากคำพยาน\nชำแหละ ฆาตกรรมอำพรางผ่านสายตาของตำรวจชุดสืบสวน\nชิม สารคดีอาชญากรรมเล่มแรกของชุดเจาะคดีลับจับคดีจริงได้แล้วที่นี่!\n\nน้ำพั้นซ์ของหมอ | เทปลับนักเชือด | ปีศาจกินคน | ซาลาเปาแปดเซียน\nพ่อแม่ที่หายไปของผม | นิ้วหล่อนสวยไหม | ขออาสามาให้ชิม | นักสะสมชิ้นส่วนมนุษย์",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786168296820",
+          "product_url": "https://www.13357.co/product/38668-44189/%E0%B9%80%E0%B8%88%E0%B8%B2%E0%B8%B0%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B8%A5%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%84%E0%B8%94%E0%B8%B5%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87-%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B8%AD%E0%B8%94%E0%B8%8A%E0%B8%B3%E0%B9%81%E0%B8%AB%E0%B8%A5%E0%B8%B0%E0%B8%8A%E0%B8%B4%E0%B8%A1",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ดายดวงดอกสนหล่นโรย",
+      "title": "ดายดวงดอกสนหล่นโรย",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Literary Fiction"
+      ],
+      "source_categories": [
+        "วรรณกรรมทั่วไป"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38029",
+          "title": "ดายดวงดอกสนหล่นโรย",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/Cover_%E0%B8%94%E0%B8%94%E0%B8%94%E0%B8%AA%E0%B8%AB%E0%B8%A3_font.png",
+          "synopsis": "ไม่กี่ชั่วโมงหลังทหารญี่ปุ่นยกพลขึ้นบกกลางสงครามโลกครั้งที่สอง หลวงสมัญญาวิลาศค้นพบเด็กหนุ่มร่างกายเปลือยเปล่าหลงทางมาอยู่ที่สวนหลังบ้านจังหวัดพระนคร เขาไม่มีทางเลือกใดอื่นนอกจากรับเลี้ยงคนแปลกหน้าไว้เพื่อป้องกันไม่ให้ทหารญี่ปุ่นจับจ้องและนำภัยมาถึงฝ่ายเสรีไทย ความสัมพันธ์แปลกประหลาดจึงเริ่มต้นในสวนขวัญรโหฐานห่างไกลผู้คน ที่นี่มีเพียงเชื้อพระวงศ์ชั้นสูงผู้ฝักใฝ่ประชาธิปไตยกับเด็กหนุ่มผู้โปรดปรานบทร้อยกรองและประกาศว่า ...ตนเป็นมนุษย์ต่างดาว",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296493",
+          "product_url": "https://www.13357.co/product/38029-43287/%E0%B8%94%E0%B8%B2%E0%B8%A2%E0%B8%94%E0%B8%A7%E0%B8%87%E0%B8%94%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B9%88%E0%B8%99%E0%B9%82%E0%B8%A3%E0%B8%A2",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ดารัณนฤมิต",
+      "title": "ดารัณนฤมิต",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38185",
+          "title": "ดารัณนฤมิต",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%93%E0%B8%99%E0%B8%B4%E0%B8%A3%E0%B8%A1%E0%B8%B4%E0%B8%95_font.jpg",
+          "synopsis": "รวมเรื่องสั้นหลากหลายเรื่องราว\nที่เกิดขึ้นในบาร์ลับที่สามารถช่วยให้คุณได้พบคนซึ่งคุณปรารถนา\nใครกันหนอรอคอยอยู่หลังประตูสีแดงบานนั้น\nคนที่ทั้งรักทั้งลุ่มหลงจนไม่อาจจากพราก\nคนที่จะนำพาคุณไปสู่โชคชะตาอันไม่คาดฝัน\nหรือคนที่คุณไม่เคยเชื่อใจจนกว่าจะถึงลมหายใจสุดท้าย\nดารัณนฤมิต คือชื่อสถานที่แห่งนี้\nทั้งยังเป็นชื่อของคนสองคนที่รอคอยกันและกันอย่างไม่มีวันสิ้นสุด\nเรื่องราวทั้งหมดจะเกิดขึ้น",
+          "price": 200,
+          "currency": "THB",
+          "isbn": "9786168296592",
+          "product_url": "https://www.13357.co/product/38185-43535/%E0%B8%94%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%93%E0%B8%99%E0%B8%A4%E0%B8%A1%E0%B8%B4%E0%B8%95",
+          "publication_date": null,
+          "authors": [
+            "จิดานันท์ เหลืองเพียรสมุท",
+            "นริศพงศ์ รักวัฒนานนท์",
+            "ประเสริฐศักดิ์ ปัดมะริด",
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ไนปุรานเริกส์",
+      "title": "ไนปุรานเริกส์",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Romance"
+      ],
+      "source_categories": [
+        "นิยายรักโรแมนติก"
+      ],
+      "books": [
+        {
+          "ref": "p13357:34335",
+          "title": "ไนปุรานเริกส์",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%9B%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2m_1.png",
+          "synopsis": "นวนิยายไทย ที่บอกเล่าเรื่องราวของ พญ.อินทิรา ถูกเรียกตัวกลับมาจากต่างจังหวัดเพราะว่าพ่อแม่ของตนเสียชีวิตกะทันหัน เธอได้รับเรือนปุรานอันเป็นของรักของหวงที่สุดในชีวิตเป็นมรดกจากพ่อที่เธอทั้งรักทั้งชัง แต่กระบวนการการส่งมอบยังไม่สิ้นสุด เธอก็สลบไปและพบตัวเองอีกครั้งมาโผล่อยู่ในร่างของโลกของหญิงแปลกหน้าในโลกอนาคต\n\nเพื่อนที่เธอพบที่นี่บอกว่าปัจจุบันเป็นปี 2560 แล้ว เธอกลายเป็นคุณป้าที่ปรับตัวเข้ากับโลกยุคใหม่ไม่ได้สักอย่าง แต่เรื่องสำคัญที่สุดคือเรือนปุรานอันเป็นของรักของหวงของเธอกำลังถูกปองร้ายที่จะช่วงชิงไป เธอจะต้องทำทุกอย่างเพื่อปกป้องไว้ให้ได้ โดยมีผู้ช่วยหนุ่มน้อยหน้าใสเป็นมือขวาของเธอ\n\nทดลองอ่านตัวอย่าง : ตัวอย่าง ไนปุรานเริกส์",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296127",
+          "product_url": "https://www.13357.co/product/34335-36799/%E0%B9%84%E0%B8%99%E0%B8%9B%E0%B8%B8%E0%B8%A3%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%AA%E0%B9%8C",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        },
+        {
+          "ref": "p13357:38197",
+          "title": "ไนปุรานเริกส์ (ปกใหม่)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ปกใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/cover_%E0%B9%84%E0%B8%99%E0%B8%9B%E0%B8%B8%E0%B8%A3%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%AA%E0%B9%8C_reprint_font.jpg",
+          "synopsis": "จากแพทย์สาวหัวสมัยใหม่ที่สุดในพระนครปี ๒๔๘๕ ดันหลุดข้ามเวลามาเป็นคุณป้าหัวโบราณหลงยุคหลงสมัยในโลกอนาคต ร่างใหม่ ชีวิตใหม่ แต่ปัญหาเก่ายังคงเดิม เพราะเรือนปุรานสุดที่รักกำลังจะถูกยึดครองโดยผู้ไม่หวังดี ไหนจะต้องรับมือกับการเป็นคนอื่นในโลกที่ตัวเองก็ไม่รู้จัก ไหนจะต้องสืบหาความจริงเรื่องพินัยกรรมและการข้ามเวลาอันซับซ้อน แถมพ่อหนุ่มผู้ช่วยคนดีก็ยังมาทำให้หัวใจหวั่นไหวไม่เป็นจังหวะอีก\n\n...ป้าจะรับมือกับเรื่องไหนก่อนดี!",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296578",
+          "product_url": "https://www.13357.co/product/38197-43547/%E0%B9%84%E0%B8%99%E0%B8%9B%E0%B8%B8%E0%B8%A3%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%AA%E0%B9%8C-%E0%B8%9B%E0%B8%81%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:บาปรักหวานไม่ลืม",
+      "title": "บาปรักหวานไม่ลืม",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Romance"
+      ],
+      "source_categories": [
+        "หนังสือใหม่",
+        "นิยายรักโรแมนติก"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38664",
+          "title": "บาปรักหวานไม่ลืม (Spray Edge)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "special",
+          "edition_notes": "spray edge",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%9A%E0%B8%B2%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%AB%E0%B8%A7%E0%B8%B2%E0%B8%99%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A5%E0%B8%B7%E0%B8%A1__1_rs_font.png",
+          "synopsis": "Dear Dopamine ลุ่มหลงจงรัก เรียบเรียงและปรับปรุงใหม่\n\n\"เขา\" ชอบ \"เขา\" แบบไม่มีเงื่อนไข\nแต่บาปบางอย่างขวางไว้ไม่ทุกอย่างได้เป็นจริง\n.\nหาก “ความรัก” สวนทางกับ “ความถูกต้อง”\nคุณจะเลือก “ความถูกต้อง” หรือ “ความรัก”\nชะตากรรมพัดพาให้ ตุลย์ นักศึกษาเศรษฐศาสตร์ระดับหัวกะทิพบกับ พอช\nนักเรียนมัธยมปลายที่สมัครมาเรียนพิเศษด้วยจุดประสงค์เร้นลับ\nความสัมพันธ์ประหลาดเริ่มก่อตัวท่ามกลางเส้นขีดทางศีลธรรมมากมาย\nความจงรัก ความลุ่มหลง ความโหยหา ความถูกต้อง และความทรงจำ\nเมื่อความลับเปิดเผยออกมาทีละเปลาะ คนที่เฝ้ารออยู่ก็เกือบหัวใจสลาย",
+          "price": 515,
+          "currency": "THB",
+          "isbn": "9786168296769",
+          "product_url": "https://www.13357.co/product/38664-44185/%E0%B8%9A%E0%B8%B2%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%AB%E0%B8%A7%E0%B8%B2%E0%B8%99%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A5%E0%B8%B7%E0%B8%A1-spray-edge",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:เบญจทีรฆันดร",
+      "title": "เบญจทีรฆันดร",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Mystery"
+      ],
+      "source_categories": [
+        "นวนิยายสืบสวน"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38027",
+          "title": "เบญจทีรฆันดร",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B9%80%E0%B8%9A%E0%B8%8D%E0%B8%88_cover_font.jpg",
+          "synopsis": "“รติพล เหล่าอาทิตยชน” เคยเป็นนักกีฬายิงปืนทีมชาติ แต่ต้องจบอาชีพเพราะข้อหาว่าใช้เส้นสายพ่อเพื่อคัดตัว เมื่อมารับราชการตำรวจในกองกำกับการปฏิบัติการพิเศษ เขาตัดสินใจร่วมตามล่าเจ้าพ่อยาเสพติดเพื่อพิสูจน์ตัวเอง แต่ระหว่างทางกลางป่าลึกกลับพบคดีฆาตกรรมต่อเนื่อง\nผู้ต้องสงสัยมีจำกัด แต่ป่ากว้างไม่จำกัด หลักฐานแทบไม่มี\nแถมทุกศพยังถูกเย็บปากเหมือนสะกดไม่ให้บอกตัวฆาตกร!",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296509",
+          "product_url": "https://www.13357.co/product/38027-43284/%E0%B9%80%E0%B8%9A%E0%B8%8D%E0%B8%88%E0%B8%97%E0%B8%B5%E0%B8%A3%E0%B8%86%E0%B8%B1%E0%B8%99%E0%B8%94%E0%B8%A3",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ปาเจราจาบัลย์",
+      "title": "ปาเจราจาบัลย์",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Mystery"
+      ],
+      "source_categories": [
+        "นวนิยายสืบสวน",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38601",
+          "title": "ปาเจราจาบัลย์",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%9B%E0%B8%B2%E0%B9%80%E0%B8%88%E0%B8%A3%E0%B8%B2%E0%B8%88%E0%B8%B2%E0%B8%9A%E0%B8%B1%E0%B8%A5%E0%B8%A2%E0%B9%8C_font_s.png",
+          "synopsis": "นวนิยายลำดับที่ 6 ในซีรีส์ฝาแฝดยอดนักสืบ\n\n\"รติพลกับทิวกร ฝาแฝดจิ๋ววัยสิบขวบต้องช่วยกันสืบคดีความตายของคุณยายในบ้าน\nศพห้อยเชือกในระยะเป็นไปไม่ได้และผ่าชันสูตรพบคำใบ้ว่า กระบือ กระต่าย ปลา ลิง!\"\n\nความตายประหลาดเกิดขึ้นในบ้านฝาแฝดยอดนักสืบ\nรติพลกับทิวกรวัยสิบขวบต้องร่วมมือกันสืบคดีคุณยาย\nศพห้อยเชือกลอยอยู่กลางอากาศในระยะที่เป็นไปไม่ได้\nพื้นรอบด้านมีตุ๊กตาของเล่นพลาสติกทิ้งไว้กลาดเกลื่อน\nแถมผ่าชันสูตรไปเจอกับเบาะแสพิศวงในกระเพาะอาหาร\nทั้งคู่ต้องรีบสืบให้ได้ว่าใครฆ่าคุณยายของตนเองกันแน่\nก่อนความสัมพันธ์พ่อกับแม่จะร้าวฉานจนไม่อาจหวนคืน!\n--------------------------------------------------------------",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786166376487",
+          "product_url": "https://www.13357.co/product/38601-44118/%E0%B8%9B%E0%B8%B2%E0%B9%80%E0%B8%88%E0%B8%A3%E0%B8%B2%E0%B8%88%E0%B8%B2%E0%B8%9A%E0%B8%B1%E0%B8%A5%E0%B8%A2%E0%B9%8C",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:เปิดหน้าต่อไปและอ่านต่อไปจนจบ",
+      "title": "เปิดหน้าต่อไปและอ่านต่อไปจนจบ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น"
+      ],
+      "books": [
+        {
+          "ref": "p13357:34624",
+          "title": "เปิดหน้าต่อไปและอ่านต่อไปจนจบ",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/Cover_%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%84%E0%B8%9B%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%84%E0%B8%9B%E0%B8%88%E0%B8%99%E0%B8%88%E0%B8%9A_font.jpg",
+          "synopsis": "นักจิตบำบัดเคยถามผมว่า หากชีวิตคุณคือหนังสือเล่มหนึ่ง",
+          "price": 200,
+          "currency": "THB",
+          "isbn": "9786168296158",
+          "product_url": "https://www.13357.co/product/34624-37397/%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%84%E0%B8%9B%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B9%84%E0%B8%9B%E0%B8%88%E0%B8%99%E0%B8%88%E0%B8%9A",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:แมวดำตัวแรกของชีวิตที่เหลือ",
+      "title": "แมวดำตัวแรกของชีวิตที่เหลือ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น"
+      ],
+      "books": [
+        {
+          "ref": "p13357:37839",
+          "title": "แมวดำตัวแรกของชีวิตที่เหลือ",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/cover_%E0%B9%81%E0%B8%A1%E0%B8%A7%E0%B8%94%E0%B8%B3_font.jpg",
+          "synopsis": "ว่ากันว่าเมื่อชีวิตดำเนินมาถึงจุดต่ำสุด แมวดำอย่างน้อยหนึ่งตัวจะปรากฏตัวขึ้นลงหลักปักฐานในอ้อมกอดของมนุษย์ และเปลี่ยนแปลงเส้นทางชีวิตที่เหลือไปตลอดกาล\n\n.\n\n“แมวดำตัวแรกของชีวิตที่เหลือ” คือหนังสือรวมเรื่องสั้นจาก 6 นักเขียนร่วมสมัย ว่าด้วยเรื่องแมวดำ ความแปรเปลี่ยน และชีวิตแสนสั่นคลอนจนเกินจะอดทนและรับไหว\n\nปราปต์ เขียน สืบสวน\nจิดานันท์ เหลืองเพียรสมุท เขียน ดิสโทเปีย\nนริศพงศ์ รักวัฒนานนท์ เขียน ความสัมพันธ์\nประเสริฐศักดิ์ ปัดมะริด เขียน ขนบ\nณรัณ เขียน กระแสสำนึก\nกิตติศักดิ์ คงคา เขียน ไซไฟ\nแต่ไม่ว่าเรื่องสั้นของทุกคนจะจับหนูด้วยวิธีไหน ...ทุกเรื่องล้วนเป็น “แมว”\n\nหากนักเขียนทุกคนได้โจทย์เป็น “แมวดำ” เหมือนกัน แต่โดนบังคับให้เขียนคนละแนวเรื่องกัน โดยจะต้องเคี่ยวกรำเรื่องสั้นที่ดีที่สุดและเป็นตัวเองที่สุดออกมา เรื่องราวแมวดำของพวกเขาจะเป็นอย่างไร",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296424",
+          "product_url": "https://www.13357.co/product/37839-42979/%E0%B9%81%E0%B8%A1%E0%B8%A7%E0%B8%94%E0%B8%B3%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B9%81%E0%B8%A3%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B8%B7%E0%B8%AD",
+          "publication_date": null,
+          "authors": [
+            "ปราปต์",
+            "จิดานันท์ เหลืองเพียรสมุท",
+            "นริศพงศ์ รักวัฒนานนท์",
+            "ประเสริฐศักดิ์ ปัดมะริด",
+            "ณรัณ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "p13357:37898",
+          "title": "แมวดำตัวแรกของชีวิตที่เหลือ (พิมพ์ใหม่)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "พิมพ์ใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/new_%E0%B9%81%E0%B8%A1%E0%B8%A7%E0%B8%94%E0%B8%B3_cover_font.jpg",
+          "synopsis": "ว่ากันว่าเมื่อชีวิตดำเนินมาถึงจุดต่ำสุด แมวดำอย่างน้อยหนึ่งตัวจะปรากฏตัวขึ้นลงหลักปักฐานในอ้อมกอดของมนุษย์ และเปลี่ยนแปลงเส้นทางชีวิตที่เหลือไปตลอดกาล\n\n“แมวดำตัวแรกของชีวิตที่เหลือ” คือหนังสือรวมเรื่องสั้นจาก 6 นักเขียนร่วมสมัย ว่าด้วยเรื่องแมวดำ ความแปรเปลี่ยน และชีวิตแสนสั่นคลอนจนเกินจะอดทนและรับไหว\n\nปราปต์ เขียน สืบสวน\nจิดานันท์ เหลืองเพียรสมุท เขียน ดิสโทเปีย\nนริศพงศ์ รักวัฒนานนท์ เขียน ความสัมพันธ์\nประเสริฐศักดิ์ ปัดมะริด เขียน ขนบ\nณรัณ เขียน กระแสสำนึก\nกิตติศักดิ์ คงคา เขียน ไซไฟ\nแต่ไม่ว่าเรื่องสั้นของทุกคนจะจับหนูด้วยวิธีไหน ...ทุกเรื่องล้วนเป็น “แมว”\n\nหากนักเขียนทุกคนได้โจทย์เป็น “แมวดำ” เหมือนกัน แต่โดนบังคับให้เขียนคนละแนวเรื่องกัน โดยจะต้องเคี่ยวกรำเรื่องสั้นที่ดีที่สุดและเป็นตัวเองที่สุดออกมา เรื่องราวแมวดำของพวกเขาจะเป็นอย่างไร",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296455",
+          "product_url": "https://www.13357.co/product/37898-43053/%E0%B9%81%E0%B8%A1%E0%B8%A7%E0%B8%94%E0%B8%B3%E0%B8%95%E0%B8%B1%E0%B8%A7%E0%B9%81%E0%B8%A3%E0%B8%81%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B8%B7%E0%B8%AD-%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",
+          "publication_date": null,
+          "authors": [
+            "ปราปต์",
+            "จิดานันท์ เหลืองเพียรสมุท",
+            "นริศพงศ์ รักวัฒนานนท์",
+            "ประเสริฐศักดิ์ ปัดมะริด",
+            "ณรัณ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ไม่มีลูกเต๋าอยู่ในดาวหลุมดำ",
+      "title": "ไม่มีลูกเต๋าอยู่ในดาวหลุมดำ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:35764",
+          "title": "ไม่มีลูกเต๋าอยู่ในดาวหลุมดำ",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/140266_Cover_%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B9%80%E0%B8%95%E0%B9%8B%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%AB%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%94%E0%B8%B3_Final2.jpg",
+          "synopsis": "นักฟิสิกส์จักรวาลคนหนึ่งกล่าวไว้ว่า “พระเจ้าไม่ทอยลูกเต๋าหรอก” นั่นหมายถึงต่อให้เป็นเรื่องที่ซับซ้อนและเข้าใจยากที่สุดก็ไม่ได้เกิดขึ้นแบบสุ่มๆ ธรรมชาติย่อมมีแบบแผนบางอย่างเสมอ\nแล้วความเป็นมนุษย์ล่ะ มีแบบแผนบางอย่างซ่อนอยู่หรือเปล่า หากพระเจ้าไม่ได้ทอยลูกเต๋า เช่นนั้นความรู้สึกของมนุษย์ล้วนมีเหตุมีผลรองรับใช่ไหม\nความจริงของโลกนี้คืออะไรกันแน่ ความจริงถูกทับซ้อนไปมาหลายต่อหลายชั้นด้วยความหลอกที่คน ส่วนใหญ่มักจะเชื่อว่าเป็นความจริง เราจะวิเคราะห์จนหาความจริงในความหลอกลวงเหล่านั้นได้หรือเปล่า หรือว่าเราจะต้องติดอยู่ในโลกแห่งความจริงลวง ติดอยู่ในความจริงของหลุมดำ โดยไม่สามารถหลบหนีออกมาได้อีกเลยตลอดกาล",
+          "price": 250,
+          "currency": "THB",
+          "isbn": "9786168296189",
+          "product_url": "https://www.13357.co/product/35764-38872/%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B9%80%E0%B8%95%E0%B9%8B%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%AB%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%94%E0%B8%B3",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        },
+        {
+          "ref": "p13357:38666",
+          "title": "ไม่มีลูกเต๋าอยู่ในดาวหลุมดำ (ฉบับพิมพ์ใหม่ 2026)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ฉบับพิมพ์ใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B9%80%E0%B8%95%E0%B9%8B%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%AB%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%94%E0%B8%B3_2026_font.png",
+          "synopsis": "เรียบเรียงใหม่ เพิ่มเรื่องสั้น\n\nหนังสือรวมเรื่องสั้นแนววิทยาศาสตร์ 10 เรื่อง\nนักวิทยาศาสตร์ผู้พยายามจับผี\nร้านแลกเปลี่ยนซื้อขายความฝัน\nโลกที่ลบความทรงจำทุกเที่ยงคืน\nอุบัติการณ์สิ่งมีชีวิตทรงปัญญากว่า\nคณะเดินทางสู่ป่าสุดท้ายบนดาว\nโครงการทดลองลูกชายอัจฉริยะ\nดินแดนที่เต็มไปด้วยเหล่าวีรบุรุษ\nสังคมที่ทุกคนงดงามสมบูรณ์แบบ\nความตายของลูกสาวที่ยังบาดแผล\nบทสนทนาสุดท้ายบนดวงดาวไกล",
+          "price": 275,
+          "currency": "THB",
+          "isbn": "9786168296660",
+          "product_url": "https://www.13357.co/product/38666-44187/%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B9%80%E0%B8%95%E0%B9%8B%E0%B8%B2%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%AB%E0%B8%A5%E0%B8%B8%E0%B8%A1%E0%B8%94%E0%B8%B3-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-2026",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:รจเลขกัมมันต์",
+      "title": "รจเลขกัมมันต์",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Mystery"
+      ],
+      "source_categories": [
+        "นวนิยายสืบสวน"
+      ],
+      "books": [
+        {
+          "ref": "p13357:37382",
+          "title": "รจเลขกัมมันต์",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/Cover_%E0%B8%A3%E0%B8%88%E0%B9%80%E0%B8%A5%E0%B8%82%E0%B8%81%E0%B8%B1%E0%B8%A1%E0%B8%A1%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B9%8C_font.jpg",
+          "synopsis": "“สารวัตรเดเมียนปลอมตัวเป็นนักโทษเข้าไปสืบคดีฆาตรกรรมต่อเนื่องในเรือนจำ\nเบาะแสที่เหลืออยู่มีเพียงภาพวาดปริศนากับข้อความ...ไก่จิกเด็กตายบนปากโอ่ง”\n\n“สารวัตรเดเมียน” นายตำรวจหนุ่มได้รับภารกิจสำคัญให้ปลอมตัวเข้าไปสืบคดีฆาตกรรมต่อเนื่องในเรือนจำทัณฑ์นิรามิษ ดินแดนที่ป้องกันความตายอย่างสมบูรณ์แบบ การตรวจสอบสิ่งของอย่างเข้มงวด กล้องวงจรปิดตลอดยี่สิบสี่ชั่วโมง แสงสว่างที่ไม่เคยดับ และเรือนนอนที่ลงกลอนกุญแจตลอดเวลา\n\nการฆาตกรรมดำเนินไปอย่างท้าทายผู้รักษากฎหมาย นักโทษแต่ละคนล้มตายลงอย่างสมบูรณ์แบบ เบาะแสสำคัญที่เหลืออยู่มีเพียงภาพวาดปริศนาที่เหมือนคำท้าทายจากอาชญากรถึงตำรวจ และข้อความก่อนตายที่เหยื่อคนแรกใช้เลือดป้ายเพื่อเป็นสัญลักษณ์ไว้ว่า... ไก่จิกเด็กตายบนปากโอ่ง!",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296387",
+          "product_url": "https://www.13357.co/product/37382-42224/%E0%B8%A3%E0%B8%88%E0%B9%80%E0%B8%A5%E0%B8%82%E0%B8%81%E0%B8%B1%E0%B8%A1%E0%B8%A1%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B9%8C",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:รักครั้งใหม่ของนายเลี้ยงเดี่ยว-single-single-dad",
+      "title": "รักครั้งใหม่ของนายเลี้ยงเดี่ยว Single Single Dad",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายวาย"
+      ],
+      "books": [
+        {
+          "ref": "p13357:37050",
+          "title": "รักครั้งใหม่ของนายเลี้ยงเดี่ยว Single Single Dad",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%B5%E0%B9%89%E0%B8%A2%E0%B8%87%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7_new_font.jpg",
+          "synopsis": "อาอุ้ย\n\nเด็กหนุ่มคณะนิติปี 2 สุดห้าว ที่อยู่ดี ๆ ก็ได้รับตำแหน่งคุณอาสุดรักของเด็กหญิงข้างบ้านโดยไม่ได้ตั้งใจ แล้วทำไมหัวใจต้องเผลอสั่นให้กับพ่อของเด็กน้อยด้วย\n\nพี่วิน\n\nคุณพ่อเลี้ยงเดี่ยวผู้หันหลังให้กับความรัก ชายหนุ่มผู้ถูกหักหลังไปจากผู้หญิงที่เป็นที่รักที่สุดจนไม่คิดว่าจะรักใครอีกต่อไป ทุกสิ่งในชีวิตอุทิศให้กับลูกสาวเพียงหนึ่งเดียว\n\nหัวใจที่หันหลังให้รักแล้วจะกลับมาเบ่งบานได้อีกครั้งหรือไม่\n\nชีวิตที่แห้งเหี่ยวเฉาโดยเหลือความหวังไว้เพียงหนึ่ง จะยังเปิดรับแสงสว่างใหม่ให้สาดฉายเข้ามาในชีวิตได้หรือเปล่า",
+          "price": 350,
+          "currency": "THB",
+          "isbn": "9786168296356",
+          "product_url": "https://www.13357.co/product/37050-41724/%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%B5%E0%B9%89%E0%B8%A2%E0%B8%87%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7-single-single-dad",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:รักนี้ไม่ถั่วฝักยาว",
+      "title": "รักนี้ไม่ถั่วฝักยาว",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Romance"
+      ],
+      "source_categories": [
+        "หนังสือใหม่",
+        "นิยายรักโรแมนติก"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38663",
+          "title": "รักนี้ไม่ถั่วฝักยาว (Spray Edge)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "special",
+          "edition_notes": "spray edge",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%96%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%9D%E0%B8%B1%E0%B8%81%E0%B8%A2%E0%B8%B2%E0%B8%A7_rs_font.png",
+          "synopsis": "นวนิยายชนะเลิศระดับนานาชาติ รางวัล Webnovel Spirity Award 2022 ออกแบบปกโดย Numsaeng13\n\nนายแบบตกอับต้องมาเป็นสายลับในร้านอาหาร\nแต่หัวใจดันพาลไปสั่นให้เชฟผู้เป็นศัตรู\n\n“ปลาวาฬ” นายแบบสุดหล่อ ผู้หลงใหลในการกินกะเพราไม่ใส่ถั่วฝักยาวเท่าชีวิต\nถูกว่าจ้างให้ปลอมตัวมาเป็นผู้สืบทอดร้านอาหาร Chef’s Table ชื่อดัง\nแต่ไหงทำอาหารไปทำอาหารมาใจดันสั่นให้กับ “เชฟโอม” เจ้าของร้านหน้าดุใจร้ายนั่นเสียได้\n\nปลาวาฬจะเอาตัวรอดจากภารกิจสุดประหลาดนี้ได้ไหม\nแล้วจะมีถั่วฝักยาวโผล่เข้ามาแทรกในความสัมพันธ์นี้หรือเปล่า\nเตรียมกระเพาะของคุณให้ว่างและตามไปลุ้นเรื่องรักที่เกิด ณ ก้นครัวนี้ได้เลย",
+          "price": 515,
+          "currency": "THB",
+          "isbn": "9786168296707",
+          "product_url": "https://www.13357.co/product/38663-44184/%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%96%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%9D%E0%B8%B1%E0%B8%81%E0%B8%A2%E0%B8%B2%E0%B8%A7-spray-edge",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ร้านขายเรื่องสั้นแด่ผู้ใฝ่ฝันจะมีชีวิตอยู่",
+      "title": "ร้านขายเรื่องสั้นแด่ผู้ใฝ่ฝันจะมีชีวิตอยู่",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น"
+      ],
+      "books": [
+        {
+          "ref": "p13357:37303",
+          "title": "ร้านขายเรื่องสั้นแด่ผู้ใฝ่ฝันจะมีชีวิตอยู่",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/font_Cover_%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%94%E0%B9%88%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%9D%E0%B9%88%E0%B8%9D%E0%B8%B1%E0%B8%99%E0%B8%88%E0%B8%B0%E0%B8%A1%E0%B8%B5%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88.jpg",
+          "synopsis": "ที่นี่... ร้านขายเรื่องสั้นที่มีเจ้าของเป็นนักเขียนใจร้าย มองโลกในแง่มืดทะมึน เลี้ยงแมวดำแปลกประหลาดไว้ในร้าน และตะโกนด่าฟ้าด่าฝนได้ทุกวัน จนสุดท้ายโดนลูกค้าปฏิวัติให้หันมาเขียนเรื่องสั้นชุบชูหัวใจเดี๋ยวนี้ ถ้าเขียนไม่ได้จะไม่มีใครอุดหนุนอีก ...จะบ้าเหรอ วรรณกรรมที่ไหนเขาเขียนเพื่อรับใช้คนอ่านตามใบสั่งบ้าง ตะตะตะแต่ นักเขียนจะไม่มีกินแล้วนะ!\n\nภารกิจหัดเป็นคนมองโลกในแง่บวกจึงเริ่มต้นขึ้น เขาต้องขุดพลังงานบวกทุกชนิดออกมาเขียนเรื่องสั้นขายด้วยสายตาว่าโลกยังสดใส ว่าแต่เมื่อไหร่แมวดำในร้านถึงจะทำตัวแบบแมวปรกติเสียที แล้วไอ้ฝนหน้าร้านที่ตกลงมาเป็นแมวนี่มันอะไรกันเนี่ย มองซ้ายมองขวาก็มีแต่เรื่องผิดปรกติแบบนี้ ...ใครจะไปมีแรงมองโลกในแง่บวกกัน (วะ) !",
+          "price": 180,
+          "currency": "THB",
+          "isbn": "9786168296363",
+          "product_url": "https://www.13357.co/product/37303-42139/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%82%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B9%81%E0%B8%94%E0%B9%88%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%83%E0%B8%9D%E0%B9%88%E0%B8%9D%E0%B8%B1%E0%B8%99%E0%B8%88%E0%B8%B0%E0%B8%A1%E0%B8%B5%E0%B8%8A%E0%B8%B5%E0%B8%A7%E0%B8%B4%E0%B8%95%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ร้านเครื่องหอมต้องมนตร์ของคนโสด",
+      "title": "ร้านเครื่องหอมต้องมนตร์ของคนโสด",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Literary Fiction"
+      ],
+      "source_categories": [
+        "วรรณกรรมทั่วไป",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:36343",
+          "title": "ร้านเครื่องหอมต้องมนตร์ของคนโสด",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%AD%E0%B8%A1_font.jpg",
+          "synopsis": "ที่นี่... ร้านเครื่องหอมต้องมนต์มีความลับพิเศษสำหรับคนโสดทุกคน ไม่ว่าใครก็ตามที่ได้เครื่องหอมวิเศษของร้านนี้ไปใช้จะได้พบรักแท้ คนเกือบร้อยทั้งร้อยมาถึงที่นี่แต่ต้องคว้าน้ำเหลวกลับไป เพราะเงื่อนไขข้อใหญ่ที่เรียกได้ว่าแทบจะทำให้คำขอทุกข้อของผู้มาถึงเป็นไปไม่ได้ นั่นคือ คนที่จะพบรักด้วยเครื่องหอมวิเศษจะต้องเป็นคนที่ไม่อยากได้ความรัก\n\nเรื่องราวสารพันแสนวุ่นวายของคนสี่คนจึงถือกำเนิดขึ้นที่นี่ พวกเขาพวกเธอหลงทางมาพร้อมความคาดหวังบางอย่าง ความฝัน เงินทอง ครอบครัว คุณค่าในการดำรงชีวิตอยู่ แต่ล้วนไม่ใช่ความรัก เมื่อกลิ่นหอมได้ถูกสูดเข้าไปเต็มปอด มหัศจรรย์ร้อยพันจึงได้ถือกำเนิดขึ้น",
+          "price": 250,
+          "currency": "THB",
+          "isbn": "9786168296233",
+          "product_url": "https://www.13357.co/product/36343-40777/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%AD%E0%B8%A1%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%99%E0%B9%82%E0%B8%AA%E0%B8%94",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        },
+        {
+          "ref": "p13357:38674",
+          "title": "ร้านเครื่องหอมต้องมนตร์ของคนโสด (ฉบับตีพิมพ์ใหม่ 2026)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ฉบับพิมพ์ใหม่, ฉบับตีพิมพ์ใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%AD%E0%B8%A1%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%99%E0%B9%82%E0%B8%AA%E0%B8%94_rs_font.png",
+          "synopsis": "ที่นี่...ร้านเครื่องหอมต้องมนตร์มีความลับพิเศษสำหรับคนโสดทุกคน\nไม่ว่าใครก็ตามที่ได้เครื่องหอมวิเศษของร้านนี้ไปใช้จะได้พบรักแท้\nคนเจ็บร้อยทั้งร้อยมาถึงที่นี่แต่ต้องคว้าน้ำเหลวกลับไป\nเพราะเงื่อนไขข้อใหญ่ที่เรียกได้ว่าแทบจะทำให้คำขอทุกข้อของผู้มาถึงเป็นไปได้\nนั่นคือ คนที่จะพบรักด้วยเครื่องหอมวิเศษจะต้องเป็นคนที่ไม่อยากได้ความรัก\n\nเรื่องราวสารพันแสนวุ่นวายของคนสี่คนจึงถือกำเนิดขึ้นที่นี่\nพวกเขาพวกเธอ หลงทางมาพร้อมความคาดหวังบางอย่างความฝัน เงินทอง ครอบครัว คุณค่าในการดำรงชีวิตอยู่\nแต่ล้วนไม่ใช่ความรัก เมื่อกลิ่นหอมได้ถูกสูดเข้าไปเต็มปอดมหัศจรรย์ร้อยพันจึงได้ถือกำเนิดขึ้น\nกลายเป็นความหอมกลิ่นความรักที่ตามติดพวกเขาพวกเธอไปทุกที่ ...แม้ไม่ปรารถนา",
+          "price": 275,
+          "currency": "THB",
+          "isbn": "9786168296691",
+          "product_url": "https://www.13357.co/product/38674-44195/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AB%E0%B8%AD%E0%B8%A1%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%99%E0%B9%82%E0%B8%AA%E0%B8%94-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%95%E0%B8%B5%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-2026",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ร้านหนังสือ-24-ชั่วโมงสุดท้าย",
+      "title": "ร้านหนังสือ 24 ชั่วโมงสุดท้าย",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Literary Fiction"
+      ],
+      "source_categories": [
+        "วรรณกรรมทั่วไป",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:31718",
+          "title": "ร้านหนังสือ 24 ชั่วโมงสุดท้าย",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%9B%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2m.png",
+          "synopsis": "นวนิยายที่อบอวลไปด้วยมนต์วิเศษของร้านหนังสือ เพราะที่แห่งนี้คือร้านหนังสือ 24 ชั่วโมงสุดท้าย ใครก็ตามที่เดินเข้ามาในร้านหนังสือในตอนที่เหลืออายุขัยน้อยกว่า 24 ชั่วโมง เขาหรือเธอจะได้พบกับร้านหนังสือแห่งนี้ ที่นี่คุณจะขออะไรก็ได้ ทุกอย่างจะเป็นจริง ไม่มีข้อแม้ ไม่มีข้อยกเว้น โลกภายนอกจะหมุนไปแบบหนึ่ง แต่โลกภายในจะหมุนไปแบบหนึ่ง สุดท้ายแล้วทุกอย่างจะมาบรรจบกัน...เมื่อวันเวลาจบลง\n\n“โลกมันเฮงซวยนะครับ”\n\nผมพูดเปรยหลังจากอ่านหนังสือจบโดยใช้เวลาไม่ถึง 15 นาที เธอยิ้ม ยื่นขนมหน้าตาประหลาด คล้ายแป้งข้าวเหนียวขึ้นรูปคลุกกับข้าวพอง บอกชื่อและแนะนำว่าเป็นขนมสัญชาติเกาหลี ผมหยิบมาชิม คิดในใจว่าขาดหวานไปสักหน่อย\n\n“เราถึงต้องอ่านหนังสือกันไงคะ”",
+          "price": 200,
+          "currency": "THB",
+          "isbn": "9786168296059",
+          "product_url": "https://www.13357.co/product/31718-32269/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD-24-%E0%B8%8A%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B9%82%E0%B8%A1%E0%B8%87%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสการ์ด"
+          ]
+        },
+        {
+          "ref": "p13357:38665",
+          "title": "ร้านหนังสือ 24 ชั่วโมงสุดท้าย (ฉบับพิมพ์ใหม่ 2026)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ฉบับพิมพ์ใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD_24_%E0%B8%8A%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B9%82%E0%B8%A1%E0%B8%87%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2_rs_font.png",
+          "synopsis": "“ใครก็ตามที่เดินเข้ามาในร้านหนังสือ\nในตอนที่เหลืออายุขัยน้อยกว่า 24 ชั่วโมง เขาหรือเธอจะได้พบกับร้านหนังสือแห่งนี้”\n\n“ที่นี่คุณจะขออะไรก็ได้ ทุกอย่างจะเป็นจริง ไม่มีข้อแม้ ไม่มีข้อยกเว้น\nโลกภายนอกจะหมุนไปแบบหนึ่ง แต่โลกภายในจะหมุนไปแบบหนึ่ง\nสุดท้ายแล้วทุกอย่างจะมาบรรจบกัน เมื่อวันเวลาจบลง”",
+          "price": 275,
+          "currency": "THB",
+          "isbn": "9786168296684",
+          "product_url": "https://www.13357.co/product/38665-44186/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD-24-%E0%B8%8A%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B9%82%E0%B8%A1%E0%B8%87%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2-%E0%B8%89%E0%B8%9A%E0%B8%B1%E0%B8%9A%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-2026",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:เราจะเขียนเรื่องสั้นดิสโทเปียไปทำไมในเมื่อเรื่องจริงดิสโทเปียกว่า",
+      "title": "เราจะเขียนเรื่องสั้นดิสโทเปียไปทำไมในเมื่อเรื่องจริงดิสโทเปียกว่า",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38052",
+          "title": "เราจะเขียนเรื่องสั้นดิสโทเปียไปทำไมในเมื่อเรื่องจริงดิสโทเปียกว่า",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/Cover_%E0%B9%80%E0%B8%A3%E0%B8%B2%E0%B8%88%E0%B8%B0%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%94%E0%B8%B4%E0%B8%AA%E0%B9%82%E0%B8%97%E0%B9%80%E0%B8%9B%E0%B8%B5%E0%B8%A2_font.jpg",
+          "synopsis": "รวมเรื่องสั้นวิทยาศาสตร์ 8 เรื่อง ท่ามกลางโลกอนาคตอันแสนหมดหวัง ขบวนตัวอักษรที่จะพานักอ่านไปตามหาความหวังที่ซ่อนไว้ระหว่างบรรทัด ซึ่งสุดท้ายแล้วอาจจะพบเพียงว่า ชีวิตจริงน่าสิ้นหวังเสียยิ่งกว่าเรื่องสั้นดิสโทเปีย\n\n“อันดา” ใช้ชีวิตอย่างแสนปรกติสุขในโลกแสนธรรมดา จนกระทั่งวันหนึ่งอันดาค้นพบว่า ท่ามกลางความจริงของพหุความจริงจำนวนมาก มีโลกสิ้นหวังดิสโทเปียซ่อนอยู่ อันดาจึงออกเดินทางค้นหาคำตอบจนพบกับหนังสือมหัศจรรย์เล่มหนึ่ง หนังสือที่ว่ากันว่าหากอ่านเล่มนี้จบแล้วจะค้นพบพิกัดของโลกสิ้นหวังดิสโทเปียที่แท้จริง...",
+          "price": 300,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.13357.co/product/38052-43310/%E0%B9%80%E0%B8%A3%E0%B8%B2%E0%B8%88%E0%B8%B0%E0%B9%80%E0%B8%82%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%94%E0%B8%B4%E0%B8%AA%E0%B9%82%E0%B8%97%E0%B9%80%E0%B8%9B%E0%B8%B5%E0%B8%A2%E0%B9%84%E0%B8%9B%E0%B8%97%E0%B8%B3%E0%B9%84%E0%B8%A1%E0%B9%83%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B8%94%E0%B8%B4%E0%B8%AA%E0%B9%82%E0%B8%97%E0%B9%80%E0%B8%9B%E0%B8%B5%E0%B8%A2%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ลาลาอาศัยอยู่ในตู้ปลา",
+      "title": "ลาลาอาศัยอยู่ในตู้ปลา",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "source_categories": [
+        "วรรณกรรมเยาวชน"
+      ],
+      "books": [
+        {
+          "ref": "p13357:36344",
+          "title": "ลาลาอาศัยอยู่ในตู้ปลา",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/Cover_LALA_font.jpg",
+          "synopsis": "“ลาลา” เกิดในครอบครัวสี่มุม บ้านสามเหลี่ยมและโลกที่พยายามจะแบ่งทุกอย่างออกเป็นสอง แค่สอง ซ้ายหรือขวา ใช่หรือไม่ ขาวหรือดำ หากแต่เด็กน้อยไม่รู้แม้กระทั่งตัวเองสมจะเรียกตนว่าหญิงหรือชายกันแน่ ท่ามกลางสังคมที่ไม่อนุญาตให้ใครเป็นสีเทา ลาลาเข้ากับใคร อะไร หรือสิ่งใดไม่ได้สักอย่าง ข้อเดียวที่รู้คืออิสรภาพอันไม่เคยพบมาก่อนมีอยู่ที่โลกใต้น้ำ ความเวิ้งว้างว่างเปล่าหากเต็มตื่นไปด้วยชีวิต ลาลาอยากอาศัยอยู่ในตู้ปลา ลาลาอยากอาศัยอยู่ในน้ำ ...ห่างจากโลกใจร้ายนี้ไปแสนไกลแสนนาน",
+          "price": 180,
+          "currency": "THB",
+          "isbn": "9786168296257",
+          "product_url": "https://www.13357.co/product/36344-40778/%E0%B8%A5%E0%B8%B2%E0%B8%A5%E0%B8%B2%E0%B8%AD%E0%B8%B2%E0%B8%A8%E0%B8%B1%E0%B8%A2%E0%B8%AD%E0%B8%A2%E0%B8%B9%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%95%E0%B8%B9%E0%B9%89%E0%B8%9B%E0%B8%A5%E0%B8%B2",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:ศุภมัสดุครั้งสุดท้าย",
+      "title": "ศุภมัสดุครั้งสุดท้าย",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Literary Fiction"
+      ],
+      "source_categories": [
+        "หนังสือใหม่",
+        "วรรณกรรมทั่วไป"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38662",
+          "title": "ศุภมัสดุครั้งสุดท้าย (Spray Edge)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "special",
+          "edition_notes": "spray edge",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%A8%E0%B8%B8%E0%B8%A0%E0%B8%A1%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2_rs_font.png",
+          "synopsis": "นวนิยายที่ยาวที่สุด\nในรอบ 5 ปีของ กิตติศักดิ์ คงคา\n\nมหากาพย์ชีวิตของ สมชาย แซ่ฟง\nชะตากรรมคนจีนพลัดถิ่นกลางไฟสงครามโลก\n.\nมหกรรมชีวิตของ สมชาย แซ่ฟง\nนักแสดงงิ้วจีนพลัดถิ่นแห่งสยาม\nยามสงครามโลกพัดผ่านนครนายก\nชะตากรรมผันพกไปพัวพันกับคนสารพัด\nตำรวจไทย ทหารญี่ปุ่น เชลยออสเตรเลีย\nหากอุปรากรแสนโศกเศร้านามสงคราม\nย่อมไม่เคยปล่อยให้ชีวิตใครเหมือนเดิม",
+          "price": 515,
+          "currency": "THB",
+          "isbn": "9786168296783",
+          "product_url": "https://www.13357.co/product/38662-44183/%E0%B8%A8%E0%B8%B8%E0%B8%A0%E0%B8%A1%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B8%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2-spray-edge",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:สามเกือบเป็นไปไม่ได้",
+      "title": "สามเกือบเป็นไปไม่ได้",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Literary Fiction"
+      ],
+      "source_categories": [
+        "หนังสือใหม่",
+        "วรรณกรรมทั่วไป"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38667",
+          "title": "สามเกือบเป็นไปไม่ได้",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%81%E0%B8%B7%E0%B8%AD%E0%B8%9A%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%84%E0%B8%9B%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89rs_font.png",
+          "synopsis": "ไซไฟการเงินจากโครงเรื่องรางวัลพล็อตดีเด่น\n\nคณิต สุดยอดนักเศรษฐศาสตร์ระดับหัวกะทิ ตรวจพบว่าตนเองกำลังจะหูหนวกในอีกไม่นาน\nเขาพบกับอนณ ชายแปลกหน้าลึกลับที่ยื่นข้อเสนอประหลาด\nกลับไปก่อนวิกฤตต้มยำกุ้งและหาเงินให้ได้หนึ่งพันล้านบาท\nถ้าทำได้ เขาจะไม่หูหนวกแถมได้กลับไปพบพ่อแม่ผู้ล่วงลับ\n\nในทางเศรษฐศาสตร์\nสามสิ่งศักดิ์สิทธิ์จะไม่เกิดขึ้นพร้อมกัน\nแต่ในนวนิยายเล่มนี้\nไม่ว่าอะไรก็สามารถเกิดขึ้นได้แน่นอน!",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786168296776",
+          "product_url": "https://www.13357.co/product/38667-44188/%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%81%E0%B8%B7%E0%B8%AD%E0%B8%9A%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B9%84%E0%B8%9B%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:สามฤดูเป็นหนึ่งเรา",
+      "title": "สามฤดูเป็นหนึ่งเรา",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "source_categories": [
+        "Box Set"
+      ],
+      "books": [
+        {
+          "ref": "p13357:30898",
+          "title": "สามฤดูเป็นหนึ่งเรา Box เปล่า + เล่มพิเศษ",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "special",
+          "edition_notes": "box เปล่า + เล่มพิเศษ",
+          "cover_url": null,
+          "synopsis": "Box Set เปล่าของหนังสือชุดสามฤดูเป็นหนึ่งเรา พร้อมเล่มพิเศษ ที่จะพาทุกตัวละครในจักรวาลของนายพินต้ามาพบเจอกัน",
+          "price": 205,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.13357.co/product/30898-30849/%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%A4%E0%B8%94%E0%B8%B9%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B2-box-%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B9%88%E0%B8%B2-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:สุดเส้นเมฆขาวยาวเงิน",
+      "title": "สุดเส้นเมฆขาวยาวเงิน",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Literary Fiction"
+      ],
+      "source_categories": [
+        "วรรณกรรมทั่วไป"
+      ],
+      "books": [
+        {
+          "ref": "p13357:37051",
+          "title": "สุดเส้นเมฆขาวยาวเงิน",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B9%80%E0%B8%AA%E0%B9%89%E0%B8%99_font.png",
+          "synopsis": "เรื่องราวของ 'อนาวิล' ที่ต้องช่วยชีวิตตนกับแม่ให้รอดพ้นจากโลกาวินาศครั้งสุดท้าย ท่ามกลางโลกที่เพิ่งผ่านโลกาวินาศครั้งแรก และจะเดินอะไรขึ้นเมื่อคนทั้งโลกต้องมาอยู่ใต้ระบบวรรณะที่เป็นใหญ่ในผืนแผ่นดิน",
+          "price": 250,
+          "currency": "THB",
+          "isbn": "9786168296349",
+          "product_url": "https://www.13357.co/product/37051-41725/%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B9%80%E0%B8%AA%E0%B9%89%E0%B8%99%E0%B9%80%E0%B8%A1%E0%B8%86%E0%B8%82%E0%B8%B2%E0%B8%A7%E0%B8%A2%E0%B8%B2%E0%B8%A7%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:หนึ่งนับวันนิรันดร",
+      "title": "หนึ่งนับวันนิรันดร",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Literary Fiction"
+      ],
+      "source_categories": [
+        "วรรณกรรมทั่วไป"
+      ],
+      "books": [
+        {
+          "ref": "p13357:34644",
+          "title": "หนึ่งนับวันนิรันดร",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/font_cover_%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%99%E0%B8%B1%E0%B8%9A%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%AF.png",
+          "synopsis": "หลังจากพ่อบ้านคนใหม่ปรากฏตัวขึ้น ชีวิตเพียงขวัญก็ไม่เคยเหมือนเดิม เธอค้นพบวัตถุแปลกหน้าวันละหนึ่งชิ้น วันละหนึ่งครั้ง แถมพ่อบ้านที่ว่าก็เรียนจบปริญญาเอกด้านฟิสิกส์จักรวาลมาจากอังกฤษ และพูดถึงทฤษฎีการข้ามเวลาแปลกประหลาดให้ฟังอยู่เสมอ เธอไม่มีข้อสันนิษฐานใดอื่น นอกจากเขานั่นแหละที่เดินทางย้อนเวลามาจากอนาคต และเธอจะต้องทำทุกวิถีทางให้เขาพาเธอกลับไปด้วยเธอไม่อยากอยู่ในกรงขังที่มีชื่อว่าบ้านแห่งนี้อีกต่อไปแล้ว",
+          "price": 280,
+          "currency": "THB",
+          "isbn": "9786168296141",
+          "product_url": "https://www.13357.co/product/34644-37471/%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%99%E0%B8%B1%E0%B8%9A%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A3%E0%B8%B1%E0%B8%99%E0%B8%94%E0%B8%A3",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        },
+        {
+          "ref": "p13357:38196",
+          "title": "หนึ่งนับวันนิรันดร (ปกใหม่)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ปกใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/cover_%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%99%E0%B8%B1%E0%B8%9A%E0%B8%A7%E0%B8%B1%E0%B8%99_reprint_font.jpg",
+          "synopsis": "หลังจากพ่อบ้านคนใหม่ปรากฏตัวขึ้น ชีวิตเพียงขวัญก็ไม่เคยเหมือนเดิม เธอค้นพบวัตถุแปลกหน้าวันละหนึ่งชิ้น วันละหนึ่งครั้ง แถมพ่อบ้านที่ว่าก็เรียนจบปริญญาเอกด้านฟิสิกส์จักรวาลมาจากอังกฤษ และพูดถึงทฤษฎีการข้ามเวลาแปลกประหลาดให้ฟังอยู่เสมอ เธอไม่มีข้อสันนิษฐานใดอื่น นอกจากเขานั่นแหละที่เดินทางย้อนเวลามาจากอนาคต และเธอจะต้องทำทุกวิถีทางให้เขาพาเธอกลับไปด้วยเธอไม่อยากอยู่ในกรงขังที่มีชื่อว่าบ้านแห่งนี้อีกต่อไปแล้ว",
+          "price": 280,
+          "currency": "THB",
+          "isbn": "9786168296585",
+          "product_url": "https://www.13357.co/product/38196-43546/%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%99%E0%B8%B1%E0%B8%9A%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%A3%E0%B8%B1%E0%B8%99%E0%B8%94%E0%B8%A3-%E0%B8%9B%E0%B8%81%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:หนึ่งร้อยปีแห่งความโกลาหล",
+      "title": "หนึ่งร้อยปีแห่งความโกลาหล",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Literary Fiction"
+      ],
+      "source_categories": [
+        "วรรณกรรมทั่วไป"
+      ],
+      "books": [
+        {
+          "ref": "p13357:37766",
+          "title": "หนึ่งร้อยปีแห่งความโกลาหล",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/font_100years.jpg",
+          "synopsis": "\"เพลา\" ถูกพิพากษาให้จองจำในคุกชื่อว่า \"เวลา\" ขนาดหนึ่งร้อยปี นับตั้งแต่ ค.ศ. 1901-2000 ช่วงเวลาที่แสนโกลาหลที่สุดในประวัติศาสตร์โลก นับตั้งแต่ยุคสมัยที่การค้าขายทาสยังถูกกฎหมายไปจนถึงยุคหวาดวิตกแห่งโลกาวินาศแห่งดาวเคราะห์\n\"เพลา\" จะต้องตามหาให้เจอว่า เหตุใดเขาจึงถูกจองจำอยู่ที่นี่ เขาจะออกไปได้อย่างไร และ \"ทัณฑสถานกาล\" แห่งนี้มีความหมายอย่างไรกันแน่ ท่ามกลางสารพัดเหตุการณ์จากทั่วโลกที่แสนโกลาหลในรอบร้อยปี เพื่อจะสบกับความจริงของคำตอบสุดท้ายอันมีเพียงหนึ่งเดียว",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296394",
+          "product_url": "https://www.13357.co/product/37766-42733/%E0%B8%AB%E0%B8%99%E0%B8%B6%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%9B%E0%B8%B5%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%82%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%AB%E0%B8%A5",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:อาชญรีเยนต์",
+      "title": "อาชญรีเยนต์",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Mystery"
+      ],
+      "source_categories": [
+        "นวนิยายสืบสวน"
+      ],
+      "books": [
+        {
+          "ref": "p13357:37838",
+          "title": "อาชญรีเยนต์",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/Cover_%E0%B8%AD%E0%B8%B2%E0%B8%8A%E0%B8%8D%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%A2%E0%B8%99%E0%B8%95%E0%B9%8C_font.jpg",
+          "synopsis": "เหล่าฝาแฝดอัจฉริยะได้รับคำเชิญให้เข้าร่วมกิจกรรมไขปริศนาในคฤหาสน์สวัสดิกะย้อนเกล็ด เพื่อหาสมบัติอันตกทอดมาตั้งแต่ยุคสงครามโลกครั้งที่สอง ทั้งนายแพทย์ ตำรวจ ครูคณิต นักฟิสิกส์ วิศวกร สถาปนิก อัยการ และนักสอบบัญชี จึงต้องเค้นทุกเซลล์สมองเพื่อแลกกับเงินรางวัลมูลค่ามหาศาล\n\nแต่การไขความลับในสิ่งปลูกสร้างแผนผังประหลาดกลับไม่ใช่เรื่องง่าย เพราะผ่านไปไม่นานก็เริ่มเกิดคดีฆาตกรรมในห้องปิดตายสมบูรณ์ แถมยังมีตัวนักสืบเองเป็นพยานปากสำคัญ คดีนี้เพิ่มความยากยกกำลังสองเพราะ “ฝาแฝดยอดนักสืบ” ต้องช่วยกันไขปริศนาหาทั้งสมบัติและฆาตกรไปในเวลาเดียว!\n\nนวนิยายสืบสวนสวนที่ยากกว่า “รจเลขกัมมันต์” สนุกกว่า “โอปปาติกะอำพราง” และเบียวกว่า “กาสักอังก์ฆาต” นี่คือคำนิยามของ “อาชญรีเยนต์”",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296431",
+          "product_url": "https://www.13357.co/product/37838-42978/%E0%B8%AD%E0%B8%B2%E0%B8%8A%E0%B8%8D%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%A2%E0%B8%99%E0%B8%95%E0%B9%8C",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:โอปปาติกะอำพราง",
+      "title": "โอปปาติกะอำพราง",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Mystery"
+      ],
+      "source_categories": [
+        "นวนิยายสืบสวน"
+      ],
+      "books": [
+        {
+          "ref": "p13357:29961",
+          "title": "โอปปาติกะอำพราง [พิมพ์ใหม่]",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "พิมพ์ใหม่",
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/%E0%B9%82%E0%B8%AD%E0%B8%9B%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%B0%E0%B8%AD%E0%B8%B3%E0%B8%9E%E0%B8%A3%E0%B8%B2%E0%B8%87_font_fanal.jpg",
+          "synopsis": "เป็นหนังสือที่ถือได้ว่าเป็นปฐมบทของ ‘กาสักอังก์ฆาต’ นวนิยายสืบสวนจากนักเขียนไทยที่กำลังมาแรงในตอนนี้ โดยใน ‘โปปาติกะอำพราง’ จะเป็นเรื่องราวของผู้ช่วย ‘นักสืบซินแคลร์’ ที่ต้องไปสืบคดีตามหาศพคนหายบนพื้นที่หลายพันไร่ที่แทบจะไม่มีเบาะแสอะไรหลงเหลืออยู่เลย รายละเอียดทั้งหมดของคดีที่เกิดขึ้นในเรื่องได้แรงบันดาลใจมาจากคดีอาชญากรรมที่เกิดขึ้นจริงในประเทศไทย หนังสือเล่มนี้จะเป็นการตีพิมพ์ครั้งที่ 2 โดยได้เปลี่ยนหน้าปกใหม่เพื่อให้เป็นหนึ่งเดียวกันกับหนังสือเล่มอื่น ๆ ในซีรีส์ ‘ฝาแฝดยอดนักสืบ’ นี้ และมีการรีไรต์เนื้อเรื่องใหม่เพื่อให้อ่านได้สนุกมากยิ่งขึ้น และที่สำคัญคือมีการเพิ่มตอนพิเศษที่ยังไม่เคยเผยแพร่ที่ไหนมาก่อน\n\nเรื่องย่อ\n\n“อศิ” ผู้ช่วยนักสืบซินแคลร์ได้รับว่าจ้างให้ตามหาคนหายบนพื้นที่หลายพันไร่ เวลาผ่านไปแล้วหลายเดือนจนแทบไม่เหลือความหวังว่าผู้สาบสูญจะยังมีชีวิตอยู่ และผู้ต้องสงสัยอันดับหนึ่งก็เพิ่งป่วยตายไปโดยแทบไม่ทิ้งเบาะแสอะไรไว้ ...รายละเอียดทั้งหมดได้แรงบันดาลใจมาจากคดีอาชญากรรมที่เกิดขึ้นจริงในประเทศไทย ผู้คนสูญหาย ผู้ร้ายป่วยตายอย่างสงบ และเหตุสมโทษทัณฑ์ทั้งหมดนับถอยหลังสู่วันสิ้นอายุความ",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296332",
+          "product_url": "https://www.13357.co/product/29961-29265/%E0%B9%82%E0%B8%AD%E0%B8%9B%E0%B8%9B%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%B0%E0%B8%AD%E0%B8%B3%E0%B8%9E%E0%B8%A3%E0%B8%B2%E0%B8%87-%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:dear-dopamine-ลุ่มหลงจงรัก",
+      "title": "Dear Dopamine, ลุ่มหลงจงรัก",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "นิยายวาย"
+      ],
+      "books": [
+        {
+          "ref": "p13357:29982:1",
+          "title": "Dear Dopamine, ลุ่มหลงจงรัก 1 ภาค Dopamine",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/3Asset_2.png",
+          "synopsis": "Dopamine สารสื่อประสาทแห่งความลุ่มหลง, หลังจากตุลย์ได้เจอกับพอชในค่ายเปิดบ้านของคณะเศรษฐศาสตร์แล้ว ชีวิตของพี่ชายจอมตามใจก็เหมือนจะมีแต่เจ้าเด็กแสบคอยวนไปเวียนมาไม่หยุด ความสัมพันธ์บนโต๊ะติวหนังสือทุกวันเสาร์ดำเนินไปอย่างเรียบง่าย ซ่อนไว้ด้วยจังหวะการเต้นของหัวใจที่แปลกไปไม่เหมือนเดิม ต้นไม้สองต้นเริ่มเติบโตสุงใหญ่ เป็นไปได้อย่างไรที่จะไม่เผลอเกี่ยวกระหวัดอีกฝ่ายไว้ ในเมื่อแบ่งร่มใบที่ใกล้กัน\n\nตุลย์...\n\nรุ่นพี่นักกิจกรรมนักศึกษาผู้อัธยาศัยดีเป็นที่หนึ่ง ชอบช่วยเหลือคนอื่นจนติดเป็นนิสัย ใจกว้างจนได้รับฉายาสุภาพบุรุษแห่งคณะเศรษฐศาสตร์ แม้จะเป็นคนที่มีเพื่อนมากมาย แต่เขาก็ยังไม่มีเจ้าของหัวใจสักที\n\nพอช...\n\nรุ่นน้องมัธยมปลายสุดหัวรั้น คุณสมบัติสุดเพียบพร้อมทั้งรูปสมบัติ คุณสมบัติ และทรัพย์สมบัติที่ติดมากับนามสกุลระดับยักษ์ใหญ่ของประเทศ เด็กหนุ่มสุดแสนเจ้าเล่ห์เจ้าของรอยยิ้มมุมปากที่ไม่เคยไม่ได้อะไรที่อยากได้ และตอนนี้เด็กชายกำลังอยากได้หัวใจของตุลย์\n\nดื่มด่ำหัวใจไปกับความลุ่มหลงจงรัก\n\nด้วย Dopamine ที่จะเกี่ยวก้อยพาทุกหัวใจไปเรียนรู้การเดินทางของคนคู่หนึ่งตั้งแต่วันแรกจวบจนวันสุดท้าย การเดินทางของพอชและตุลย์",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786169354468",
+          "product_url": "https://www.13357.co/product/29982-29325/dear-dopamine-%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%AB%E0%B8%A5%E0%B8%87%E0%B8%88%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81-1-%E0%B8%A0%E0%B8%B2%E0%B8%84-dopamine",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "p13357:29984:2",
+          "title": "Dear Dopamine, ลุ่มหลงจงรัก 2 ภาค Serotonin",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/2_Asset_2.png",
+          "synopsis": "Serotonin สารสื่อประสาทแห่งความจงรัก, หนึ่งปีผ่านไปพอชกลับมาตุลย์อีกครั้งในสถานะที่ไม่เหมือนเดิม จากรุ่นน้องทุกวันเสาร์เป็นรุ่นน้องคณะ เด็กแสบกลับมาทวงคำมั่นอะไรบางอย่างที่เคยลั่นวาจาเอาไว้ไม่เปลี่ยนแปลง สัญญาที่พี่ชายจอมตามใจก็แทบจะหลงลืมไปหมดแล้ว ฝนพรำลงมาไม่หยุด แต่หลังจากคืนวันอังคารอันแสนเหน็บหนาว บางครั้งอาจจะเป็นโอกาสให้หน่อกล้าแห่งไม้ใหม่ได้งอกงาม\n\nตุลย์...\n\nรุ่นพี่นักกิจกรรมนักศึกษาผู้อัธยาศัยดีเป็นที่หนึ่ง ชอบช่วยเหลือคนอื่นจนติดเป็นนิสัย ใจกว้างจนได้รับฉายาสุภาพบุรุษแห่งคณะเศรษฐศาสตร์ แม้จะเป็นคนที่มีเพื่อนมากมาย แต่เขาก็ยังไม่มีเจ้าของหัวใจสักที\n\nพอช...\n\nรุ่นน้องมัธยมปลายสุดหัวรั้น คุณสมบัติสุดเพียบพร้อมทั้งรูปสมบัติ คุณสมบัติ และทรัพย์สมบัติที่ติดมากับนามสกุลระดับยักษ์ใหญ่ของประเทศ เด็กหนุ่มสุดแสนเจ้าเล่ห์เจ้าของรอยยิ้มมุมปากที่ไม่เคยไม่ได้อะไรที่อยากได้ และตอนนี้เด็กชายกำลังอยากได้หัวใจของตุลย์\n\nดื่มด่ำหัวใจไปกับความลุ่มหลงจงรัก\n\nด้วย Dopamine ที่จะเกี่ยวก้อยพาทุกหัวใจไปเรียนรู้การเดินทางของคนคู่หนึ่งตั้งแต่วันแรกจวบจนวันสุดท้าย การเดินทางของพอชและตุลย์",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786169354475",
+          "product_url": "https://www.13357.co/product/29984-29330/dear-dopamine-%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%AB%E0%B8%A5%E0%B8%87%E0%B8%88%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81-2-%E0%B8%A0%E0%B8%B2%E0%B8%84-serotonin",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "p13357:29985:3",
+          "title": "Dear Dopamine, ลุ่มหลงจงรัก 3 ภาค Acetylcholine",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/1Asset_4.png",
+          "synopsis": "Acetylcholine สารสื่อประสาทแห่งความทรงจำ, เกมกระดานเรียบง่ายกำลังจะคลอนแคลนเพราะมีผู้เล่นใหม่ก้าวเข้ามา พี่ชายจอมเผด็จการของพอชประกาศกร้าวว่าจะทำทุกวิถีทางเพื่อชิงตัวพอชกลับมาจากตุลย์ กลยุทธตัวหมากและแผนซ้อนแผนกำลังได้ฤกษ์เริ่มต้นแม้ต้องเสียสละทุกอย่าง เพราะนี่อาจจะเป็นแดดเดียวที่สว่างพอจะทำให้ต้นไม้ได้งอกงาม\n\nตุลย์...\n\nรุ่นพี่นักกิจกรรมนักศึกษาผู้อัธยาศัยดีเป็นที่หนึ่ง ชอบช่วยเหลือคนอื่นจนติดเป็นนิสัย ใจกว้างจนได้รับฉายาสุภาพบุรุษแห่งคณะเศรษฐศาสตร์ แม้จะเป็นคนที่มีเพื่อนมากมาย แต่เขาก็ยังไม่มีเจ้าของหัวใจสักที\n\nพอช...\n\nรุ่นน้องมัธยมปลายสุดหัวรั้น คุณสมบัติสุดเพียบพร้อมทั้งรูปสมบัติ คุณสมบัติ และทรัพย์สมบัติที่ติดมากับนามสกุลระดับยักษ์ใหญ่ของประเทศ เด็กหนุ่มสุดแสนเจ้าเล่ห์เจ้าของรอยยิ้มมุมปากที่ไม่เคยไม่ได้อะไรที่อยากได้ และตอนนี้เด็กชายกำลังอยากได้หัวใจของตุลย์\n\nดื่มด่ำหัวใจไปกับความลุ่มหลงจงรัก\n\nด้วย Dopamine ที่จะเกี่ยวก้อยพาทุกหัวใจไปเรียนรู้การเดินทางของคนคู่หนึ่งตั้งแต่วันแรกจวบจนวันสุดท้าย การเดินทางของพอชและตุลย์",
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786169354482",
+          "product_url": "https://www.13357.co/product/29985-29331/dear-dopamine-%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%AB%E0%B8%A5%E0%B8%87%E0%B8%88%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81-3-%E0%B8%A0%E0%B8%B2%E0%B8%84-acetylcholine",
+          "publication_date": null,
+          "authors": [
+            "นายพินต้า"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:imikowa-เรื่องนี้สยองยังไง-ภาคตำนานผีกุ๊กกู๋-ภาคคำสารภาพของวิญญาณ",
+      "title": "Imikowa เรื่องนี้สยองยังไง ภาคตำนานผีกุ๊กกู๋ (ภาคคำสารภาพของวิญญาณ)",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น",
+        "หนังสือใหม่"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38656",
+          "title": "Imikowa เรื่องนี้สยองยังไง ภาคตำนานผีกุ๊กกู๋ (ภาคคำสารภาพของวิญญาณ)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/Imikowa_%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B9%84%E0%B8%AB%E0%B8%A1%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AA%E0%B8%A2%E0%B8%AD%E0%B8%87%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%87_font_m.png",
+          "synopsis": "เรื่องสั้นสยองขวัญจากประเทศญี่ปุ่น\nตอนไม่รู้ไม่สยอง แต่พอรู้แล้วสยองเลย\n.\nเมื่อ “อิมิโควะ” รูปแบบเรื่องเล่าญี่ปุ่น\nถูกนำมาปรุงรสด้วยบริบทไทย\nการอ่านครั้งแรก…\nจะพาคุณไปประสบกับความท้าทายชวนให้คิด\nการอ่านครั้งที่สอง…\nจะทำให้คุณไม่อาจวางใจและวางหนังสือลงได้อีกต่อไป\nทุกตัวหนังสือ ทุกบรรทัด\nล้วนสอดแทรกความลึกลับชวนสงสัยไว้ภายใน\nโปรดสังเกตสิ่งที่อยู่รอบตัวให้ดี และเปิดหน้าต่อไป\nแล้วทันทีที่คุณเข้าใจว่ามีอะไรซ่อนอยู่…\nมันจะทำให้คุณสยองกว่าเดิม\n\n--------------------------------------------------------------",
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786168296745",
+          "product_url": "https://www.13357.co/product/38656-44177/imikowa-%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%AA%E0%B8%A2%E0%B8%AD%E0%B8%87%E0%B8%A2%E0%B8%B1%E0%B8%87%E0%B9%84%E0%B8%87-%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%95%E0%B8%B3%E0%B8%99%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B5%E0%B8%81%E0%B8%B8%E0%B9%8A%E0%B8%81%E0%B8%81%E0%B8%B9%E0%B9%8B-%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%84%E0%B8%B3%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%A7%E0%B8%B4%E0%B8%8D%E0%B8%8D%E0%B8%B2%E0%B8%93",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ที่คั่นหนังสือ",
+            "โปสต์การ์ด"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:the-first-time-i-died-เมื่อฉันตายครั้งแรก",
+      "title": "THE FIRST TIME I DIED เมื่อฉันตายครั้งแรก",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น"
+      ],
+      "books": [
+        {
+          "ref": "p13357:37840",
+          "title": "THE FIRST TIME I DIED เมื่อฉันตายครั้งแรก",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/Cover_The_First_Time_I_Died_font.jpg",
+          "synopsis": "“เรื่องราวว่าด้วยเรื่องผีสุดกวนประสาทที่ไม่น่ากลัว (มั้ง) แต่จะชวนให้คุณหัวเราะ ส่ายหัว และเบะปาก ไปกับโลกหลังความตายที่ก็ชวนปวดหัวไม่แพ้ตอนมีชีวิต\n\nรวมเรื่องสั้นขนาดไม่สั้นไม่ยาว ม้วนเดียวจบ อ่านง่าย ทุกเรื่องมีผีที่ไม่ได้มาเพื่อหลอกหลอน แต่จะชวนให้คุณมองย้อนไปถึงความซับซ้อนของมนุษย์!\n\nหนังสือเล่มนี้ไม่ใช่เรื่องสั้นสยองขวัญสั่นประประสาท แต่เป็นรวมเรื่องสั้นที่ว่าด้วยผีและเรื่องหลังความตาย\nที่อ่านง่ายเคี้ยวเพลิน กลืนสะดวก เหมือนจะมีอะไรแต่ก็ไม่มีอะไร และอาจจะทิ้งตะกอนบางอย่างไว้ในใจ",
+          "price": 180,
+          "currency": "THB",
+          "isbn": "9786168296448",
+          "product_url": "https://www.13357.co/product/37840-42980/the-first-time-i-died-%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%89%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%81%E0%B8%A3%E0%B8%81",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "p13357:series:when-death-becomes-เมื่อความตายกลายเป็นอื่น",
+      "title": "When Death Becomes…เมื่อความตายกลายเป็นอื่น",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [
+        "Short Stories"
+      ],
+      "source_categories": [
+        "รวมเรื่องสั้น"
+      ],
+      "books": [
+        {
+          "ref": "p13357:38047",
+          "title": "When Death Becomes…เมื่อความตายกลายเป็นอื่น",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://image.makewebeasy.net/makeweb/m_1920x0/QKFf8MeSV/DefaultData/when_death_caver_font.jpg",
+          "synopsis": null,
+          "price": 300,
+          "currency": "THB",
+          "isbn": "9786168296547",
+          "product_url": "https://www.13357.co/product/38047-43305/when-death-becomes%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%AD%E0%B8%B7%E0%B9%88%E0%B8%99",
+          "publication_date": null,
+          "authors": [
+            "กิตติศักดิ์ คงคา",
+            "พล ศิริพล เรื่องโหดแต่มีสาระ",
+            "มัณ Monday Mystery Club",
+            "ไดมอนด์ ลึกลับจับมาเล่า",
+            "ฝน ลึกลับจับมาเล่า",
+            "ยชญ์ Untitled Case",
+            "ธัญ Untitled Case",
+            "ฟลุ๊ค ชวนดูดะ",
+            "ต้อม ชวนดูดะ",
+            "มิ มิศวง",
+            "แฮม Thachaphol",
+            "FNDiary"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

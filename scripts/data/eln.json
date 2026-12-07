@@ -1,0 +1,1462 @@
+{
+  "publisher": "Jamsai",
+  "key": "eln",
+  "source": "https://www.phanpha.com/cartoon/Enter---",
+  "sources": [
+    "https://web.archive.org/web/20250318081005id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20241106025513id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20240720230143id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20240417132233id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20231215063426id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20231004042249id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20230530090332id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20230207160324id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20221227113711id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C/all/feed/feed",
+    "https://web.archive.org/web/20221227112120id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20220930233523id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20220628223134id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20220123004458id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20211022142534id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20210804072108id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20210511204834id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20210305075151id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20210201201507id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20201204115420id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20201027224625id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20200930014948id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C?page=1",
+    "https://web.archive.org/web/20200926065028id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C?page=2",
+    "https://web.archive.org/web/20200922120425id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20200617163751id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20200601184240id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20200318170724id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20200302223336id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20191119084046id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20190917091448id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20190823115945id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C?page=2",
+    "https://web.archive.org/web/20190722130211id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20190513154035id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20190513151610id_/https://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20161221175529id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20160927155841id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20160827102037id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20160727043552id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20160704072208id_/http://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20160627071844id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C?page=2",
+    "https://web.archive.org/web/20160627071832id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C?page=1",
+    "https://web.archive.org/web/20160625171013id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20160506074412id_/http://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20160412105821id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20160212025343id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20151208113016id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20151007174450id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20150806003452id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20150406223705id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20141224104113id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20141010032418id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20140819125812id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20140620025900id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20140415153725id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20140217174847id_/http://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C/all/feed",
+    "https://web.archive.org/web/20140215052813id_/http://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20131215020657id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20131110184204id_/http://www.phanpha.com/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C",
+    "https://web.archive.org/web/20130813164621id_/http://www.phanpha.com:80/cartoon/Enter---%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%98%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B8%E0%B9%8A%E0%B8%84%E0%B8%AA%E0%B9%8C"
+  ],
+  "generated_at": "2026-12-07T10:39:13.547Z",
+  "summary": {
+    "series": 14,
+    "books": 48,
+    "merchandise": 0,
+    "with_cover": 0,
+    "with_synopsis": 0,
+    "with_isbn": 48,
+    "with_price": 48,
+    "with_date": 0,
+    "with_authors": 46,
+    "series_with_genres": 1,
+    "phanpha_items": 71,
+    "archived_pages_read": 58
+  },
+  "warnings": [
+    "ISBN in the product text differs from the cover file name (picked as noted): eln:phanpha-24780 (text 9786160608997 / cover file 9786160609895: 9786160609895 used (the other belongs to another item))",
+    "6 book(s) known only from archived listing cards (title, ISBN from the cover file name, list price; no synopsis or author): eln:phanpha-30015, eln:phanpha-33570, eln:phanpha-29405, eln:phanpha-21812, eln:phanpha-30433, eln:phanpha-29865",
+    "left out Enter Books comics listed on the same Phanpha page (not ELN): 1/2 Prince; The Legend of Sun Knight พลิกตำนานเทพอัศวิน",
+    "ที่คั่นหนังสือแห่งจุดจบ: miimai shows 2 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "พิธีอัญเชิญเทพอาถรรพ์: miimai shows 2 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "miimai (user-maintained collector database, ~2015-2019): 5 of 15 titles matched; 0 volume row(s) added from its volume list (title, number, author only: refs \"eln:<miimai id>:<n>\"), 0 new series, 4 row(s) completed",
+    "left out 2 book(s) already in scripts/data/jamsai.json (same ISBN or title + volume): คู่บุรุษกู้ใต้หล้า เล่ม 1 + 02; ซากุราดะ รีเซ็ต ภารกิจฆ่าเวลา เล่ม 4 Goodbye is not Easy Word to Say",
+    "2 books of the same volume number carry their part in edition_notes (ภาคต้น / ภาคจบ, ปฐมบท / ปัจฉิมบท)",
+    "ELN line: the translated novels on Phanpha's Enter Books page (category \"นวนิยายแปล\", 2011-2016) are taken as ELN light novels; titles also found on miimai under \"Enter Light Novel\" are confirmed, the rest (e.g. Psychic Detective Yakumo) are inferred from the page",
+    "Source: archived copies (web.archive.org) of phanpha.com/cartoon/Enter--- (listing pages and RSS feeds) and of item pages; titles Phanpha never listed, or listed only between captures, are missing",
+    "price = Phanpha's list price (\"ปกติ\") or feed price; publication_date left null (Phanpha only shows the date the item was added to the shop)",
+    "synopsis left null: archived retailer pages give catalog facts only (coordinator decision cr-5); cover_url left null: Phanpha images are shop photos with no reuse permission; 50 unverified image URLs are in cover_candidates for stage 3"
+  ],
+  "cover_candidates": {
+    "eln:phanpha-44346": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160619306.JPG",
+    "eln:phanpha-24344": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609734.JPG",
+    "eln:phanpha-29576": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611898.JPG",
+    "eln:phanpha-30731": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612420.JPG",
+    "eln:phanpha-33213": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613786.JPG",
+    "eln:phanpha-38103": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160616206.JPG",
+    "eln:phanpha-39678": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160616886.JPG",
+    "eln:phanpha-41844": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160618002.JPG",
+    "eln:phanpha-46952": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160618873.JPG",
+    "eln:phanpha-37006": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160615322.JPG",
+    "eln:phanpha-38048": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160616138.JPG",
+    "eln:phanpha-26771": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610631.JPG",
+    "eln:phanpha-32925": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613380.JPG",
+    "eln:phanpha-26729": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786160610440.JPG",
+    "eln:phanpha-29173": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611553.JPG",
+    "eln:phanpha-30014": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612130.JPG",
+    "eln:phanpha-31430": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612727.JPG",
+    "eln:phanpha-33612": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160614233.JPG",
+    "eln:phanpha-26732": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786160610471.JPG",
+    "eln:phanpha-26730": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786160610457.JPG",
+    "eln:phanpha-33621": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160614257.JPG",
+    "eln:phanpha-37253": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160615797.JPG",
+    "eln:phanpha-48671": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160621064.JPG",
+    "eln:phanpha-41684": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160617975.JPG",
+    "eln:phanpha-39559": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160616930.JPG",
+    "eln:phanpha-22366": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160608997.JPG",
+    "eln:phanpha-24780": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609895.JPG",
+    "eln:phanpha-30015": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612116.JPG",
+    "eln:phanpha-33570": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613878.JPG",
+    "eln:phanpha-36335": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160615315.JPG",
+    "eln:phanpha-26880": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610792.JPG",
+    "eln:phanpha-29405": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611669.JPG",
+    "eln:phanpha-21812": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160608829.JPG",
+    "eln:phanpha-23267": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609369.JPG",
+    "eln:phanpha-25375": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609987.JPG",
+    "eln:phanpha-26879": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610808.JPG",
+    "eln:phanpha-30433": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612291.JPG",
+    "eln:phanpha-33571": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613687.JPG",
+    "eln:phanpha-37002": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160615575.JPG",
+    "eln:phanpha-41585": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160617951.JPG",
+    "eln:phanpha-41899": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160618033.JPG",
+    "eln:phanpha-29866": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611782.JPG",
+    "eln:phanpha-30849": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612529.JPG",
+    "eln:phanpha-33427": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613717.JPG",
+    "eln:phanpha-23540": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609185.JPG",
+    "eln:phanpha-26195": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610310.JPG",
+    "eln:phanpha-29865": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611799.JPG",
+    "eln:phanpha-31551": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612703.JPG",
+    "eln:phanpha-33383": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613694.JPG",
+    "eln:phanpha-37003": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160615339.JPG"
+  },
+  "series": [
+    {
+      "ref": "eln:series:เจ้าชายแห่งหายนะ",
+      "title": "เจ้าชายแห่งหายนะ",
+      "original_title": "Rokunin No Kyououji",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-24344",
+          "title": "เจ้าชายแห่งหายนะ เล่ม 1 ตอน เลือดของไวซาล",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 199,
+          "currency": "THB",
+          "isbn": "9786160609734",
+          "product_url": "https://www.phanpha.com/item/เจ้าชายแห่งหายนะ-เล่ม-01-ตอน-เลือดของไวซาล-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Oginome Yuki"
+          ],
+          "illustrators": [
+            "Shikama Soyoko"
+          ],
+          "translators": [
+            "อรรถกฤษณ์ เตชกาญจนพงศ์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-29576",
+          "title": "เจ้าชายแห่งหายนะ เล่ม 2 ตอน งานเลี้ยงของซาลีฟ",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 209,
+          "currency": "THB",
+          "isbn": "9786160611898",
+          "product_url": "https://www.phanpha.com/item/เจ้าชายแห่งหายนะ-เล่ม-02-ตอน-งานเลี้ยงของซาลีฟ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Oginome Yuki"
+          ],
+          "illustrators": [
+            "Shikama Soyoko"
+          ],
+          "translators": [
+            "อรรถกฤษณ์ เตชกาญจนพงศ์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-30731",
+          "title": "เจ้าชายแห่งหายนะ เล่ม 3 ตอน พายุของเวอร์คิโอ้",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160612420",
+          "product_url": "https://www.phanpha.com/item/เจ้าชายแห่งหายนะ-เล่ม-03-ตอน-พายุของเวอร์คิโอ้-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Oginome Yuki"
+          ],
+          "illustrators": [
+            "Shikama Soyoko"
+          ],
+          "translators": [
+            "อรรถกฤษณ์ เตชกาญจนพงศ์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-33213",
+          "title": "เจ้าชายแห่งหายนะ เล่ม 4 ตอน นครของเวอร์เลจ",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160613786",
+          "product_url": "https://www.phanpha.com/item/เจ้าชายแห่งหายนะ-เล่ม-04-ตอน-นครของเวอร์เลจ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Oginome Yuki"
+          ],
+          "illustrators": [
+            "Shikama Soyoko"
+          ],
+          "translators": [
+            "อรรถกฤษณ์ เตชกาญจนพงศ์"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:ซากุราดะ-รีเซ็ต-ภารกิจฆ่าเวลา",
+      "title": "ซากุราดะ รีเซ็ต ภารกิจฆ่าเวลา",
+      "original_title": "Sakurada Reset",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-38103",
+          "title": "ซากุราดะ รีเซ็ต ภารกิจฆ่าเวลา เล่ม 1 Cat, Ghost and Revolution Sunday",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160616206",
+          "product_url": "https://www.phanpha.com/item/ซากุราดะ-รีเซ็ต-ภารกิจฆ่าเวลา-เล่ม-01-cat-ghost-and-revolution-sunday-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yotaka Kono"
+          ],
+          "illustrators": [
+            "You Shiina"
+          ],
+          "translators": [
+            "ชนินันท์ กิตติปฏิมาคุณ"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-39678",
+          "title": "ซากุราดะ รีเซ็ต ภารกิจฆ่าเวลา เล่ม 2 Witch, Picture and Red Eye Girl",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 189,
+          "currency": "THB",
+          "isbn": "9786160616886",
+          "product_url": "https://www.phanpha.com/item/ซากุราดะ-รีเซ็ต-ภารกิจฆ่าเวลา-เล่ม-02-witch-picture-and-red-eye-girl-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yotaka Kono"
+          ],
+          "illustrators": [
+            "You Shiina"
+          ],
+          "translators": [
+            "ชนินันท์ กิตติปฏิมาคุณ",
+            "ธีรินทร์ อังค์ไพโรจน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-41844",
+          "title": "ซากุราดะ รีเซ็ต ภารกิจฆ่าเวลา เล่ม 3 Memory in Children",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 199,
+          "currency": "THB",
+          "isbn": "9786160618002",
+          "product_url": "https://www.phanpha.com/item/ซากุราดะ-รีเซ็ต-ภารกิจฆ่าเวลา-เล่ม-03-memory-children-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yotaka Kono"
+          ],
+          "illustrators": [
+            "You Shiina"
+          ],
+          "translators": [
+            "ชนินันท์ กิตติปฏิมาคุณ",
+            "ธีรินทร์ อังค์ไพโรจน์"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:แด่ศักราชสีดำ-ภาค-scryed-flame-เล่ห์อัคคี",
+      "title": "แด่ศักราชสีดำ ภาค SCRYED FLAME เล่ห์อัคคี",
+      "original_title": "DEAR NOIR",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-41585",
+          "title": "แด่ศักราชสีดำ ภาค SCRYED FLAME เล่ห์อัคคี เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 189,
+          "currency": "THB",
+          "isbn": "9786160617951",
+          "product_url": "https://www.phanpha.com/item/dear-noir-แด่ศักราชสีดำ-ภาค-scryed-flame-เล่ห์อัคคี-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "THE RoundTaBle"
+          ],
+          "illustrators": [
+            "Jirito De Las Espadas"
+          ],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:ที่คั่นหนังสือแห่งจุดจบ",
+      "title": "ที่คั่นหนังสือแห่งจุดจบ",
+      "original_title": "Shuen No Shiori",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-37006",
+          "title": "ที่คั่นหนังสือแห่งจุดจบ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160615322",
+          "product_url": "https://www.phanpha.com/item/ที่คั่นหนังสือแห่งจุดจบ-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Suzumu",
+            "150P",
+            "Komine"
+          ],
+          "illustrators": [
+            "Saine"
+          ],
+          "translators": [
+            "ปาริฉัตต์ ธเนศากร"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-38048",
+          "title": "ที่คั่นหนังสือแห่งจุดจบ เล่ม 2 ภาค การแก้แค้น",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 129,
+          "currency": "THB",
+          "isbn": "9786160616138",
+          "product_url": "https://www.phanpha.com/item/ที่คั่นหนังสือแห่งจุดจบ-เล่ม-02-ภาค-การแก้แค้น-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Suzumu",
+            "150P",
+            "Komine"
+          ],
+          "illustrators": [
+            "Saine"
+          ],
+          "translators": [
+            "ปาริฉัตต์ ธเนศากร"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:นักรับจ้างล้างแค้น",
+      "title": "นักรับจ้างล้างแค้น",
+      "original_title": "Mizuchido Houfukuroku",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-26771",
+          "title": "นักรับจ้างล้างแค้น เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160610631",
+          "product_url": "https://www.phanpha.com/item/นักรับจ้างล้างแค้น-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Suzuki Masumi"
+          ],
+          "illustrators": [
+            "Kanami Nagi"
+          ],
+          "translators": [
+            "พรรษา หลำอุบล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-32925",
+          "title": "นักรับจ้างล้างแค้น เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160613380",
+          "product_url": "https://www.phanpha.com/item/นักรับจ้างล้างแค้น-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Suzuki Masumi"
+          ],
+          "illustrators": [
+            "Kanami Nagi"
+          ],
+          "translators": [
+            "พิชามญชุ์ บางเสน"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:นักสืบวิญญาณ-ยาคุโมะ",
+      "title": "นักสืบวิญญาณ ยาคุโมะ",
+      "original_title": "Psychic Detective Yakumo",
+      "series_type": "light_novel",
+      "genres": [
+        "Romance"
+      ],
+      "books": [
+        {
+          "ref": "eln:phanpha-26729",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 1 ตอนนัยน์ตาสีแดงล่วงรู้",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160610440",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-01-ตอนนัยน์ตาสีแดงล่วงรู้-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "หนึ่งฤทัย ปราดเปรียว"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-29173",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 2 ตอนสิ่งซึ่งเชื่อมโยงวิญญาณ",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160611553",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-02-ตอนสิ่งซึ่งเชื่อมโยงวิญญาณ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "หนึ่งฤทัย ปราดเปรียว"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-30014",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 3 ตอนแสงสว่าง ณ ปลายทางความมืด",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160612130",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-03-ตอนแสงสว่าง-ณ-ปลายทางความมืด-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "หนึ่งฤทัย ปราดเปรียว"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-31430",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 4 ตอนความคิดคำนึงที่ควรปกป้อง",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 189,
+          "currency": "THB",
+          "isbn": "9786160612727",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-04-ตอนความคิดคำนึงที่ควรปกป้อง-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "หนึ่งฤทัย ปราดเปรียว"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-33612",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 5 ความคิดคำนึงที่เชื่อมโยง",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 199,
+          "currency": "THB",
+          "isbn": "9786160614233",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-05-ความคิดคำนึงที่เชื่อมโยง-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "พลอยทับทิม ทับทิมทอง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-26730",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 6 ตอนปลายทางแห่งความสิ้นหวัง (ภาคต้น)",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": "ภาคต้น",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160610457",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-06-ตอนปลายทางแห่งความสิ้นหวัง-ภาคต้น-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "พลอยทับทิม ทับทิมทอง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-26732",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 6 ตอนปลายทางแห่งความสิ้นหวัง (ภาคจบ)",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": "ภาคจบ",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160610471",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-06-ตอนปลายทางแห่งความสิ้นหวัง-ภาคจบ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "พลอยทับทิม ทับทิมทอง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-33621",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 7 หนทางของวิญญาณ",
+          "volume_number": 7,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 189,
+          "currency": "THB",
+          "isbn": "9786160614257",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-07-หนทางของวิญญาณ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "พลอยทับทิม ทับทิมทอง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-37253",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 8 ความแค้นที่สาบสูญ",
+          "volume_number": 8,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 219,
+          "currency": "THB",
+          "isbn": "9786160615797",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-08-ความแค้นที่สาบสูญ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "พลอยทับทิม ทับทิมทอง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-48671",
+          "title": "นักสืบวิญญาณ ยาคุโมะ เล่ม 9 ความตายไร้ทางออก",
+          "volume_number": 9,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 249,
+          "currency": "THB",
+          "isbn": "9786160621064",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-เล่ม-09-ความตายไร้ทางออก-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "พลอยทับทิม ทับทิมทอง"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:นักสืบวิญญาณ-ยาคุโมะ-another-files-ตอน-ต้นไม้แห่งคำลวง",
+      "title": "นักสืบวิญญาณ ยาคุโมะ ANOTHER FILES ตอน ต้นไม้แห่งคำลวง",
+      "original_title": "Psychic Detective Yakumo Another Files Itsuwari No Ki",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-41684",
+          "title": "นักสืบวิญญาณ ยาคุโมะ ANOTHER FILES ตอน ต้นไม้แห่งคำลวง (นิยาย)",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 189,
+          "currency": "THB",
+          "isbn": "9786160617975",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-another-files-ตอน-ต้นไม้แห่งคำลวง-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "พลอยทับทิม ทับทิมทอง"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:นักสืบวิญญาณ-ยาคุโมะ-secret-files-ตอน-สายสัมพันธ์",
+      "title": "นักสืบวิญญาณ ยาคุโมะ Secret Files ตอน สายสัมพันธ์",
+      "original_title": null,
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-39559",
+          "title": "นักสืบวิญญาณ ยาคุโมะ Secret Files ตอน สายสัมพันธ์ (นิยาย)",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 199,
+          "currency": "THB",
+          "isbn": "9786160616930",
+          "product_url": "https://www.phanpha.com/item/นักสืบวิญญาณ-ยาคุโมะ-secret-files-ตอน-สายสัมพันธ์-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "KAMINAGA Manabu"
+          ],
+          "illustrators": [
+            "Suzuki Yasushi"
+          ],
+          "translators": [
+            "พลอยทับทิม ทับทิมทอง"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:นักสืบแห่งชมรมวรรณกรรมคลาสสิก",
+      "title": "นักสืบแห่งชมรมวรรณกรรมคลาสสิก",
+      "original_title": "Hyouka (Koten-bu series)",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-22366",
+          "title": "นักสืบแห่งชมรมวรรณกรรมคลาสสิก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160608997",
+          "product_url": "https://www.phanpha.com/item/นักสืบแห่งชมรมวรรณกรรมคลาสสิก-ปริศนาความทรงจำ-the-niece-time",
+          "publication_date": null,
+          "authors": [
+            "Yonezawa Honobu"
+          ],
+          "illustrators": [
+            "Takeshimasatoshi"
+          ],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-24780",
+          "title": "นักสืบแห่งชมรมวรรณกรรมคลาสสิก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160609895",
+          "product_url": "https://www.phanpha.com/item/นักสืบแห่งชมรมวรรณกรรมคลาสสิก-เล่ม-02-บทละครของคนโง่",
+          "publication_date": null,
+          "authors": [
+            "Yonezawa Honobu"
+          ],
+          "illustrators": [],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-30015",
+          "title": "นักสืบแห่งชมรมวรรณกรรมคลาสสิก เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 219,
+          "currency": "THB",
+          "isbn": "9786160612116",
+          "product_url": "https://www.phanpha.com/item/นักสืบแห่งชมรมวรรณกรรมคลาสสิก-เล่ม-03-ลำดับแห่งคุดร์ยัฟกา-นิยาย",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-33570",
+          "title": "นักสืบแห่งชมรมวรรณกรรมคลาสสิก เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 219,
+          "currency": "THB",
+          "isbn": "9786160613878",
+          "product_url": "https://www.phanpha.com/item/นักสืบแห่งชมรมวรรณกรรมคลาสสิก-เล่ม-04-เจ้าหญิงเดินอ้อม-นิยาย",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-36335",
+          "title": "นักสืบแห่งชมรมวรรณกรรมคลาสสิก เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160615315",
+          "product_url": "https://www.phanpha.com/item/นักสืบแห่งชมรมวรรณกรรมคลาสสิก-เล่ม-05-ระยะห่างระหว่างเราสอง-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yonezawa Honobu"
+          ],
+          "illustrators": [],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:ปริศนาล่าท้าเวลา",
+      "title": "ปริศนาล่าท้าเวลา",
+      "original_title": "Quick Save&Load",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-29866",
+          "title": "ปริศนาล่าท้าเวลา เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160611782",
+          "product_url": "https://www.phanpha.com/item/quick-saveload-ปริศนาล่าท้าเวลา-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "ไม่ระแคะระคายเลยว่า... ภารกิจเล็กๆ นี้ของเขาจะยากกว่าที่คิด"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-30849",
+          "title": "ปริศนาล่าท้าเวลา เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 199,
+          "currency": "THB",
+          "isbn": "9786160612529",
+          "product_url": "https://www.phanpha.com/item/quick-saveload-ปริศนาล่าท้าเวลา-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ayukawa Ayumu"
+          ],
+          "illustrators": [
+            "Someya"
+          ],
+          "translators": [
+            "กฤษณ วรพงศธร"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-33427",
+          "title": "ปริศนาล่าท้าเวลา เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160613717",
+          "product_url": "https://www.phanpha.com/item/quick-saveload-ปริศนาล่าท้าเวลา-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ayukawa Ayumu"
+          ],
+          "illustrators": [
+            "Someya"
+          ],
+          "translators": [
+            "กฤษณ วรพงศธร"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:พิธีอัญเชิญเทพอาถรรพ์",
+      "title": "พิธีอัญเชิญเทพอาถรรพ์",
+      "original_title": "Kamioroshi",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-26880",
+          "title": "พิธีอัญเชิญเทพอาถรรพ์ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160610792",
+          "product_url": "https://www.phanpha.com/item/พิธีอัญเชิญเทพอาถรรพ์-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "AKIHIKO ODO"
+          ],
+          "illustrators": [
+            "Sarachi Yomi"
+          ],
+          "translators": [
+            "ชนินันท์ กิตติปฏิมาคุณ"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-29405",
+          "title": "พิธีอัญเชิญเทพอาถรรพ์ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160611669",
+          "product_url": "https://www.phanpha.com/item/พิธีอัญเชิญเทพอาถรรพ์-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Akihiko Odo",
+            "Sarachi Yomi"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:รัตติกาล-อันตราย",
+      "title": "รัตติกาล... อันตราย",
+      "original_title": "NO HERO",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-41899",
+          "title": "รัตติกาล... อันตราย เล่ม 9 ตอน Endless Deal",
+          "volume_number": 9,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160618033",
+          "product_url": "https://www.phanpha.com/item/no-hero-รัตติกาล-อันตราย-เล่ม-09-ตอน-endless-deal",
+          "publication_date": null,
+          "authors": [
+            "Yu Wo"
+          ],
+          "illustrators": [
+            "Midorigawa Akari"
+          ],
+          "translators": [
+            "Scimmietta"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:สึคุโมะโด-ร้านวัตถุโบราณพิศวง",
+      "title": "สึคุโมะโด ร้านวัตถุโบราณพิศวง",
+      "original_title": "Tsukumodou Kottouten ~Fushigi Toriatsukaimasu~",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-21812",
+          "title": "สึคุโมะโด ร้านวัตถุโบราณพิศวง เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160608829",
+          "product_url": "https://www.phanpha.com/item/สึคุโมะโด-ร้านวัตถุโบราณพิศวง-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Akihiko Odo",
+            "Masatoshi Takeshi"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-23267",
+          "title": "สึคุโมะโด ร้านวัตถุโบราณพิศวง เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160609369",
+          "product_url": "https://www.phanpha.com/item/สึคุโมะโด-ร้านวัตถุโบราณพิศวง-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "AKIHIKO ODO"
+          ],
+          "illustrators": [
+            "Takeshimasatoshi"
+          ],
+          "translators": [
+            "ธีรินทร์ อังค์ไพโรจน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-25375",
+          "title": "สึคุโมะโด ร้านวัตถุโบราณพิศวง เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160609987",
+          "product_url": "https://www.phanpha.com/item/สึคุโมะโด-ร้านวัตถุโบราณพิศวง-เล่ม-03",
+          "publication_date": null,
+          "authors": [
+            "AKIHIKO ODO"
+          ],
+          "illustrators": [
+            "Takeshimasatoshi"
+          ],
+          "translators": [
+            "ธีรินทร์ อังค์ไพโรจน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-26879",
+          "title": "สึคุโมะโด ร้านวัตถุโบราณพิศวง เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160610808",
+          "product_url": "https://www.phanpha.com/item/สึคุโมะโด-ร้านวัตถุโบราณพิศวง-เล่ม-04",
+          "publication_date": null,
+          "authors": [
+            "AKIHIKO ODO"
+          ],
+          "illustrators": [
+            "Takeshimasatoshi"
+          ],
+          "translators": [
+            "ธีรินทร์ อังค์ไพโรจน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-30433",
+          "title": "สึคุโมะโด ร้านวัตถุโบราณพิศวง เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 189,
+          "currency": "THB",
+          "isbn": "9786160612291",
+          "product_url": "https://www.phanpha.com/item/สึคุโมะโด-ร้านวัตถุโบราณพิศวง-เล่ม-05-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Akihiko Odo",
+            "Masatoshi Takeshi"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-33571",
+          "title": "สึคุโมะโด ร้านวัตถุโบราณพิศวง เล่ม 6",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 189,
+          "currency": "THB",
+          "isbn": "9786160613687",
+          "product_url": "https://www.phanpha.com/item/สึคุโมะโด-ร้านวัตถุโบราณพิศวง-เล่ม-06-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "AKIHIKO ODO"
+          ],
+          "illustrators": [
+            "Takeshimasatoshi"
+          ],
+          "translators": [
+            "ธีรินทร์ อังค์ไพโรจน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-37002",
+          "title": "สึคุโมะโด ร้านวัตถุโบราณพิศวง เล่ม 7",
+          "volume_number": 7,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 209,
+          "currency": "THB",
+          "isbn": "9786160615575",
+          "product_url": "https://www.phanpha.com/item/สึคุโมะโด-ร้านวัตถุโบราณพิศวง-เล่ม-07-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "AKIHIKO ODO"
+          ],
+          "illustrators": [
+            "Takeshimasatoshi"
+          ],
+          "translators": [
+            "ธีรินทร์ อังค์ไพโรจน์"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "eln:series:rdg-red-data-girl",
+      "title": "RDG Red Data Girl",
+      "original_title": "Red Data Girl Hajimete No Otsukai",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "eln:phanpha-23540",
+          "title": "RDG Red Data Girl เล่ม 1 ตอน ภูตรับใช้ตนแรก",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160609185",
+          "product_url": "https://www.phanpha.com/item/rdg-red-data-girl-เล่ม-01-ตอน-ภูตรับใช้ตนแรก",
+          "publication_date": null,
+          "authors": [
+            "Ogiwara Noriko"
+          ],
+          "illustrators": [
+            "Kishida Mel"
+          ],
+          "translators": [
+            "ohohoh"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-26195",
+          "title": "RDG Red Data Girl เล่ม 2 ตอน การแต่งหน้าครั้งแรก",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160610310",
+          "product_url": "https://www.phanpha.com/item/rdg-red-data-girl-เล่ม-02-ตอน-การแต่งหน้าครั้งแรก",
+          "publication_date": null,
+          "authors": [
+            "Ogiwara Noriko"
+          ],
+          "illustrators": [
+            "Kishida Mel"
+          ],
+          "translators": [
+            "ohohoh"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-29865",
+          "title": "RDG Red Data Girl เล่ม 3 ตอน วันหยุดปิดเทอมฤดูร้อน",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160611799",
+          "product_url": "https://www.phanpha.com/item/rdg-red-data-girl-เล่ม-03-ตอน-วันหยุดปิดเทอมฤดูร้อน-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ogiwara Noriko",
+            "Kishida Mel"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-31551",
+          "title": "RDG Red Data Girl เล่ม 4 ตอน เด็กสาวผู้เป็นมรดกโลก",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160612703",
+          "product_url": "https://www.phanpha.com/item/rdg-red-data-girl-เล่ม-04-ตอน-เด็กสาวผู้เป็นมรดกโลก-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ogiwara Noriko"
+          ],
+          "illustrators": [
+            "Kishida Mel"
+          ],
+          "translators": [
+            "ohohoh"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-33383",
+          "title": "RDG Red Data Girl เล่ม 5 ตอน วันอันแสนยาวนานในโรงเรียน",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160613694",
+          "product_url": "https://www.phanpha.com/item/rdg-red-data-girl-เล่ม-05-ตอน-วันอันแสนยาวนานในโรงเรียน-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ogiwara Noriko"
+          ],
+          "illustrators": [
+            "Kishida Mel"
+          ],
+          "translators": [
+            "ohohoh"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "eln:phanpha-37003",
+          "title": "RDG Red Data Girl เล่ม 6 ตอน คำอธิษฐานในคืนดาวตก",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160615339",
+          "product_url": "https://www.phanpha.com/item/rdg-red-data-girl-เล่ม-06-ตอน-คำอธิษฐานในคืนดาวตก-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ogiwara Noriko"
+          ],
+          "illustrators": [
+            "Kishida Mel"
+          ],
+          "translators": [
+            "ohohoh"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

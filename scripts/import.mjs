@@ -9,7 +9,7 @@
 //   --publisher=a,b    phoenixnext, luckpim, animag (default: all of these three), or a file-based
 //                      publisher read from scripts/data/<key>.json: amarin, bitomo, burapat, dex,
 //                      firstpagepro, giftbook, hongsamut, jamsai, sataporn, siaminter, tama, zenshu,
-//                      bongkoch, vibulkij. `files` = all of them (a key listed in INTERIM in
+//                      bongkoch, vibulkij, palo, punica, salmonbooks, tmcx, p13357, animatejma, cloverbook, firstlovepro, lilyhouse, ned, tko, mangahouse, talent1, beyondmanga, dangomanga, boomtown, negibose, nida, hachi, jamsailn, eln, jbook, seed. `files` = all of them (a key listed in INTERIM in
 //                      scripts/import/files.mjs would be dry run only; none is right now)
 //   --dry-run          Do not touch the database. Writes scripts/.cache/<publisher>-preview.json
 //   --offline          Reuse the last download / cached pages (no requests to the publisher)
