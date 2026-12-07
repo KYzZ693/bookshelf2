@@ -152,7 +152,10 @@ export default function SearchPage() {
         {tooShort ? (
           <EmptyState icon={SearchX} title="Keep typing…" description="Search starts at two characters, for example “witch watch 3”." />
         ) : isPending ? (
-          <SkeletonGrid count={12} />
+          // a screen tall: the footer stays below the fold until the results arrive
+          <div className="min-h-[70dvh]">
+            <SkeletonGrid count={12} />
+          </div>
         ) : isError ? (
           <EmptyState
             icon={AlertCircle}
@@ -215,8 +218,8 @@ export default function SearchPage() {
                 loadingMore={isFetching && !data.fallback}
               >
                 <Grid>
-                  {series.map((s) => (
-                    <SeriesResultCard key={s.series_id} hit={s} query={state.q} browsing={browsing} />
+                  {series.map((s, i) => (
+                    <SeriesResultCard key={s.series_id} hit={s} query={state.q} browsing={browsing} eager={i < 6} />
                   ))}
                 </Grid>
                 {data.seriesCapped && (

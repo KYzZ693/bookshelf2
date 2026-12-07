@@ -7,10 +7,16 @@ import type { SeriesHit } from '@/api/search'
 import { CoverImage } from '@/components/CoverImage'
 import { Highlight } from '@/components/search/Highlight'
 import { useHoverIntent } from '@/hooks/useHoverIntent'
+import { useViewportWarm } from '@/hooks/useViewportWarm'
+import { rememberSeries } from '@/lib/seeds'
 import { preloadSeriesPage } from '@/lib/preload'
 import { formatVolume } from '@/lib/utils'
 import { STATUS_LABEL } from '@/lib/labels'
 import type { BookFormat, ItemCategory } from '@/types/db'
+
+/** The search grid is 2 columns on a phone up to 6 on a wide screen (see SearchPage's Grid): the cover's real width. */
+const GRID_SIZES =
+  '(min-width: 1280px) calc((min(100vw, 1400px) - 144px) / 6), (min-width: 1024px) calc((100vw - 128px) / 5), (min-width: 768px) calc((100vw - 96px) / 4), (min-width: 640px) calc((100vw - 80px) / 3), calc((100vw - 44px) / 2)'
 
 const FORMATS: readonly string[] = ['light_novel', 'manga', 'novel', 'artbook', 'other']
 
@@ -23,7 +29,10 @@ export const SeriesResultCard = memo(function SeriesResultCard({
   hit,
   query,
   browsing,
+  eager,
 }: {
+  /** The first row of a page: loaded at once, not lazily. */
+  eager?: boolean
   hit: SeriesHit
   query: string
   /** No query and no filters: the count is the series' volumes in the catalog, not matches. */
@@ -32,9 +41,23 @@ export const SeriesResultCard = memo(function SeriesResultCard({
   const queryClient = useQueryClient()
   // Resting on or focusing the card starts loading the series page (code and data), so the click feels instant.
   // The short hover intent keeps a sweep of the mouse across the results from loading every series on the way.
+  const remember = () =>
+    rememberSeries({
+      id: hit.series_id,
+      title: hit.title,
+      // no cover: the hit's cover is the best-matching volume's, not the series' own
+      original_title: hit.original_title,
+      series_type: (FORMATS.includes(hit.series_type ?? '') ? hit.series_type : 'other') as BookFormat,
+      publisher_name: hit.publisher_name,
+    })
   const warm = useHoverIntent(() => {
+    remember()
     preloadSeriesPage()
-    prefetchSeries(queryClient, hit.series_id)
+    void prefetchSeries(queryClient, hit.series_id)
+  })
+  const viewRef = useViewportWarm<HTMLAnchorElement>(() => {
+    remember()
+    return prefetchSeries(queryClient, hit.series_id)
   })
   const category: ItemCategory = hit.cover_is_special ? 'special_edition' : FORMATS.includes(hit.series_type ?? '') ? (hit.series_type as BookFormat) : 'other'
   const n = hit.match_count
@@ -46,7 +69,9 @@ export const SeriesResultCard = memo(function SeriesResultCard({
     <div className="group relative w-full">
       <Link
         to={`/series/${hit.series_id}`}
+        ref={viewRef}
         {...warm}
+        onClick={remember}
         className="block rounded-lg focus-visible:outline-offset-4"
         aria-label={`${hit.title}, series, ${count}`}
       >
@@ -55,6 +80,8 @@ export const SeriesResultCard = memo(function SeriesResultCard({
             src={hit.cover_url}
             title={hit.title}
             category={category}
+            eager={eager}
+            sizes={GRID_SIZES}
             aspect={hit.cover_is_special ? 'aspect-square' : 'aspect-[2/3]'}
             fit={hit.cover_is_special ? 'contain' : 'cover'}
             className="transition-shadow duration-200 group-hover:shadow-lift"

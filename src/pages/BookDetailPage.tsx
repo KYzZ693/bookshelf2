@@ -1,4 +1,4 @@
-import { lazy, useEffect } from 'react'
+import { lazy, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AlertCircle, ArrowLeft, ChevronLeft, ChevronRight, Gift, Sparkles } from 'lucide-react'
 import { creditNames, useBook, useRegularVolume, useSeriesVolumeNav, useSpecialEditions, type EditionBrief } from '@/api/catalog'
@@ -8,13 +8,14 @@ import { ItemDetailLayout, PublisherLinkButton, type InfoRow } from '@/component
 import { CollectionButtons } from '@/components/detail/CollectionButtons'
 import { OpenableBook } from '@/components/detail/OpenableBook'
 import { Badge, CategoryBadge, StatusBadge } from '@/components/ui/Badge'
-import { SkeletonDetail } from '@/components/ui/Skeleton'
+import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 import { PageContainer } from '@/components/layout/PageContainer'
 import NotFoundPage from './NotFoundPage'
 import { bookCategory, EDITION_LABEL, FORMAT_LABEL } from '@/lib/labels'
 import { useAuth } from '@/contexts/AuthContext'
+import { bookSeed } from '@/lib/seeds'
 import { errorMessage, formatDate, formatPrice, formatVolume } from '@/lib/utils'
 import type { Person } from '@/types/db'
 
@@ -37,11 +38,96 @@ function PeopleLinks({ people, param }: { people: Person[]; param: 'authors' | '
 // Admin-only editor inside the opened book: its own chunk, never loaded for readers.
 const BookQuickEdit = lazy(() => import('@/components/detail/BookQuickEdit'))
 
+/** The cover column is w-48 / sm:w-56 / md:260px / lg:320px wide. */
+const BOOK_COVER_SIZES = '(min-width: 1024px) 320px, (min-width: 768px) 260px, (min-width: 640px) 224px, 192px'
+
+function ArtbookCover({ url, title }: { url: string | null; title: string }) {
+  return (
+    <div className="rounded-[8px] bg-[#2b2620] p-[9px] shadow-book">
+      <div className="bg-[#f4efe4] p-[8%] shadow-[inset_0_1px_3px_rgb(0_0_0/0.25)]">
+        <CoverImage src={url} title={title} category="artbook" plain fit="contain" eager aspect="aspect-[4/5]" rounded="rounded-[2px]" sizes={BOOK_COVER_SIZES} />
+      </div>
+    </div>
+  )
+}
+
+/**
+ * The book's own query is still running. A plain function (not a component) called from BookDetailPage's return, so the
+ * layout element stays at the same place in the tree when the data arrives and nothing remounts. The same layout as the loaded page (so nothing moves when it answers),
+ * with the title, cover and volume that the clicked card already knew, and placeholders for everything else.
+ */
+function bookLoading(seed: ReturnType<typeof bookSeed>) {
+  const vol = formatVolume(seed?.volume_number)
+  const artbook = seed?.category === 'artbook'
+  return (
+    <ItemDetailLayout
+      loading
+      crumbs={[
+        { label: 'Bookshelf', to: '/' },
+        ...(seed?.series_id && seed.series_title ? [{ label: seed.series_title, to: `/series/${seed.series_id}` }] : []),
+        ...(seed ? [{ label: vol ? `Vol. ${vol}` : seed.title }] : []),
+      ]}
+      cover={
+        !seed ? (
+          <Skeleton className="aspect-[2/3] w-full rounded-xl" />
+        ) : artbook ? (
+          <ArtbookCover url={seed.cover_url} title={seed.title} />
+        ) : (
+          <div>
+            <CoverImage
+              src={seed.cover_url}
+              title={seed.title}
+              subtitle={vol ? `Vol. ${vol}` : null}
+              category={seed.category}
+              eager
+              rounded="rounded-xl rounded-l-md"
+              className="shadow-book"
+              aspect={seed.category === 'special_edition' ? 'aspect-square' : 'aspect-[2/3]'}
+              fit={seed.category === 'special_edition' ? 'contain' : 'cover'}
+              sizes={BOOK_COVER_SIZES}
+            />
+            {/* the "Open to read the synopsis" button under the loaded cover */}
+            <div className="mx-auto mt-2 h-11" aria-hidden />
+          </div>
+        )
+      }
+      eyebrow={
+        seed?.series_id && seed.series_title ? (
+          <Link to={`/series/${seed.series_id}`} className="font-medium text-accent hover:underline">
+            {seed.series_title}
+          </Link>
+        ) : (
+          <Skeleton className="h-5 w-32" />
+        )
+      }
+      subtitle={<Skeleton className="h-5 w-40" />}
+      title={seed?.title ?? ''}
+      badges={seed ? <>
+        <CategoryBadge category={seed.category} />
+        {vol && <Badge className="bg-surface-2 text-ink">Vol. {vol}</Badge>}
+      </> : <Skeleton className="h-6 w-24" />}
+      actions={<Skeleton className="h-11 w-44 rounded-xl" />}
+      rows={[]}
+      synopsis={artbook ? null : undefined}
+    />
+  )
+}
+
 export default function BookDetailPage() {
   const { id } = useParams()
+  // One instance per book, so per-visit state (startedPending) does not carry over to the next one.
+  return <BookDetail key={id} id={id} />
+}
+
+function BookDetail({ id }: { id: string | undefined }) {
   const { isAdmin } = useAuth()
   const { data: book, isPending, isError, error, refetch } = useBook(id)
-  const nav = useSeriesVolumeNav(book?.series_id)
+  // This visit started on the placeholder: the page must not replay its entrance animation when the data arrives.
+  const [startedPending] = useState(isPending)
+  // What the card that was clicked already knew: paints in the first frame, and gives the series id so the volume
+  // list is asked for beside the book instead of after it.
+  const seed = bookSeed(id)
+  const nav = useSeriesVolumeNav(book?.series_id ?? seed?.series_id ?? undefined)
   const viewedSeries = book?.series_id
   useEffect(() => {
     if (viewedSeries) recordSeriesView(viewedSeries)
@@ -51,13 +137,7 @@ export default function BookDetailPage() {
   const specials = useSpecialEditions(id)
   const parent = useRegularVolume(book && !isRegular ? book.regular_book_id : null)
 
-  if (isPending) {
-    return (
-      <PageContainer>
-        <SkeletonDetail />
-      </PageContainer>
-    )
-  }
+  if (isPending) return bookLoading(seed)
   if (isError) {
     return (
       <PageContainer>
@@ -124,6 +204,7 @@ export default function BookDetailPage() {
 
   return (
     <ItemDetailLayout
+      instant={startedPending}
       crumbs={[
         { label: 'Bookshelf', to: '/' },
         ...(book.series ? [{ label: book.series.title, to: `/series/${book.series.id}` }] : []),
@@ -132,11 +213,7 @@ export default function BookDetailPage() {
       cover={
         book.item_type === 'artbook' ? (
           // Artbooks: the artwork in a gallery frame; the synopsis is a normal tab, not an opening book.
-          <div className="rounded-[8px] bg-[#2b2620] p-[9px] shadow-book">
-            <div className="bg-[#f4efe4] p-[8%] shadow-[inset_0_1px_3px_rgb(0_0_0/0.25)]">
-              <CoverImage src={book.cover_url} title={book.title} category="artbook" plain fit="contain" eager aspect="aspect-[4/5]" rounded="rounded-[2px]" sizes="(min-width: 1024px) 320px, 260px" />
-            </div>
-          </div>
+          <ArtbookCover url={book.cover_url} title={book.title} />
         ) : (
         <OpenableBook
           coverUrl={book.cover_url}

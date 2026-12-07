@@ -8,7 +8,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { CoverImage } from '@/components/CoverImage'
 import { BookCard, type ItemCardData } from '@/components/cards/BookCard'
 import { STATUS_DOT } from '@/components/ui/Badge'
-import { Skeleton, SkeletonDetail, SkeletonGrid } from '@/components/ui/Skeleton'
+import { Skeleton, SkeletonGrid } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 import { PageContainer } from '@/components/layout/PageContainer'
@@ -17,24 +17,49 @@ import { bookCategory, CATEGORY_DOT, CATEGORY_LABEL, EDITION_LABEL, STATUS_LABEL
 import { cn, errorMessage, formatDate, pluralize, titleSizeClass, volumeCaption } from '@/lib/utils'
 import { synopsisParagraphs } from '@/lib/plainText'
 import { recordSeriesView } from '@/lib/recentViews'
-import type { BookListItem, SeriesOverview } from '@/types/db'
+import { rememberBook, seriesSeed } from '@/lib/seeds'
+import type { SeriesBookRow, SeriesOverview } from '@/types/db'
+
+const PAGE = 'mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8'
 
 export default function SeriesDetailPage() {
   const { id } = useParams()
+  // One instance per series: the expanded synopsis and the "started pending" flag must not carry over to the next one.
+  return <SeriesDetail key={id} id={id} />
+}
+
+function SeriesDetail({ id }: { id: string | undefined }) {
   const series = useSeries(id)
   const books = useSeriesBooks(id)
   useEffect(() => {
     if (id) recordSeriesView(id)
   }, [id])
+  // Hand the volumes to the book pages: opening one paints its title and cover at once and starts its own queries early.
+  useEffect(() => {
+    if (!books.data) return
+    for (const b of books.data) {
+      rememberBook({ id: b.id, title: b.title, cover_url: b.cover_url, category: bookCategory(b), volume_number: b.volume_number, series_id: b.series_id })
+    }
+  }, [books.data])
+  // True when this visit started on the placeholder: the header then must not replay its entrance animation.
+  const [startedPending] = useState(series.isPending)
 
   if (series.isPending) {
+    // What the card that was clicked already knew paints now; the rest is a placeholder of the same size.
+    const seed = seriesSeed(id)
     return (
-      <PageContainer>
-        <SkeletonDetail />
-        <div className="mt-12">
-          <SkeletonGrid count={6} />
+      <div className={cn(PAGE, 'min-h-dvh')}>
+        <SeriesHeader s={seed ?? null} ready={false} regular={[]} instant={false} />
+        <SectionNav seriesId="" merchCount={0} items={[{ id: 'volumes', label: 'Volumes', n: null }]} />
+        <div className="space-y-14">
+          <section id="volumes" aria-labelledby="volumes-title" className="scroll-mt-32">
+            <div className="mb-5">
+              <h2 id="volumes-title" className="font-serif text-2xl leading-[1.3] text-ink">Regular Volumes</h2>
+            </div>
+            <SkeletonGrid count={Math.min(Math.max(seed?.regular_volume_count ?? 12, 6), 18)} />
+          </section>
         </div>
-      </PageContainer>
+      </div>
     )
   }
   if (series.isError) {
@@ -67,11 +92,11 @@ export default function SeriesDetailPage() {
   for (const b of specials) if (b.regular_book_id) specialCount.set(b.regular_book_id, (specialCount.get(b.regular_book_id) ?? 0) + 1)
   const standalone = specials.filter((b) => !b.regular_book_id || !regularIds.has(b.regular_book_id))
   // Inside its own series a volume is "Vol. 25", not the series title again.
-  const toCard = (b: BookListItem, captioned = false) => bookToCard(b, s, specialCount.get(b.id) ?? 0, captioned)
+  const toCard = (b: SeriesBookRow, captioned = false) => bookToCard(b, s, specialCount.get(b.id) ?? 0, captioned)
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
-      <SeriesHeader s={s} regular={regular} />
+    <div className={PAGE}>
+      <SeriesHeader s={s} ready regular={regular} instant={startedPending} />
 
       <SectionNav
         seriesId={s.id}
@@ -135,7 +160,7 @@ export default function SeriesDetailPage() {
   )
 }
 
-function bookToCard(b: BookListItem, s: SeriesOverview, specials: number, captioned: boolean): ItemCardData {
+function bookToCard(b: SeriesBookRow, s: SeriesOverview, specials: number, captioned: boolean): ItemCardData {
   const cat = bookCategory(b)
   const credits = creditNames(b)
   return {
@@ -150,66 +175,115 @@ function bookToCard(b: BookListItem, s: SeriesOverview, specials: number, captio
     currency: b.currency,
     edition_label: b.edition_type !== 'regular' ? EDITION_LABEL[b.edition_type] : null,
     special_count: specials,
+    series_id: b.series_id,
+    series_title: s.title,
     creator: b.item_type === 'artbook' ? (credits.illustrators[0] ?? credits.authors[0])?.name ?? null : null,
     publisher_name: b.item_type === 'artbook' ? s.publisher_name : null,
     date_label: b.item_type === 'artbook' ? formatDate(b.publication_date, { year: 'numeric', month: 'short' }) : null,
   }
 }
 
-function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem[] }) {
+/** The header's fields. Before the series query answers only the ones a card knew are present (see lib/seeds.ts). */
+type HeaderData = Pick<SeriesOverview, 'id' | 'title' | 'series_type'> & Partial<SeriesOverview>
+
+function SeriesHeader({ s, ready, regular, instant }: { s: HeaderData | null; ready: boolean; regular: SeriesBookRow[]; instant: boolean }) {
   const { user } = useAuth()
   const statuses = useStatusMap()
   const [expanded, setExpanded] = useState(false)
-  const paragraphs = useMemo(() => synopsisParagraphs(s.description), [s.description])
+  const paragraphs = useMemo(() => synopsisParagraphs(s?.description), [s?.description])
   const long = paragraphs.reduce((n, p) => n + p.length, 0) > 420
 
   const owned = useMemo(() => {
     if (!statuses.data) return 0
     return regular.filter((b) => statuses.data![itemKey('book', b.id)] === 'owned').length
   }, [statuses.data, regular])
-  const total = s.regular_volume_count
+  const total = s?.regular_volume_count ?? 0
   const pct = total ? Math.round((owned / total) * 100) : 0
+  const authors = s?.author_names ?? []
+  // Until the series answers, pad the facts to four (two rows on a wide screen), what most series have.
+  const known = 1 + (s?.special_volume_count ? 1 : 0) + (s?.publisher_name ? 1 : 0) + (authors.length ? 1 : 0) + (s?.illustrator_names?.length ? 1 : 0) + (s?.translator_names?.length ? 1 : 0)
+  const placeholders = ready ? 0 : Math.max(1, 4 - known)
 
   return (
     <header className="grid gap-7 md:grid-cols-[240px_1fr] md:gap-10 lg:grid-cols-[280px_1fr]">
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mx-auto w-44 sm:w-52 md:w-full">
-        <CoverImage src={s.cover_url} title={s.title} subtitle={s.author_names[0]} category={s.series_type} eager rounded="rounded-xl" sizes="280px" />
+      {/* No entrance animation when the same cover was already painted from the card's data: it would blink. */}
+      <motion.div initial={instant || !ready ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mx-auto w-44 sm:w-52 md:w-full">
+        {s && s.cover_url !== undefined ? (
+          <CoverImage src={s.cover_url} title={s.title} subtitle={authors[0]} category={s.series_type} eager rounded="rounded-xl" sizes="(min-width: 1024px) 280px, (min-width: 768px) 240px, (min-width: 640px) 208px, 176px" />
+        ) : (
+          <Skeleton className="aspect-[2/3] w-full rounded-xl" />
+        )}
       </motion.div>
 
       <div className="min-w-0">
         <nav aria-label="Breadcrumb" className="mb-1 text-xs text-muted">
           <Link to="/" className="inline-flex min-h-11 items-center hover:text-accent sm:min-h-8">Bookshelf</Link> <span className="text-faint">/</span> Series
         </nav>
-        <h1 className={cn('font-serif leading-[1.25] text-ink text-balance break-words', titleSizeClass(s.title, 'series'))}>{s.title}</h1>
-        {s.original_title && <p className="mt-1 text-sm text-muted">{s.original_title}</p>}
+        {s ? (
+          <h1 className={cn('font-serif leading-[1.25] text-ink text-balance break-words', titleSizeClass(s.title, 'series'))}>{s.title}</h1>
+        ) : (
+          <Skeleton className="h-9 w-4/5" />
+        )}
+        {s?.original_title && <p className="mt-1 text-sm text-muted">{s.original_title}</p>}
 
-        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-          <span className="inline-flex items-center gap-1.5">
-            <span className={cn('size-1.5 rounded-full', CATEGORY_DOT[s.series_type])} aria-hidden />
-            {CATEGORY_LABEL[s.series_type]}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span className={cn('size-1.5 rounded-full', STATUS_DOT[s.completion_status])} aria-hidden />
-            {STATUS_LABEL[s.completion_status]}
-          </span>
-          {s.genre_names.map((g, i) => (
-            <Link key={g} to={`/search?genres=${s.genre_ids[i]}`} className="inline-flex min-h-10 items-center text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
+        <p className="mt-3 flex min-h-10 flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+          {s ? (
+            <span className="inline-flex items-center gap-1.5">
+              <span className={cn('size-1.5 rounded-full', CATEGORY_DOT[s.series_type])} aria-hidden />
+              {CATEGORY_LABEL[s.series_type]}
+            </span>
+          ) : (
+            <Skeleton className="h-4 w-20" />
+          )}
+          {ready && s?.completion_status ? (
+            <span className="inline-flex items-center gap-1.5">
+              <span className={cn('size-1.5 rounded-full', STATUS_DOT[s.completion_status])} aria-hidden />
+              {STATUS_LABEL[s.completion_status]}
+            </span>
+          ) : (
+            !ready && <Skeleton className="h-4 w-16" />
+          )}
+          {(s?.genre_names ?? []).map((g, i) => (
+            <Link key={g} to={`/search?genres=${s!.genre_ids![i]}`} className="inline-flex min-h-10 items-center text-ink underline decoration-line underline-offset-4 hover:text-accent hover:decoration-accent">
               {g}
             </Link>
           ))}
         </p>
 
         <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
-          <Meta label="Volumes" value={pluralize(s.regular_volume_count, 'volume')} />
-          {s.special_volume_count > 0 && <Meta label="Special editions" value={s.special_volume_count.toLocaleString()} />}
-          {s.publisher_name && (
-            <Meta label="Publisher" value={<Link to={`/search?publishers=${s.publisher_id}`} className="inline-flex min-h-9 items-center hover:text-accent">{s.publisher_name}</Link>} />
+          {s?.regular_volume_count !== undefined ? (
+            <Meta label="Volumes" value={pluralize(s.regular_volume_count, 'volume')} />
+          ) : (
+            <MetaSkeleton />
           )}
-          {s.author_names.length > 0 && <Meta label="Author" value={s.author_names.slice(0, 2).join(', ')} />}
-          {s.illustrator_names.length > 0 && <Meta label="Illustrator" value={s.illustrator_names.slice(0, 2).join(', ')} />}
-          {s.translator_names.length > 0 && <Meta label="Translator" value={s.translator_names.slice(0, 2).join(', ')} />}
+          {!!s?.special_volume_count && <Meta label="Special editions" value={s.special_volume_count.toLocaleString()} />}
+          {s?.publisher_name && (
+            <Meta
+              label="Publisher"
+              value={
+                ready ? (
+                  <Link to={`/search?publishers=${s.publisher_id}`} className="inline-flex min-h-9 items-center hover:text-accent">{s.publisher_name}</Link>
+                ) : (
+                  <span className="inline-flex min-h-9 items-center">{s.publisher_name}</span>
+                )
+              }
+            />
+          )}
+          {authors.length > 0 && <Meta label="Author" value={authors.slice(0, 2).join(', ')} />}
+          {(s?.illustrator_names?.length ?? 0) > 0 && <Meta label="Illustrator" value={s!.illustrator_names!.slice(0, 2).join(', ')} />}
+          {(s?.translator_names?.length ?? 0) > 0 && <Meta label="Translator" value={s!.translator_names!.slice(0, 2).join(', ')} />}
+          {Array.from({ length: placeholders }, (_, i) => (
+            <MetaSkeleton key={i} />
+          ))}
         </dl>
 
+        {!ready && (
+          <div className="mt-5 space-y-3" aria-hidden>
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-11/12" />
+            <Skeleton className="h-4 w-2/3" />
+          </div>
+        )}
         {paragraphs.length > 0 && (
           <div className="mt-5">
             <div className={cn('relative space-y-3 text-[15px] leading-relaxed text-ink/90', long && !expanded && 'max-h-36 overflow-hidden')}>
@@ -227,7 +301,7 @@ function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem
         )}
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          {user && total > 0 && (
+          {ready && user && total > 0 && (
             <div className="min-w-[220px] flex-1 rounded-xl border border-line bg-surface px-4 py-3 sm:max-w-sm">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-medium text-ink">Your progress</span>
@@ -238,7 +312,7 @@ function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem
               </div>
             </div>
           )}
-          {s.publisher_website && (
+          {ready && s?.publisher_website && (
             <a
               href={s.publisher_website}
               target="_blank"
@@ -251,6 +325,15 @@ function SeriesHeader({ s, regular }: { s: SeriesOverview; regular: BookListItem
         </div>
       </div>
     </header>
+  )
+}
+
+function MetaSkeleton() {
+  return (
+    <div className="min-w-0" aria-hidden>
+      <Skeleton className="h-3 w-14" />
+      <Skeleton className="mt-1.5 h-4 w-24" />
+    </div>
   )
 }
 

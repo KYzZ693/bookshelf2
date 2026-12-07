@@ -1,7 +1,9 @@
+import { useMemo } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import { unwrap } from '@/lib/utils'
 import { useAuth } from '@/contexts/AuthContext'
+import { readPersisted, writePersisted } from '@/lib/persistedCache'
 import { qk } from './keys'
 import { retrySearch } from './search'
 
@@ -136,12 +138,20 @@ async function fallbackNewReleases(signal: AbortSignal): Promise<RecommendationR
   return [...byPublisher.values()].flat()
 }
 
+/** The generic "New releases" rows (no signal from the visitor): public, the same for everyone, they change daily at most. */
+const PERSIST_KEY = 'recommendations:v1'
+
 /**
  * The search page's recommendation rows. `viewed` is the device-local list (see recentViews.ts); it is only
- * an argument. Key and cache live under ['me', uid, ...], so sign-out drops them; nothing is persisted.
+ * an argument. Key and cache live under ['me', uid, ...], so sign-out drops them. Only the generic "New releases"
+ * answer (a signed-out visitor with nothing viewed on this device) is kept in localStorage, so the next visit
+ * paints it at once; a personal answer (anything from a collection or the viewed list) is never written.
  */
 export function useRecommendations(viewed: string[], enabled: boolean) {
-  const { user } = useAuth()
+  const { user, initializing } = useAuth()
+  const generic = !user && !initializing && viewed.length === 0
+  const saved = useMemo(() => (generic ? readPersisted<RecommendationRow[]>(PERSIST_KEY) : undefined), [generic])
+  const usable = saved && Array.isArray(saved.data) && saved.data.length > 0 && !saved.data[0].personalized ? saved : undefined
   return useQuery({
     queryKey: qk.recommendations(user?.id, viewed),
     enabled,
@@ -149,6 +159,8 @@ export function useRecommendations(viewed: string[], enabled: boolean) {
     gcTime: 30 * 60_000,
     refetchOnWindowFocus: false,
     placeholderData: keepPreviousData,
+    initialData: usable?.data,
+    initialDataUpdatedAt: usable?.at,
     retry: retrySearch,
     meta: { progress: false },
     queryFn: async ({ signal }): Promise<RecommendationRow[]> => {
@@ -157,12 +169,14 @@ export function useRecommendations(viewed: string[], enabled: boolean) {
           .rpc('get_recommendations', { p_limit: 24, p_viewed_series: viewed.length ? viewed : null })
           .abortSignal(signal)
         if (!error) {
-          return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+          const rows = ((data ?? []) as Record<string, unknown>[]).map((r) => ({
             ...(r as unknown as RecommendationRow),
             regular_count: Number(r.regular_count ?? 0),
             target_volume: num(r.target_volume),
             score: Number(r.score ?? 0),
           }))
+          if (generic && rows.length && !rows[0].personalized) writePersisted(PERSIST_KEY, rows)
+          return rows
         }
         if (!(error.code && MISSING_CODES.has(error.code))) throw error
         hasRpc = false

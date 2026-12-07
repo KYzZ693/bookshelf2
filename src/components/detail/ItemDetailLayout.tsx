@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronRight, ExternalLink, Info, ScrollText } from 'lucide-react'
 import { cn, titleSizeClass } from '@/lib/utils'
 import { SynopsisPanel } from './SynopsisPanel'
+import { Skeleton } from '@/components/ui/Skeleton'
 
 export interface InfoRow {
   label: string
@@ -36,12 +37,19 @@ export function ItemDetailLayout({
   synopsisLabel = 'Synopsis',
   footer,
   wideCover = false,
+  loading = false,
+  instant = false,
 }: {
+  /** No entrance animation (the cover column was already on screen from the loading state). */
+  instant?: boolean
+  /** The item's own query has not answered: what is known paints, the information rows are placeholders of the same size. */
+  loading?: boolean
   /** Larger media column (merchandise 3D preview / gallery). */
   wideCover?: boolean
   crumbs: Crumb[]
   cover: ReactNode
   eyebrow?: ReactNode
+  /** Empty while loading and nothing is known yet: a placeholder line takes its place. */
   title: string
   subtitle?: ReactNode
   badges?: ReactNode
@@ -67,7 +75,8 @@ export function ItemDetailLayout({
   const visibleRows = rows.filter((r) => r.value !== null && r.value !== undefined && r.value !== '' && r.value !== false)
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
+    // While loading the page is at least a screen tall, so the footer stays below the fold and does not jump when the content arrives.
+    <div className={cn('mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8', loading && 'min-h-dvh')}>
       <nav aria-label="Breadcrumb" className="mb-3 flex min-w-0 items-center gap-1 text-xs text-muted sm:mb-6">
         {crumbs.map((c, i) => (
           <span key={i} className="flex min-w-0 items-center gap-1">
@@ -92,7 +101,7 @@ export function ItemDetailLayout({
         )}
       >
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={instant ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           className={cn(
             wideCover ? 'w-full lg:sticky lg:top-24 lg:self-start' : 'mx-auto w-48 sm:w-56 md:sticky md:top-24 md:w-full md:self-start',
@@ -103,7 +112,11 @@ export function ItemDetailLayout({
 
         <div className="min-w-0">
           {eyebrow && <div className="mb-2 text-sm text-muted">{eyebrow}</div>}
-          <h1 className={cn('font-serif leading-[1.3] text-ink text-balance break-words', titleSizeClass(title, 'book'))}>{title}</h1>
+          {title ? (
+            <h1 className={cn('font-serif leading-[1.3] text-ink text-balance break-words', titleSizeClass(title, 'book'))}>{title}</h1>
+          ) : (
+            <Skeleton className="h-9 w-4/5" />
+          )}
           {subtitle && <div className="mt-1.5 text-sm text-muted">{subtitle}</div>}
           {badges && <div className="mt-3 flex flex-wrap gap-1.5">{badges}</div>}
           {actions && <div className="mt-5">{actions}</div>}
@@ -134,7 +147,16 @@ export function ItemDetailLayout({
                 exit={{ opacity: 0, x: -16 * dir }}
                 transition={{ duration: 0.2 }}
               >
-                {tab === 'info' ? (
+                {loading ? (
+                  <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2" aria-busy="true">
+                    {Array.from({ length: 8 }).map((_, i) => (
+                      <div key={i} className="min-w-0 border-b border-line/70 pb-3" aria-hidden>
+                        <Skeleton className="h-4 w-16" />
+                        <Skeleton className="mt-0.5 h-5 w-40 max-w-full" />
+                      </div>
+                    ))}
+                  </div>
+                ) : tab === 'info' ? (
                   <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                     {visibleRows.map((r) => (
                       <div key={r.label} className={cn('min-w-0 border-b border-line/70 pb-3', r.wide && 'sm:col-span-2')}>

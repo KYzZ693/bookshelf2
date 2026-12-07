@@ -1,4 +1,4 @@
-import { memo, useState } from 'react'
+import { memo, useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import { cn, hashString } from '@/lib/utils'
 import { responsiveImage, tinyImage } from '@/lib/images'
 import { COVER_PALETTE } from '@/lib/labels'
@@ -8,6 +8,9 @@ import type { ItemCategory } from '@/types/db'
 // first screen still loads eagerly, but at normal priority so 16 big files do not fight each other.
 // AppLayout calls resetCoverPriority() when the route changes, so every page gets its own few.
 const HIGH_PRIORITY_COVERS = 4
+/** The picture fades in over this long (ease-out) once it has decoded. */
+const FADE_MS = 180
+
 let highPrioritySlots = HIGH_PRIORITY_COVERS
 export function resetCoverPriority() {
   highPrioritySlots = HIGH_PRIORITY_COVERS
@@ -51,16 +54,52 @@ export const CoverImage = memo(function CoverImage({
   // when the copy is missing; failed: the generated cover.
   const [stage, setStage] = useState<'primary' | 'original' | 'failed'>('primary')
   const [loaded, setLoaded] = useState(false)
+  // The placeholder stays under the picture while it fades in, then goes (its shimmer must not run forever).
+  const [settled, setSettled] = useState(false)
   const [seenSrc, setSeenSrc] = useState(src)
   const [high] = useState(() => !!eager && highPrioritySlots > 0 && highPrioritySlots-- > 0)
   if (src !== seenSrc) {
     setSeenSrc(src)
     setStage('primary')
     setLoaded(false)
+    setSettled(false)
   }
+  useEffect(() => {
+    if (!loaded) return
+    const t = window.setTimeout(() => setSettled(true), FADE_MS + 40)
+    return () => window.clearTimeout(t)
+  }, [loaded])
   const showImage = !!src && stage !== 'failed'
   const contain = fit === 'contain'
   const img = src ? (stage === 'original' ? { src, srcSet: undefined } : responsiveImage(src)) : null
+  // Show the picture only once it is decoded, so it appears whole instead of painting in line by line.
+  // A decode() that never settles must not hide the picture (1.5 s), and a result for a picture that has since been
+  // replaced (src changed) is ignored.
+  const current = useRef(src)
+  current.current = src
+  const onLoad = (e: SyntheticEvent<HTMLImageElement>) => {
+    const el = e.currentTarget
+    const forSrc = src
+    let done = false
+    const show = () => {
+      if (done || current.current !== forSrc) return
+      done = true
+      setLoaded(true)
+    }
+    if (typeof el.decode !== 'function') return show()
+    const t = window.setTimeout(show, 1500)
+    el.decode().catch(() => {}).finally(() => {
+      window.clearTimeout(t)
+      show()
+    })
+  }
+  // Already in the browser's cache and decoded when it mounts (a page swapping from its loading state): no fade.
+  const onMount = (el: HTMLImageElement | null) => {
+    if (el && el.complete && el.naturalWidth > 0 && !loaded) {
+      setLoaded(true)
+      setSettled(true)
+    }
+  }
   const onError = () => {
     if (stage === 'primary' && src && img && img.src !== src) setStage('original')
     else setStage('failed')
@@ -68,6 +107,8 @@ export const CoverImage = memo(function CoverImage({
 
   return (
     <div className={cn('@container relative overflow-hidden', !plain && 'bg-surface-2 shadow-card', aspect, rounded, className)}>
+      {/* under the picture, so the picture fades in over it */}
+      {showImage && !settled && <div className="skeleton pointer-events-none absolute inset-0" aria-hidden />}
       {showImage && contain && !plain && (
         <img
           src={stage === 'original' ? src! : tinyImage(src!)}
@@ -78,7 +119,7 @@ export const CoverImage = memo(function CoverImage({
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           className={cn(
-            'absolute inset-0 h-full w-full scale-110 object-cover blur-xl transition-opacity duration-500',
+            'absolute inset-0 h-full w-full scale-110 object-cover blur-xl transition-opacity duration-[180ms] ease-out',
             loaded ? 'opacity-50' : 'opacity-0',
           )}
         />
@@ -94,10 +135,11 @@ export const CoverImage = memo(function CoverImage({
           sizes={sizes}
           width={320}
           height={480}
-          onLoad={() => setLoaded(true)}
+          ref={onMount}
+          onLoad={onLoad}
           onError={onError}
           className={cn(
-            'absolute inset-0 h-full w-full transition-opacity duration-500',
+            'absolute inset-0 h-full w-full transition-opacity duration-[180ms] ease-out',
             contain ? 'object-contain' : 'object-cover',
             loaded ? 'opacity-100' : 'opacity-0',
           )}
@@ -105,7 +147,6 @@ export const CoverImage = memo(function CoverImage({
       ) : (
         <GeneratedCover title={title} subtitle={subtitle} category={category} />
       )}
-      {showImage && !loaded && <div className="skeleton absolute inset-0" aria-hidden />}
       {/* subtle spine shading so every cover reads as a physical book */}
       {!contain && (
         <div

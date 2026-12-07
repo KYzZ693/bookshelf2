@@ -6,6 +6,8 @@ import { prefetchSeries } from '@/api/catalog'
 import type { RecommendationRow } from '@/api/recommendations'
 import { CoverImage } from '@/components/CoverImage'
 import { useHoverIntent } from '@/hooks/useHoverIntent'
+import { useViewportWarm } from '@/hooks/useViewportWarm'
+import { rememberSeries } from '@/lib/seeds'
 import { preloadSeriesPage } from '@/lib/preload'
 import { cn, formatDate, formatVolume } from '@/lib/utils'
 import type { BookFormat, ItemCategory } from '@/types/db'
@@ -81,7 +83,7 @@ export const RecommendedCard = memo(function RecommendedCard({
   eager,
   reserveLink,
 }: {
-  row: Pick<RecommendationRow, 'series_id' | 'title' | 'series_type' | 'cover_url' | 'target_book_id' | 'target_volume' | 'reason'>
+  row: Pick<RecommendationRow, 'series_id' | 'title' | 'original_title' | 'series_type' | 'cover_url' | 'target_book_id' | 'target_volume' | 'reason'>
   line: string
   /** Continuations read in the accent colour, everything else muted. */
   accent?: boolean
@@ -90,9 +92,22 @@ export const RecommendedCard = memo(function RecommendedCard({
   reserveLink?: boolean
 }) {
   const queryClient = useQueryClient()
+  const remember = () =>
+    rememberSeries({
+      id: row.series_id,
+      title: row.title,
+      cover_url: row.cover_url ?? undefined,
+      original_title: row.original_title,
+      series_type: (FORMATS.includes(row.series_type ?? '') ? row.series_type : 'other') as BookFormat,
+    })
   const warm = useHoverIntent(() => {
+    remember()
     preloadSeriesPage()
-    prefetchSeries(queryClient, row.series_id)
+    void prefetchSeries(queryClient, row.series_id)
+  })
+  const viewRef = useViewportWarm<HTMLAnchorElement>(() => {
+    remember()
+    return prefetchSeries(queryClient, row.series_id)
   })
   const category: ItemCategory = FORMATS.includes(row.series_type ?? '') ? (row.series_type as BookFormat) : 'other'
   const volume = hasGoToVolume(row) ? formatVolume(row.target_volume) : null
@@ -101,7 +116,9 @@ export const RecommendedCard = memo(function RecommendedCard({
     <div className="group relative w-full">
       <Link
         to={`/series/${row.series_id}`}
+        ref={viewRef}
         {...warm}
+        onClick={remember}
         className="block rounded-lg focus-visible:outline-offset-4"
         aria-label={line ? `${row.title}. ${line}` : row.title}
       >

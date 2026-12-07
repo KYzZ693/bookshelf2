@@ -1,14 +1,17 @@
-import { useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { useScrollRestoration } from '@/hooks/useScrollRestoration'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Navbar } from './Navbar'
 import { MobileNav } from './MobileNav'
 import { Footer } from './Footer'
-import { LoadingProgressBar } from '@/components/LoadingProgressBar'
+import { LoadingProgressBar, RouteProgress } from '@/components/LoadingProgressBar'
 import { Toaster } from '@/components/ui/Toaster'
 import { LoginGate } from '@/components/auth/LoginGate'
 import { SideNewBook } from '@/components/newbook/SideNewBook'
 import { resetCoverPriority } from '@/components/CoverImage'
+import { useAuth } from '@/contexts/AuthContext'
+import { preloadCommonRoutes } from '@/lib/preload'
+import { resetWarmBudget } from '@/lib/viewportWarm'
 
 export function AppLayout() {
   const { pathname } = useLocation()
@@ -18,10 +21,15 @@ export function AppLayout() {
   if (seenPath !== pathname) {
     setSeenPath(pathname)
     resetCoverPriority()
+    resetWarmBudget()
   }
 
   // New page -> top; Back/Forward -> that entry's saved position; search param changes keep position.
   useScrollRestoration()
+
+  // After the first paint, fetch the code of the pages most visits go to next (never the 3D viewer or admin).
+  const signedIn = !!useAuth().user
+  useEffect(() => preloadCommonRoutes(signedIn), [signedIn])
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -35,7 +43,11 @@ export function AppLayout() {
       <Navbar />
       <SideNewBook />
       <main id="main" className="flex-1 pb-24 md:pb-0">
-        <Outlet />
+        {/* One boundary above every route: while a lazy page's chunk loads, the page already on screen stays (the
+            fallback only shows on a cold first load of a deep link). */}
+        <Suspense fallback={<RouteProgress />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <MobileNav />

@@ -10,13 +10,11 @@ export function SkeletonCard({ className, withMeta = true }: { className?: strin
     <div className={cn('w-full', className)} aria-hidden>
       <Skeleton className="aspect-[2/3] w-full rounded-lg" />
       {withMeta && (
-        <div className="mt-2.5 space-y-1.5">
+        // The text under a loaded card is two title lines (39px) and two caption lines (18px each).
+        <div className="mt-2.5 h-[79px] space-y-1.5 pt-1">
           <Skeleton className="h-3.5 w-11/12" />
-          <Skeleton className="h-3 w-2/3" />
-          <div className="flex gap-1 pt-0.5">
-            <Skeleton className="h-4 w-14 rounded" />
-            <Skeleton className="h-4 w-12 rounded" />
-          </div>
+          <Skeleton className="h-3.5 w-2/3" />
+          <Skeleton className="h-3 w-1/2" />
         </div>
       )}
     </div>
@@ -45,11 +43,12 @@ export function SkeletonShelf({ count = 8, title = true }: { count?: number; tit
   )
 }
 
+/** The same grid as the search results and the series page's volumes, so the cards land where the placeholders were. */
 export function SkeletonGrid({ count = 12, className }: { count?: number; className?: string }) {
   return (
     <div
       aria-busy="true"
-      className={cn('grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6', className)}
+      className={cn('grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6', className)}
     >
       {Array.from({ length: count }).map((_, i) => (
         <SkeletonCard key={i} />

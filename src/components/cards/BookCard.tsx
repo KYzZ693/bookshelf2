@@ -8,6 +8,7 @@ import { useCollectionToggle } from '@/api/collection'
 import { prefetchBook } from '@/api/catalog'
 import { useHoverIntent } from '@/hooks/useHoverIntent'
 import { preloadBookPage } from '@/lib/preload'
+import { rememberBook } from '@/lib/seeds'
 import { cn, formatPrice, formatVolume } from '@/lib/utils'
 import { CATEGORY_DOT, CATEGORY_LABEL, MERCH_LABEL } from '@/lib/labels'
 import type { CollectionStatus, ItemCategory, ItemKind, MerchType } from '@/types/db'
@@ -19,6 +20,8 @@ export interface ItemCardData {
   image_url: string | null
   category: ItemCategory
   series_title?: string | null
+  /** Lets the book page start the series' volume list at once, without waiting for the book. */
+  series_id?: string | null
   volume_number?: number | null
   price?: number | null
   currency?: string | null
@@ -67,8 +70,22 @@ export const BookCard = memo(function BookCard({
   const { current, toggle, pendingFor } = useCollectionToggle(item.kind, item.id, item.title)
   const queryClient = useQueryClient()
   // Resting on a book card (or focusing it) starts loading the book page, code and data. Merchandise has its own page.
+  const remember = () => {
+    if (item.kind !== 'book') return
+    rememberBook({
+      id: item.id,
+      title: item.title,
+      cover_url: item.image_url,
+      category: item.category,
+      volume_number: item.volume_number,
+      series_id: item.series_id,
+      series_title: item.series_title,
+      publisher_name: item.publisher_name,
+    })
+  }
   const warm = useHoverIntent(() => {
     if (item.kind !== 'book') return
+    remember()
     preloadBookPage()
     void prefetchBook(queryClient, item.id)
   })
@@ -206,7 +223,7 @@ export const BookCard = memo(function BookCard({
   const href = item.kind === 'book' ? `/book/${item.id}` : `/merch/${item.id}`
   return (
     <div className={cn('group relative w-full', className)}>
-      <Link to={href} {...warm} className="block rounded-lg focus-visible:outline-offset-4">
+      <Link to={href} {...warm} onClick={remember} className="block rounded-lg focus-visible:outline-offset-4">
         <div className="relative transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
           {picture}
           {!!item.special_count && (
