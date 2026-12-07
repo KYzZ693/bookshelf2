@@ -3,9 +3,12 @@ import { useQuery, keepPreviousData, queryOptions, type QueryClient } from '@tan
 import { supabase } from '@/lib/supabase'
 import { interleaveByPublisher, unwrap } from '@/lib/utils'
 import { readPersisted, writePersisted } from '@/lib/persistedCache'
+import { canWarm } from '@/lib/preload'
 import type {
+  BookCredits,
   BookDetail,
   BookListItem,
+  SeriesBookRow,
   Genre,
   GenreShelf,
   Merchandise,
@@ -24,6 +27,11 @@ import { qk } from './keys'
 /** Explicit column lists keep generated search columns out of responses. */
 export const BOOK_COLUMNS =
   'id, series_id, title, volume_number, item_type, edition_type, edition_notes, cover_url, synopsis, price, currency, publisher_id, publisher_product_url, publication_date, isbn, page_count, regular_book_id, bonus_items, created_at, updated_at'
+/**
+ * The series page's volume list: only what a card (and the "Special" tag) reads. The synopsis, ISBN, page count,
+ * bonus items and product link are long or unused there; the book page asks for them in its own query.
+ */
+export const SERIES_BOOK_COLUMNS = 'id, series_id, title, volume_number, item_type, edition_type, cover_url, price, currency, publication_date, regular_book_id'
 export const CREDIT_COLUMNS =
   'book_authors(position, author:authors(id, name)), book_illustrators(position, illustrator:illustrators(id, name)), book_translators(position, translator:translators(id, name))'
 export const MERCH_COLUMNS =
@@ -238,12 +246,12 @@ const seriesBooksOptions = (seriesId: string) =>
       unwrap(
         await supabase
           .from('books')
-          .select(`${BOOK_COLUMNS}, ${CREDIT_COLUMNS}`)
+          .select(`${SERIES_BOOK_COLUMNS}, ${CREDIT_COLUMNS}`)
           .eq('series_id', seriesId)
           .order('volume_number', { ascending: true, nullsFirst: false })
           .order('publication_date', { ascending: true, nullsFirst: false })
           .order('title'),
-      ) as unknown as BookListItem[],
+      ) as unknown as SeriesBookRow[],
   })
 
 export function useSeries(id: string | undefined) {
@@ -254,10 +262,15 @@ export function useSeriesBooks(seriesId: string | undefined) {
   return useQuery({ ...seriesBooksOptions(seriesId ?? ''), enabled: !!seriesId })
 }
 
-/** Start loading a series page's data (called when a card is hovered or focused). */
-export function prefetchSeries(client: QueryClient, id: string) {
-  void client.prefetchQuery(seriesOptions(id))
-  void client.prefetchQuery(seriesBooksOptions(id))
+/**
+ * Start loading a series page's data (called when a card is hovered, focused or stays in view on a touch screen).
+ * The same query options as the page, so the answer lands in the cache entries the page reads; public catalog data
+ * only, through the same client and RLS as the page. Nothing runs with Save-Data on or on a 2G link, and a fresh
+ * cache entry is not fetched again (prefetchQuery honours staleTime). No progress-bar meta: a hover must not flash the bar.
+ */
+export function prefetchSeries(client: QueryClient, id: string): Promise<unknown> {
+  if (!canWarm()) return Promise.resolve()
+  return Promise.all([client.prefetchQuery({ ...seriesOptions(id), meta: undefined }), client.prefetchQuery(seriesBooksOptions(id))])
 }
 
 export function useSeriesMerch(seriesId: string | undefined) {
@@ -381,6 +394,7 @@ export function useSeriesVolumeNav(seriesId: string | undefined) {
  * already cached. A failure is ignored: the page will ask again.
  */
 export async function prefetchBook(client: QueryClient, id: string) {
+  if (!canWarm()) return
   void client.prefetchQuery(specialEditionsOptions(id))
   try {
     // No progress-bar meta: a hover must not flash the loading bar.
@@ -393,7 +407,7 @@ export async function prefetchBook(client: QueryClient, id: string) {
   }
 }
 
-export function creditNames(item: BookListItem | BookDetail) {
+export function creditNames(item: BookCredits) {
   const byPos = <T extends { position: number }>(a: T, b: T) => a.position - b.position
   return {
     authors: [...(item.book_authors ?? [])].sort(byPos).map((x) => x.author).filter(Boolean) as Person[],

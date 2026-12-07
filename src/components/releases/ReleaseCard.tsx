@@ -5,6 +5,8 @@ import { prefetchBook, prefetchSeries } from '@/api/catalog'
 import { CoverImage } from '@/components/CoverImage'
 import { useHoverIntent } from '@/hooks/useHoverIntent'
 import { preloadBookPage, preloadSeriesPage } from '@/lib/preload'
+import { rememberSeries } from '@/lib/seeds'
+import type { BookFormat } from '@/types/db'
 import { releaseLabel, type ReleaseItem } from '@/lib/releases'
 import { cn } from '@/lib/utils'
 
@@ -37,7 +39,8 @@ export const ReleaseCard = memo(function ReleaseCard({
       void prefetchBook(queryClient, item.bookId)
     } else {
       preloadSeriesPage()
-      prefetchSeries(queryClient, item.seriesId)
+      rememberSeries({ id: item.seriesId, title: item.title, cover_url: item.coverUrl, series_type: item.category as BookFormat })
+      void prefetchSeries(queryClient, item.seriesId)
     }
   })
   const small = size === 'sm'

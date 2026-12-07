@@ -124,6 +124,13 @@ export interface BookDetail extends Book, BookCredits {
 
 export type BookListItem = Book & BookCredits
 
+/** One volume on the series page: the columns a card reads (see SERIES_BOOK_COLUMNS), without the long text. */
+export type SeriesBookRow = Pick<
+  Book,
+  'id' | 'series_id' | 'title' | 'volume_number' | 'item_type' | 'edition_type' | 'cover_url' | 'price' | 'currency' | 'publication_date' | 'regular_book_id'
+> &
+  BookCredits
+
 export interface Merchandise {
   id: string
   series_id: string
