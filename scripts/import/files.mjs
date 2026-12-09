@@ -402,6 +402,10 @@ export function normalizeFile(data, key, { types = ALL_TYPES, rules = RULES, cov
       merchandise: [],
     }
     // brand / imprint are not part of the payload; they only feed the publisher rules
+    if (SERIES_FIXES[sref]) {
+      Object.assign(s, SERIES_FIXES[sref])
+      note('record_fix', sref)
+    }
     const why = rule.dropSeries?.(s, raw)
     if (why) {
       dropAll(why)
@@ -490,6 +494,10 @@ export function normalizeFile(data, key, { types = ALL_TYPES, rules = RULES, cov
         continue
       }
       countNames(rule.fixBook?.(book, s, rb), ref)
+      if (BOOK_FIXES[ref]) {
+        Object.assign(book, BOOK_FIXES[ref])
+        note('record_fix', ref)
+      }
       seenBooks.add(ref)
       if (!selected.has(book.item_type)) {
         skip(`type ${book.item_type} not selected`, ref)
@@ -673,6 +681,28 @@ export function mergeSeries(list, rule, note) {
   return list.filter((s) => !gone.has(s))
 }
 
+// ---------------------------------------------------------------------------
+// Catalogue corrections found while checking covers (2026-12-09). Keyed by source_ref; applied on every
+// import after the publisher rules, so a corrected field stays corrected. Each entry says how it was checked.
+// ---------------------------------------------------------------------------
+const SERIES_FIXES = {
+  // the covers read "MOBILE SUIT GUNDAM SEED DESTINY ASTRAY Re:Master Edition"; the shop title leaves out "Destiny Astray"
+  'siaminter:series:mobile-suit-gundam-seed-re-master-edition': { title: 'Mobile Suit Gundam Seed Destiny Astray Re:Master Edition' },
+}
+const BOOK_FIXES = {
+  'siaminter:47429:1': { title: 'Mobile Suit Gundam Seed Destiny Astray Re:Master Edition เล่ม 01' },
+  'siaminter:47430:2': { title: 'Mobile Suit Gundam Seed Destiny Astray Re:Master Edition เล่ม 02' },
+  'siaminter:47431:3': { title: 'Mobile Suit Gundam Seed Destiny Astray Re:Master Edition เล่ม 03' },
+  'siaminter:47432:4': { title: 'Mobile Suit Gundam Seed Destiny Astray Re:Master Edition เล่ม 04(จบ)' },
+  // the shop lists ISBN 9786160117413 (volume 7) for volume 6; Phanpha's volume 6 page and its cover give 9786160117406
+  'siaminter:47443:6': { isbn: '9786160117406' },
+  // the shop variation for this ISBN is "เล่ม 8.5" and the cover reads 8.5
+  'dex:12754:8': { volume_number: 8.5, title: 'Re: Monster ราชันชาติอสูร เล่ม 8.5 (จบภาค)' },
+  // 9789743484001 is Tokyo Toy Box volume 1 (Phanpha picture under that ISBN reads "TOKYO TOY BOX Volume 1", no "GIGA"),
+  // not Giga Tokyo Toy Box volume 1
+  'tko:B0LgqslLyfoVbsv3ROfA1A:1': { isbn: null },
+  'tko:DrFyXVvYxX+HNvogOGnL8w:1': { isbn: '9789743484001' },
+}
 // ---------------------------------------------------------------------------
 // Per-publisher rules: the one place for publisher specific handling (from the scrape review).
 // Every hook is optional. Hooks that change or drop something say so: a returned name is counted in the
