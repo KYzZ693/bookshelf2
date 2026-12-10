@@ -1643,7 +1643,7 @@ async function main() {
       };
       const angel = await mk('T21 นางฟ้าข้างห้อง', 4), rezero = await mk('T21 รีเซทชีวิต', 2), hero = await mk('T21 ผู้กล้า', 1), devil = await mk('T21 ปีศาจข้างห้อง', 3);
       await q(ins, [angel, 'Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken', 'ja-Latn']);
-      await q(ins, [angel, 'Otonari no Tenshi-sama', 'ja-Latn']);
+      // Only the full romaji: MangaUpdates lists no short form, so loose queries must match the full name alone.
       await q(ins, [rezero, 'Re:Zero kara Hajimeru Isekai Seikatsu', 'ja-Latn']);
       await q(ins, [devil, 'Otonari no Akuma-san', 'ja-Latn']);
       const { planNames, insertSql } = await import(pathToFileURL(path.resolve(ROOT, '..', 'scripts', 'load-search-names.mjs')).href);
