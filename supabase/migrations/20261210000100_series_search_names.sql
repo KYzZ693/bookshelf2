@@ -9,7 +9,9 @@
 -- they live in their own table (series_search_names), search matches them, and they are never a title.
 --
 --   1. search_norm(text): one immutable normaliser for the stored names and for the query (NFKC, lower case,
---      romaji macrons and circumflexes folded; Thai and Japanese characters untouched).
+--      romaji macrons and circumflexes folded, punctuation read as spaces ("tenshi-sama" = "tenshi sama",
+--      "Re:Zero" = "re zero"); Thai and Japanese characters untouched).
+--      search_words_match(): the word-by-word match for loosely typed romaji ("otonari tenshi sama").
 --   2. series_search_names: the table, its indexes, RLS (public read, admin-only writes).
 --   3. search_series() and search_books(): a query also matches the hidden names. A name match scores
 --      like original_title (x0.85 of a title match) and the best of title, original title and names
@@ -32,7 +34,22 @@ returns text
 language sql
 immutable
 parallel safe
-return translate(lower(normalize(p_text, NFKC)), 'āâīîūûēêōô', 'aaiiuueeoo');
+return btrim(regexp_replace(
+  translate(lower(normalize(p_text, NFKC)), 'āâīîūûēêōô', 'aaiiuueeoo'),
+  '[-\s!-/:-@\[-`{-~‐-―‘’‚“”„‥…・･、。「」『』〜]+', ' ', 'g'));
+
+-- Loose romaji: true when every word of the query equals or starts some word of the (normalised) name, in any
+-- order. The name may hold words the query leaves out (particles, a subtitle).
+create or replace function public.search_words_match(p_name_norm text, p_words text[])
+returns boolean
+language sql
+immutable
+parallel safe
+return cardinality(p_words) > 0 and not exists (
+  select 1 from unnest(p_words) as q (word)
+   where not exists (select 1 from unnest(string_to_array(p_name_norm, ' ')) as n (word) where starts_with(n.word, q.word)));
+
+grant execute on function public.search_words_match(text, text[]) to anon, authenticated;
 
 grant execute on function public.search_norm(text) to anon, authenticated;
 
@@ -129,6 +146,10 @@ declare
   v_core_pat     text;
   v_ncore        text;     -- v_core through search_norm(): what the hidden names are compared with
   v_ncore_pat    text;
+  v_name_q       boolean;  -- the normalised query still has 2+ characters
+  v_toks         text[];   -- its words (2+ characters, no particles), for the word-by-word name match
+  v_tok_pats     text[];
+  v_tok_long     text;     -- LIKE pattern of the longest word: the one the trigram index narrows best
   v_uid          uuid := auth.uid();
   v_limit        integer := least(greatest(coalesce(p_limit, 24), 1), 100);
   v_offset       integer;
@@ -160,6 +181,17 @@ begin
   v_core_pat := '%' || replace(replace(replace(v_core, '\', '\\'), '%', '\%'), '_', '\_') || '%';
   v_ncore := public.search_norm(v_core);
   v_ncore_pat := '%' || replace(replace(replace(v_ncore, '\', '\\'), '%', '\%'), '_', '\_') || '%';
+  v_name_q := char_length(v_ncore) >= 2;
+  -- Loose romaji ("otonari tenshi sama"): the words of the query, without particles. search_norm() has
+  -- already turned punctuation (and with it %, _ and the backslash) into spaces, so the patterns need no escaping.
+  select coalesce(array_agg(w.t order by w.ord), '{}')
+    into v_toks
+    from (select t, ord from unnest(string_to_array(v_ncore, ' ')) with ordinality as u (t, ord)
+           where char_length(t) >= 2 and t <> all (array['no', 'ni', 'wa', 'ga', 'wo', 'to', 'de', 'ka', 'mo'])
+           limit 8) w;
+  if cardinality(v_toks) < 2 then v_toks := '{}'; end if;   -- one word is the plain substring match
+  select coalesce(array_agg('%' || t || '%'), '{}') into v_tok_pats from unnest(v_toks) t;
+  select '%' || t || '%' into v_tok_long from unnest(v_toks) t order by char_length(t) desc limit 1;
   perform set_config('pg_trgm.word_similarity_threshold', '0.3', true);
   perform set_config('pg_trgm.similarity_threshold', '0.3', true);
 
@@ -185,9 +217,14 @@ begin
   -- creator, not a publisher.
   if v_has_q then
     select (select count(*) from (select 1 from public.books b where b.search_text like v_core_pat or b.search_text like v_pat limit 3) x)
-         + (select count(*) from (select 1 from public.books b
-                                   where b.series_id in (select n.series_id from public.series_search_names n
-                                                          where n.name_norm like v_ncore_pat) limit 3) x)
+         -- volumes of the series a hidden name finds. Names first, then their books: as "series_id in (...)" the
+         -- name filter ran once per book (20 s on production, measured read-only).
+         + (select count(*) from (select 1
+                                    from (select distinct n.series_id from public.series_search_names n
+                                           where v_name_q and (n.name_norm like v_ncore_pat
+                                              or (n.name_norm like v_tok_long and n.name_norm like all (v_tok_pats)
+                                                  and public.search_words_match(n.name_norm, v_toks)))) m
+                                    join public.books b on b.series_id = m.series_id limit 3) x)
          + (select count(*) from (select 1 from public.authors a where lower(a.name) like v_core_pat limit 3) x)
          + (select count(*) from (select 1 from public.illustrators i where lower(i.name) like v_core_pat limit 3) x)
          + (select count(*) from (select 1 from public.translators t where lower(t.name) like v_core_pat limit 3) x)
@@ -289,9 +326,16 @@ begin
   ),
   -- Hidden search names (series_search_names): each series' best-matching name. Never shown as a title.
   nm as (
-    select n.series_id as sid, max(public.text_match_score2(n.name_norm, v_ncore, v_fuzzy)) as sc
+    select n.series_id as sid,
+           max(greatest(public.text_match_score2(n.name_norm, v_ncore, v_fuzzy),
+                        -- every word of the query starts a word of the name, in any order: a little below "contains" (0.8)
+                        case when n.name_norm like v_tok_long and n.name_norm like all (v_tok_pats)
+                                  and public.search_words_match(n.name_norm, v_toks) then 0.75 else 0 end))::real as sc
       from public.series_search_names n
-     where v_has_q and (n.name_norm like v_ncore_pat or (v_fuzzy and v_ncore <% n.name_norm))
+     where v_has_q and v_name_q
+       and (n.name_norm like v_ncore_pat
+            or (v_fuzzy and v_ncore <% n.name_norm)
+            or (n.name_norm like v_tok_long and n.name_norm like all (v_tok_pats) and public.search_words_match(n.name_norm, v_toks)))
      group by n.series_id
   ),
   bps as (
@@ -469,6 +513,10 @@ declare
   v_core_pat     text;
   v_ncore        text;     -- v_core through search_norm(): what the hidden names are compared with
   v_ncore_pat    text;
+  v_name_q       boolean;  -- the normalised query still has 2+ characters
+  v_toks         text[];   -- its words (2+ characters, no particles), for the word-by-word name match
+  v_tok_pats     text[];
+  v_tok_long     text;     -- LIKE pattern of the longest word: the one the trigram index narrows best
   v_uid          uuid := auth.uid();
   v_limit        integer := least(greatest(coalesce(p_limit, 24), 1), 200);
   v_types_set    boolean := coalesce(cardinality(p_item_types), 0) > 0;
@@ -499,6 +547,17 @@ begin
   v_core_pat := '%' || replace(replace(replace(v_core, '\', '\\'), '%', '\%'), '_', '\_') || '%';
   v_ncore := public.search_norm(v_core);
   v_ncore_pat := '%' || replace(replace(replace(v_ncore, '\', '\\'), '%', '\%'), '_', '\_') || '%';
+  v_name_q := char_length(v_ncore) >= 2;
+  -- Loose romaji ("otonari tenshi sama"): the words of the query, without particles. search_norm() has
+  -- already turned punctuation (and with it %, _ and the backslash) into spaces, so the patterns need no escaping.
+  select coalesce(array_agg(w.t order by w.ord), '{}')
+    into v_toks
+    from (select t, ord from unnest(string_to_array(v_ncore, ' ')) with ordinality as u (t, ord)
+           where char_length(t) >= 2 and t <> all (array['no', 'ni', 'wa', 'ga', 'wo', 'to', 'de', 'ka', 'mo'])
+           limit 8) w;
+  if cardinality(v_toks) < 2 then v_toks := '{}'; end if;   -- one word is the plain substring match
+  select coalesce(array_agg('%' || t || '%'), '{}') into v_tok_pats from unnest(v_toks) t;
+  select '%' || t || '%' into v_tok_long from unnest(v_toks) t order by char_length(t) desc limit 1;
   perform set_config('pg_trgm.word_similarity_threshold', '0.3', true);
   perform set_config('pg_trgm.similarity_threshold', '0.3', true);
 
@@ -524,9 +583,14 @@ begin
   -- creator, not a publisher.
   if v_has_q then
     select (select count(*) from (select 1 from public.books b where b.search_text like v_core_pat or b.search_text like v_pat limit 3) x)
-         + (select count(*) from (select 1 from public.books b
-                                   where b.series_id in (select n.series_id from public.series_search_names n
-                                                          where n.name_norm like v_ncore_pat) limit 3) x)
+         -- volumes of the series a hidden name finds. Names first, then their books: as "series_id in (...)" the
+         -- name filter ran once per book (20 s on production, measured read-only).
+         + (select count(*) from (select 1
+                                    from (select distinct n.series_id from public.series_search_names n
+                                           where v_name_q and (n.name_norm like v_ncore_pat
+                                              or (n.name_norm like v_tok_long and n.name_norm like all (v_tok_pats)
+                                                  and public.search_words_match(n.name_norm, v_toks)))) m
+                                    join public.books b on b.series_id = m.series_id limit 3) x)
          + (select count(*) from (select 1 from public.authors a where lower(a.name) like v_core_pat limit 3) x)
          + (select count(*) from (select 1 from public.illustrators i where lower(i.name) like v_core_pat limit 3) x)
          + (select count(*) from (select 1 from public.translators t where lower(t.name) like v_core_pat limit 3) x)
@@ -634,9 +698,16 @@ begin
   ),
   -- Hidden search names (series_search_names): each series' best-matching name. Never shown as a title.
   nm as (
-    select n.series_id as sid, max(public.text_match_score2(n.name_norm, v_ncore, v_fuzzy)) as sc
+    select n.series_id as sid,
+           max(greatest(public.text_match_score2(n.name_norm, v_ncore, v_fuzzy),
+                        -- every word of the query starts a word of the name, in any order: a little below "contains" (0.8)
+                        case when n.name_norm like v_tok_long and n.name_norm like all (v_tok_pats)
+                                  and public.search_words_match(n.name_norm, v_toks) then 0.75 else 0 end))::real as sc
       from public.series_search_names n
-     where v_has_q and (n.name_norm like v_ncore_pat or (v_fuzzy and v_ncore <% n.name_norm))
+     where v_has_q and v_name_q
+       and (n.name_norm like v_ncore_pat
+            or (v_fuzzy and v_ncore <% n.name_norm)
+            or (n.name_norm like v_tok_long and n.name_norm like all (v_tok_pats) and public.search_words_match(n.name_norm, v_toks)))
      group by n.series_id
   ),
   bps as (

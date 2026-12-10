@@ -1,7 +1,7 @@
 // Unit tests for src/lib/recentSearches.ts and src/lib/searchText.ts. Run: npm run test:search (Node 24 strips the types itself).
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { normalizeQuery, searchNorm, splitVolumeQuery } from '../src/lib/searchText.ts'
+import { nameMatches, normalizeQuery, queryWords, searchNorm, splitVolumeQuery, wordsMatch } from '../src/lib/searchText.ts'
 import {
   EXTEND_WINDOW_MS,
   RECENT_SEARCHES_KEY,
@@ -52,6 +52,42 @@ test('searchNorm folds romaji long vowels and leaves Thai and Japanese alone', (
   assert.equal(searchNorm('Ｙūsha'), 'yusha')
   assert.equal(searchNorm('薬屋のひとりごと'), '薬屋のひとりごと')
   assert.equal(searchNorm('ร้านขายยา'), 'ร้านขายยา')
+})
+
+test('searchNorm reads punctuation as spaces', () => {
+  assert.equal(searchNorm('Otonari no Tenshi-sama'), 'otonari no tenshi sama')
+  assert.equal(searchNorm('Re:Zero kara'), 're zero kara')
+  assert.equal(searchNorm(`  Hero's, "Tokyo"!  `), 'hero s tokyo')
+  assert.equal(searchNorm('%_\\'), '')
+  assert.equal(searchNorm('転生したら・スライム'), '転生したら スライム')
+  assert.equal(searchNorm('เกิดใหม่ทั้งที (นิยาย)'), 'เกิดใหม่ทั้งที นิยาย')
+})
+
+test('queryWords: 2+ characters, no particles, and at least two of them', () => {
+  assert.deepEqual(queryWords('otonari no tenshi sama'), ['otonari', 'tenshi', 'sama'])
+  assert.deepEqual(queryWords('otonari'), [])
+  assert.deepEqual(queryWords('no ni wa'), [])
+  assert.deepEqual(queryWords('a b otonari'), [])
+})
+
+test('loosely typed romaji matches a hidden name word by word', () => {
+  const long = 'Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken'
+  const short = 'Otonari no Tenshi-sama'
+  const hit = (name, query) => nameMatches(name, searchNorm(splitVolumeQuery(query).core))
+  for (const query of ['otonari tenshi sama', 'tenshi sama otonari', 'otonari no tenshi', 'otonari tenshi sama 3', 'Otonari-Tenshi sama', 'oto ten sam']) {
+    assert.equal(hit(long, query), true, `${query} / long name`)
+    assert.equal(hit(short, query), true, `${query} / short name`)
+  }
+  assert.equal(hit('Re:Zero kara Hajimeru Isekai Seikatsu', 're zero'), true)
+  assert.equal(hit('Re:Zero kara Hajimeru Isekai Seikatsu', 'zero isekai'), true)
+  assert.equal(hit('Yūsha', 'yusha'), true)
+  assert.equal(hit('Yuusha', 'yuusha'), true, 'the long-vowel row the loader adds for "Yūsha"')
+  assert.equal(hit('Yūsha', 'yuusha'), false, 'not without that row')
+  // negatives
+  assert.equal(hit(long, 'otonari akuma'), false)
+  assert.equal(hit(short, 'nari tenshi'), false, 'a word must start a word, not sit inside one')
+  assert.equal(hit(short, 'o'), false)
+  assert.equal(wordsMatch('otonari no tenshi sama', []), false)
 })
 
 test('splitVolumeQuery reads the trailing volume like search_books', () => {

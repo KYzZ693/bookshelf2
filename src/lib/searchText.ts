@@ -8,15 +8,48 @@ export function normalizeQuery(q: string): string {
 
 const MACRONS: Record<string, string> = { ā: 'a', â: 'a', ī: 'i', î: 'i', ū: 'u', û: 'u', ē: 'e', ê: 'e', ō: 'o', ô: 'o' }
 
+/** Punctuation and whitespace, read as one space. The same character class as public.search_norm(). */
+const SEPARATORS = /[\s!-/:-@[-`{-~‐-―‘’‚“”„‥…・･、。「」『』〜]+/g
+
 /**
  * The browser's copy of public.search_norm() (migration 20261210000100): NFKC, lower case, romaji macrons and
- * circumflexes folded ("Yūsha" = "Yûsha" = "yusha"). Thai and Japanese characters stay as they are.
+ * circumflexes folded ("Yūsha" = "Yûsha" = "yusha"), punctuation read as spaces ("tenshi-sama" = "tenshi sama",
+ * "Re:Zero" = "re zero"). Thai and Japanese characters stay as they are.
  */
 export function searchNorm(s: string): string {
   return s
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[āâīîūûēêōô]/g, (c) => MACRONS[c])
+    .replace(SEPARATORS, ' ')
+    .trim()
+}
+
+const PARTICLES = new Set(['no', 'ni', 'wa', 'ga', 'wo', 'to', 'de', 'ka', 'mo'])
+
+/**
+ * The words of a normalised query that the word-by-word name match uses: 2+ characters, no romaji particles,
+ * at most 8. Fewer than two words gives none (one word is the plain "contains" match). Same as search_series().
+ */
+export function queryWords(normalisedQuery: string): string[] {
+  const words = normalisedQuery
+    .split(' ')
+    .filter((w) => [...w].length >= 2 && !PARTICLES.has(w))
+    .slice(0, 8)
+  return words.length >= 2 ? words : []
+}
+
+/** public.search_words_match(): every word equals or starts some word of the normalised name, in any order. */
+export function wordsMatch(normalisedName: string, words: string[]): boolean {
+  if (!words.length) return false
+  const nameWords = normalisedName.split(' ')
+  return words.every((w) => nameWords.some((n) => n.startsWith(w)))
+}
+
+/** How a hidden name matches a query without a typo: it contains the query, or matches it word by word. */
+export function nameMatches(name: string, normalisedQuery: string): boolean {
+  const n = searchNorm(name)
+  return normalisedQuery.length >= MIN_QUERY_LENGTH && (n.includes(normalisedQuery) || wordsMatch(n, queryWords(normalisedQuery)))
 }
 
 const VOLUME_AT_END = /^(.*?)\s*(?:(?:เล่มที่|เล่ม|volume|vol\.?|v\.?|no\.?|#)\s*)?(\d{1,3}(?:\.\d)?)\s*$/

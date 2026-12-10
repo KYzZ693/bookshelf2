@@ -14,7 +14,7 @@ const series = JSON.parse(fs.readFileSync(path.join(here, 'fixtures', 'search-na
 const of = (rows, ref) => rows.filter((r) => r.series_ref === ref).map((r) => r.name)
 
 test('the loader and the app normalise names the same way', () => {
-  for (const s of ['Yūsha no Tōkyō', 'ＡＢＣ　ｄｅｆ', 'ｶﾞﾝﾀﾞﾑ', '薬屋のひとりごと', 'ร้านขายยา', 'Ôoku']) assert.equal(searchNorm(s), appSearchNorm(s))
+  for (const s of ['Yūsha no Tōkyō', 'Otonari no Tenshi-sama', 'Re:Zero', "Hero's, Tokyo!", '転生・スライム','ＡＢＣ　ｄｅｆ', 'ｶﾞﾝﾀﾞﾑ', '薬屋のひとりごと', 'ร้านขายยา', 'Ôoku']) assert.equal(searchNorm(s), appSearchNorm(s))
 })
 
 test('longVowelSpellings: the spellings people type from kana', () => {

@@ -46,6 +46,7 @@ const QUERIES = [
   ['kana', 'ひとりごと'],
   ['kanji, 2 chars', '薬屋'],
   ['typo', 'wich wach'],
+  ['loose romaji (words)', 'otonari tenshi sama'],
 ]
 
 // Stand-in for public.series_search_names (never created here).
@@ -54,12 +55,14 @@ const STANDIN = `names_standin (series_id, name, name_norm) as materialized (
       from (select s.id from public.series s order by s.id) i
       cross join lateral (values (i.id, 'zq' || md5(i.id::text)), (i.id, 'ゼク' || md5(i.id::text || 'x'))) as f (id, name)
     union all
-    select s.id, v.name, translate(lower(normalize(v.name, NFKC)), 'āâīîūûēêōô', 'aaiiuueeoo')
+    select s.id, v.name, btrim(regexp_replace(translate(lower(normalize(v.name, NFKC)), 'āâīîūûēêōô', 'aaiiuueeoo'), '[-\\s!-/:-@\\[-\`{-~]+', ' ', 'g'))
       from (values
         ('ตำรับปริศนา หมอยาแห่งวังหลัง', '薬屋のひとりごと'),
         ('ตำรับปริศนา หมอยาแห่งวังหลัง', 'Kusuriya no Hitorigoto'),
         ('ตำรับปริศนา หมอยาแห่งวังหลัง', 'The Apothecary Diaries'),
         ('WITCH WATCH', 'ウィッチウォッチ'),
+        -- not its name: only a place to hang the owner's example, so the word-by-word match has something to find
+        ('WITCH WATCH', 'Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken'),
         ('เกิดใหม่ทั้งทีก็เป็นสไลม์ไปซะแล้ว', '転生したらスライムだった件'),
         ('เกิดใหม่ทั้งทีก็เป็นสไลม์ไปซะแล้ว', 'Tensei Shitara Slime Datta Ken'),
         ('เกิดใหม่ทั้งทีก็เป็นสไลม์ไปซะแล้ว', 'That Time I Got Reincarnated as a Slime')
@@ -87,7 +90,10 @@ const NEW = { series: statements(NEW_SQL, 'search_series'), books: statements(NE
 
 const lit = (s) => `'${s.replaceAll("'", "''")}'`
 const FOLD = { ā: 'a', â: 'a', ī: 'i', î: 'i', ū: 'u', û: 'u', ē: 'e', ê: 'e', ō: 'o', ô: 'o' }
-const searchNorm = (s) => s.normalize('NFKC').toLowerCase().replace(/[āâīîūûēêōô]/g, (c) => FOLD[c])
+const searchNorm = (s) => s.normalize('NFKC').toLowerCase().replace(/[āâīîūûēêōô]/g, (c) => FOLD[c]).replace(/[\s!-/:-@[-`{-~‐-―‘’‚“”„‥…・･、。「」『』〜]+/g, ' ').trim()
+const PARTICLES = ['no', 'ni', 'wa', 'ga', 'wo', 'to', 'de', 'ka', 'mo']
+// search_words_match() is not in production yet: its body, written out (--applied calls the real one)
+const WORDS_MATCH = `(cardinality(v_toks) > 0 and not exists (select 1 from unnest(v_toks) as q (word) where not exists (select 1 from unnest(string_to_array(n.name_norm, ' ')) as nw (word) where starts_with(nw.word, q.word))))`
 const likePat = (s) => `%${s.replaceAll('\\', '\\\\').replaceAll('%', '\\%').replaceAll('_', '\\_')}%`
 
 /** The function's own variables for one query (same rules as its declare / begin block). */
@@ -103,6 +109,10 @@ function vars(query, fuzzy, kind) {
     }
   }
   const ncore = searchNorm(core)
+  let toks = ncore.split(' ').filter((w) => [...w].length >= 2 && !PARTICLES.includes(w)).slice(0, 8)
+  if (toks.length < 2) toks = []
+  const arr = (a) => (a.length ? `array[${a.map(lit).join(', ')}]::text[]` : `'{}'::text[]`)
+  const longest = [...toks].sort((a, b) => b.length - a.length)[0]
   return {
     v_q: `${lit(q)}::text`,
     v_core: `${lit(core)}::text`,
@@ -111,6 +121,10 @@ function vars(query, fuzzy, kind) {
     v_core_pat: `${lit(likePat(core))}::text`,
     v_ncore: `${lit(ncore)}::text`,
     v_ncore_pat: `${lit(likePat(ncore))}::text`,
+    v_name_q: String(ncore.length >= 2),
+    v_toks: arr(toks),
+    v_tok_pats: arr(toks.map((w) => `%${w}%`)),
+    v_tok_long: longest ? `${lit(`%${longest}%`)}::text` : 'null::text',
     v_has_q: 'true',
     v_fuzzy: String(fuzzy),
     v_uid: 'null::uuid',
@@ -132,7 +146,9 @@ function vars(query, fuzzy, kind) {
   }
 }
 function inline(sql, v, standin) {
-  let out = sql.replace(/--.*$/gm, '').replace(/\b(v_[a-z_]+|p_[a-z_]+)\b/g, (name) => {
+  let out = sql.replace(/--.*$/gm, '')
+  if (standin) out = out.replaceAll('public.search_words_match(n.name_norm, v_toks)', WORDS_MATCH)
+  out = out.replace(/\b(v_[a-z_]+|p_[a-z_]+)\b/g, (name) => {
     if (!(name in v)) throw new Error(`no value for ${name}`)
     return v[name]
   })

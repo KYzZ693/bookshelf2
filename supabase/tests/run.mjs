@@ -1626,6 +1626,64 @@ async function main() {
       await q(`update public.series set source_ref = null where id = $1`, [lantern]);
     }
 
+    {
+      // Loosely typed romaji: punctuation reads as spaces, and the words of the query match the words of a
+      // name one by one, in any order, particles optional.
+      r = await one(`select public.search_norm('Otonari no Tenshi-sama') a, public.search_norm('Re:Zero kara') b, public.search_norm('  Hero''s, "Tokyo"!  ') c,
+                            public.search_norm('%_\\') d, public.search_norm('転生したら・スライム') e, public.search_norm('เกิดใหม่ทั้งที (นิยาย)') f`);
+      check('search_norm: punctuation reads as spaces', r.a === 'otonari no tenshi sama' && r.b === 're zero kara' && r.c === 'hero s tokyo' && r.d === '' && r.e === '転生したら スライム' && r.f === 'เกิดใหม่ทั้งที นิยาย', r);
+      r = await one(`select public.search_words_match('otonari no tenshi sama', array['otonari','tenshi','sama']) a, public.search_words_match('otonari no tenshi sama', array['sama','ten','oto']) b,
+                            public.search_words_match('otonari no tenshi sama', array['otonari','akuma']) c, public.search_words_match('otonari no tenshi sama', array['nari','tenshi']) d,
+                            public.search_words_match('otonari', '{}') e`);
+      check('search_words_match: every word starts a word of the name, any order', r.a === true && r.b === true && r.c === false && r.d === false && r.e === false, r);
+      const mk = async (title, vols) => {
+        const id = (await one(`insert into public.series (title, series_type) values ($1, 'light_novel') returning id`, [title])).id;
+        for (let v = 1; v <= vols; v++) await q(`insert into public.books (series_id, title, volume_number) values ($1, $2, $3)`, [id, `${title} ${v}`, v]);
+        return id;
+      };
+      const angel = await mk('T21 นางฟ้าข้างห้อง', 4), rezero = await mk('T21 รีเซทชีวิต', 2), hero = await mk('T21 ผู้กล้า', 1), devil = await mk('T21 ปีศาจข้างห้อง', 3);
+      await q(ins, [angel, 'Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken', 'ja-Latn']);
+      await q(ins, [angel, 'Otonari no Tenshi-sama', 'ja-Latn']);
+      await q(ins, [rezero, 'Re:Zero kara Hajimeru Isekai Seikatsu', 'ja-Latn']);
+      await q(ins, [devil, 'Otonari no Akuma-san', 'ja-Latn']);
+      const { planNames, insertSql } = await import(pathToFileURL(path.resolve(ROOT, '..', 'scripts', 'load-search-names.mjs')).href);
+      await q(`update public.series set source_ref = 't21:series:hero' where id = $1`, [hero]);
+      await db.exec(insertSql(planNames({ series: { 't21:series:hero': [{ name: 'Yūsha', lang: 'ja-Latn', source: 'anilist' }] } }, [{ source_ref: 't21:series:hero', title: 'T21 ผู้กล้า', original_title: null }]).rows));
+      for (const role of ['anon', 'authenticated']) {
+        await asRole(role, role === 'anon' ? null : B);
+        const top = async (query) => (await q(`select series_id, score, best_volume, best_is_volume_hit from public.search_series($1)`, [query]));
+        for (const query of ['otonari tenshi sama', 'tenshi sama otonari', 'otonari no tenshi', 'Otonari-Tenshi sama', 'oto ten sam', 'otonari tenshi dame ningen']) {
+          r = await top(query);
+          check(`[${role}] loose romaji: "${query}" finds the series first`, r[0]?.series_id === angel && Number(r[0].score) >= 0.6, r.map(x => [x.series_id === angel, x.score]));
+        }
+        r = await top('otonari tenshi sama');
+        check(`[${role}] loose romaji: the word-by-word match scores a little below "contains" (0.75 x 0.85)`, Math.abs(Number(r[0]?.score) - 0.6375) < 0.001 && !r.some(x => x.series_id === devil), r.map(x => x.score));
+        r = await top('otonari no tenshi');
+        check(`[${role}] loose romaji: a contiguous match keeps its higher score (0.9 x 0.85)`, Math.abs(Number(r[0]?.score) - 0.765) < 0.001, r.map(x => x.score));
+        r = await top('otonari tenshi sama 3');
+        check(`[${role}] loose romaji: "otonari tenshi sama 3" ranks volume 3 first`, r[0]?.series_id === angel && Number(r[0].best_volume) === 3 && r[0].best_is_volume_hit === true, r.slice(0, 2));
+        r = await q(`select kind, series_id, volume_number from public.search_books('otonari tenshi sama 3')`);
+        check(`[${role}] loose romaji: search_books puts volume 3 first too`, r[0]?.kind === 'book' && r[0].series_id === angel && Number(r[0].volume_number) === 3, r.slice(0, 3));
+        for (const query of ['re zero', 're:zero', 'rezero kara'.replace('rezero', 're zero'), 'zero isekai seikatsu']) {
+          r = await top(query);
+          check(`[${role}] loose romaji: "${query}" finds "Re:Zero kara Hajimeru Isekai Seikatsu"`, r[0]?.series_id === rezero, r.map(x => [x.series_id === rezero, x.score]));
+        }
+        r = await top('yuusha');
+        check(`[${role}] loose romaji: "yuusha" finds "Yūsha" (the loader's long-vowel row)`, r[0]?.series_id === hero, r);
+        r = await top('yusha');
+        check(`[${role}] loose romaji: "yusha" finds "Yūsha"`, r[0]?.series_id === hero, r);
+        r = await top('otonari akuma');
+        check(`[${role}] loose romaji: "otonari akuma" does not find the tenshi series`, r.length > 0 && r[0].series_id === devil && !r.some(x => x.series_id === angel), r.map(x => [x.series_id === angel, x.series_id === devil, x.score]));
+        r = await top('tenshi akuma sama');
+        // Nothing matches plainly, so the typo path answers (as it does for titles): closest names, at a low score only.
+        check(`[${role}] loose romaji: a word that is in no name is no word-by-word match (only the typo path's low score)`, r.every(x => Number(x.score) < 0.5), r.map(x => x.score));
+        r = await top('no ni wa');
+        check(`[${role}] loose romaji: particles alone are not a word-by-word query`, !r.some(x => x.series_id === angel), r);
+      }
+      await reset();
+      await q(`delete from public.series where id = any ($1::uuid[])`, [[angel, rezero, hero, devil]]);
+    }
+
     // Rollback file: the previous functions come back, the table and search_norm go; then the migration runs again.
     const rollbackFile = path.join(ROOT, 'rollbacks', '20261210000100_series_search_names.rollback.sql');
     const migrationFile = path.join(MIG, '20261210000100_series_search_names.sql');

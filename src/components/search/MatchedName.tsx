@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
-import { MIN_QUERY_LENGTH, searchNorm, splitVolumeQuery } from '@/lib/searchText'
+import { MIN_QUERY_LENGTH, nameMatches, searchNorm, splitVolumeQuery } from '@/lib/searchText'
 
 /**
  * `Matches “<name>”` on a search result that was found only through a hidden search name
@@ -70,7 +70,7 @@ export function MatchedName({
     queryFn: () => loadNames(seriesId),
   })
   if (explained || !data) return null
-  const name = data.find((n) => searchNorm(n).includes(needle))
+  const name = data.find((n) => nameMatches(n, needle))
   if (!name) return null
   return <span className={className ?? 'line-clamp-1 block text-xs leading-[1.5] text-muted'}>Matches “{name}”</span>
 }

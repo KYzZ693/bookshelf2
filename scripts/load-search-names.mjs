@@ -39,9 +39,12 @@ export const LONG_VOWEL_SOURCE = 'derived-long-vowel'
 const ROWS_PER_STATEMENT = 500
 
 const FOLD = { ā: 'a', â: 'a', ī: 'i', î: 'i', ū: 'u', û: 'u', ē: 'e', ê: 'e', ō: 'o', ô: 'o' }
-/** The same as public.search_norm() and src/lib/searchText.ts searchNorm(). */
-export const searchNorm = (s) => s.normalize('NFKC').toLowerCase().replace(/[āâīîūûēêōô]/g, (c) => FOLD[c])
-const squash = (s) => searchNorm(s).replace(/\s+/g, ' ').trim()
+const fold = (s) => s.normalize('NFKC').toLowerCase().replace(/[āâīîūûēêōô]/g, (c) => FOLD[c])
+/** The same as public.search_norm() and src/lib/searchText.ts searchNorm(): punctuation reads as spaces. */
+export const searchNorm = (s) => fold(s).replace(/[\s!-/:-@[-`{-~‐-―‘’‚“”„‥…・･、。「」『』〜]+/g, ' ').trim()
+// "Already in the title" is judged WITHOUT folding punctuation: titles are searched as they are written, so
+// "Re Zero" is not a repeat of the title "Re:Zero" - it is exactly the name that makes "re zero" work.
+const squash = (s) => fold(s).replace(/\s+/g, ' ').trim()
 /** How the table's unique index compares two names of one series. */
 const indexKey = (s) => s.toLowerCase()
 

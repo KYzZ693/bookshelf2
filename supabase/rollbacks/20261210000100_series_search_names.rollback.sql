@@ -7,7 +7,7 @@
 --
 -- It restores search_series() and search_books() exactly as production ran them before
 -- (20261205000100 and 20261206000100; checked against pg_proc.prosrc on 2026-12-10), then drops the
--- table (and every uploaded name with it) and search_norm(). The functions go first: the new bodies
+-- table (and every uploaded name with it), search_norm() and search_words_match(). The functions go first: the new bodies
 -- depend on the table.
 -- =============================================================================
 
@@ -692,6 +692,7 @@ grant execute on function public.search_books(
 ) to anon, authenticated;
 
 drop table if exists public.series_search_names;
+drop function if exists public.search_words_match(text, text[]);
 drop function if exists public.search_norm(text);
 
 commit;
