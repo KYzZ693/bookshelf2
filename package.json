@@ -12,6 +12,7 @@
     "test:animag": "node supabase/tests/animag.mjs",
     "test:images": "node --test scripts/test-images.mjs",
     "test:releases": "node scripts/test-releases.mjs",
+    "test:search": "node --test scripts/test-recent-searches.mjs scripts/test-search-names.mjs",
     "check:bundle": "node scripts/check-bundle.mjs",
     "test:files": "node supabase/tests/files-adapter.mjs",
     "bench:db": "node supabase/tests/bench.mjs",

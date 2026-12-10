@@ -23,6 +23,8 @@ import { resultHref } from '@/components/search/resultHref'
 import { BookCard, type ItemCardData } from '@/components/cards/BookCard'
 import { SeriesResultCard } from '@/components/search/SeriesResultCard'
 import { RecommendedRow } from '@/components/search/RecommendedRow'
+import { RecentSearchField } from '@/components/search/RecentSearches'
+import { useRecentSearches } from '@/hooks/useRecentSearches'
 import { SkeletonGrid } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
@@ -44,6 +46,7 @@ export default function SearchPage() {
   const isDesktop = useMediaQuery('(min-width: 768px)')
   const [filtersOpen, setFiltersOpen] = useState(() => countActiveFilters(state) > 0 && window.innerWidth >= 768)
   const inputRef = useRef<HTMLInputElement>(null)
+  const { record: recordSearch } = useRecentSearches()
 
   function update(patch: Partial<SearchParamsState>) {
     const next = { ...state, ...patch }
@@ -83,6 +86,14 @@ export default function SearchPage() {
   const series = data ? data.series.slice(0, limit) : []
   const merchandise = data ? data.merchandise.slice(0, merchLimit) : []
 
+  // A query that has stayed for 2 s with its results on screen was a finished search, not a keystroke on the way.
+  const settled = hasQuery && !tooShort && !!data && !isPlaceholderData && !isFetching && total + data.people.length + data.publishers.length > 0
+  useEffect(() => {
+    if (!settled) return
+    const t = window.setTimeout(() => recordSearch(state.q), 2000)
+    return () => window.clearTimeout(t)
+  }, [settled, state.q, recordSearch])
+
   function clearFilters() {
     // Keeps the current query text.
     update({ ...EMPTY_SEARCH, q: state.q })
@@ -98,20 +109,30 @@ export default function SearchPage() {
       </div>
 
       <div className="sticky top-16 z-20 -mx-4 bg-paper px-4 pt-2 pb-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-        <SearchBar
-          ref={inputRef}
-          value={text}
-          onChange={setText}
-          onSubmit={() => {
-            update({ q: text })
+        <RecentSearchField
+          empty={text === ''}
+          onPick={(q) => {
+            setText(q)
+            update({ q })
             inputRef.current?.blur()
           }}
-          loading={isFetching && !isPending}
-          filterCount={filterCount}
-          filtersOpen={filtersOpen}
-          onToggleFilters={() => setFiltersOpen((o) => !o)}
-          autoFocus={!state.q && isDesktop}
-        />
+        >
+          <SearchBar
+            ref={inputRef}
+            value={text}
+            onChange={setText}
+            onSubmit={() => {
+              recordSearch(text)
+              update({ q: text })
+              inputRef.current?.blur()
+            }}
+            loading={isFetching && !isPending}
+            filterCount={filterCount}
+            filtersOpen={filtersOpen}
+            onToggleFilters={() => setFiltersOpen((o) => !o)}
+            autoFocus={!state.q && isDesktop}
+          />
+        </RecentSearchField>
         <ActiveFilters state={state} onChange={update} onClear={clearFilters} />
       </div>
 
@@ -181,7 +202,13 @@ export default function SearchPage() {
             }
           />
         ) : (
-          <div className={cn('space-y-12 transition-opacity', isPlaceholderData && 'opacity-60')}>
+          <div
+            className={cn('space-y-12 transition-opacity', isPlaceholderData && 'opacity-60')}
+            // Opening any result of a query records that query.
+            onClickCapture={(e) => {
+              if (hasQuery && (e.target as Element).closest('a[href]')) recordSearch(state.q)
+            }}
+          >
             <p className="text-sm text-muted" aria-live="polite">
               <span className="font-medium text-ink">{data.totals.series.toLocaleString()}</span> series ·{' '}
               <span className="font-medium text-ink">{data.totals.books.toLocaleString()}</span> {data.totals.books === 1 ? 'volume' : 'volumes'}

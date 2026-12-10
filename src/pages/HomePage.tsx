@@ -11,6 +11,8 @@ import { LazyMount } from '@/components/ui/LazyMount'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 import { cn, errorMessage } from '@/lib/utils'
+import { RecentSearchField } from '@/components/search/RecentSearches'
+import { useRecentSearches } from '@/hooks/useRecentSearches'
 
 const GROUPINGS: { value: ShelfGrouping; label: string }[] = [
   { value: 'author', label: 'Author' },
@@ -159,11 +161,13 @@ function Intro() {
   const stats = useCollectionStats()
   const navigate = useNavigate()
   const [q, setQ] = useState('')
+  const { record: recordSearch } = useRecentSearches()
   const name = profile?.display_name || profile?.username
 
   function submit(e: FormEvent) {
     e.preventDefault()
     const term = q.trim()
+    recordSearch(term)
     navigate(term ? `/search?q=${encodeURIComponent(term)}` : '/search')
   }
 
@@ -197,7 +201,7 @@ function Intro() {
         </div>
 
         <form role="search" onSubmit={submit} className="mt-5 flex gap-2">
-          <div className="relative min-w-0 flex-1">
+          <RecentSearchField empty={q === ''} onPick={(picked) => navigate(`/search?q=${encodeURIComponent(picked)}`)} className="min-w-0 flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted" aria-hidden />
             <input
               value={q}
@@ -210,7 +214,7 @@ function Intro() {
               aria-label="Search the catalog"
               className="h-12 w-full rounded-xl border border-line bg-surface pr-4 pl-11 text-base text-ink placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none"
             />
-          </div>
+          </RecentSearchField>
           <Button type="submit" size="lg" className="shrink-0">
             Search
           </Button>
