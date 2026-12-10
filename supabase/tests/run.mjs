@@ -6,7 +6,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = process.env.SUPABASE_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MIG = path.join(ROOT, 'migrations');
@@ -1594,6 +1594,37 @@ async function main() {
     await q(`delete from public.series where id = $1`, [tmp]);
     r = await one(`select count(*)::int n from public.series_search_names where name = 'T21 hidden'`);
     check('deleting a series deletes its names', r.n === 0, r);
+
+    {
+      // The loader's SQL (scripts/load-search-names.mjs): keyed on source_ref, re-runnable, and its rollback
+      // removes only what it added.
+      const { planNames, insertSql, rollbackSql } = await import(pathToFileURL(path.resolve(ROOT, '..', 'scripts', 'load-search-names.mjs')).href);
+      await q(`update public.series set source_ref = 't21:series:lantern' where id = $1`, [lantern]);
+      const snapshot = await q(`select source_ref, title, original_title from public.series where source_ref is not null`);
+      const { rows: plan } = planNames({ series: {
+        't21:series:lantern': [
+          { name: 'Rantan no Bannin Ō', lang: 'ja-Latn', source: 'anilist', source_url: 'https://example.test/1' },
+          { name: "Keeper's Light", lang: 'en', source: 'anilist', source_url: 'https://example.test/1' },
+          { name: 'Guardian of the Lamp', lang: 'en', source: 'anilist' },          // already there, from source "test"
+          { name: 'Lantern Keeper', lang: 'en', source: 'anilist' },                // inside the title: dropped
+        ],
+        't21:series:missing': [{ name: 'Nobody', lang: 'en', source: 'anilist' }],
+      } }, snapshot);
+      const names0 = (await one(`select count(*)::int n from public.series_search_names`)).n;
+      r = await errExec(insertSql(plan));
+      const names1 = (await one(`select count(*)::int n from public.series_search_names`)).n;
+      check('loader SQL: inserts the new names (and the long-vowel spellings), skips the one already there', r.ok && plan.length === 5 && names1 - names0 === 4, r.ok ? [plan.map(x => x.name), names1 - names0] : r.message);
+      r = await errExec(insertSql(plan));
+      check('loader SQL: running it again adds nothing', r.ok && (await one(`select count(*)::int n from public.series_search_names`)).n === names1, r.message);
+      r = await q(`select series_id, best_volume from public.search_series('rantan no bannin ou 2')`);
+      check('loader SQL: "rantan no bannin ou 2" finds volume 2 through the long-vowel spelling', r[0]?.series_id === lantern && Number(r[0].best_volume) === 2, r);
+      r = await q(`select series_id from public.search_series('keeper''s light')`);
+      check('loader SQL: a name with an apostrophe is stored and found', r[0]?.series_id === lantern, r);
+      r = await errExec(rollbackSql(plan));
+      const left = await q(`select name, source from public.series_search_names where series_id = $1 order by name`, [lantern]);
+      check('loader rollback: removes its own rows only', r.ok && left.length === 4 && left.every(x => x.source === 'test'), r.ok ? left : r.message);
+      await q(`update public.series set source_ref = null where id = $1`, [lantern]);
+    }
 
     // Rollback file: the previous functions come back, the table and search_norm go; then the migration runs again.
     const rollbackFile = path.join(ROOT, 'rollbacks', '20261210000100_series_search_names.rollback.sql');
