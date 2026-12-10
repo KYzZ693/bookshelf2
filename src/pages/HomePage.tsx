@@ -1,7 +1,7 @@
-import { useDeferredValue, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useDeferredValue, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { AlertCircle, BookOpen, Search, ShieldCheck } from 'lucide-react'
+import { AlertCircle, BookOpen, CornerDownLeft, Search, ShieldCheck, X } from 'lucide-react'
 import { hasSeries, useGenreShelves, usePublishers, type ShelfGrouping } from '@/api/catalog'
 import { useCollectionStats } from '@/api/collection'
 import { useAuth } from '@/contexts/AuthContext'
@@ -10,9 +10,17 @@ import { Skeleton, SkeletonShelf } from '@/components/ui/Skeleton'
 import { LazyMount } from '@/components/ui/LazyMount'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
+import { ShelfPlaceholder } from '@/components/home/ShelfPlaceholder'
+import { openLogin } from '@/components/auth/openLogin'
+import { heroSearchVisible } from '@/lib/heroSearch'
 import { cn, errorMessage } from '@/lib/utils'
 import { RecentSearchField } from '@/components/search/RecentSearches'
 import { useRecentSearches } from '@/hooks/useRecentSearches'
+
+// The publisher shelf is its own chunk, fetched as soon as this page's code runs; a same-size placeholder
+// holds its place meanwhile, so nothing below it moves.
+const shelfChunk = import('@/components/home/PublisherShelf')
+const PublisherShelf = lazy(() => shelfChunk.then((m) => ({ default: m.PublisherShelf })))
 
 const GROUPINGS: { value: ShelfGrouping; label: string }[] = [
   { value: 'author', label: 'Author' },
@@ -64,7 +72,7 @@ export default function HomePage() {
   const hasShelves = !!shelves.data?.length
 
   return (
-    <div className="mx-auto max-w-[1600px] space-y-10 pb-10 sm:space-y-12">
+    <div className="mx-auto max-w-[1600px] space-y-6 pb-10 sm:space-y-10">
       <Intro />
 
       {catalogEmpty ? (
@@ -73,7 +81,7 @@ export default function HomePage() {
         </div>
       ) : (
         <>
-          <div className="flex flex-col gap-3 border-t border-line px-4 pt-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="flex flex-col gap-3 border-t border-line px-4 pt-6 sm:px-6 sm:pt-8 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <h2 className={sectionTitle}>Browse by genre</h2>
             <div className="flex items-center gap-3">
               <span id="group-label" className="shrink-0 text-sm text-muted">
@@ -153,98 +161,134 @@ export default function HomePage() {
 }
 
 /**
- * Top of the page: who is here, what is on their shelf, and the one thing everybody comes to do —
- * find a book. Kept short so the first covers are in the first screen.
+ * Top of the page: who is here and the one thing everybody comes to do, find a book. Then the
+ * publishers, as spines on a shelf. Kept short so the first covers are in the first screen.
  */
 function Intro() {
   const { user, profile, initializing } = useAuth()
   const stats = useCollectionStats()
+  const { data: publishers } = usePublishers()
   const navigate = useNavigate()
   const [q, setQ] = useState('')
+  const formRef = useRef<HTMLFormElement>(null)
   const { record: recordSearch } = useRecentSearches()
   const name = profile?.display_name || profile?.username
+  const publisherCount = publishers?.filter(hasSeries).length
+
+  // While this box is on screen the navbar hides its own search box, so there is only ever one.
+  useEffect(() => {
+    const el = formRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([entry]) => heroSearchVisible.set(entry.isIntersecting), { rootMargin: '-64px 0px 0px 0px' })
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      heroSearchVisible.set(false)
+    }
+  }, [])
+
+  function search(term: string) {
+    const t = term.trim()
+    recordSearch(t)
+    navigate(t ? `/search?q=${encodeURIComponent(t)}` : '/search')
+  }
 
   function submit(e: FormEvent) {
     e.preventDefault()
-    const term = q.trim()
-    recordSearch(term)
-    navigate(term ? `/search?q=${encodeURIComponent(term)}` : '/search')
+    search(q)
   }
 
   const link = 'font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent tabular-nums'
+  const example = 'inline-flex min-h-8 items-center px-0.5 font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent'
 
   return (
-    <section className="px-4 pt-7 sm:px-6 sm:pt-10 lg:px-8" aria-labelledby="home-title">
-      <div className="max-w-3xl">
-        <h1 id="home-title" className="font-serif text-[2rem] leading-[1.3] text-ink sm:text-[2.5rem]">
-          {initializing ? <Skeleton className="h-10 w-72" /> : user ? `${greeting()}${name ? `, ${name}` : ''}` : 'Manga, light novels and collectibles'}
-        </h1>
-        <div className="mt-2 min-h-6 text-[15px] leading-relaxed text-muted">
-          {initializing ? null : !user ? (
-            <p>Every volume and special edition in one catalog. Log in to mark what you own and what you want.</p>
-          ) : stats.isPending ? (
-            <Skeleton className="h-5 w-64" />
-          ) : (stats.data?.owned_count ?? 0) + (stats.data?.want_count ?? 0) === 0 ? (
-            <p>Your shelf is empty. Open any volume and mark it Owned or Want.</p>
-          ) : (
-            <p>
-              <Link to="/collection" className={link}>
-                {(stats.data?.owned_count ?? 0).toLocaleString()} owned
-              </Link>
-              {', '}
-              <Link to="/collection?tab=want" className={link}>
-                {(stats.data?.want_count ?? 0).toLocaleString()} on your wishlist
-              </Link>
-              {stats.data?.series_collected ? ` across ${stats.data.series_collected.toLocaleString()} series.` : '.'}
-            </p>
-          )}
+    <section className="pt-5 sm:pt-9" aria-labelledby="home-title">
+      <div className="grid gap-4 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-end lg:gap-10 lg:px-8">
+        <div className="min-w-0">
+          <h1 id="home-title" className="font-serif text-[2rem] leading-[1.25] text-ink sm:text-[2.5rem] sm:leading-[1.3]">
+            {initializing ? <Skeleton className="h-10 w-72" /> : user ? `${greeting()}${name ? `, ${name}` : ''}` : 'Manga, light novels and collectibles'}
+          </h1>
+          <div className="mt-1.5 min-h-6 text-[15px] leading-relaxed text-muted">
+            {initializing ? null : !user ? (
+              <p>
+                Every volume and special edition<span className="hidden sm:inline">{publisherCount ? ` from ${publisherCount} publishers` : ''}</span>.{' '}
+                <button type="button" onClick={() => openLogin()} className={link}>
+                  Log in
+                </button>{' '}
+                to mark what you own<span className="hidden sm:inline"> and what you want</span>.
+              </p>
+            ) : stats.isPending ? (
+              <Skeleton className="h-5 w-64" />
+            ) : (stats.data?.owned_count ?? 0) + (stats.data?.want_count ?? 0) === 0 ? (
+              <p>Your shelf is empty. Open any volume and mark it Owned or Want.</p>
+            ) : (
+              <p>
+                <Link to="/collection" className={link}>
+                  {(stats.data?.owned_count ?? 0).toLocaleString()} owned
+                </Link>
+                {', '}
+                <Link to="/collection?tab=want" className={link}>
+                  {(stats.data?.want_count ?? 0).toLocaleString()} on your wishlist
+                </Link>
+                {stats.data?.series_collected ? ` across ${stats.data.series_collected.toLocaleString()} series.` : '.'}
+              </p>
+            )}
+          </div>
         </div>
 
-        <form role="search" onSubmit={submit} className="mt-5 flex gap-2">
-          <RecentSearchField empty={q === ''} onPick={(picked) => navigate(`/search?q=${encodeURIComponent(picked)}`)} className="min-w-0 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted" aria-hidden />
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              type="search"
-              name="q"
-              enterKeyHint="search"
-              autoComplete="off"
-              placeholder="Search the catalog…"
-              aria-label="Search the catalog"
-              className="h-12 w-full rounded-xl border border-line bg-surface pr-4 pl-11 text-base text-ink placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none"
-            />
-          </RecentSearchField>
-          <Button type="submit" size="lg" className="shrink-0">
-            Search
-          </Button>
-        </form>
+        <div className="min-w-0">
+          <form ref={formRef} role="search" onSubmit={submit}>
+            {/* While the box is focused and empty, recent searches float under it. */}
+            <RecentSearchField empty={q === ''} onPick={(picked) => navigate(`/search?q=${encodeURIComponent(picked)}`)}>
+              <div className="relative flex h-13 items-center rounded-xl border border-line bg-surface text-muted focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15">
+                <Search className="pointer-events-none absolute left-4 size-5" aria-hidden />
+                <input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  type="search"
+                  name="q"
+                  enterKeyHint="search"
+                  autoComplete="off"
+                  placeholder="Title, volume, author or publisher…"
+                  aria-label="Search the catalog"
+                  className="h-full min-w-0 flex-1 bg-transparent pr-2 pl-12 text-base text-ink serif-placeholder placeholder:text-faint focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                />
+                {q && (
+                  <>
+                    <span className="mr-1 hidden h-7 items-center gap-1 rounded-md border border-line px-2 text-xs whitespace-nowrap text-muted sm:inline-flex" aria-hidden>
+                      Enter <CornerDownLeft className="size-3" />
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQ('')}
+                      className="mr-1.5 grid size-10 shrink-0 place-items-center rounded-full hover:bg-surface-2 hover:text-ink"
+                      aria-label="Clear search text"
+                    >
+                      <X className="size-4" aria-hidden />
+                    </button>
+                  </>
+                )}
+              </div>
+            </RecentSearchField>
+          </form>
+          <p className="mt-1 hidden text-[13px] text-muted sm:block">
+            Try{' '}
+            <button type="button" className={example} onClick={() => search('witch watch 3')}>
+              witch watch 3
+            </button>{' '}
+            or{' '}
+            <button type="button" className={example} onClick={() => search('แม่มด')}>
+              แม่มด
+            </button>
+            <span>. Typos are fine.</span>
+          </p>
+        </div>
       </div>
 
-      <Publishers />
+      <Suspense fallback={<ShelfPlaceholder />}>
+        <PublisherShelf />
+      </Suspense>
     </section>
-  )
-}
-
-function Publishers() {
-  const { data: all, isPending } = usePublishers()
-  const data = all?.filter(hasSeries)
-  if (!isPending && !data?.length) return null
-  return (
-    <nav aria-label="Browse by publisher" className="no-scrollbar mt-4 flex items-center gap-x-5 overflow-x-auto sm:flex-wrap sm:overflow-visible">
-      <span className="shrink-0 text-sm text-muted">Publishers</span>
-      {isPending
-        ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="my-2.5 h-4 w-20 shrink-0" />)
-        : data!.map((p) => (
-            <Link
-              key={p.id}
-              to={`/search?publishers=${p.id}`}
-              className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium whitespace-nowrap text-ink underline-offset-4 hover:text-accent hover:underline sm:min-h-9"
-            >
-              {p.name}
-            </Link>
-          ))}
-    </nav>
   )
 }
 

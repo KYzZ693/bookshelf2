@@ -31,6 +31,7 @@ import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { CATEGORY_LABEL, ROLE_LABEL, STATUS_LABEL } from '@/lib/labels'
 import { cn, errorMessage } from '@/lib/utils'
+import '@/components/search/searchShelf.css'
 import type { BookFormat, EditionType, ItemCategory, MerchType, PersonRole, SearchRow } from '@/types/db'
 
 const PAGE = 24
@@ -103,12 +104,10 @@ export default function SearchPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <div className="mb-5">
-        <h1 className="font-serif text-3xl leading-[1.3] text-ink sm:text-4xl">Search</h1>
-        <p className="mt-1 text-sm text-muted">Find a volume by title and number, creator or publisher. Typos are fine.</p>
-      </div>
+      {/* The search box is the page's heading in all but name: the title is for screen readers. */}
+      <h1 className="sr-only">Search</h1>
 
-      <div className="sticky top-16 z-20 -mx-4 bg-paper px-4 pt-2 pb-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+      <div className="sticky top-16 z-20 -mx-4 -mt-2 bg-paper px-4 pt-2 pb-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <RecentSearchField
           empty={text === ''}
           onPick={(q) => {
@@ -131,6 +130,7 @@ export default function SearchPage() {
             filtersOpen={filtersOpen}
             onToggleFilters={() => setFiltersOpen((o) => !o)}
             autoFocus={!state.q && isDesktop}
+            placeholder={isDesktop ? 'Search titles, volumes, creators, publishers…' : 'Title, volume or author…'}
           />
         </RecentSearchField>
         <ActiveFilters state={state} onChange={update} onClear={clearFilters} />
@@ -209,13 +209,18 @@ export default function SearchPage() {
               if (hasQuery && (e.target as Element).closest('a[href]')) recordSearch(state.q)
             }}
           >
-            <p className="text-sm text-muted" aria-live="polite">
-              <span className="font-medium text-ink">{data.totals.series.toLocaleString()}</span> series ·{' '}
-              <span className="font-medium text-ink">{data.totals.books.toLocaleString()}</span> {data.totals.books === 1 ? 'volume' : 'volumes'}
-              {browsing ? '' : ' matching'}
-              {hasQuery && <> for “<span className="text-ink">{state.q}</span>”</>}
-              {hasQuery && data.series[0] && matchStrength(data.series[0]) < 0.75 && <span className="ml-1 text-faint">· showing closest matches</span>}
-            </p>
+            {/* Running head: what was asked, then how much the shelf holds for it. */}
+            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 border-b border-line pt-1 pb-3 text-[13px] text-muted" aria-live="polite">
+              <span className="min-w-0 font-serif text-2xl leading-[1.3] break-words text-ink">
+                {hasQuery ? state.q : filterCount ? 'Filtered catalog' : 'The whole catalog'}
+              </span>
+              <span className="tabular-nums">
+                <b className="font-semibold text-ink">{data.totals.series.toLocaleString()}</b> series ·{' '}
+                <b className="font-semibold text-ink">{data.totals.books.toLocaleString()}</b> {data.totals.books === 1 ? 'volume' : 'volumes'}
+                {browsing ? '' : ' matching'}
+              </span>
+              {hasQuery && data.series[0] && matchStrength(data.series[0]) < 0.75 && <span className="text-faint">· showing closest matches</span>}
+            </div>
 
             {(data.people.length > 0 || data.publishers.length > 0) && (
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -297,7 +302,7 @@ function rowToItem(r: SearchRow): ItemCardData {
 }
 
 function Grid({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">{children}</div>
+  return <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">{children}</div>
 }
 
 function ResultSection({
@@ -319,7 +324,7 @@ function ResultSection({
 }) {
   return (
     <section className="min-w-0">
-      <h2 className="mb-4 flex items-baseline gap-2 font-serif text-2xl leading-[1.3] text-ink">
+      <h2 className="ruled mb-5 flex items-center gap-2 font-serif text-2xl leading-[1.3] text-ink">
         {title} <span className="font-sans text-sm font-normal text-muted tabular-nums">{count.toLocaleString()}</span>
       </h2>
       {children}

@@ -1,0 +1,174 @@
+/* Publisher shelf (home hero): every publisher is a cloth spine standing on a plank. Cloth colours are
+   physical and stay the same in both themes; only the plank follows the theme. In the initial CSS: keep it small.
+   Reduced motion is covered by the global rule in index.css. */
+
+.pshelf {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 166px;
+  padding: 12px 16px 0;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+}
+.pshelf-plank {
+  height: 14px;
+  background: var(--surface-3);
+  box-shadow: 0 10px 18px -10px rgb(0 0 0 / 0.45);
+}
+.spine,
+.spine-sk {
+  flex-shrink: 0;
+  width: var(--w-m);
+  height: var(--h-m);
+  border-radius: 3px 3px 1px 1px;
+}
+.spine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 8px;
+  color: var(--sp-ink);
+  background: linear-gradient(90deg, #0003, #ffffff0f 14%, #0000 30% 80%, #0003), var(--sp);
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.22s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s;
+}
+/* Headband near the top of the spine: the logo's second colour when it has one. */
+.spine::before {
+  content: '';
+  position: absolute;
+  inset: 14px 0 auto;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.spine[style*='--band']::before {
+  background: var(--band);
+  opacity: 1;
+}
+.spine b {
+  writing-mode: vertical-rl;
+  max-height: calc(100% - 36px);
+  margin-top: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+/* The publisher's logo, like a label stuck on the spine just above the count. */
+.spine img {
+  flex-shrink: 0;
+  width: min(calc(100% - 10px), 28px);
+  height: auto;
+  margin: auto 0 6px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #0000001f;
+}
+.has-logo b {
+  max-height: calc(100% - 72px);
+}
+.spine small {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.spine:focus-visible,
+.spine[data-hit] {
+  transform: translateY(-10px);
+}
+.spine:active {
+  transform: translateY(-6px) scale(0.98);
+}
+.spine[data-dim] {
+  opacity: 0.22;
+}
+.spine-own {
+  --sp: #2d6a4f;
+  --sp-ink: #f3efe6;
+}
+.spine-want {
+  --sp: #8a5607;
+}
+/* The bookend between the reader's own shelf and the publishers. */
+.pshelf hr {
+  flex-shrink: 0;
+  width: 10px;
+  height: 96px;
+  margin: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-3);
+}
+.pshelf-empty {
+  flex-shrink: 0;
+  align-self: center;
+  width: 132px;
+  padding: 10px;
+  border: 1.5px dashed var(--faint);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+@media (hover: hover) and (pointer: fine) {
+  .spine:hover {
+    transform: translateY(-10px);
+  }
+}
+@media (min-width: 640px) {
+  .pshelf {
+    padding-inline: 24px;
+  }
+}
+@media (min-width: 768px) {
+  .pshelf {
+    height: 232px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+  }
+  .spine,
+  .spine-sk {
+    width: var(--w-d);
+    height: var(--h-d);
+  }
+  .spine::before {
+    top: 18px;
+  }
+  .spine b {
+    max-height: calc(100% - 44px);
+    margin-top: 16px;
+    font-size: 12px;
+  }
+  .spine img {
+    width: min(calc(100% - 6px), 30px);
+  }
+  .has-logo b {
+    max-height: calc(100% - 82px);
+  }
+  .pshelf hr {
+    height: 120px;
+  }
+}
+@media (min-width: 1024px) {
+  .pshelf {
+    padding-inline: 32px;
+  }
+}
+
+/* Serif italic placeholder, like a catalogue card (home hero and search page). */
+.serif-placeholder::placeholder {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+}
+@media (min-width: 640px) {
+  .serif-placeholder::placeholder {
+    font-size: 17px;
+  }
+}
