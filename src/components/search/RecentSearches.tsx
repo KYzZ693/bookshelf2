@@ -118,13 +118,18 @@ export function RecentSearchField({
       ref={boxRef}
       className={cn('relative', className)}
       onFocus={(e) => {
-        // Only the text input (or the list itself) opens the list, not the other buttons of the form.
+        // Only the text input opens the list, not the other buttons of the form. The Tab key may pass over
+        // those buttons on its way from the input to the rows, so they do not close it either.
         const inList = panelRef.current?.contains(e.target) ?? false
         if (!inList) setActive(-1)
-        setFocused(e.target instanceof HTMLInputElement || inList)
+        if (e.target instanceof HTMLInputElement) setFocused(true)
       }}
       onBlur={(e) => {
         if (!boxRef.current?.contains(e.relatedTarget)) setFocused(false)
+      }}
+      // Pressing another control of the form (the filter button) puts the list away.
+      onMouseDown={(e) => {
+        if (!(e.target instanceof HTMLInputElement) && !panelRef.current?.contains(e.target as Node)) setFocused(false)
       }}
       // A click in the input that already has the focus brings the list back after Escape.
       onClick={(e) => {

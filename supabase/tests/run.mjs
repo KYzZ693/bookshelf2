@@ -1583,10 +1583,10 @@ async function main() {
     // The trigram index answers both operators the functions use.
     await db.exec(`set enable_seqscan = off`);
     const plan = async (sql) => (await q(`explain (costs off) ${sql}`)).map(x => x['QUERY PLAN']).join('\n');
-    const p1 = await plan(`select 1 from public.series_search_names n where public.search_norm(n.name) like '%moribito%'`);
-    const p2 = await plan(`select 1 from public.series_search_names n where 'moribto'::text operator(extensions.<%) public.search_norm(n.name)`);
+    const p1 = await plan(`select 1 from public.series_search_names n where n.name_norm like '%moribito%'`);
+    const p2 = await plan(`select 1 from public.series_search_names n where 'moribto'::text operator(extensions.<%) n.name_norm`);
     await db.exec(`reset enable_seqscan`);
-    check('the trigram index serves LIKE and <% on search_norm(name)', /series_search_names_norm_trgm/.test(p1) && /series_search_names_norm_trgm/.test(p2), [p1, p2]);
+    check('the trigram index serves LIKE and <% on the stored normalised name', /series_search_names_norm_trgm/.test(p1) && /series_search_names_norm_trgm/.test(p2), [p1, p2]);
     // Names follow their series.
     await q(`delete from public.series where id = $1`, [other]);
     const tmp = (await one(`insert into public.series (title, series_type) values ('T21 Cascade', 'manga') returning id`)).id;

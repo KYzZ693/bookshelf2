@@ -8,7 +8,7 @@
 -- series and book names shown on the site do not change. So the extra names are hidden search keys:
 -- they live in their own table (series_search_names), search matches them, and they are never a title.
 --
---   1. search_norm(text): one immutable normaliser for the index and for the query (NFKC, lower case,
+--   1. search_norm(text): one immutable normaliser for the stored names and for the query (NFKC, lower case,
 --      romaji macrons and circumflexes folded; Thai and Japanese characters untouched).
 --   2. series_search_names: the table, its indexes, RLS (public read, admin-only writes).
 --   3. search_series() and search_books(): a query also matches the hidden names. A name match scores
@@ -44,7 +44,11 @@ create table if not exists public.series_search_names (
   lang       text not null check (lang in ('th', 'en', 'ja', 'ja-Latn')),   -- ja-Latn = romaji
   source     text not null check (char_length(source) between 1 and 60),    -- anilist, wikidata, mangaupdates, publisher-page, ...
   source_url text,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  -- What search compares: search_norm(name), stored. Without it every query that the trigram index cannot
+  -- narrow (2 characters, as in most kanji queries) would normalise every name again, ~8 us a row.
+  -- If search_norm() ever changes, rewrite this column (update ... set name = name).
+  name_norm  text generated always as (public.search_norm(name)) stored
 );
 
 comment on table public.series_search_names is
@@ -56,7 +60,7 @@ create unique index if not exists series_search_names_series_name_key
   on public.series_search_names (series_id, lower(name));
 
 create index if not exists series_search_names_norm_trgm
-  on public.series_search_names using gin (public.search_norm(name) extensions.gin_trgm_ops);
+  on public.series_search_names using gin (name_norm extensions.gin_trgm_ops);
 
 alter table public.series_search_names enable row level security;
 
@@ -183,7 +187,7 @@ begin
     select (select count(*) from (select 1 from public.books b where b.search_text like v_core_pat or b.search_text like v_pat limit 3) x)
          + (select count(*) from (select 1 from public.books b
                                    where b.series_id in (select n.series_id from public.series_search_names n
-                                                          where public.search_norm(n.name) like v_ncore_pat) limit 3) x)
+                                                          where n.name_norm like v_ncore_pat) limit 3) x)
          + (select count(*) from (select 1 from public.authors a where lower(a.name) like v_core_pat limit 3) x)
          + (select count(*) from (select 1 from public.illustrators i where lower(i.name) like v_core_pat limit 3) x)
          + (select count(*) from (select 1 from public.translators t where lower(t.name) like v_core_pat limit 3) x)
@@ -285,9 +289,9 @@ begin
   ),
   -- Hidden search names (series_search_names): each series' best-matching name. Never shown as a title.
   nm as (
-    select n.series_id as sid, max(public.text_match_score2(public.search_norm(n.name), v_ncore, v_fuzzy)) as sc
+    select n.series_id as sid, max(public.text_match_score2(n.name_norm, v_ncore, v_fuzzy)) as sc
       from public.series_search_names n
-     where v_has_q and (public.search_norm(n.name) like v_ncore_pat or (v_fuzzy and v_ncore <% public.search_norm(n.name)))
+     where v_has_q and (n.name_norm like v_ncore_pat or (v_fuzzy and v_ncore <% n.name_norm))
      group by n.series_id
   ),
   bps as (
@@ -522,7 +526,7 @@ begin
     select (select count(*) from (select 1 from public.books b where b.search_text like v_core_pat or b.search_text like v_pat limit 3) x)
          + (select count(*) from (select 1 from public.books b
                                    where b.series_id in (select n.series_id from public.series_search_names n
-                                                          where public.search_norm(n.name) like v_ncore_pat) limit 3) x)
+                                                          where n.name_norm like v_ncore_pat) limit 3) x)
          + (select count(*) from (select 1 from public.authors a where lower(a.name) like v_core_pat limit 3) x)
          + (select count(*) from (select 1 from public.illustrators i where lower(i.name) like v_core_pat limit 3) x)
          + (select count(*) from (select 1 from public.translators t where lower(t.name) like v_core_pat limit 3) x)
@@ -630,9 +634,9 @@ begin
   ),
   -- Hidden search names (series_search_names): each series' best-matching name. Never shown as a title.
   nm as (
-    select n.series_id as sid, max(public.text_match_score2(public.search_norm(n.name), v_ncore, v_fuzzy)) as sc
+    select n.series_id as sid, max(public.text_match_score2(n.name_norm, v_ncore, v_fuzzy)) as sc
       from public.series_search_names n
-     where v_has_q and (public.search_norm(n.name) like v_ncore_pat or (v_fuzzy and v_ncore <% public.search_norm(n.name)))
+     where v_has_q and (n.name_norm like v_ncore_pat or (v_fuzzy and v_ncore <% n.name_norm))
      group by n.series_id
   ),
   bps as (
