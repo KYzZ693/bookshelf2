@@ -7,6 +7,9 @@ import { useDebouncedValue } from '@/hooks/useDebounce'
 import { cn, formatVolume } from '@/lib/utils'
 import { MERCH_LABEL, ROLE_LABEL } from '@/lib/labels'
 import { Highlight } from '@/components/search/Highlight'
+import { MatchedName } from '@/components/search/MatchedName'
+import { RecentSearchList } from '@/components/search/RecentSearches'
+import { useRecentSearches } from '@/hooks/useRecentSearches'
 import { resultHref } from '@/components/search/resultHref'
 import { CoverImage } from '@/components/CoverImage'
 import type { BookFormat, MerchType, PersonRole, SearchRow } from '@/types/db'
@@ -21,6 +24,7 @@ export function QuickSearch({ className }: { className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const debounced = useDebouncedValue(value, 250)
   const { data, isFetching } = useQuickSearch(debounced)
+  const recent = useRecentSearches()
 
   const flat = useMemo<SearchRow[]>(() => {
     if (!data || !debounced.trim()) return []
@@ -53,6 +57,13 @@ export function QuickSearch({ className }: { className?: string }) {
 
   useEffect(() => setActive(-1), [debounced])
 
+  const trimmed = value.trim()
+  // Empty input: the panel lists the recent searches (and stays closed when there are none).
+  const showRecent = trimmed.length === 0
+  const recentItems = recent.items
+  const rowCount = showRecent ? recentItems.length : flat.length
+  useEffect(() => setActive(-1), [showRecent])
+
   function go(href: string) {
     setOpen(false)
     setValue('')
@@ -60,14 +71,24 @@ export function QuickSearch({ className }: { className?: string }) {
     navigate(href)
   }
 
-  function submit() {
-    if (active >= 0 && flat[active]) return go(resultHref(flat[active]))
-    const q = value.trim()
-    go(q ? `/search?q=${encodeURIComponent(q)}` : '/search')
+  /** Opens a result of the current query: the query was a search worth remembering. */
+  function openRow(row: SearchRow) {
+    recent.record(debounced)
+    go(resultHref(row))
   }
 
-  const trimmed = value.trim()
-  const showPanel = open && trimmed.length > 0
+  function searchFor(q: string) {
+    recent.record(q)
+    go(`/search?q=${encodeURIComponent(q)}`)
+  }
+
+  function submit() {
+    if (showRecent) return active >= 0 && recentItems[active] ? searchFor(recentItems[active].q) : go('/search')
+    if (active >= 0 && flat[active]) return openRow(flat[active])
+    searchFor(trimmed)
+  }
+
+  const showPanel = open && (!showRecent || recentItems.length > 0)
   const tooShort = trimmed.length < MIN_QUERY_LENGTH
 
   return (
@@ -91,7 +112,7 @@ export function QuickSearch({ className }: { className?: string }) {
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') {
               e.preventDefault()
-              setActive((i) => Math.min(flat.length - 1, i + 1))
+              setActive((i) => Math.min(rowCount - 1, i + 1))
             } else if (e.key === 'ArrowUp') {
               e.preventDefault()
               setActive((i) => Math.max(-1, i - 1))
@@ -131,32 +152,45 @@ export function QuickSearch({ className }: { className?: string }) {
         {showPanel && (
           <motion.div
             id="quick-search-results"
-            role="listbox"
+            role={showRecent ? undefined : 'listbox'}
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.12 }}
             className="absolute right-0 mt-2 w-[min(420px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface shadow-lift"
           >
-            <div className="max-h-[70vh] overflow-y-auto p-1.5">
-              {tooShort && <p className="px-3 py-6 text-center text-sm text-muted">Keep typing…</p>}
-              {!tooShort && !data && isFetching && <p className="px-3 py-6 text-center text-sm text-muted">Searching…</p>}
-              {!tooShort && data && flat.length === 0 && !isFetching && (
-                <p className="px-3 py-6 text-center text-sm text-muted">
-                  No close matches for “{debounced}”.
-                </p>
-              )}
-              {flat.map((row, i) => (
-                <QuickRow key={`${row.kind}-${row.id}`} row={row} query={debounced} active={i === active} onSelect={() => go(resultHref(row))} />
-              ))}
-            </div>
-            <button
-              onClick={submit}
-              className="flex w-full items-center justify-between border-t border-line bg-surface-2/60 px-4 py-2.5 text-sm font-medium text-accent hover:bg-surface-2"
-            >
-              See all results for “{value.trim()}”
-              <ArrowRight className="size-4" />
-            </button>
+            {showRecent ? (
+              <RecentSearchList items={recentItems} active={active} onSelect={searchFor} onRemove={recent.remove} onClear={recent.clear} className="p-1.5" />
+            ) : (
+              <>
+                <div className="max-h-[70vh] overflow-y-auto p-1.5">
+                  {tooShort && <p className="px-3 py-6 text-center text-sm text-muted">Keep typing…</p>}
+                  {!tooShort && !data && isFetching && <p className="px-3 py-6 text-center text-sm text-muted">Searching…</p>}
+                  {!tooShort && data && flat.length === 0 && !isFetching && (
+                    <p className="px-3 py-6 text-center text-sm text-muted">
+                      No close matches for “{debounced}”.
+                    </p>
+                  )}
+                  {flat.map((row, i) => (
+                    <QuickRow
+                      key={`${row.kind}-${row.id}`}
+                      row={row}
+                      query={debounced}
+                      originalTitle={row.kind === 'series' ? data?.series.find((s) => s.series_id === row.id)?.original_title : null}
+                      active={i === active}
+                      onSelect={() => openRow(row)}
+                    />
+                  ))}
+                </div>
+                <button
+                  onClick={submit}
+                  className="flex w-full items-center justify-between border-t border-line bg-surface-2/60 px-4 py-2.5 text-sm font-medium text-accent hover:bg-surface-2"
+                >
+                  See all results for “{trimmed}”
+                  <ArrowRight className="size-4" />
+                </button>
+              </>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -164,7 +198,7 @@ export function QuickSearch({ className }: { className?: string }) {
   )
 }
 
-function QuickRow({ row, query, active, onSelect }: { row: SearchRow; query: string; active: boolean; onSelect: () => void }) {
+function QuickRow({ row, query, originalTitle, active, onSelect }: { row: SearchRow; query: string; originalTitle?: string | null; active: boolean; onSelect: () => void }) {
   const isPerson = row.kind === 'author' || row.kind === 'illustrator' || row.kind === 'translator'
   let meta = ''
   if (row.kind === 'series') meta = `Series · ${Number(row.kind_total).toLocaleString()} matching volume${Number(row.kind_total) === 1 ? '' : 's'}`
@@ -200,6 +234,7 @@ function QuickRow({ row, query, active, onSelect }: { row: SearchRow; query: str
           <Highlight text={row.title} query={query} />
         </span>
         <span className="line-clamp-1 text-xs text-muted">{meta}</span>
+        {row.kind === 'series' && <MatchedName seriesId={row.id} title={row.title} originalTitle={originalTitle} query={query} />}
       </span>
     </button>
   )

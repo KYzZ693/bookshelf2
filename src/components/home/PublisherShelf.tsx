@@ -1,10 +1,9 @@
-import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { lazy, Suspense, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { List, Search } from 'lucide-react'
 import { hasSeries, usePublishers } from '@/api/catalog'
 import { useCollectionStats } from '@/api/collection'
 import { useAuth } from '@/contexts/AuthContext'
-import { Modal } from '@/components/ui/Modal'
 import { PUBLISHER_CLOTH, PUBLISHER_LOGOS, publisherSlug } from './publisherColors'
 import type { Publisher } from '@/types/db'
 import './publisherShelf.css'
@@ -25,6 +24,10 @@ function hash(s: string) {
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim()
 const publisherHref = (p: Publisher) => `/search?publishers=${p.id}`
+
+// The phone sheet is only needed after a tap: its own chunk (with Modal), warmed on hover or focus of its button.
+const loadSheet = () => import('./PublisherSheet')
+const PublisherSheet = lazy(loadSheet)
 const LOGO_BASE = `${import.meta.env.BASE_URL}publisher-logos/`
 
 type SpineStyle = CSSProperties & Record<'--sp' | '--sp-ink' | '--w-m' | '--w-d' | '--h-m' | '--h-d', string> & { '--band'?: string }
@@ -68,6 +71,8 @@ export function PublisherShelf() {
   )
   const [find, setFind] = useState('')
   const [listOpen, setListOpen] = useState(false)
+  // Stays mounted after the first open, so the sheet can play its closing animation.
+  const [sheetUsed, setSheetUsed] = useState(false)
   const shelfRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
   const typeahead = useRef({ text: '', timer: 0 })
@@ -154,7 +159,12 @@ export function PublisherShelf() {
         </label>
         <button
           type="button"
-          onClick={() => setListOpen(true)}
+          onClick={() => {
+            setSheetUsed(true)
+            setListOpen(true)
+          }}
+          onPointerEnter={loadSheet}
+          onFocus={loadSheet}
           aria-haspopup="dialog"
           className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 text-sm font-medium text-ink active:scale-[0.97] md:hidden"
         >
@@ -178,7 +188,7 @@ export function PublisherShelf() {
               <span
                 key={i}
                 className="spine-sk skeleton"
-                style={{ '--w-m': '42px', '--w-d': '30px', '--h-m': `${120 + ((i * 29) % 24)}px`, '--h-d': `${170 + ((i * 29) % 30)}px` } as CSSProperties}
+                style={{ '--w-m': '42px', '--w-d': '32px', '--h-m': `${136 + ((i * 29) % 24)}px`, '--h-d': `${188 + ((i * 29) % 30)}px` } as CSSProperties}
                 aria-hidden
               />
             ))
@@ -214,9 +224,11 @@ export function PublisherShelf() {
         Use the arrow keys to move along the shelf. Type a letter to jump to a publisher.
       </p>
 
-      <Modal open={listOpen} onClose={() => setListOpen(false)} title="Publishers" description={`${publishers.length} publishers, A to Z`}>
-        <PublisherList publishers={publishers} onPick={() => setListOpen(false)} />
-      </Modal>
+      {sheetUsed && (
+        <Suspense fallback={null}>
+          <PublisherSheet open={listOpen} onClose={() => setListOpen(false)} publishers={publishers} />
+        </Suspense>
+      )}
     </div>
   )
 }
@@ -258,58 +270,5 @@ function OwnShelf() {
       )}
       <hr aria-hidden />
     </>
-  )
-}
-
-/** The phone sheet: a filter field over every publisher, grouped by first letter. */
-function PublisherList({ publishers, onPick }: { publishers: Publisher[]; onPick: () => void }) {
-  const [q, setQ] = useState('')
-  const t = norm(q)
-  const list = t ? publishers.filter((p) => norm(p.name).includes(t)) : publishers
-  const groups = new Map<string, Publisher[]>()
-  for (const p of list) {
-    const k = /[a-z]/i.test(p.name[0] ?? '') ? p.name[0].toUpperCase() : '0–9'
-    groups.set(k, [...(groups.get(k) ?? []), p])
-  }
-
-  return (
-    <div className="-mt-1">
-      <label className="sticky top-0 z-10 -mx-5 -mt-4 flex items-center gap-2 border-b border-line bg-surface px-5 py-3">
-        <Search className="size-4 shrink-0 text-muted" aria-hidden />
-        <span className="sr-only">Find a publisher</span>
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Find a publisher…"
-          autoComplete="off"
-          enterKeyHint="search"
-          className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-faint focus:outline-none"
-        />
-      </label>
-      {list.length === 0 ? (
-        <p className="py-6 text-sm text-muted">No publisher matches “{q}”.</p>
-      ) : (
-        [...groups].map(([letter, ps]) => (
-          <section key={letter} className="pt-3">
-            <h3 className="pb-1 font-serif text-lg text-faint">{letter}</h3>
-            <ul>
-              {ps.map((p) => (
-                <li key={p.id}>
-                  <Link
-                    to={publisherHref(p)}
-                    onClick={onPick}
-                    className="flex min-h-12 items-center justify-between gap-3 border-b border-line text-[15px] text-ink last:border-0 hover:text-accent"
-                  >
-                    <span className="truncate">{p.name}</span>
-                    <span className="shrink-0 text-xs text-muted tabular-nums">{(p.series_count ?? 0).toLocaleString()} series</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
-    </div>
   )
 }

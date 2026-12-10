@@ -1,0 +1,25 @@
+{
+  "_about": "Fixture for scripts/test-search-names.mjs, in the format of scripts/search-names.json. Not real data.",
+  "series": {
+    "fixture:series:apothecary": [
+      { "name": "薬屋のひとりごと", "lang": "ja", "source": "anilist", "source_url": "https://example.test/manga/1" },
+      { "name": "Kusuriya no Hitorigoto", "lang": "ja-Latn", "source": "anilist", "source_url": "https://example.test/manga/1" },
+      { "name": "The Apothecary Diaries", "lang": "en", "source": "anilist", "source_url": "https://example.test/manga/1" },
+      { "name": "the apothecary  diaries", "lang": "en", "source": "wikidata", "source_url": "https://example.test/entity/Q1" },
+      { "name": "สืบคดีปริศนา หมอยาตำรับโคมแดง", "lang": "th", "source": "wikidata", "source_url": "https://example.test/entity/Q1" }
+    ],
+    "fixture:series:hero": [
+      { "name": "Yūsha no Tōkyō", "lang": "ja-Latn", "source": "mangaupdates", "source_url": "https://example.test/series/2" },
+      { "name": "勇者の東京", "lang": "ja", "source": "mangaupdates", "source_url": "https://example.test/series/2" },
+      { "name": "Hero's Tokyo", "lang": "en", "source": "mangaupdates", "source_url": "https://example.test/series/2" },
+      { "name": "HERO IN TOKYO", "lang": "en", "source": "mangaupdates" },
+      { "name": "", "lang": "en", "source": "mangaupdates" },
+      { "name": "Yong-sa", "lang": "ko", "source": "mangaupdates" },
+      { "name": "No Source", "lang": "en" },
+      { "name": "Bad Link", "lang": "en", "source": "wikidata", "source_url": "javascript:alert(1)" }
+    ],
+    "fixture:series:gone": [
+      { "name": "Nowhere", "lang": "en", "source": "anilist", "source_url": "https://example.test/manga/3" }
+    ]
+  }
+}
