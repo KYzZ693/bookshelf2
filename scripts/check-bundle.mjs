@@ -14,9 +14,12 @@ const KB = 1024
  * Entry + modulepreloads, gzip. Measured 2026-12-04 after the login scene became a lazy chunk: 219.6 KB JS and 13.1 KB
  * CSS (before it: 227.1 and 15.2); the budgets are those numbers + 5 %. Raise one on purpose, with a reason, never to
  * make a build pass.
+ * 2026-12-10: CSS 14 -> 14.5 KB for the publisher shelf in the home hero (direction B). It is the first screen, so its
+ * CSS cannot be lazy without the shelf popping in late; the search page's new styles were moved to lazy CSS instead.
+ * Measured 14.3 KB after that.
  */
 const INITIAL_JS_GZIP_BUDGET = 231 * KB
-const INITIAL_CSS_GZIP_BUDGET = 14 * KB
+const INITIAL_CSS_GZIP_BUDGET = 14.5 * KB
 const LAZY_CHUNK_GZIP_BUDGET = 60 * KB
 const LAZY_EXCEPTIONS = [/^MerchViewer-/]
 

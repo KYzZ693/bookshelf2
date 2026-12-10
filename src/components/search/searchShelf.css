@@ -1,0 +1,50 @@
+/* Bookshop details on the search page (lazy CSS: imported only by the search page's components). */
+
+/* The plank under each cover: neighbouring planks meet across the grid gap and read as one shelf. */
+.cover-plank {
+  position: relative;
+}
+.cover-plank::after {
+  content: '';
+  position: absolute;
+  inset: auto -8px -7px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--surface-3);
+}
+
+/* "Go to vol. N" as an obi band across the cover, like the paper band a new volume is sold in. */
+.obi {
+  position: absolute;
+  inset: auto 0 14%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+  pointer-events: auto;
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.obi:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .obi:hover {
+    transform: scaleY(1.06);
+  }
+}
+
+/* Chapter rule after a section heading. */
+.ruled::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  margin-left: 6px;
+  background: var(--border);
+}

@@ -8,7 +8,8 @@ import { CoverImage } from '@/components/CoverImage'
 import { Highlight } from '@/components/search/Highlight'
 import { useHoverIntent } from '@/hooks/useHoverIntent'
 import { preloadSeriesPage } from '@/lib/preload'
-import { formatVolume } from '@/lib/utils'
+import { cn, formatVolume } from '@/lib/utils'
+import './searchShelf.css'
 import { STATUS_LABEL } from '@/lib/labels'
 import type { BookFormat, ItemCategory } from '@/types/db'
 
@@ -50,17 +51,19 @@ export const SeriesResultCard = memo(function SeriesResultCard({
         className="block rounded-lg focus-visible:outline-offset-4"
         aria-label={`${hit.title}, series, ${count}`}
       >
-        <div className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
-          <CoverImage
-            src={hit.cover_url}
-            title={hit.title}
-            category={category}
-            aspect={hit.cover_is_special ? 'aspect-square' : 'aspect-[2/3]'}
-            fit={hit.cover_is_special ? 'contain' : 'cover'}
-            className="transition-shadow duration-200 group-hover:shadow-lift"
-          />
+        <div className="cover-plank">
+          <div className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
+            <CoverImage
+              src={hit.cover_url}
+              title={hit.title}
+              category={category}
+              aspect={hit.cover_is_special ? 'aspect-square' : 'aspect-[2/3]'}
+              fit={hit.cover_is_special ? 'contain' : 'cover'}
+              className="transition-shadow duration-200 group-hover:shadow-lift"
+            />
+          </div>
         </div>
-        <div className="mt-2.5 space-y-0.5">
+        <div className="mt-3.5 space-y-0.5">
           <h3 className="line-clamp-2 text-[13px] leading-[1.5] font-semibold text-ink group-hover:text-accent">
             {query ? <Highlight text={hit.title} query={query} /> : hit.title}
           </h3>
@@ -79,13 +82,22 @@ export const SeriesResultCard = memo(function SeriesResultCard({
         </div>
       </Link>
       {volume && (
-        <Link
-          to={`/book/${hit.best_book_id}`}
-          className="mt-1 -mb-1 inline-flex min-h-11 items-center gap-1 rounded-md pr-2 text-xs font-semibold text-accent underline-offset-2 hover:underline focus-visible:outline-offset-2"
+        // The obi band sits over the cover but is a sibling of the card link (never nested), so it is
+        // its own tab stop after the card.
+        <div
+          className={cn(
+            'pointer-events-none absolute inset-x-0 top-0 transition-transform duration-200 ease-out group-hover:-translate-y-0.5',
+            hit.cover_is_special ? 'aspect-square' : 'aspect-[2/3]',
+          )}
         >
-          Go to vol. {volume}
-          <ArrowRight className="size-3.5" aria-hidden />
-        </Link>
+          <Link
+            to={`/book/${hit.best_book_id}`}
+            className="obi focus-visible:outline-offset-2"
+          >
+            Go to vol. {volume}
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
+        </div>
       )}
     </div>
   )
