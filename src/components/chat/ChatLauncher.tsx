@@ -8,7 +8,7 @@ import { useStore } from '@/lib/store'
 // hover / focus on an entry point warms it).
 const ChatPanel = lazy(() => import('./ChatPanel'))
 
-/** The Librarian is not offered on admin pages or when Supabase is not configured. */
+/** Booky is not offered on admin pages or when Supabase is not configured. */
 export function useChatAvailable() {
   const { pathname } = useLocation()
   return isSupabaseConfigured && !pathname.startsWith('/admin') && !pathname.startsWith('/__admin-preview')
@@ -18,8 +18,9 @@ export function useChatAvailable() {
 export function ChatLauncher() {
   const available = useChatAvailable()
   const { mode } = useStore(chatUi)
+  const onAskPage = useLocation().pathname === '/ask'
   const [mounted, setMounted] = useState(false)
-  if (available && mode !== 'closed' && !mounted) setMounted(true)
+  if (available && !onAskPage && (mode === 'open' || mode === 'peek') && !mounted) setMounted(true)
 
   useEffect(() => {
     if (!available) {
@@ -36,7 +37,8 @@ export function ChatLauncher() {
     return () => window.removeEventListener('keydown', onKey)
   }, [available])
 
-  if (!available || !mounted) return null
+  // The full page is the same conversation: no panel over it.
+  if (!available || onAskPage || !mounted) return null
   return (
     <Suspense fallback={null}>
       <ChatPanel />

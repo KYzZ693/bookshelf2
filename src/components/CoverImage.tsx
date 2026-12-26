@@ -120,6 +120,8 @@ export const CoverImage = memo(function CoverImage({
 function GeneratedCover({ title, subtitle, category }: { title: string; subtitle?: string | null; category: ItemCategory }) {
   const [from, to] = COVER_PALETTE[category] ?? COVER_PALETTE.other
   const variant = hashString(title) % 3
+  // Thai stacks vowels and tone marks above and below the line.
+  const thai = /[฀-๿]/.test(title)
   return (
     <div
       className="absolute inset-0 flex flex-col justify-between p-[9%] text-white"
@@ -136,11 +138,11 @@ function GeneratedCover({ title, subtitle, category }: { title: string; subtitle
       {variant === 0 && <div className="absolute inset-[6%] rounded-sm border border-white/25" aria-hidden />}
       {variant === 1 && <div className="absolute top-[38%] right-0 left-0 h-px bg-white/30" aria-hidden />}
       {variant === 2 && <div className="absolute right-[9%] bottom-[9%] size-[22%] rounded-full border border-white/30" aria-hidden />}
-      <span className="relative text-[clamp(7px,3.6cqw,10px)] font-semibold tracking-[0.18em] text-white/85 uppercase">
+      <span className="relative @max-[48px]:hidden text-[clamp(7px,3.6cqw,10px)] font-semibold tracking-[0.18em] text-white/85 uppercase">
         Book Shelf
       </span>
-      <div className="relative">
-        <p className="line-clamp-4 font-serif text-[clamp(12px,11cqw,22px)] leading-[1.1] text-balance">{title}</p>
+      <div className="relative @max-[48px]:hidden">
+        <p className="line-clamp-4 font-serif text-[clamp(12px,11cqw,22px)] leading-[1.1] text-balance" style={thai ? { lineHeight: 1.45, WebkitLineClamp: 3 } : undefined}>{title}</p>
         {subtitle && <p className="mt-1.5 line-clamp-1 text-[clamp(8px,6cqw,12px)] text-white/75">{subtitle}</p>}
       </div>
     </div>

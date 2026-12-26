@@ -13,6 +13,7 @@ import HomePage from '@/pages/HomePage'
 
 // Route-level code splitting: the progress bar runs while a chunk loads.
 const SearchPage = lazy(() => import('@/pages/SearchPage'))
+const AskPage = lazy(() => import('@/pages/AskPage'))
 const NewThisWeekPage = lazy(() => import('@/pages/NewThisWeekPage'))
 const SeriesDetailPage = lazy(() => import('@/pages/SeriesDetailPage'))
 const BookDetailPage = lazy(() => import('@/pages/BookDetailPage'))
@@ -42,6 +43,7 @@ export default function App() {
               <Route element={<AppLayout />}>
                 <Route index element={<HomePage />} />
                 <Route path="search" element={<Lazy><SearchPage /></Lazy>} />
+                <Route path="ask" element={<Lazy><AskPage /></Lazy>} />
                 <Route path="new" element={<Lazy><NewThisWeekPage /></Lazy>} />
                 <Route path="series/:id" element={<Lazy><SeriesDetailPage /></Lazy>} />
                 <Route path="book/:id" element={<Lazy><BookDetailPage /></Lazy>} />

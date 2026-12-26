@@ -11,6 +11,7 @@ import { LazyMount } from '@/components/ui/LazyMount'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
 import { PublisherShelf } from '@/components/home/PublisherShelf'
+import { AskHomeEntry } from '@/components/chat/AskEntry'
 import { openLogin } from '@/components/auth/openLogin'
 import { heroSearchVisible } from '@/lib/heroSearch'
 import { cn, errorMessage } from '@/lib/utils'
@@ -74,7 +75,7 @@ export default function HomePage() {
         </div>
       ) : (
         <>
-          <div className="flex flex-col gap-3 border-t border-line px-4 pt-6 sm:px-6 sm:pt-8 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="flex flex-col gap-3 border-t border-line px-4 pt-6 sm:px-6 lg:flex-row lg:items-center sm:justify-between lg:px-8">
             <h2 className={sectionTitle}>Browse by genre</h2>
             <div className="flex items-center gap-3">
               <span id="group-label" className="shrink-0 text-sm text-muted">
@@ -121,7 +122,7 @@ export default function HomePage() {
               />
             </div>
           ) : (
-            <div className={cn('space-y-10 transition-opacity sm:space-y-12', shelves.isPlaceholderData && 'opacity-60')}>
+            <div className={cn('space-y-10 transition-opacity', shelves.isPlaceholderData && 'opacity-60')}>
               {shelves.isError && (
                 <p role="status" className="px-4 text-sm text-muted sm:px-6 lg:px-8">
                   Couldn't refresh the shelves. Showing the last saved version.{' '}
@@ -129,7 +130,7 @@ export default function HomePage() {
                     type="button"
                     onClick={() => shelves.refetch()}
                     disabled={shelves.isFetching}
-                    className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent disabled:opacity-50 sm:min-h-9"
+                    className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent disabled:opacity-55 sm:min-h-9"
                   >
                     Try again
                   </button>
@@ -190,13 +191,13 @@ function Intro() {
   }
 
   const link = 'font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent tabular-nums'
-  const example = 'inline-flex min-h-8 items-center px-0.5 font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent'
+  const example = 'inline-flex min-h-9 items-center px-0.5 font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent'
 
   return (
     <section className="pt-5 sm:pt-9" aria-labelledby="home-title">
-      <div className="grid gap-4 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-end lg:gap-10 lg:px-8">
+      <div className="grid gap-4 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-end lg:gap-6 lg:px-8">
         <div className="min-w-0">
-          <h1 id="home-title" className="font-serif text-[2rem] leading-[1.25] text-ink sm:text-[2.5rem] sm:leading-[1.3]">
+          <h1 id="home-title" className="font-serif text-[2rem] leading-[1.3] text-ink sm:text-[2.5rem]">
             {initializing ? <Skeleton className="h-10 w-72" /> : user ? `${greeting()}${name ? `, ${name}` : ''}` : 'Manga, light novels and collectibles'}
           </h1>
           <div className="mt-1.5 min-h-6 text-[15px] leading-relaxed text-muted">
@@ -209,7 +210,7 @@ function Intro() {
                 to mark what you own<span className="hidden sm:inline"> and what you want</span>.
               </p>
             ) : stats.isPending ? (
-              <Skeleton className="h-5 w-64" />
+              <Skeleton className="h-5 w-72" />
             ) : (stats.data?.owned_count ?? 0) + (stats.data?.want_count ?? 0) === 0 ? (
               <p>Your shelf is empty. Open any volume and mark it Owned or Want.</p>
             ) : (
@@ -250,7 +251,7 @@ function Intro() {
                   <button
                     type="button"
                     onClick={() => setQ('')}
-                    className="mr-1.5 grid size-10 shrink-0 place-items-center rounded-full hover:bg-surface-2 hover:text-ink"
+                    className="mr-1 grid size-10 shrink-0 place-items-center rounded-full hover:bg-surface-2 hover:text-ink"
                     aria-label="Clear search text"
                   >
                     <X className="size-4" aria-hidden />
@@ -270,6 +271,7 @@ function Intro() {
             </button>
             <span>. Typos are fine.</span>
           </p>
+          <AskHomeEntry text={q} />
         </div>
       </div>
 

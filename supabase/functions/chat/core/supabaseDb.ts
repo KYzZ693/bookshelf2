@@ -139,7 +139,12 @@ export function supabaseDb(client: SupabaseClient, userId: string | null): Db {
     },
 
     genres() {
-      genres ??= (async () => unwrap<GenreRow[]>(await client.from('genres').select('id, name, slug').order('sort_order').order('name')) ?? [])()
+      genres ??= (async () => {
+        type Row = GenreRow & { series_genres: { count: number }[] | null }
+        // The count comes from the link table in the same request: a rarer genre says more about a wish.
+        const res = await client.from('genres').select('id, name, slug, series_genres(count)').order('sort_order').order('name')
+        return (unwrap<Row[]>(res as unknown as Result<Row[]>) ?? []).map(({ series_genres, ...g }): GenreRow => ({ ...g, series_count: Number(series_genres?.[0]?.count ?? 0) }))
+      })()
       return genres
     },
 
@@ -238,6 +243,14 @@ export function supabaseDb(client: SupabaseClient, userId: string | null): Db {
         genre_hits: hits,
       })
 
+      if (!o.genreIds.length && o.before) {
+        // Dates are on the view only. By id: any other order would always give the same end of the shelf.
+        let q = client.from('series_overview').select('id, title, original_title, series_type, completion_status, cover_url, publisher_id, publisher_name').lt('latest_publication_date', o.before)
+        if (o.itemType) q = q.eq('series_type', o.itemType)
+        if (o.publisherId) q = q.eq('publisher_id', o.publisherId)
+        const rows = unwrap<(SeriesRow & { publisher_name: string | null })[]>((await q.order('id').limit(o.limit)) as unknown as Result<(SeriesRow & { publisher_name: string | null })[]>) ?? []
+        return rows.map((s) => ({ ...shape(s, 0), publisher_name: s.publisher_name }))
+      }
       if (!o.genreIds.length) {
         let q = client.from('series').select(columns)
         if (o.itemType) q = q.eq('series_type', o.itemType)
@@ -385,6 +398,22 @@ export function supabaseDb(client: SupabaseClient, userId: string | null): Db {
       const slices: string[][] = []
       for (let i = 0; i < ids.length; i += POPULARITY_SLICE) slices.push(ids.slice(i, i + POPULARITY_SLICE))
       // The first call tells whether the function exists; only then are the rest worth sending.
+      if (!slices.length || !(await read(slices[0]))) return slices.length ? null : out
+      const rest = await Promise.all(slices.slice(1).map(read))
+      return rest.every(Boolean) ? out : null
+    },
+
+    async feedbackAdjustments(ids) {
+      const out = new Map<string, number>()
+      const read = async (slice: string[]): Promise<boolean> => {
+        const res = (await client.rpc('chat_feedback_adjustments', { p_series_ids: slice })) as Result<{ series_id: string; adjustment: number }[]>
+        if (res.error?.code && MISSING.has(res.error.code)) return false
+        for (const r of unwrap(res) ?? []) out.set(r.series_id, Math.max(-5, Math.min(5, Number(r.adjustment) || 0)))
+        return true
+      }
+      const slices: string[][] = []
+      for (let i = 0; i < ids.length; i += POPULARITY_SLICE) slices.push(ids.slice(i, i + POPULARITY_SLICE))
+      // As in seriesPopularity: the first call tells whether the function exists.
       if (!slices.length || !(await read(slices[0]))) return slices.length ? null : out
       const rest = await Promise.all(slices.slice(1).map(read))
       return rest.every(Boolean) ? out : null

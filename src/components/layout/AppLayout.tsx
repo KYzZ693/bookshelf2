@@ -38,7 +38,8 @@ export function AppLayout() {
       <main id="main" className="flex-1 pb-24 md:pb-0">
         <Outlet />
       </main>
-      <Footer />
+      {/* /ask fills the window and scrolls inside itself. */}
+      {pathname !== '/ask' && <Footer />}
       <MobileNav />
       <ChatLauncher />
       <LoginGate />

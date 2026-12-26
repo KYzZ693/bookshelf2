@@ -48,7 +48,7 @@ export function ChatHistory({ convs, currentId, onOpen }: { convs: Conversation[
   }
 
   if (!convs.length && !undo) {
-    return <p className="chat-hist__empty">No past conversations yet. Your chats with the Librarian are saved here, on this device.</p>
+    return <p className="chat-hist__empty">No past conversations yet. Your chats with Booky are saved here, on this device.</p>
   }
 
   return (
@@ -110,7 +110,7 @@ export function ChatHistory({ convs, currentId, onOpen }: { convs: Conversation[
           {confirming ? (
             <div className="chat-hist__confirm" role="group" aria-label="Clear all history">
               <span>
-                Delete all {convs.length} conversation{convs.length === 1 ? '' : 's'}?
+                Delete {convs.length === 1 ? 'this conversation' : `all ${convs.length} conversations`} and what Booky learned from your answers?
               </span>
               <button type="button" className="chat-textbtn" onClick={() => setConfirming(false)}>
                 Cancel

@@ -1,60 +1,34 @@
-// The Librarian's tools: definitions the model sees, and read-only handlers over the Db interface.
+// Booky's tools: definitions the model sees, and read-only handlers over the Db interface.
 // Every handler returns a small JSON result (lists capped at 8, prose at 300 characters, no HTML) and the
 // cards the reply may show. Cards are built here from catalog rows, never from model output.
-import type { ChatAction, ChatCard } from '../../_shared/chat-contract.ts'
+import type { ChatCard, ChatMatch } from '../../_shared/chat-contract.ts'
 import type {
   BetaTool,
   BookRow,
   CollectionEntryRow,
-  Db,
-  GenreRow,
   NewBooksRow,
-  NotableSeries,
-  PublisherRow,
   SearchFilters,
   SearchRow,
   SeriesHitRow,
   SeriesOverviewRow,
-  SeriesSignalRow,
   ShelfStatus,
+  ToolContext,
+  ToolOutcome,
 } from './types.ts'
 import { isTimeout } from './types.ts'
-import type { DescribeHit, DescribeIndex, TitleSuggester } from './describe.ts'
-import { coverReason } from './describe.ts'
+import type { DescribeHit } from './describe.ts'
+import { coverReason, coverTokens, describesCover, thaiCoverText } from './describe.ts'
 import type { ToolSpec } from './provider.ts'
-import type { QualitySignals } from './recommendScore.ts'
-import { finalScore, isActive, quality, qualityFacts } from './recommendScore.ts'
+import { isSideBook, mainSeries, recommend } from './recommend.ts'
 import { BOOK_FORMATS, ITEM_TYPES, STATUSES, validateAppPath } from './routes.ts'
+import { fail, GOOD_MATCH, hasEveryWord, resolveGenres, resolvePublisher, seriesCard, soft, strength } from './toolkit.ts'
 import type { Lang } from './util.ts'
 import { addDays, clip, compact, fold, isoDay, isUuid, mondayOf, num, parseIsoDate, prose, ranges } from './util.ts'
 
+// Defined in types.ts so that recommend.ts can use them without importing this file.
+export type { ToolContext, ToolOutcome } from './types.ts'
+
 export const MAX_ITEMS = 8
-/** A search hit at or above this strength is the thing asked for; below it the results are "closest matches". */
-const GOOD_MATCH = 0.75
-
-export interface ToolContext {
-  db: Db
-  userId: string | null
-  /** Today's date in Asia/Bangkok, yyyy-mm-dd. */
-  today: string
-  lang: Lang
-  /** The local description index (describe.ts). Without it find_by_description is not offered. */
-  describe?: DescribeIndex | null
-  /** Catalog titles for correcting a misspelt title when a search finds nothing (local server only). */
-  titles?: TitleSuggester | null
-}
-
-export interface ToolOutcome {
-  /** Sent to the model as the tool result (JSON). */
-  result: unknown
-  cards?: ChatCard[]
-  action?: ChatAction
-  isError?: boolean
-  /** recommend only: how each pick was scored. For tests and measurement; never sent to the model or the visitor. */
-  scores?: { id: string; relevance: number; quality: number }[]
-}
-
-const fail = (message: string, extra: Record<string, unknown> = {}): ToolOutcome => ({ result: { error: message, ...extra }, isError: true })
 
 // ---------------------------------------------------------------------------
 // Input schemas (strict tool use: every property required, nullable where optional)
@@ -163,7 +137,7 @@ const SCHEMAS = {
   }),
   open_page: obj({
     path: str(
-      'App-relative path. One of: "/", "/search" (params: q, and comma-separated ids in publishers, genres, authors, illustrators, translators; types; status; collection=owned|want), "/new" (params: week=yyyy-mm-dd, publisher=<id>), "/series/<id>", "/book/<id>", "/merch/<id>", "/merchandise" (params: q, series=<id>), "/collection" (param: tab=owned|want), "/profile". Ids come from tool results.',
+      'App-relative path. One of: "/", "/ask", "/search" (params: q, and comma-separated ids in publishers, genres, authors, illustrators, translators; types; status; collection=owned|want), "/new" (params: week=yyyy-mm-dd, publisher=<id>), "/series/<id>", "/book/<id>", "/merch/<id>", "/merchandise" (params: q, series=<id>), "/collection" (param: tab=owned|want), "/profile". Ids come from tool results.',
     ),
     label: str('Button text in the language of the reply, for example "เปิดหน้า WITCH WATCH" or "Open New this week".'),
     auto: bool('true only when the visitor asked to be taken to the page ("พาไป…", "open…", "go to…"). false to offer the page as a button.'),
@@ -191,7 +165,7 @@ const DESCRIPTIONS: Record<ToolName, string> = {
   check_availability:
     'Answer "do you have X", "is volume N out in Thai yet", "what is the latest volume", "do I already own it": finds the best matching series, says whether volume N is in the catalog with its release date and editions, gives the highest volume in the catalog and its date, and the signed-in visitor\'s status. It says plainly when nothing in the catalog matches. Prefer this over search_catalog for any yes/no question about a title or volume. When other_matches lists another series with the same name (for example the manga and the light novel), the answer may differ between them.',
   recommend:
-    'Recommend series from a description: titles the visitor likes, genres, item type, finished series only, a largest volume count, a publisher. Series the signed-in visitor already owns are left out. Returns up to 6 series with the reason each was picked. When a "like" title is not in the catalog the result says so: then call again with the genres you know that title belongs to. Picks are ordered by shared genres and creators first, then by facts the catalog records (special editions, merchandise, length, recent volumes, and how many readers shelve the series when that is known). The catalog has no ratings or sales figures: give the reason the result gives, and never call a pick popular or best-selling.',
+    'Recommend series from a description: titles the visitor likes, genres, item type, finished series only, a largest volume count, a publisher. Series the signed-in visitor already owns, and series they turned down in this conversation, are left out by the tool itself: when they say "not these", call it again with the same wishes plus whatever they added. Returns up to 6 series, from several publishers when enough fit, with the reason each was picked and "match", a score from 0 to 100. The score says how well the series fits this request and this visitor. It is not a rating of the book: never present it as quality, reviews or popularity. There is no score when nothing was asked for. When a "like" title is not in the catalog the result says so: then call again with the genres you know that title belongs to. The catalog has no ratings or sales figures: give the reason the result gives, and never call a pick popular or best-selling.',
   new_releases:
     'What is new in one calendar week (Monday to Sunday, Asia/Bangkok), by publisher: this week by default, or the week containing a given date, optionally one publisher. Use it for "what came out this week", "what did Phoenix Next release last week". Each item says whether its date is the day it was released or the day it was added to the catalog.',
   list_publishers:
@@ -293,33 +267,13 @@ const editionOf = (edition: string | null | undefined) => (edition && edition !=
 
 const PERSON_PARAM: Record<string, string> = { author: 'authors', illustrator: 'illustrators', translator: 'translators' }
 
-function seriesCard(s: {
-  id: string
-  title: string
-  original_title?: string | null
-  publisher_name?: string | null
-  series_type?: string | null
-  cover_url?: string | null
-  volumes?: number | null
-}): ChatCard {
-  return {
-    kind: 'series',
-    id: s.id,
-    title: s.title,
-    subtitle: s.original_title && s.original_title !== s.title ? s.original_title : null,
-    publisher: s.publisher_name ?? null,
-    itemType: s.series_type ?? null,
-    volumeCount: s.volumes ?? null,
-    coverUrl: s.cover_url ?? null,
-    path: `/series/${s.id}`,
-  }
-}
-
 function bookCard(
   ctx: ToolContext,
   b: {
     id: string
     title: string
+    /** Goes on the card: turning down a volume must be able to keep its whole series out of the next picks. */
+    series_id?: string | null
     series_title?: string | null
     volume_number?: number | null
     edition_type?: string | null
@@ -342,11 +296,10 @@ function bookCard(
     releaseDate: isoDay(b.publication_date),
     coverUrl: b.cover_url ?? null,
     path: `/book/${b.id}`,
+    ...(b.series_id ? { seriesId: b.series_id } : {}),
     ...shelfOf(ctx, status),
   }
 }
-
-const strength = (h: SeriesHitRow) => Number(h.score) - (h.best_is_volume_hit ? 0.3 : 0)
 
 /** released: true / false from the catalog's date; null when the catalog has no date for the book. */
 const released = (ctx: ToolContext, date: string | null) => (date ? date <= ctx.today : null)
@@ -364,53 +317,6 @@ function bookItem(ctx: ToolContext, b: BookRow, statuses: Record<string, ShelfSt
     my_status: ctx.userId ? (statuses[b.id] === 'want' ? 'wishlist' : (statuses[b.id] ?? 'none')) : null,
     path: `/book/${b.id}`,
   })
-}
-
-// ---------------------------------------------------------------------------
-// Name -> id resolution (the model writes names; the catalog filters by id)
-// ---------------------------------------------------------------------------
-function resolveName<T extends { name: string }>(rows: T[], wanted: string, alt: (row: T) => string[] = () => []): T | null {
-  const w = fold(wanted)
-  if (!w) return null
-  const keys = (r: T) => [r.name, ...alt(r)].map(fold)
-  const exact = rows.find((r) => keys(r).includes(w))
-  if (exact) return exact
-  const starts = rows.filter((r) => keys(r).some((k) => k.startsWith(w)))
-  const pool = starts.length ? starts : rows.filter((r) => keys(r).some((k) => k.includes(w) || (k.length >= 3 && w.includes(k))))
-  return pool.length ? [...pool].sort((a, b) => a.name.length - b.name.length)[0] : null
-}
-
-const names = (rows: { name: string }[], max = 80) => rows.slice(0, max).map((r) => r.name)
-
-async function resolvePublisher(ctx: ToolContext, name: string | null): Promise<{ row: PublisherRow | null; error?: ToolOutcome }> {
-  if (!name || !name.trim()) return { row: null }
-  const all = await ctx.db.publishers()
-  const row = resolveName(all, name)
-  if (row) return { row }
-  return { row: null, error: fail(`No publisher named "${clip(name, 60)}" in the catalog.`, { publishers: names(all) }) }
-}
-
-async function resolveGenres(ctx: ToolContext, wanted: string[]): Promise<{ rows: GenreRow[]; error?: ToolOutcome }> {
-  const asked = wanted.map((g) => g.trim()).filter(Boolean).slice(0, 5)
-  if (!asked.length) return { rows: [] }
-  const all = await ctx.db.genres()
-  const rows: GenreRow[] = []
-  for (const g of asked) {
-    const row = resolveName(all, g, (r) => [r.slug])
-    if (!row) return { rows: [], error: fail(`No genre named "${clip(g, 40)}" in the catalog. Use one of the catalog's genre names.`, { genres: names(all) }) }
-    if (!rows.some((r) => r.id === row.id)) rows.push(row)
-  }
-  return { rows }
-}
-
-/** Catalog reads that may time out on the public role: a timeout becomes `fallback`, anything else is rethrown. */
-async function soft<T>(promise: Promise<T>, fallback: T): Promise<T> {
-  try {
-    return await promise
-  } catch (e) {
-    if (isTimeout(e)) return fallback
-    throw e
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -531,6 +437,7 @@ async function searchCatalogOnce(input: SearchInput, ctx: ToolContext): Promise<
         {
           id: top.best_book_id,
           title: row?.title ?? top.title,
+          series_id: top.series_id,
           series_title: top.title,
           volume_number: top.best_volume,
           edition_type: top.best_edition_type,
@@ -569,6 +476,7 @@ async function searchCatalogOnce(input: SearchInput, ctx: ToolContext): Promise<
     filters: compact({ publisher: pub.row?.name, genre: gen.rows[0]?.name, item_type: input.item_type, status: input.status }),
     total_series: num(s.status === 'fulfilled' ? s.value[0]?.total_series : null),
     series: hits.map((h) => seriesItem(h, byId.get(h.series_id))),
+    volumes_note: bookRows.length ? 'Only the first few matches: not how many volumes there are, nor which is the latest. For those use regular_volumes or check_availability.' : null,
     volumes: bookRows.slice(0, 4).map((r) =>
       compact({
         id: r.id,
@@ -625,6 +533,11 @@ async function getSeries(input: { series_id: string; focus: string }, ctx: ToolC
         ? latestShown.slice(0, 4).map(card)
         : [seriesCard({ ...o, volumes: o.regular_volume_count })]
 
+  // Most series have no description of their own: the first volumes' synopsis tells what it is about.
+  const description = prose(o.description)
+  const firsts = description ? [] : await Promise.all((regular.length ? regular : books).slice(0, 3).map((b) => soft(ctx.db.book(b.id), null)))
+  const told = firsts.find((b) => prose(b?.synopsis ?? null))
+
   const result = compact({
     found: true,
     id: o.id,
@@ -638,7 +551,10 @@ async function getSeries(input: { series_id: string; focus: string }, ctx: ToolC
     authors: o.author_names.slice(0, 4),
     illustrators: o.illustrator_names.slice(0, 4),
     translators: o.translator_names.slice(0, 4),
-    description: prose(o.description),
+    description,
+    synopsis: told ? prose(told.synopsis) : null,
+    synopsis_of: told ? clip(told.title, 140) : null,
+    no_synopsis: !description && !told ? 'The catalog has no synopsis for this series: never tell its story.' : null,
     regular_volumes: compact({
       count: regular.length,
       numbers: numbered.length ? ranges(numbered.map((b) => Number(b.volume_number))) : null,
@@ -653,7 +569,27 @@ async function getSeries(input: { series_id: string; focus: string }, ctx: ToolC
     my_shelf: shelfSummary(ctx, books, statuses),
     path: `/series/${o.id}`,
   })
-  return { result, cards }
+  const genres = o.genre_names.slice(0, 3).join(', ')
+  const by = o.author_names.slice(0, 2).join(', ')
+  const none = !ctx.askedPlot || description || told
+    ? undefined
+    : ctx.lang === 'th'
+      ? `แคตตาล็อกยังไม่มีเรื่องย่อของ "${o.title}" เลยเล่าเนื้อเรื่องให้ไม่ได้${genres ? ` บอกได้แค่ว่าเป็นแนว ${genres}` : ''}${by ? ` ผู้แต่งคือ ${by}` : ''}${o.publisher_name ? ` สำนักพิมพ์ ${o.publisher_name}` : ''}`
+      : `The catalog has no synopsis for "${o.title}", so I cannot tell you its story.${genres ? ` Its genres: ${genres}.` : ''}${by ? ` By ${by}.` : ''}${o.publisher_name ? ` Published by ${o.publisher_name}.` : ''}`
+  const said = ctx.askedWho ? whoMade(o, ctx.lang) : none
+  return { result, cards, ...(said ? { say: said } : {}) }
+}
+
+/** The names the catalog has, as it has them. A small model adds a nationality, or a name where there is none. */
+function whoMade(o: SeriesOverviewRow, lang: Lang): string {
+  const by = o.author_names.slice(0, 4).join(', ')
+  const art = o.illustrator_names.filter((n) => !o.author_names.includes(n)).slice(0, 3).join(', ')
+  if (lang === 'th') {
+    if (!by && !art) return `แคตตาล็อกไม่ได้ระบุชื่อผู้แต่งของ "${o.title}" เลยไม่อยากเดา${o.publisher_name ? ` ฉบับไทยเป็นของสำนักพิมพ์ ${o.publisher_name}` : ''}`
+    return `"${o.title}"${by ? ` แคตตาล็อกระบุผู้แต่งว่า ${by}` : ''}${art ? ` ผู้วาดว่า ${art}` : ''}${o.publisher_name ? ` ฉบับไทยเป็นของสำนักพิมพ์ ${o.publisher_name}` : ''}`
+  }
+  if (!by && !art) return `The catalog does not name the author of "${o.title}", and I would rather not guess.${o.publisher_name ? ` The Thai edition is published by ${o.publisher_name}.` : ''}`
+  return `For "${o.title}" the catalog lists ${[by && `${by} as author`, art && `${art} as illustrator`].filter(Boolean).join(' and ')}.${o.publisher_name ? ` The Thai edition is published by ${o.publisher_name}.` : ''}`
 }
 
 // ---------------------------------------------------------------------------
@@ -713,6 +649,7 @@ async function checkAvailability(input: { title: string | null; series_id: strin
   let seriesId: string | null = null
   let others: SeriesHitRow[] = []
   let corrected: string | null = null
+  let side = false
   const title = clip(input.title, 100)
 
   if (input.series_id) {
@@ -727,7 +664,7 @@ async function checkAvailability(input: { title: string | null; series_id: strin
       if (!isTimeout(e)) throw e
       hits = groupBooks(await ctx.db.searchBooks(title, {}, 24))
     }
-    let good = hits.filter((h) => strength(h) >= GOOD_MATCH)
+    let good = hits.filter((h) => strength(h) >= GOOD_MATCH || hasEveryWord(h.title, title))
     if (!good.length && ctx.titles) {
       // A misspelt title ("freiren"): look for the closest catalog title before giving up.
       const suggestion = ctx.titles.suggest(title)
@@ -753,8 +690,12 @@ async function checkAvailability(input: { title: string | null; series_id: strin
         cards: closest.map((h) => seriesCard({ ...h, id: h.series_id })),
       }
     }
-    seriesId = good[0].series_id
-    others = good.slice(1, 4)
+    // Fan books and preludes carry the name of the series and rank beside it: the series itself is what was asked for.
+    const rows = new Map((await soft(ctx.db.seriesOverviews(good.map((h) => h.series_id)), [])).map((o) => [o.id, o]))
+    const main = mainSeries(good, rows, corrected ?? title)
+    side = isSideBook(main, rows.get(main.series_id), corrected ?? title)
+    seriesId = main.series_id
+    others = good.filter((h) => h !== main).slice(0, 3)
   }
 
   const [overviews, books] = await Promise.all([ctx.db.seriesOverviews([seriesId]), ctx.db.seriesBooks(seriesId)])
@@ -793,8 +734,11 @@ async function checkAvailability(input: { title: string | null; series_id: strin
 
   const result = compact({
     in_catalog: true,
+    side_book: side ? `This is a side book of ${title} (a prelude, guide or special), not the main series, which the catalog does not have under this name. Say so first; its volumes are not the volumes of the main series.` : null,
     searched_instead: corrected && title ? correctedNote(title, corrected) : null,
     series: compact({ id: o.id, title: clip(o.title, 140), original_title: clip(o.original_title, 140), type: o.series_type, publisher: o.publisher_name, status: o.completion_status, path: `/series/${o.id}` }),
+    // Named or said to be missing: with neither, a small model fills the author in from memory.
+    authors: o.author_names.length ? o.author_names.slice(0, 5) : 'The catalog does not name the author. Say that if asked; never give a name.',
     regular_volumes_in_catalog: books.filter((b) => b.edition_type === 'regular').length,
     special_editions_in_catalog: books.filter((b) => b.edition_type !== 'regular').length || null,
     latest_volume: latest ? bookItem(ctx, latest, statuses) : null,
@@ -803,298 +747,6 @@ async function checkAvailability(input: { title: string | null; series_id: strin
     other_matches: others.map((h) => compact({ id: h.series_id, title: clip(h.title, 140), type: h.series_type, publisher: h.publisher_name, path: `/series/${h.series_id}` })),
   })
   return { result, cards }
-}
-
-// ---------------------------------------------------------------------------
-// recommend
-// ---------------------------------------------------------------------------
-interface RecommendInput {
-  like: string[]
-  genres: string[]
-  item_type: string | null
-  completed_only: boolean
-  max_volumes: number | null
-  publisher: string | null
-}
-
-/** Why a series is relevant to what was asked. Worded for the model in English and for the card in the visitor's language. */
-interface Fit {
-  kind: 'author' | 'illustrator' | 'genre'
-  /** The shared genre(s) or the creator's name. */
-  label: string | null
-  /** The liked title it shares that with, when the site's recommendations said so. */
-  like: string | null
-}
-
-interface Candidate {
-  id: string
-  /** From the site's get_recommendations: 2 + its score. 0 when it did not name this series. */
-  rec: number
-  /** Under how many of the asked genres the browse found it. Chooses the pool only; relevance counts the genres again from the series itself. */
-  hits: number
-  fit: Fit | null
-}
-
-/** How many candidates have their scoring columns read (three requests of 150 ids, side by side). */
-const POOL = 450
-/** A name credited on more series than this is not treated as an author: see the seeds in recommend. */
-const COMMON_CREDIT = 8
-/** With no preference at all, this many of the catalog's series with special editions or merchandise are candidates. */
-const OPEN_NOTABLE = 300
-
-function fitText(fit: Fit, lang: Lang): string {
-  const label = fit.label ?? ''
-  if (lang === 'th') {
-    if (fit.kind === 'genre') return `แนว ${label}`.trim() + (fit.like ? ` เหมือน ${fit.like}` : '')
-    const who = fit.kind === 'author' ? 'ผู้แต่ง' : 'นักวาด'
-    return (fit.like ? `${who}คนเดียวกับ ${fit.like}` : `${who}คนเดียวกัน`) + (label ? ` (${label})` : '')
-  }
-  if (fit.like) return fit.kind === 'genre' ? `shares the genre ${label}`.trim() + ` with ${fit.like}` : `same ${fit.kind}` + (label ? ` (${label})` : '') + ` as ${fit.like}`
-  return fit.kind === 'genre' ? `genre${label.includes(',') ? 's' : ''}: ${label}` : `same ${fit.kind}` + (label ? ` (${label})` : '')
-}
-
-/** An optional read is not waited for longer than this: a reply in time matters more than a finer order. */
-const OPTIONAL_WAIT_MS = 1500
-
-/**
- * Optional reads (signals that only refine the order): a failure, or an answer that takes too long,
- * means "not available", never a failed or a slow reply.
- */
-async function quiet<T>(promise: Promise<T>, fallback: T, waitMs = OPTIONAL_WAIT_MS): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | undefined
-  try {
-    return await Promise.race([promise, new Promise<T>((resolve) => (timer = setTimeout(() => resolve(fallback), waitMs)))])
-  } catch {
-    return fallback
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
-async function recommend(input: RecommendInput, ctx: ToolContext): Promise<ToolOutcome> {
-  const pub = await resolvePublisher(ctx, input.publisher)
-  if (pub.error) return pub.error
-  const gen = await resolveGenres(ctx, input.genres)
-  if (gen.error) return gen.error
-
-  // Seeds: the titles the visitor likes, when the catalog has them.
-  const seeds: SeriesHitRow[] = []
-  const missing: string[] = []
-  for (const raw of input.like.slice(0, 3)) {
-    const t = clip(raw, 100)
-    if (!t || t.length < 2) continue
-    const hit = (await soft(ctx.db.searchSeries(t, {}, 3), []))[0]
-    if (hit && strength(hit) >= GOOD_MATCH) {
-      if (!seeds.some((s) => s.series_id === hit.series_id)) seeds.push(hit)
-    } else missing.push(t)
-  }
-  const seedIds = seeds.map((s) => s.series_id)
-  const seedOverviews = seedIds.length ? await soft(ctx.db.seriesOverviews(seedIds), []) : []
-  const seedGenres = [...new Set(seedOverviews.flatMap((o) => o.genre_names))]
-  const seedAuthors = new Set(seedOverviews.flatMap((o) => o.author_names))
-  // A name credited on many series is a label or a magazine entered as an author, not a person (the
-  // catalog has "Shogakukan" on dozens of series): sharing it is not "the same author".
-  if (seedAuthors.size) {
-    const reach = await quiet(ctx.db.authorReach([...seedAuthors].slice(0, 30)), new Map<string, number>())
-    for (const [name, series] of reach) if (series > COMMON_CREDIT) seedAuthors.delete(name)
-  }
-
-  if (missing.length && !seeds.length && !gen.rows.length) {
-    return {
-      result: {
-        items: [],
-        not_in_catalog: missing,
-        note: 'The titles the visitor likes are not in the catalog, so nothing can be matched to them. Call recommend again with the genres those titles belong to.',
-      },
-    }
-  }
-
-  const candidates = new Map<string, Candidate>()
-  const candidate = (id: string): Candidate => {
-    let c = candidates.get(id)
-    if (!c) candidates.set(id, (c = { id, rec: 0, hits: 0, fit: null }))
-    return c
-  }
-
-  // 1. The site's own recommendation function, seeded with the liked series (and the visitor's shelf when signed in).
-  const personal = !seedIds.length && !gen.rows.length && !!ctx.userId
-  if (seedIds.length || personal) {
-    const recs = await soft(ctx.db.recommendations(seedIds, 48), null)
-    for (const r of recs ?? []) {
-      if (r.reason !== 'author' && r.reason !== 'illustrator' && r.reason !== 'genre') continue
-      if (seedIds.length && (!r.reason_series_id || !seedIds.includes(r.reason_series_id))) continue
-      const c = candidate(r.series_id)
-      c.rec += 2 + Number(r.score || 0)
-      c.fit ??= { kind: r.reason, label: clip(r.reason_label, 60), like: clip(r.reason_series_title, 60) }
-    }
-  }
-
-  // 2. Browse by genre: the asked genres, or the liked series' own genres. Side by side with it, the
-  //    catalog's series that have special editions or merchandise (the two quality signals that can be
-  //    read for the whole catalog cheaply), so that the best of a large genre is not left to chance.
-  let genreRows = gen.rows
-  if (!genreRows.length && seedGenres.length) {
-    const all = await ctx.db.genres()
-    genreRows = seedGenres.map((n) => all.find((g) => g.name === n)).filter((g): g is GenreRow => !!g).slice(0, 3)
-  }
-  const wantedGenres = new Set(genreRows.map((g) => g.name))
-  const noPreference = !genreRows.length && !candidates.size
-  const narrowed = !!input.item_type || !!pub.row
-  const browse = genreRows.length > 0 || narrowed || noPreference
-  // One genre is read up to 3,000 series deep, two 2,000 each, more 1,000 each: at most five requests.
-  const limit = genreRows.length ? Math.max(1, Math.min(3, Math.floor(4 / genreRows.length))) * 1000 : narrowed ? 1000 : 150
-  const [rows, notable] = await Promise.all([
-    browse ? ctx.db.browseSeries({ genreIds: genreRows.map((g) => g.id), itemType: input.item_type, publisherId: pub.row?.id ?? null, limit }) : Promise.resolve([]),
-    quiet(ctx.db.notableSeries(), new Map<string, NotableSeries>()),
-  ])
-  for (const r of rows) candidate(r.id).hits += r.genre_hits
-  const early = (id: string) => {
-    const n = notable.get(id)
-    return n ? quality({ specials: n.specials, merch: n.merch, volumes: 0, active: false, readers: null }) : 0
-  }
-  if (noPreference && !narrowed) {
-    // Nothing was asked for: next to the newest series, consider the ones the catalog has the most to show for.
-    const ids = [...notable.keys()].sort((x, y) => early(y) - early(x)).slice(0, OPEN_NOTABLE)
-    for (const id of ids) candidate(id)
-  }
-
-  for (const id of seedIds) candidates.delete(id)
-  if (ctx.userId) for (const id of await soft(ctx.db.ownedSeriesIds(), [])) candidates.delete(id)
-
-  // 3. The pool: the most relevant candidates, and among equals the ones with special editions or
-  //    merchandise. Their scoring columns are read in one go, with the readers' counts when they exist.
-  const pool = [...candidates.values()]
-    .map((c) => ({ id: c.id, fit: c.rec + c.hits, early: early(c.id) }))
-    .sort((x, y) => y.fit - x.fit || y.early - x.early)
-    .slice(0, POOL)
-    .map((x) => x.id)
-  let signals: SeriesSignalRow[] = []
-  let readers: Map<string, number> | null = null
-  if (pool.length) {
-    ;[signals, readers] = await Promise.all([soft(ctx.db.seriesSignals(pool), []), quiet(ctx.db.seriesPopularity(pool), null)])
-    // The wide read timed out: score the first forty from their full rows, as before.
-    if (!signals.length) signals = await soft(ctx.db.seriesOverviews(pool.slice(0, 40)), [])
-  }
-
-  const passes = (o: SeriesSignalRow, completedOnly: boolean) =>
-    o.regular_volume_count + o.special_volume_count > 0 &&
-    (!input.item_type || o.series_type === input.item_type) &&
-    (!pub.row || o.publisher_id === pub.row.id) &&
-    (!completedOnly || o.completion_status === 'completed') &&
-    (input.max_volumes === null || input.max_volumes === undefined || (o.regular_volume_count > 0 && o.regular_volume_count <= input.max_volumes))
-
-  // Relevance first: 1 per shared genre, 3 for the same author, plus the site's own recommendation score.
-  // Quality (recommendScore.ts) adds less than one genre is worth, so it only orders series of equal relevance.
-  const rank = (completedOnly: boolean) =>
-    signals
-      .map((o) => {
-        const c = candidates.get(o.id)
-        if (!c || !passes(o, completedOnly)) return null
-        const shared = o.genre_names.filter((g) => wantedGenres.has(g))
-        const author = o.author_names.find((a) => seedAuthors.has(a)) ?? null
-        const fit: Fit | null = c.fit ?? (author ? { kind: 'author', label: author, like: null } : shared.length ? { kind: 'genre', label: shared.slice(0, 3).join(', '), like: null } : null)
-        const relevance = c.rec + shared.length + (author ? 3 : 0)
-        const facts: QualitySignals = {
-          specials: o.special_volume_count,
-          merch: o.merchandise_count,
-          volumes: o.regular_volume_count,
-          active: isActive(o.latest_publication_date, ctx.today),
-          readers: readers ? (readers.get(o.id) ?? 0) : null,
-        }
-        const q = quality(facts)
-        return { o, fit, relevance, quality: q, score: finalScore(relevance, q), facts }
-      })
-      .filter((x): x is NonNullable<typeof x> => x !== null)
-      .sort((x, y) => y.score - x.score || (x.o.id < y.o.id ? -1 : 1))
-
-  let ranked = rank(input.completed_only)
-  let completedIgnored = false
-  if (!ranked.length && input.completed_only) {
-    ranked = rank(false)
-    completedIgnored = ranked.length > 0
-  }
-  // Up to six, at most two per publisher on the first pass, so one large publisher does not fill the list.
-  // The rule works inside one step of relevance at a time: a third series of a publisher gives way to
-  // another publisher's series that fits equally well, never to one that fits less.
-  const chosen: typeof ranked = []
-  const perPublisher = new Map<string, number>()
-  const steps = [...new Set(ranked.map((x) => Math.floor(x.relevance)))]
-  for (const step of steps) {
-    const equals = ranked.filter((x) => Math.floor(x.relevance) === step)
-    for (const x of equals) {
-      const key = x.o.publisher_id ?? ''
-      if (chosen.length >= 6 || (perPublisher.get(key) ?? 0) >= 2) continue
-      perPublisher.set(key, (perPublisher.get(key) ?? 0) + 1)
-      chosen.push(x)
-    }
-    for (const x of equals) if (chosen.length < 6 && !chosen.includes(x)) chosen.push(x)
-    if (chosen.length >= 6) break
-  }
-  chosen.sort((x, y) => ranked.indexOf(x) - ranked.indexOf(y))
-
-  // Only the picks need their titles, covers and publisher names.
-  const overviews = chosen.length ? await soft(ctx.db.seriesOverviews(chosen.map((x) => x.o.id)), []) : []
-  const byId = new Map(overviews.map((o) => [o.id, o]))
-  const picked = chosen
-    .map((x) => {
-      const o = byId.get(x.o.id)
-      if (!o) return null
-      const facts = qualityFacts(x.facts, x.o.latest_publication_date, ctx.today, ctx.lang)
-      const shown = clip([x.fit ? fitText(x.fit, ctx.lang) : null, ...facts].filter(Boolean).join(' · '), 110)
-      return { o, relevance: x.relevance, quality: x.quality, why: x.fit ? fitText(x.fit, 'en') : null, facts: facts.join(' · ') || null, shown }
-    })
-    .filter((x): x is NonNullable<typeof x> => x !== null)
-
-  const notes: string[] = []
-  if (missing.length) notes.push(`Not in the catalog, so not used as a reference: ${missing.join(', ')}.`)
-  if (completedIgnored) {
-    notes.push('No matching series is marked as completed: the catalog rarely records completion status, so these results ignore that wish. Say so; do not present them as finished series.')
-  }
-  if (noPreference && !personal) {
-    notes.push('No preference was given; these are series the catalog has the most to show for (special editions, merchandise, a long run, recent volumes). Ask what the visitor likes for better picks.')
-  }
-  if (!picked.length) notes.push('Nothing in the catalog fits all of these wishes. Loosen one (for example the volume limit or the publisher).')
-
-  const result = compact({
-    based_on: compact({
-      like: seeds.map((s) => clip(s.title, 100)),
-      genres: [...wantedGenres],
-      item_type: input.item_type,
-      publisher: pub.row?.name,
-      max_volumes: input.max_volumes,
-      completed_only: input.completed_only && !completedIgnored ? true : null,
-    }),
-    items: picked.map(({ o, why, facts }) =>
-      compact({
-        id: o.id,
-        title: clip(o.title, 140),
-        original_title: clip(o.original_title, 140),
-        type: o.series_type,
-        status: o.completion_status,
-        publisher: o.publisher_name,
-        regular_volumes: o.regular_volume_count,
-        genres: o.genre_names.slice(0, 4),
-        authors: o.author_names.slice(0, 2),
-        why,
-        facts,
-        path: `/series/${o.id}`,
-      }),
-    ),
-    note: notes.join(' ') || null,
-    order: picked.length
-      ? `Best fit first; equal fits are ordered by catalog facts (special editions, merchandise, length, recent volumes${readers ? ", readers' shelves" : ''}). These are not ratings or sales: never call a pick popular, best-selling, famous, ดัง or ขายดี. You may repeat an item's "facts" as written.`
-      : null,
-    // The cards carry the list: without this line a small model writes every item out again.
-    reply_hint: picked.length > 2 ? 'The visitor sees all of these as cards. Do not list them: say in a sentence or two what they have in common, and name at most two.' : null,
-  })
-  return {
-    result: { ...result, items: result.items ?? [] },
-    cards: picked.map(({ o, shown }) => {
-      const card = seriesCard({ ...o, volumes: o.regular_volume_count })
-      return shown ? { ...card, subtitle: shown } : card
-    }),
-    scores: picked.map((x) => ({ id: x.o.id, relevance: x.relevance, quality: x.quality })),
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1154,6 +806,7 @@ async function newReleases(input: { week: string | null; publisher: string | nul
       releaseDate: isRelease(r) ? isoDay(r.latest_on) : null,
       coverUrl: r.cover_url,
       path: pathOf(r),
+      seriesId: r.series_id,
     }
   })
 
@@ -1219,7 +872,7 @@ function collectionCard(ctx: ToolContext, e: CollectionEntryRow): ChatCard {
   if (e.item_kind === 'merchandise') {
     return { kind: 'merch', id: e.item_id, title: e.title, subtitle: e.series_title, publisher: e.publisher_name, coverUrl: e.image_url, path: `/merch/${e.item_id}`, ...shelfOf(ctx, e.status) }
   }
-  return bookCard(ctx, { id: e.item_id, title: e.title, series_title: e.series_title, volume_number: e.volume_number, edition_type: e.edition_type, publisher_name: e.publisher_name, cover_url: e.image_url }, e.status)
+  return bookCard(ctx, { id: e.item_id, title: e.title, series_id: e.series_id, series_title: e.series_title, volume_number: e.volume_number, edition_type: e.edition_type, publisher_name: e.publisher_name, cover_url: e.image_url }, e.status)
 }
 
 async function myShelf(input: { list: string | null }, ctx: ToolContext): Promise<ToolOutcome> {
@@ -1297,6 +950,27 @@ function matchReason(hit: DescribeHit, lang: Lang): string {
   return clip(parts.join(' · '), 110) ?? (lang === 'th' ? 'ใกล้เคียงกับที่บรรยาย' : 'Close to the description')
 }
 
+/**
+ * What a description search must not give back. A turned-down book is that book only, unless the refusal is about
+ * its series; when the story is what is searched for, every volume tells the same one.
+ */
+function leftOut(ctx: ToolContext, aboutStory: boolean): string[] {
+  return (ctx.rejected ?? []).flatMap((r) => [r.id, ...(r.seriesId && (aboutStory || r.reason === 'already_read' || r.reason === 'wrong_genre') ? [r.seriesId] : [])])
+}
+
+/**
+ * The score of a description match, where one can be given honestly: the share of the things said about the cover
+ * that this cover's description has. It is counted, not guessed. A match found by its story, or by closeness of
+ * meaning alone, has nothing to count and gets none.
+ */
+function coverMatch(hit: DescribeHit, asked: Set<string>, lang: Lang): { match?: ChatMatch } {
+  const found = hit.coverScore > 0 ? new Set(hit.coverTerms.filter((t) => asked.has(t))).size : 0
+  if (asked.size < 3 || !found) return {}
+  const points = Math.round((100 * found) / asked.size)
+  const note = lang === 'th' ? `มี ${found} จาก ${asked.size} อย่างที่บอกเกี่ยวกับปก` : `${found} of the ${asked.size} things you said about the cover`
+  return { match: { score: points, parts: [{ key: 'request', points, max: 100, note }] } }
+}
+
 async function findByDescription(input: DescribeInput, ctx: ToolContext): Promise<ToolOutcome> {
   const index = ctx.describe
   if (!index) return fail('Finding a book from a description is not available here. Ask the visitor for part of the title, an author or the publisher, and use search_catalog.')
@@ -1305,7 +979,9 @@ async function findByDescription(input: DescribeInput, ctx: ToolContext): Promis
   const story = clip(input.story, 200) ?? ''
   if (description.length + cover.length + story.length < 4) return fail("Give the visitor's description of the book (the cover, the story, or both).")
 
-  const found = await index.search({ description, cover, story, itemType: input.item_type, genre: clip(input.genre, 40) })
+  const aboutStory = !cover && !describesCover(description)
+  const refused = leftOut(ctx, aboutStory)
+  const found = await index.search({ description, cover, story, itemType: input.item_type, genre: clip(input.genre, 40), excluded: refused })
   const statuses = ctx.userId && found.hits.length ? await soft(ctx.db.shelfStatuses(found.hits.map((h) => h.row.id)), {}) : {}
 
   const { info } = index
@@ -1313,20 +989,32 @@ async function findByDescription(input: DescribeInput, ctx: ToolContext): Promis
   const coverage: string[] = []
   if (!info.described) coverage.push('No cover has been described yet, so this search looked at synopses and titles only: a description of a cover cannot be matched.')
   else if (info.described < info.books) {
-    coverage.push(`Only ${info.described} of ${info.books} indexed books have a cover description so far, so the right cover may be missing from this search.`)
+    coverage.push(`Only ${info.described} of ${info.books} indexed books have a cover description so far (of a manga series only the first volume is described), so the right cover may be missing from this search.`)
   }
   if (!types.includes('manga')) coverage.push(`The index holds ${types.map((t) => t.replace('_', ' ')).join(' and ')} books only: manga cannot be found this way yet.`)
 
+  const asked = new Set(aboutStory ? [] : coverTokens(cover + ', ' + thaiCoverText(description)).filter((t) => t !== 'eye' && !t.startsWith('eye:')))
+  const cards = found.hits.map((h) => ({
+    ...bookCard(ctx, { id: h.row.id, title: h.row.title, series_id: h.row.series_id, volume_number: h.row.volume, edition_type: h.row.edition, publisher_name: h.row.publisher, item_type: h.row.item_type, cover_url: h.row.cover_url }, statuses[h.row.id]),
+    subtitle: matchReason(h, ctx.lang),
+    ...coverMatch(h, asked, ctx.lang),
+  }))
+  // The cards say how much of the description each one has; the reply must not say more.
+  const whole = cards.filter((c) => c.match?.score === 100).length
+  const partly = cards.some((c) => c.match) && whole < cards.length ? ` ${whole ? `Only ${whole} of these ${cards.length} covers` : 'None of these covers'} ${whole === 1 || !whole ? 'has' : 'have'} every detail the visitor gave, so never say that all of them do.` : ''
   const [top, second] = found.hits
   const clear = !!top && (!second || top.score >= second.score * 1.35)
   const named = found.hits.slice(0, clear ? 1 : NAMED_CANDIDATES)
   const unnamed = found.hits.length - named.length
-  const note = !found.hits.length
+  const said = !found.hits.length && refused.length
+    ? 'Nothing else fits this description besides the books the visitor already turned down. Say that you found no others that fit, not that the book is missing from the catalog, and ask one short question that would help (novel or manga, roughly when it came out, one more detail of the cover or the story). Do not suggest a title from memory.'
+    : !found.hits.length
     ? 'Nothing in the index fits this description. Say so plainly, and ask one short question that would help (is it a novel or a manga, roughly when it came out, one more detail of the cover or the story). Do not suggest a title from memory.'
     : clear
       ? `A possible match, not a certain one. It fits clearly better than anything else: say it is probably this one and why, then ask the visitor to check its cover. The visitor sees it as a card with its cover${unnamed > 0 ? `, followed by ${unnamed} weaker candidates: do not list those` : ''}.`
-      : `Possible matches, not certain ones. The visitor sees ${found.hits.length} cards with covers under your reply; the best ${named.length} are listed here. Do not list the cards. In one or two sentences say you found ${found.hits.length} that fit and what they share with the description, and ask the visitor which cover is the one.`
+      : `Possible matches, not certain ones. The visitor sees ${found.hits.length} cards with covers under your reply; the best ${named.length} are listed here. Do not list or link the cards. In one or two sentences say you found ${found.hits.length} that fit and what they share with the description, and ask the visitor which cover is the one.`
 
+  const note = said + partly
   const result = compact({
     match: !found.hits.length ? 'none' : clear ? 'one_likely' : 'several_possible',
     note,
@@ -1344,16 +1032,21 @@ async function findByDescription(input: DescribeInput, ctx: ToolContext): Promis
         edition: h.row.edition,
         publisher: h.row.publisher,
         matched: matchReason(h, ctx.lang),
+        synopsis_note: h.storyScore > 0 && h.row.synopsis_from === 'volume' ? 'the synopsis is of another volume of this series' : null,
         cover_shows: h.coverScore > 0 ? clip((h.row.cover ?? '').split('\n').slice(0, 2).join(' '), 170) : null,
         path: `/book/${h.row.id}`,
       }),
     ),
   })
-  const cards = found.hits.map((h) => ({
-    ...bookCard(ctx, { id: h.row.id, title: h.row.title, volume_number: h.row.volume, edition_type: h.row.edition, publisher_name: h.row.publisher, item_type: h.row.item_type, cover_url: h.row.cover_url }, statuses[h.row.id]),
-    subtitle: matchReason(h, ctx.lang),
-  }))
-  return { result: { ...result, candidates: result.candidates ?? [] }, cards }
+  // Told to say how far they match, a small model still wrote "all of them show ..." next to "none has every detail".
+  const best = cards.filter((c) => c.match).sort((x, y) => y.match!.score - x.match!.score)[0]
+  const th = ctx.lang === 'th'
+  const say = !partly || !best
+    ? undefined
+    : th
+      ? `เจอ ${cards.length} เล่มที่ปกใกล้เคียงกับที่บอก ${whole ? `มี ${whole} เล่มที่ตรงครบทุกอย่าง เช่น` : 'แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ'} "${best.title}"${whole ? '' : ` (${best.match!.parts[0].note})`} ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้`
+      : `I found ${cards.length} books with a cover close to that. ${whole ? `${whole} of them ${whole === 1 ? 'has' : 'have'} everything you described, such as` : 'None has everything you described; the closest is'} "${best.title}"${whole ? '' : ` (${best.match!.parts[0].note})`}. Check the covers on the cards. If it is none of them, tell me one more detail.`
+  return { result: { ...result, candidates: result.candidates ?? [] }, cards, ...(say ? { say } : {}) }
 }
 
 // ---------------------------------------------------------------------------

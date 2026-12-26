@@ -69,6 +69,19 @@ export interface ModelSession {
    * then answers as if it had asked. Only providers that route (routeDescriptions, routeOpenRecommendations) need it.
    */
   seed?(call: ModelToolCall, result: ModelToolResult): void
+  /**
+   * Asks for one small JSON object about the conversation as it stands, without adding anything to the history.
+   * Resolves to the parsed value (not yet checked: see intent.ts), or null when the model gave none.
+   */
+  extract?(options: ExtractOptions): Promise<unknown>
+}
+
+export interface ExtractOptions {
+  /** What to read and how to fill the object. Goes after the visitor's newest message. */
+  note: string
+  /** JSON Schema of the object. */
+  schema: Record<string, unknown>
+  signal?: AbortSignal
 }
 
 export interface SessionInit {
@@ -101,6 +114,13 @@ export interface ModelProvider {
    * calls recommend itself before the model's first turn (a small model otherwise makes titles up).
    */
   routeOpenRecommendations?: boolean
+  /**
+   * true = asks for a recommendation or a book from its description are read in code (and by extract() where code
+   * cannot) and searched before the model's first turn. Claude fills the tool's arguments well by itself.
+   */
+  readsAsks?: boolean
+  /** true = a reply given without any tool is read before the visitor sees it, and sent back when it states catalog facts (memoryGuard.ts). */
+  guardMemory?: boolean
   /** true = take ครับ / ค่ะ out of the reply as it streams (small models add them against the rules). */
   tidyThai?: boolean
   start(init: SessionInit): ModelSession

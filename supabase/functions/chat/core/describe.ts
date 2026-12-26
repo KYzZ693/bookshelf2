@@ -22,6 +22,8 @@ export interface DescribeRow {
   publisher: string | null
   genres: string[]
   synopsis: string | null
+  /** Where the synopsis comes from when it is not the book's own: another volume, or the series' page. */
+  synopsis_from?: 'volume' | 'series' | null
   cover_url: string | null
   /** The cover description, in the fixed shape scripts/describe/lib/vision.mjs asks for. null = not described yet. */
   cover: string | null
@@ -40,6 +42,8 @@ export interface DescribeQuery {
   itemType: string | null
   genre: string | null
   limit?: number
+  /** Ids of books and of series that must not come back (what the visitor turned down). */
+  excluded?: Iterable<string>
 }
 
 export interface DescribeHit {
@@ -59,6 +63,8 @@ export interface DescribeInfo {
   /** Books that have a cover description. */
   described: number
   with_synopsis: number
+  /** Of those, the books whose synopsis is another volume's. */
+  borrowed_synopsis: number
   /** Books per item type. */
   types: Record<string, number>
   /** Cover descriptions per item type. */
@@ -78,6 +84,17 @@ export interface DescribeResult {
 export interface DescribeIndex {
   info: DescribeInfo
   search(query: DescribeQuery): Promise<DescribeResult>
+  /**
+   * How close the stories of the candidate series are to those of the seed series, from the stored synopsis
+   * vectors: 0 = nothing in common, 0.5 = cannot tell, 1 = as close as stories get. A candidate without a
+   * vector is left out. null when nothing can be compared: no seed has a vector, or no candidate has.
+   */
+  storySimilarity(seedSeriesIds: string[], candidateSeriesIds: string[]): Map<string, number> | null
+  /**
+   * The same for recommend (StorySimilarity in types.ts), where the visitor's own words can stand in for a
+   * liked series or join it. An empty map when there is nothing to compare.
+   */
+  similarStories(query: { seedSeriesIds: string[]; words: string | null }, seriesIds: string[]): Promise<Map<string, number>>
 }
 
 export type Embedder = (texts: string[]) => Promise<ArrayLike<number>[]>
@@ -120,6 +137,12 @@ const CANON: Record<string, string> = {
   children: 'child', kid: 'child', kids: 'child',
   wings: 'wing', horns: 'horn', ears: 'ear', books: 'book', eyes: 'eye', eyed: 'eye', haired: 'hair',
   elven: 'elf', elves: 'elf', magician: 'witch', mage: 'witch', wizard: 'witch', sorceress: 'witch',
+  bunny: 'rabbit', bunnies: 'rabbit', raspberries: 'berry', raspberry: 'berry', strawberries: 'berry', strawberry: 'berry', berries: 'berry',
+  blouse: 'shirt', tshirt: 'shirt', trousers: 'pants', pants: 'pants', pant: 'pants', jeans: 'pants', cape: 'cloak', sneakers: 'shoe', boots: 'boot',
+  smartphone: 'phone', cellphone: 'phone', football: 'soccer', jewel: 'gem', jewels: 'gem', crystal: 'gem', crystals: 'gem', diamond: 'gem', gemstone: 'gem',
+  pavilion: 'temple', pagoda: 'temple', shrine: 'temple', lamp: 'lantern', streetlight: 'lantern', broken: 'cracked', shattered: 'cracked', mist: 'fog', misty: 'fog', foggy: 'fog',
+  bucket: 'basket', throne: 'chair', underwater: 'sea', flame: 'fire', flames: 'fire', kissing: 'kiss', smoking: 'cigarette', building: 'city', buildings: 'city', cityscape: 'city', skyline: 'city',
+  bookshelf: 'book', bookshelves: 'book', notebook: 'book', moonlight: 'moon', earrings: 'earring', plaid: 'plaid', checkered: 'plaid', stripes: 'striped', robes: 'robe', hanfu: 'robe',
   bedroom: 'bed', classroom: 'school', livingroom: 'living', motorbike: 'motorcycle', bike: 'bicycle', robots: 'robot', android: 'robot', mecha: 'robot',
 }
 
@@ -194,11 +217,21 @@ const TH_COLOUR: [string, string][] = [
   ['น้ำเงิน', 'blue'], ['ฟ้า', 'blue'], ['ม่วง', 'purple'], ['ดำ', 'black'], ['ขาว', 'white'], ['เทา', 'grey'], ['เงิน', 'silver'], ['น้ำตาล', 'brown'],
 ]
 const TH_COLOUR_RE = TH_COLOUR.map(([th]) => th).join('|')
+const TH_HAIR: Record<string, string> = { ยาว: 'long', สั้น: 'short', บ๊อบ: 'short', แกละ: 'twintails', หางม้า: 'ponytail', เปีย: 'braid' }
 const colourOf = (th: string) => TH_COLOUR.find(([t]) => t === th)?.[1] ?? ''
 
-/** Longest first where one contains another. [Thai, English as coverTokens reads it]. */
-const TH_WORDS: [string, string][] = [
+/** [Thai, English as coverTokens reads it]. Sorted below, so the order here is free. */
+const TH_WORD_LIST: [string, string][] = [
+  // Words that only look like one of those below: read, and worth nothing.
+  ['เนื้อเรื่อง', ''], ['แตกต่าง', ''],
   ['ห้องนั่งเล่น', 'living room'], ['ห้องเรียน', 'classroom school'], ['ห้องนอน', 'bedroom'], ['ห้องสมุด', 'library'], ['ห้องครัว', 'kitchen'],
+  ['ชั้นหนังสือ', 'bookshelf'], ['ใต้ทะเล', 'underwater'], ['ใต้น้ำ', 'underwater'], ['หน้าผา', 'cliff'], ['ดาดฟ้า', 'rooftop'], ['ห้องน้ำ', 'bathroom'],
+  ['ชุดกะลาสี', 'sailor uniform'], ['เครื่องแบบ', 'uniform'], ['นักเรียน', 'school uniform'], ['ชุดจีน', 'robe'], ['จีนโบราณ', 'robe'], ['ชุดสูท', 'suit'], ['สูท', 'suit'], ['ทักซิโด้', 'suit'],
+  ['ถุงมือ', 'glove'], ['ผ้าคลุม', 'cloak'], ['เสื้อคลุม', 'coat'], ['แจ็กเก็ต', 'jacket'], ['แจ็คเก็ต', 'jacket'], ['เสื้อเชิ้ต', 'shirt'], ['เสื้อยืด', 'shirt'], ['เสื้อ', 'shirt'], ['กางเกง', 'pants'], ['บิกินี่', 'bikini swimsuit'],
+  ['เนกไท', 'necktie tie'], ['เนคไท', 'necktie tie'], ['โบว์', 'bow'], ['ต่างหู', 'earring'], ['สร้อย', 'necklace'], ['รองเท้าบูท', 'boot'], ['รองเท้าบู๊ต', 'boot'], ['รองเท้า', 'shoe'], ['ลายทาง', 'striped'], ['ลายสก็อต', 'plaid'], ['ลายสก๊อต', 'plaid'],
+  ['บุหรี่', 'cigarette'], ['จูบ', 'kiss'], ['ลูกฟุตบอล', 'soccer ball'], ['ฟุตบอล', 'soccer ball'], ['บาสเกตบอล', 'basketball'], ['ตุ๊กตาหมี', 'teddy bear'], ['หมี', 'bear'], ['ไก่', 'chicken'], ['ผลไม้', 'fruit'],
+  ['สตรอว์เบอร์รี', 'strawberry'], ['สตรอเบอร์รี', 'strawberry'], ['ตะกร้า', 'basket'], ['ถังไม้', 'wooden basket'], ['อัญมณี', 'gem'], ['เพชรพลอย', 'gem'], ['มีเขา', 'horn'], ['กระเป๋า', 'bag'], ['กล่อง', 'box'], ['จาน', 'plate'], ['เนื้อ', 'meat'],
+  ['ศาลา', 'pavilion'], ['ตึก', 'building'], ['รั้ว', 'fence'], ['หมอก', 'fog'], ['แตก', 'cracked'], ['ถนน', 'street'], ['บัลลังก์', 'throne'], ['โซ่', 'chain'], ['วิ่งเล่น', 'running'], ['คาตานะ', 'sword'], ['ดอกกุหลาบ', 'flower'], ['ดอกซากุระ', 'blossom'], ['ดอก', 'flower'], ['มีด', 'knife'], ['หอก', 'spear'],
   ['ชุดนักเรียน', 'school uniform'], ['ชุดว่ายน้ำ', 'swimsuit'], ['ชุดเกราะ', 'armor'], ['ชุดเมด', 'maid'], ['ชุดแต่งงาน', 'wedding dress'], ['ชุดเจ้าสาว', 'wedding dress'],
   ['เด็กผู้หญิง', 'girl'], ['เด็กผู้ชาย', 'boy'], ['ผู้หญิง', 'girl'], ['ผู้ชาย', 'boy'], ['หญิงสาว', 'girl'], ['ชายหนุ่ม', 'boy'], ['สาวน้อย', 'girl'], ['เด็กสาว', 'girl'], ['เด็กหนุ่ม', 'boy'],
   ['สองคน', '2'], ['สามคน', '3'], ['คนเดียว', '1'], ['คู่รัก', '2'],
@@ -213,13 +246,20 @@ const TH_WORDS: [string, string][] = [
   ['หูแมว', 'cat ear'], ['หูสัตว์', 'animal ear'], ['ปีก', 'wing'], ['หาง', 'tail'], ['เอลฟ์', 'elf'], ['แม่มด', 'witch'], ['อัศวิน', 'knight'], ['เจ้าหญิง', 'princess'], ['เจ้าชาย', 'prince'], ['ปีศาจ', 'demon'],
   ['แก้ว', 'cup'], ['เค้ก', 'cake'], ['อาหาร', 'food'], ['กีตาร์', 'guitar'], ['มือถือ', 'phone'], ['โทรศัพท์', 'phone'], ['กล้อง', 'camera'], ['ตุ๊กตา', 'doll'], ['หมอน', 'pillow'],
   ['ภาพถ่าย', 'photo'], ['รูปถ่าย', 'photo'],
+  ['ชูสองนิ้ว', 'peace sign'], ['ยกสองนิ้ว', 'peace sign'], ['ชูนิ้วโป้ง', 'thumbs up'], ['โบกมือ', 'waving'], ['พนมมือ', 'praying'], ['ขยิบตา', 'winking'], ['หลับตา', 'closed eyes'],
   ['หุ่นยนต์', 'robot'], ['มอเตอร์ไซค์', 'motorcycle'], ['รถยนต์', 'car'], ['เครื่องบิน', 'airplane'], ['ยานอวกาศ', 'spaceship'], ['เรือ', 'boat'], ['โครงกระดูก', 'skeleton'], ['หัวกะโหลก', 'skull'],
   ['หน้ากาก', 'mask'], ['เลือด', 'blood'], ['เปลวไฟ', 'fire'], ['นาฬิกา', 'clock'], ['กระจก', 'mirror'], ['เปียโน', 'piano'], ['ไวโอลิน', 'violin'], ['โคมไฟ', 'lantern'], ['เทียน', 'candle'], ['บันได', 'stairs'],
   ['สะพาน', 'bridge'], ['ศาลเจ้า', 'shrine'], ['วัด', 'temple'], ['สวน', 'garden'], ['ทุ่งหญ้า', 'grass field'], ['ม้านั่ง', 'bench'], ['ระเบียง', 'balcony'], ['ผีเสื้อ', 'butterfly'], ['ปลา', 'fish'], ['งู', 'snake'], ['หมาป่า', 'wolf'], ['จิ้งจอก', 'fox'],
 ]
 
+/** Longest first, so that a word inside a longer one ("นักเรียน" in "โรงเรียน", "หมา" in "หมาป่า") is never taken for it. */
+const TH_WORDS = [...TH_WORD_LIST].sort((a, b) => b[0].length - a[0].length)
+
 /** English cover text read out of a Thai description: "ผู้หญิงนั่งอยู่บนโซฟา ผมสีเหลือง" -> "blonde hair girl sit sofa". */
-export function thaiCoverText(text: string): string {
+export const thaiCoverText = (text: string): string => readThaiCover(text).english
+
+/** The same, and what was left of the text: the more of it was read, the surer it is about a cover. */
+function readThaiCover(text: string): { english: string; rest: string } {
   const parts: string[] = []
   let rest = text
   const take = (re: RegExp, to: (m: RegExpExecArray) => string) => {
@@ -229,16 +269,18 @@ export function thaiCoverText(text: string): string {
     })
   }
   // "ผม" is also "I": it is hair only in front of a colour.
-  take(new RegExp(`ผม\\s*(?:สี)?\\s*(${TH_COLOUR_RE})`, 'g'), (m) => `${colourOf(m[1])} hair`)
+  // "ผมยาวสีม่วง", "ผมแกละสีดำ": the length or the way it is worn may stand in between.
+  take(new RegExp(`ผม\\s*(ยาว|สั้น|แกละ|หางม้า|เปีย|ตรง|หยิก|ลอน|บ๊อบ)?\\s*(?:สี)?\\s*(${TH_COLOUR_RE})`, 'g'), (m) => `${TH_HAIR[m[1]] ?? ''} ${colourOf(m[2])} hair`.trim())
   take(new RegExp(`(?:ดวง)?ตา\\s*(?:สี)?\\s*(${TH_COLOUR_RE})`, 'g'), (m) => `${colourOf(m[1])} eyes`)
-  take(new RegExp(`(?:ชุด|เสื้อ|กระโปรง|เดรส)\\s*(?:สี)?\\s*(${TH_COLOUR_RE})`, 'g'), (m) => `${colourOf(m[1])} dress`)
+  take(new RegExp(`(?:เสื้อ)(?:เชิ้ต|ยืด)?\\s*(?:สี)?\\s*(${TH_COLOUR_RE})`, 'g'), (m) => `${colourOf(m[1])} shirt`)
+  take(new RegExp(`(?:ชุด|กระโปรง|เดรส)\\s*(?:สี)?\\s*(${TH_COLOUR_RE})`, 'g'), (m) => `${colourOf(m[1])} dress`)
   for (const [th, en] of TH_WORDS) {
     if (!rest.includes(th)) continue
     parts.push(en)
     rest = rest.split(th).join(' ')
   }
   take(new RegExp(`สี\\s*(${TH_COLOUR_RE})`, 'g'), (m) => colourOf(m[1]))
-  return parts.join(', ')
+  return { english: parts.filter(Boolean).join(', '), rest }
 }
 
 /** Cover terms in Thai, for the reason shown on a card. Unknown terms stay in English. */
@@ -249,6 +291,12 @@ const TERM_TH: Record<string, string> = {
   swimsuit: 'ชุดว่ายน้ำ', armor: 'ชุดเกราะ', dress: 'กระโปรง', bed: 'เตียง', chair: 'เก้าอี้', window: 'หน้าต่าง', wing: 'ปีก', elf: 'เอลฟ์', witch: 'แม่มด', knight: 'อัศวิน', princess: 'เจ้าหญิง',
   photo: 'ภาพถ่าย', illustration: 'ภาพวาด', living: 'ห้องนั่งเล่น', kitchen: 'ครัว', cup: 'แก้ว', cake: 'เค้ก', food: 'อาหาร', phone: 'โทรศัพท์', '2': 'สองคน', '1': 'หนึ่งคน',
   'hair:long': 'ผมยาว', 'hair:short': 'ผมสั้น', 'hair:twintails': 'ผมทวินเทล', 'hair:ponytail': 'ผมหางม้า',
+}
+/** Thai for a term that has no entry above: the word list read backwards. */
+const TERM_TH_FROM_WORDS = new Map<string, string>()
+for (const [th, en] of TH_WORD_LIST) {
+  const tokens = coverTokens(en)
+  if (tokens.length === 1 && !TERM_TH_FROM_WORDS.has(tokens[0])) TERM_TH_FROM_WORDS.set(tokens[0], th)
 }
 const COLOUR_TH: Record<string, string> = Object.fromEntries([...TH_COLOUR].reverse().map(([th, en]) => [en, th]))
 COLOUR_TH.blonde = 'บลอนด์'
@@ -262,7 +310,7 @@ export function coverReason(terms: string[], lang: Lang): string {
   const shown = [...terms.filter((t) => !t.includes(':') && !covered.has(t) && t !== 'hair' && t !== 'eye'), ...fields].slice(0, 6)
   const one = (t: string) => {
     const [field, value] = t.split(':')
-    if (value === undefined) return lang === 'th' ? (TERM_TH[t] ?? (COLOURS.has(t) ? `สี${COLOUR_TH[t] ?? t}` : t)) : t
+    if (value === undefined) return lang === 'th' ? (TERM_TH[t] ?? TERM_TH_FROM_WORDS.get(t) ?? (COLOURS.has(t) ? `สี${COLOUR_TH[t] ?? t}` : t)) : t
     if (lang !== 'th') return `${value} ${field === 'eye' ? 'eyes' : field}`
     return TERM_TH[t] ?? `${field === 'hair' ? 'ผม' : 'ตาสี'}${COLOUR_TH[value] ?? value}`
   }
@@ -308,17 +356,10 @@ export function storyTokens(text: string): string[] {
 }
 
 const COVER_WORDS = /หน้าปก|บนปก|ภาพปก|รูปปก|ปก(?:เป็น|มี|คือ|รูป|หนังสือ|สี)|\bcovers?\b/i
-const NO_TITLE =
-  /(?:จำ|นึก|รู้|ทราบ)ชื่อ(?:เรื่อง|หนังสือ|นิยาย|มังงะ|การ์ตูน)?(?:นี้|นั้น)?(?:ไม่|ม่าย|มิ)|ไม่(?:รู้|ทราบ|แน่ใจ)(?:ว่า)?ชื่อ|ลืมชื่อ|(?:can'?t|cannot|can ?not|don'?t|do not|couldn'?t)\s+(?:remember|recall|know|think of)\s+(?:the|its|what the)?\s*(?:title|name)|(?:forgot|forgotten|forget)\s+(?:the|its)?\s*(?:title|name)/i
+export { looksLikeDescription } from '../../_shared/chat-refusal.ts'
 
 /** The text says what is on a cover. */
 export const aboutCover = (text: string) => COVER_WORDS.test(text)
-
-/**
- * The visitor says they cannot name the book, or says what its cover shows: a request for
- * find_by_description. Deliberately narrow; everything else is left to the model.
- */
-export const looksLikeDescription = (text: string) => NO_TITLE.test(text) || /หน้าปก|บนปก|ปก(?:เป็น|มี)|\bthe cover (?:shows|has|is|was|had)\b|\bon the cover\b/i.test(text)
 
 // ---------------------------------------------------------------------------
 // BM25 over an inverted index held in typed arrays (the manga set is 35k books)
@@ -436,6 +477,13 @@ const pictureOf = (cover: string) =>
     .filter((l) => !/^\s*text\s*:/i.test(l))
     .join('\n')
 
+/**
+ * Eye colours are not searched: against 42 covers checked by eye only about two in three were right, so
+ * newer descriptions leave them out. In a query they are dropped too, or a visitor who remembers "red eyes"
+ * would ask for a word no cover can have.
+ */
+const withoutEyes = (tokens: string[]) => tokens.filter((t) => t !== 'eye' && !t.startsWith('eye:'))
+
 const NOVELS = new Set(['novel', 'light_novel'])
 /** "นิยาย" is both novel and light novel to a visitor, so one asks for both. */
 const typeMatches = (wanted: string | null, actual: string | null) => !wanted || wanted === actual || (NOVELS.has(wanted) && NOVELS.has(actual ?? ''))
@@ -443,12 +491,13 @@ const typeMatches = (wanted: string | null, actual: string | null) => !wanted ||
 /** Genre names a visitor's Thai words point at (the catalog writes genres in English). */
 const TH_GENRES: [RegExp, string][] = [
   [/โรแมนติก|โรมานซ์|รักโรแมน|ความรัก|แนวรัก|romance|romantic/i, 'romance'], [/แฟนตาซี|fantasy/i, 'fantasy'], [/ต่างโลก|อิเซไค|isekai/i, 'isekai'], [/ตลก|คอมเมดี้|comedy/i, 'comedy'],
-  [/สยองขวัญ|ผี|horror/i, 'horror'], [/สืบสวน|ปริศนา|mystery/i, 'mystery'], [/แอ็?คชั่น|ต่อสู้|action/i, 'action'], [/ดราม่า|drama/i, 'drama'], [/ชีวิตประจำวัน|slice of life/i, 'slice of life'],
+  [/สยองขวัญ|ผี|horror/i, 'horror'], [/สืบสวน|ปริศนา|mystery/i, 'mystery'], [/แอ็?[คก]ชั่?น|ต่อสู้|action/i, 'action'], [/ดราม่า|drama/i, 'drama'], [/ชีวิตประจำวัน|slice of life/i, 'slice of life'],
   [/โรงเรียน|school/i, 'school'], [/ไซไฟ|วิทยาศาสตร์|sci-?fi/i, 'sci-fi'], [/ผจญภัย|adventure/i, 'adventure'], [/ยูริ|yuri/i, 'yuri'], [/วาย|boys.? love|\bbl\b/i, 'boys love'],
 ]
 
-// Bars a signal has to clear. Set on the hosted light novels and novels with the sample of 216 described
-// covers (prompts/chatbot.local-eval-describe.md has the numbers).
+// Bars a signal has to clear. The story bars were set on the hosted light novels and novels; the cover bars on
+// the 42 descriptions of scripts/describe/gold/covers.json against an index of 1,022 covers
+// (node scripts/describe/eval-search.mjs).
 export const BARS = {
   /** Cover keywords (the model's, or read from Thai): share of their weight found in the description. */
   cover: 0.6,
@@ -465,9 +514,29 @@ export const BARS = {
   embedMargin: 0.04,
   /** Cosine this far above the bar counts as a full match. */
   embedSpan: 0.12,
+  /**
+   * Covers, when the index has enough vectors to say what is usual (30): words and vectors rank together,
+   * coverage + coverVector x (spreads above the average of the English keywords + of the visitor's sentence).
+   * Either alone put the right cover first for 5 to 7 of 21 descriptions, together for 11. The share: 0.2 kept 32 of 42 in the first six, 0.1 kept 29.
+   */
+  coverVector: 0.2,
+  /** That sum for a cover where everything agrees: it counts as 1. */
+  coverFull: 2,
+  /** A cover without enough of the words is still a candidate when its vector is this close, and this far above the usual. */
+  coverClose: 0.66,
+  coverSpreads: 1.8,
   /** Candidates below this share of the top score are dropped. */
   keep: 0.55,
+  /** The same for covers ranked by words and vectors together, whose scores lie closer. */
+  keepCover: 0.4,
 }
+
+/**
+ * Where a story's closeness starts and ends, in spreads from the average of the catalog (see closeness). Even on
+ * both sides, so an ordinary pair gets 0.5, the same as a series without data: having no synopsis must not win.
+ * Measured on 40 seeds x 8,069 series: middle 0.51, two shared genres 0.56, the nearest neighbour 0.94.
+ */
+export const STORY_SCALE = { far: -4, close: 4 }
 
 const dot = (a: ArrayLike<number>, b: ArrayLike<number>) => {
   let s = 0
@@ -482,10 +551,31 @@ function unit(v: ArrayLike<number>): Float32Array {
   return out
 }
 
+/** Share of a Thai description that has to be cover words for it to be about the cover without saying "ปก". */
+const COVER_SHARE = 0.45
+/** Letters left of a Thai description once its cover words are taken out, as the share that was read. */
+function coverShare(text: string): number {
+  const letters = (t: string) => t.replace(/[^\p{L}\p{M}\p{N}]/gu, '').length
+  const all = letters(text)
+  return all ? 1 - letters(readThaiCover(text).rest) / all : 0
+}
+
+/** The words are about the cover (they say so, or are mostly things a cover shows), not about the story. */
+export const describesCover = (text: string) => aboutCover(text) || coverShare(text) >= COVER_SHARE
+
+/** One address, however it was written: two records of a book may have it percent-encoded and not. */
+function pictureKey(url: string | null): string | null {
+  try {
+    return url?.includes('%') ? decodeURI(url) : url
+  } catch {
+    return url
+  }
+}
+
 const hasThai = (s: string) => /[฀-๿]/.test(s)
 
 export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embedder; embedTimeoutMs?: number } = {}): DescribeIndex {
-  const coverDocs = rows.map((r) => (r.cover ? coverTokens(pictureOf(r.cover)) : []))
+  const coverDocs = rows.map((r) => (r.cover ? withoutEyes(coverTokens(pictureOf(r.cover))) : []))
   const storyDocs = rows.map((r) => storyTokens([r.title, r.series_title && !r.title.includes(r.series_title) ? r.series_title : '', r.synopsis ?? ''].join(' ')))
   const coverIndex = new LexIndex(coverDocs)
   const storyIndex = new LexIndex(storyDocs)
@@ -497,6 +587,7 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
   const describedTypes: Record<string, number> = {}
   let described = 0
   let withSynopsis = 0
+  let borrowedSynopsis = 0
   for (const r of rows) {
     const t = r.item_type ?? 'other'
     types[t] = (types[t] ?? 0) + 1
@@ -505,8 +596,98 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
       describedTypes[t] = (describedTypes[t] ?? 0) + 1
     }
     if (r.synopsis) withSynopsis++
+    if (r.synopsis && r.synopsis_from === 'volume') borrowedSynopsis++
   }
-  const info: DescribeInfo = { books: rows.length, described, with_synopsis: withSynopsis, types, described_types: describedTypes, embeddings: anyVectors && !!options.embed }
+  const info: DescribeInfo = { books: rows.length, described, with_synopsis: withSynopsis, borrowed_synopsis: borrowedSynopsis, types, described_types: describedTypes, embeddings: anyVectors && !!options.embed }
+
+  const excludedOf = (ids: Iterable<string> | undefined) => {
+    const out = new Set(ids ?? [])
+    if (!out.size) return null
+    // A turned-down book takes its other editions with the same cover along: to the visitor it is the same book.
+    const pictures = new Set<string>()
+    for (const r of rows) if (r.cover_url && out.has(r.id)) pictures.add(pictureKey(r.cover_url)!)
+    return (r: DescribeRow) => out.has(r.id) || out.has(r.series_id) || (pictures.size > 0 && r.cover_url !== null && pictures.has(pictureKey(r.cover_url)!))
+  }
+
+  // One story vector per series: the middle of its volumes' synopses.
+  let stories: Map<string, Float32Array> | null = null
+  const seriesStories = () => {
+    if (stories) return stories
+    const parts = new Map<string, Set<Float32Array>>()
+    for (const r of rows) {
+      if (!r.story_vec) continue
+      const set = parts.get(r.series_id)
+      if (set) set.add(r.story_vec)
+      else parts.set(r.series_id, new Set([r.story_vec]))
+    }
+    stories = new Map()
+    for (const [id, set] of parts) {
+      const vectors = [...set]
+      if (vectors.length === 1) {
+        stories.set(id, vectors[0])
+        continue
+      }
+      const sum = new Float32Array(vectors[0].length)
+      for (const v of vectors) for (let i = 0; i < sum.length; i++) sum[i] += v[i]
+      stories.set(id, unit(sum))
+    }
+    return stories
+  }
+
+  /**
+   * bge-m3 gives any two Thai synopses a cosine of 0.4 to 0.6, and how high depends on the text asked with.
+   * So a cosine is read against what the same text scores with the whole catalog: `far` spreads below or at
+   * the average is 0, `close` spreads above it is 1.
+   */
+  function closeness(vec: Float32Array): (other: Float32Array) => number {
+    const all = seriesStories()
+    const step = Math.max(1, Math.floor(all.size / 1500))
+    let n = 0
+    let sum = 0
+    let squares = 0
+    let at = 0
+    for (const v of all.values()) {
+      if (at++ % step) continue
+      const c = dot(vec, v)
+      n++
+      sum += c
+      squares += c * c
+    }
+    const mean = sum / Math.max(1, n)
+    const spread = Math.sqrt(Math.max(0, squares / Math.max(1, n) - mean * mean))
+    // Too few stories to know what is usual: a fixed scale around the usual cosines.
+    const [low, high] = n >= 30 && spread > 0 ? [mean + STORY_SCALE.far * spread, mean + STORY_SCALE.close * spread] : [0.4, 0.8]
+    return (other) => Math.max(0, Math.min(1, (dot(vec, other) - low) / (high - low)))
+  }
+
+  function compareStories(vectors: Float32Array[], seriesIds: string[]): Map<string, number> {
+    const all = seriesStories()
+    const measures = vectors.map(closeness)
+    const out = new Map<string, number>()
+    for (const id of seriesIds) {
+      const v = all.get(id)
+      // Close to one of the liked stories is enough: two liked titles need not be alike.
+      if (v) out.set(id, Math.max(...measures.map((m) => m(v))))
+    }
+    return out
+  }
+
+  const seedVectors = (ids: string[]) => [...new Set(ids)].map((id) => seriesStories().get(id)).filter((v): v is Float32Array => !!v)
+
+  function storySimilarity(seedSeriesIds: string[], candidateSeriesIds: string[]): Map<string, number> | null {
+    const seeds = seedVectors(seedSeriesIds)
+    if (!seeds.length) return null
+    const out = compareStories(seeds, candidateSeriesIds)
+    return out.size ? out : null
+  }
+
+  async function similarStories(query: { seedSeriesIds: string[]; words: string | null }, seriesIds: string[]): Promise<Map<string, number>> {
+    const vectors = seedVectors(query.seedSeriesIds)
+    const words = query.words?.trim()
+    const asked = words && seriesStories().size ? (await embedQuery([words]))?.[0] : null
+    if (asked) vectors.push(asked)
+    return vectors.length ? compareStories(vectors, seriesIds) : new Map()
+  }
 
   async function embedQuery(texts: string[]): Promise<(Float32Array | null)[] | null> {
     if (!options.embed || !anyVectors || texts.every((t) => !t)) return null
@@ -557,15 +738,20 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
     const limit = Math.max(1, Math.min(query.limit ?? 6, 6))
     const description = query.description.trim()
     // Cover side. Keywords: the model's English ones and what the Thai words say. Sentence: an English description as written.
-    const keywordText = [query.cover, thaiCoverText(description)].filter(Boolean).join(', ')
+    // A story mentions things a cover could show ("Chinese", "dressed as a man"): one or two of those, with no word about a
+    // cover, are not a description of one, or every cover with a man in a robe would outrank the one synopsis that fits.
+    const ofCover = describesCover(description)
+    const thaiWords = thaiCoverText(description)
+    const meantAsCover = !!query.cover || ofCover || new Set(coverTokens(thaiWords)).size >= 3
+    const keywordText = [query.cover, meantAsCover ? thaiWords : ''].filter(Boolean).join(', ')
     const sentenceText = hasThai(description) ? '' : description
-    const keywordQuery = coverTokens(keywordText)
-    const sentenceQuery = coverTokens(sentenceText)
+    const keywordQuery = withoutEyes(coverTokens(keywordText))
+    const sentenceQuery = withoutEyes(coverTokens(sentenceText))
     const coverText = [keywordText, sentenceText].filter(Boolean).join(', ')
     // Story side: the visitor's words and the story keywords against synopses and titles.
     // Words about the cover are not the story: a synopsis that mentions a robot on the moon is no match
     // for "a robot on the cover". Then only the story keywords (if the model gave any) are used.
-    const storyText = (aboutCover(description) ? [query.story] : [description, query.story]).filter(Boolean).join(' ')
+    const storyText = (ofCover ? [query.story] : [description, query.story]).filter(Boolean).join(' ')
     const storyQuery = storyTokens(storyText)
     const storyBar = hasThai(storyText) ? BARS.story : BARS.storyLatin
     const wantedGenres = new Set<string>()
@@ -577,9 +763,12 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
     const keywords = plain([...new Set(keywordQuery)]) >= 2 ? coverIndex.score(keywordQuery) : null
     const sentence = plain([...new Set(sentenceQuery)]) >= 3 ? coverIndex.score(sentenceQuery) : null
     const story = storyQuery.length ? storyIndex.score(storyQuery) : null
-    const vectors = await embedQuery([coverText, storyText])
+    // bge-m3 reads Thai as well as English: the visitor's own sentence finds what the word list does not know.
+    const coverSentence = hasThai(description) && ofCover ? description : ''
+    const vectors = await embedQuery([coverText, storyText, coverSentence])
     const coverVec = vectors?.[0] ?? null
     const storyVec = vectors?.[1] ?? null
+    const sentenceVec = vectors?.[2] ?? null
 
     // Vector side: cosines of every book, and the bar this query sets for itself.
     const cosines = (vec: Float32Array | null, pick: (r: DescribeRow) => Float32Array | null | undefined) => {
@@ -592,30 +781,50 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
         cos[i] = dot(vec, v)
         seen.push(cos[i])
       }
+      let mean = 0
+      for (const c of seen) mean += c / seen.length
+      let spread = 0
+      for (const c of seen) spread += (c - mean) ** 2 / seen.length
+      spread = Math.sqrt(spread)
       let bar = BARS.embedFloor
       if (seen.length >= 30) {
         seen.sort((a, b) => b - a)
         bar = Math.max(bar, seen[Math.floor(seen.length * 0.1)] + BARS.embedMargin)
       }
-      return { cos, bar }
+      return { cos, bar, mean, spread, known: seen.length >= 30 && spread > 0 }
     }
     const coverCos = cosines(coverVec, (r) => r.cover_vec)
+    const sentenceCos = cosines(sentenceVec, (r) => r.cover_vec)
     const storyCos = cosines(storyVec, (r) => r.story_vec)
     const sim = (c: { cos: Float32Array; bar: number } | null, i: number) =>
       c && c.cos[i] >= c.bar ? 0.5 + 0.5 * Math.min(1, (c.cos[i] - c.bar) / BARS.embedSpan) : 0
+    /** Spreads above the average cover, for a cover with a vector. */
+    const above = (c: ReturnType<typeof cosines>, i: number) => (c?.known && c.cos[i] > -1 ? (c.cos[i] - c.mean) / c.spread : null)
     const lex = (s: LexScore | null, i: number, bar: number, least: number) =>
       s && s.max > 0 && s.coverage[i] >= bar && s.matched[i] >= least ? s.coverage[i] * (0.6 + 0.4 * (s.bm25[i] / s.max)) : 0
 
+    const excluded = excludedOf(query.excluded)
     const scored: DescribeHit[] = []
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i]
-      if (!typeMatches(query.itemType, row.item_type)) continue
+      if (!typeMatches(query.itemType, row.item_type) || excluded?.(row)) continue
 
       const byKeywords = lex(keywords, i, BARS.cover, 2)
       const bySentence = lex(sentence, i, BARS.coverSentence, 3)
       const lexCover = Math.max(byKeywords, bySentence)
-      const embCover = sim(coverCos, i)
-      const coverScore = Math.max(lexCover, 0.9 * embCover) + 0.1 * Math.min(lexCover, embCover)
+      const embCover = Math.max(sim(coverCos, i), sim(sentenceCos, i))
+      const byEnglish = above(coverCos, i)
+      const byThai = above(sentenceCos, i)
+      let coverScore = 0
+      if (byEnglish !== null || byThai !== null) {
+        const closeEnough = (c: ReturnType<typeof cosines>, z: number | null) => !!c && z !== null && z >= BARS.coverSpreads && c.cos[i] >= BARS.coverClose
+        if (lexCover > 0 || closeEnough(coverCos, byEnglish) || closeEnough(sentenceCos, byThai)) {
+          const words = Math.max(keywords?.coverage[i] ?? 0, bySentence > 0 ? (sentence?.coverage[i] ?? 0) : 0)
+          // Only one of the two was asked: it stands for both.
+          const spreads = (byEnglish ?? byThai ?? 0) + (byThai ?? byEnglish ?? 0)
+          coverScore = Math.max(0.05, Math.min(1, (words + BARS.coverVector * spreads) / BARS.coverFull))
+        }
+      } else coverScore = Math.max(lexCover, 0.9 * embCover) + 0.1 * Math.min(lexCover, embCover)
 
       const lexStory = lex(story, i, storyBar, hasThai(storyText) ? 1 : 3)
       const embStory = sim(storyCos, i)
@@ -637,15 +846,17 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
       })
     }
 
-    scored.sort((a, b) => b.score - a.score || (a.row.edition ? 1 : 0) - (b.row.edition ? 1 : 0) || (a.row.volume ?? 0) - (b.row.volume ?? 0))
+    // Of two records of the same book, the one the synopsis was written for.
+    const borrowed = (h: DescribeHit) => (h.storyScore > 0 && h.row.synopsis_from === 'volume' ? 1 : 0)
+    scored.sort((a, b) => b.score - a.score || borrowed(a) - borrowed(b) || (a.row.edition ? 1 : 0) - (b.row.edition ? 1 : 0) || (a.row.volume ?? 0) - (b.row.volume ?? 0))
     const hits: DescribeHit[] = []
     const perSeries = new Map<string, number>()
     const covers = new Set<string>()
     const top = scored[0]?.score ?? 0
     for (const hit of scored) {
-      if (hits.length >= limit || hit.score < top * BARS.keep) break
+      if (hits.length >= limit || hit.score < top * (hit.coverScore > 0 && (coverCos?.known || sentenceCos?.known) ? BARS.keepCover : BARS.keep)) break
       // The regular and the limited edition share a cover: one card.
-      const coverKey = hit.row.cover_url ?? hit.row.id
+      const coverKey = pictureKey(hit.row.cover_url) ?? hit.row.id
       if (covers.has(coverKey)) continue
       // A story matches every volume of its series: show the series once. A cover match is about one volume.
       const cap = hit.coverScore > 0 ? 3 : 1
@@ -658,10 +869,10 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
     const grams = new Set(trigrams(storyText))
     for (const hit of hits) if (hit.storyScore > 0) hit.snippet = snippetOf(hit.row.synopsis, grams)
 
-    return { hits, embeddings: !!(coverVec || storyVec), asked: { cover: keywordQuery.length + sentenceQuery.length > 0, story: storyQuery.length > 0 } }
+    return { hits, embeddings: !!(coverVec || storyVec || sentenceVec), asked: { cover: keywordQuery.length + sentenceQuery.length > 0, story: storyQuery.length > 0 } }
   }
 
-  return { info, search }
+  return { info, search, storySimilarity, similarStories }
 }
 
 // ---------------------------------------------------------------------------

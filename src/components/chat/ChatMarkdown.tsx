@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { peekChat } from '@/lib/chatStore'
 
 /**
- * The Librarian's small markdown: paragraphs, "- " bullets, **bold** and [text](/app/path) links. Everything else is
+ * Booky's small markdown: paragraphs, "- " bullets, **bold** and [text](/app/path) links. Everything else is
  * plain text. No HTML is ever produced from the stream (React text nodes only); a link is followed only when it is an
  * app path ("/series/..."), never an external URL, and it routes with React Router so the deploy base is respected.
  */

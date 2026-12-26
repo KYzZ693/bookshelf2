@@ -31,16 +31,49 @@ export function encodeVector(values) {
   return bytes.toString('base64')
 }
 
-/** Cover descriptions by cover URL. A real model's description wins over the stub's; the newest wins otherwise. */
+/** Cover descriptions by cover URL. A real model's description wins over the stub's, a newer way of reading over an older one, then the newest row. */
 export function readCovers(file) {
   const byUrl = new Map()
   for (const row of readJsonl(file)) {
     if (!row?.url || !row.description || isEchoedPrompt(row.description)) continue
     const old = byUrl.get(row.url)
-    if (old && old.model !== 'stub' && row.model === 'stub') continue
+    if (old && old.model !== 'stub' && (row.model === 'stub' || (row.v ?? 1) < (old.v ?? 1))) continue
     byUrl.set(row.url, row)
   }
   return byUrl
+}
+
+const byVolume = (a, b) => (a.edition ? 1 : 0) - (b.edition ? 1 : 0) || (a.volume ?? 1.5) - (b.volume ?? 1.5) || String(a.id).localeCompare(String(b.id))
+
+/**
+ * The first volume of every series, for the item types that are read one cover per series (manga).
+ * Regular editions first, then the lowest number; a book without a number stands after volume 1 (it is a
+ * one-shot, or a box set). `has` says whether a row can be the one, e.g. has a cover.
+ */
+export function firstVolumes(rows, has = () => true) {
+  const bySeries = new Map()
+  for (const r of rows) {
+    if (!r.series_id || !has(r)) continue
+    const old = bySeries.get(r.series_id)
+    if (!old || byVolume(r, old) < 0) bySeries.set(r.series_id, r)
+  }
+  return [...bySeries.values()]
+}
+
+/**
+ * Gives every book without a synopsis the one of its series: the first volume that has one. Marked in
+ * synopsis_from, so nothing takes it for the book's own. Changes the rows in place; returns how many.
+ */
+export function borrowSynopses(rows) {
+  const donors = new Map(firstVolumes(rows, (r) => r.synopsis && !r.synopsis_from).map((r) => [r.series_id, r]))
+  let borrowed = 0
+  for (const r of rows) {
+    if (r.synopsis || !donors.has(r.series_id)) continue
+    r.synopsis = donors.get(r.series_id).synopsis
+    r.synopsis_from = 'volume'
+    borrowed++
+  }
+  return borrowed
 }
 
 /** Item types that have a catalog file. */
@@ -102,13 +135,17 @@ export function loadDescribeData(dir, { embedModel = EMBED_MODEL, withVectors = 
         publisher: r.publisher ?? null,
         genres: Array.isArray(r.genres) ? r.genres : [],
         synopsis: r.synopsis ?? null,
+        synopsis_from: r.synopsis_from ?? null,
         cover_url: r.cover_url ?? null,
         cover: description,
         cover_vec: description ? vectorOf(coverEmbedText(description)) : null,
-        story_vec: vectorOf(storyEmbedText(r)),
+        story_vec: null,
       })
     }
   }
+  borrowSynopses(rows)
+  // After borrowing: a borrowed synopsis is the same text as its donor's, so it finds the same vector.
+  for (const r of rows) r.story_vec = vectorOf(storyEmbedText(r))
   const withVec = rows.filter((r) => r.cover_vec || r.story_vec).length
   return { rows, series: readJsonl(f.series).filter((s) => s?.id && s.title), types, stubCovers: stub, vectors: withVec, embedModel }
 }

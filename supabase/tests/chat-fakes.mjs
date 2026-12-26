@@ -1,6 +1,18 @@
 // Test doubles for the Librarian core (supabase/functions/chat/core): a scripted Anthropic client and
 // an in-memory Db with a small catalog. Used by chat.mjs. Nothing here talks to a network.
 
+/** Ports fetch refuses to connect to (the Fetch standard's list, above 1023). Windows here hands ports out from 1024 up. */
+const BLOCKED = new Set([1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080])
+/** Listens on a free local port that fetch can reach; gives back its URL. */
+export async function listen(server) {
+  for (;;) {
+    await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve))
+    const { port } = server.address()
+    if (!BLOCKED.has(port)) return `http://127.0.0.1:${port}`
+    await new Promise((resolve) => server.close(resolve))
+  }
+}
+
 export const id = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
 
 export const P = { luckpim: id(1), phoenix: id(2), empty: id(3), siam: id(4) }
@@ -97,6 +109,7 @@ const fold = (s) => s.toLowerCase().trim()
  * options.collection: { [bookId]: 'owned' | 'want' } for the signed-in visitor.
  * options.fail: { [method]: Error } makes that method reject.
  * options.more: extra series, see makeCatalog. options.merch: { [seriesId]: items }.
+ * options.adjustments: { [seriesId]: -5..5 } = chat_feedback_adjustments is deployed; left out = it is not (null).
  * options.readers: { [seriesId]: count } = series_popularity is deployed; left out = it is not (null).
  */
 export function fakeDb(options = {}) {
@@ -260,6 +273,10 @@ export function fakeDb(options = {}) {
         if (o.special_volume_count || o.merchandise_count) out.set(s.id, { specials: o.special_volume_count, merch: o.merchandise_count })
       }
       return out
+    },
+    async feedbackAdjustments(ids) {
+      if (!options.adjustments) return null
+      return new Map(ids.filter((i) => options.adjustments[i]).map((i) => [i, options.adjustments[i]]))
     },
     async authorReach(names) {
       return new Map(names.map((n) => [n, cat.series.filter((s) => s.author_names.includes(n)).length]))

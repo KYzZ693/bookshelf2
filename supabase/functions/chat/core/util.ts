@@ -1,4 +1,4 @@
-// Small host-neutral helpers for the Librarian core. No Deno or Node globals.
+// Small host-neutral helpers for the chat core. No Deno or Node globals.
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export const isUuid = (v: unknown): v is string => typeof v === 'string' && UUID.test(v)

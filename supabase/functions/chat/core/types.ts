@@ -1,7 +1,7 @@
-// Dependencies of the Librarian core. The Deno entry (../index.ts) and the tests build these;
+// Dependencies of the chat core (Booky). The Deno entry (../index.ts) and the tests build these;
 // the core itself touches no network, clock or environment directly.
 import type Anthropic from '@anthropic-ai/sdk'
-import type { ChatEvent } from '../../_shared/chat-contract.ts'
+import type { ChatAction, ChatCard, ChatEvent, ChatItemRef, ChatRejection, ChatTaste } from '../../_shared/chat-contract.ts'
 import type { DescribeIndex, TitleSuggester } from './describe.ts'
 import type { ModelProvider } from './provider.ts'
 import type { Lang } from './util.ts'
@@ -77,6 +77,8 @@ export interface GenreRow {
   id: string
   name: string
   slug: string
+  /** How many series carry it: a rarer genre says more about a wish. Without it all genres weigh the same. */
+  series_count?: number
 }
 
 /** public.series_overview, the columns the tools read. */
@@ -221,6 +223,8 @@ export interface CollectionEntryRow {
 }
 
 export interface BrowseOptions {
+  /** Only series whose newest volume came out before this day. Read when no genre is asked for. */
+  before?: string
   genreIds: string[]
   itemType: string | null
   publisherId: string | null
@@ -263,8 +267,72 @@ export interface Db {
    * null = the function is not deployed.
    */
   seriesPopularity(ids: string[]): Promise<Map<string, number> | null>
+  /**
+   * What readers' feedback adds to a series' score: -5..5 points, missing = 0 (public.chat_feedback_adjustments).
+   * null = the function is not deployed.
+   */
+  feedbackAdjustments(ids: string[]): Promise<Map<string, number> | null>
   /** For each author name, on how many different series it is credited (counted over its first 80 books). */
   authorReach(names: string[]): Promise<Map<string, number>>
+}
+
+export interface ToolContext {
+  db: Db
+  userId: string | null
+  /** Today's date in Asia/Bangkok, yyyy-mm-dd. */
+  today: string
+  lang: Lang
+  /** The local description index (describe.ts). Without it find_by_description is not offered. */
+  describe?: DescribeIndex | null
+  /** Catalog titles for correcting a misspelt title when a search finds nothing (local server only). */
+  titles?: TitleSuggester | null
+  /** ChatRequest.shown. An array, even an empty one, turns the "fresh" part of the match score on. */
+  shown?: ChatItemRef[]
+  /** ChatRequest.rejected. recommend never returns these series, nor the series of a rejected book. */
+  rejected?: ChatRejection[]
+  /** ChatRequest.taste. Moves the taste part of the score; never sent to the model. */
+  taste?: ChatTaste | null
+  /** How close the stories of series are, from the local description index. */
+  storySimilarity?: StorySimilarity | null
+  /** Genres the visitor said they do not want: recommend leaves series that carry one out. */
+  avoidGenres?: string[]
+  /** The visitor asked what a series is about: without a synopsis, code says so instead of the model. */
+  askedPlot?: boolean
+  /** The visitor asked who made a series: code answers from the catalog's names, or says it has none. */
+  askedWho?: boolean
+  /** The visitor wants old books: recommend keeps to series whose newest volume is years old. */
+  wantOlder?: boolean
+  /** "From another publisher": series whose publishers are to be left out. */
+  otherHousesThan?: string[]
+  /** What the visitor said the story should be about, for storySimilarity. null or absent when they did not. */
+  storyWords?: string | null
+}
+
+export interface StoryQuery {
+  /** The liked series, when the ask is "like X". */
+  seedSeriesIds: string[]
+  /** The visitor's own words about the story, or null. */
+  words: string | null
+}
+
+/**
+ * Compares the stories (synopsis, cover description) of many series with the query, for every id it has data on:
+ * 0 = nothing in common, 0.5 = cannot tell, 1 = as close as stories get. Raw cosines must be stretched to that
+ * scale first. A series without data is left out of the map. It is asked for every candidate at once (up to a
+ * few thousand ids) and is not waited for longer than 1.5 s; failing or being late only means "no data".
+ */
+export type StorySimilarity = (query: StoryQuery, seriesIds: string[]) => Promise<Map<string, number>>
+
+export interface ToolOutcome {
+  /** Sent to the model as the tool result (JSON). */
+  result: unknown
+  /** The whole reply, when code can word it exactly: used instead of the model when code ran the search. */
+  say?: string
+  cards?: ChatCard[]
+  action?: ChatAction
+  isError?: boolean
+  /** recommend only: how each pick was scored. For tests and measurement; never sent to the model or the visitor. */
+  scores?: { id: string; relevance: number; quality: number; catalog: number; taste: number | null }[]
 }
 
 export interface RateLimiter {
@@ -302,6 +370,8 @@ export interface ChatDeps {
   /** Set false to drop eager_input_streaming from the tool definitions (see README, troubleshooting). */
   eagerToolInput?: boolean
   signal?: AbortSignal
+  /** How long the model may take to read a message (intent.ts) before the reply goes on without it. */
+  intentWaitMs?: number
   /**
    * Awaited after validation and the rate limit, before the model is asked: the entry's turn-taking.
    * It may send status lines while the visitor waits, and may throw ChatStop (loop.ts) to end the reply.

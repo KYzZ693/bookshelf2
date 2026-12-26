@@ -211,8 +211,10 @@ export function ollamaProvider(options: OllamaProviderOptions): ModelProvider {
     describePrompt: options.systemPrompt ? DESCRIBE_RULES : DESCRIBE_RULES_LOCAL,
     lenientToolInput: true,
     tidyThai: true,
+    guardMemory: true,
     routeDescriptions: true,
     routeOpenRecommendations: true,
+    readsAsks: true,
     isFinalError: (err) => err instanceof OllamaError && err.status >= 400 && err.status < 500,
 
     start(init: SessionInit): ModelSession {
@@ -356,6 +358,36 @@ export function ollamaProvider(options: OllamaProviderOptions): ModelProvider {
         seed(call, result) {
           messages.push({ role: 'assistant', content: '', tool_calls: [{ function: { name: call.name, arguments: (call.input ?? {}) as Record<string, unknown> } }] })
           messages.push({ role: 'tool', tool_name: result.name, content: result.content })
+        },
+
+        async extract({ note, schema, signal }) {
+          // A model that always reasons would spend the whole answer on it.
+          if (options.think || messages[messages.length - 1].role !== 'user') return null
+          // The same messages, tools and options as the reply, with the note at the very end: all but the last few
+          // lines stays evaluated on the model server and is not read a second time.
+          const asked = messages.map((m, i) => (i === messages.length - 1 ? { ...m, content: `${m.content}\n\n${note}` } : m))
+          const response = await doFetch(`${baseUrl}/api/chat`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            signal,
+            body: JSON.stringify({
+              model: options.model,
+              messages: asked,
+              stream: false,
+              ...(sendThink ? { think: false } : {}),
+              tools,
+              format: schema,
+              options: { num_ctx: options.numCtx, ...(options.numGpu != null ? { num_gpu: options.numGpu } : {}), num_predict: 260, temperature: 0 },
+              ...(options.keepAlive ? { keep_alive: options.keepAlive } : {}),
+            }),
+          })
+          if (!response.ok) {
+            await response.text().catch(() => '')
+            return null
+          }
+          const answer = (await response.json()) as OllamaChunk
+          if (answer.done_reason === 'length' || typeof answer.message?.content !== 'string') return null
+          return JSON.parse(answer.message.content) as unknown
         },
 
         reject(note) {

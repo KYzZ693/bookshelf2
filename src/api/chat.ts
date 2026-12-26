@@ -6,6 +6,19 @@ export interface StreamOptions {
   onEvent: (event: ChatEvent) => void
 }
 
+/** Development only: is the scripted server on? (?chatMock=1 turns it on, ?chatMock=0 off; kept in localStorage.) */
+export function mockOn(): boolean {
+  if (!import.meta.env.DEV) return false
+  try {
+    const flag = new URLSearchParams(window.location.search).get('chatMock')
+    if (flag === '1') localStorage.setItem('chatMock', '1')
+    else if (flag === '0') localStorage.removeItem('chatMock')
+    return localStorage.getItem('chatMock') === '1'
+  } catch {
+    return false
+  }
+}
+
 const EVENT_TYPES = new Set(['status', 'delta', 'cards', 'action', 'done', 'error'])
 
 /** One SSE message ("event: x" and "data: {...}" lines) to a ChatEvent, or null if it is not one of ours. */
@@ -38,16 +51,6 @@ function parseMessage(raw: string): ChatEvent | null {
 export async function streamChat(request: ChatRequest, { signal, onEvent }: StreamOptions): Promise<void> {
   if (import.meta.env.DEV) {
     // Development only: scripted replies while the function is not deployed. Removed from production builds.
-    const mockOn = () => {
-      try {
-        const flag = new URLSearchParams(window.location.search).get('chatMock')
-        if (flag === '1') localStorage.setItem('chatMock', '1')
-        else if (flag === '0') localStorage.removeItem('chatMock')
-        return localStorage.getItem('chatMock') === '1'
-      } catch {
-        return false
-      }
-    }
     if (mockOn()) {
       const { mockStreamChat } = await import('@/lib/chatMock')
       return mockStreamChat(request, { signal, onEvent })
@@ -81,7 +84,7 @@ export async function streamChat(request: ChatRequest, { signal, onEvent }: Stre
     if (body && body.type === 'error') return onEvent(body as ChatEvent)
     if (res.status === 429) return onEvent({ type: 'error', code: 'rate_limited', message: 'Too many messages. Please try again in a little while.' })
     if (res.status === 400) return onEvent({ type: 'error', code: 'bad_request', message: 'That message could not be sent. Please try again.' })
-    return onEvent({ type: 'error', code: 'unavailable', message: 'The Librarian is unavailable right now. Please try again in a moment.' })
+    return onEvent({ type: 'error', code: 'unavailable', message: 'Booky is unavailable right now. Please try again in a moment.' })
   }
 
   const reader = res.body.getReader()

@@ -1,4 +1,4 @@
-# `chat`: the Librarian
+# `chat`: Booky
 
 The Supabase Edge Function behind Book Shelf's chat assistant. The browser posts the conversation
 (`ChatRequest`), the function answers with a stream of `ChatEvent`s (`text/event-stream`). The wire
@@ -25,8 +25,8 @@ run twice without harm.
 
 `supabase db push` also works, but it applies **every** migration that is not yet applied. At the
 time of writing `20261207000100_recommendations.sql` is not applied on the hosted project
-(`get_recommendations` answers "function not found"), so `db push` would apply that one too. The
-Librarian works either way: without `get_recommendations` it recommends by shared genres.
+(`get_recommendations` answers "function not found"), so `db push` would apply that one too.
+Booky works either way: without `get_recommendations` it recommends by shared genres.
 
 ### 2. Set the secrets
 
@@ -103,7 +103,7 @@ same call. To turn it off, remove the `betas` / `fallbacks` line in `core/provid
 - 60 messages an hour signed in, 15 signed out (`core/limits.ts`). Over the limit the visitor is
   told in how many minutes to try again.
 - A request holds at most 20 turns, each visitor message at most 800 characters.
-- At most 6 rounds of catalog lookups per reply; then the Librarian answers with what it has.
+- At most 6 rounds of catalog lookups per reply; then Booky answers with what it has.
 - `max_tokens` 4096 per model call.
 
 `chat_usage` stores `user:<uid>` or `ip:<hash>`, the hour, and a count. No address and no text.
@@ -114,7 +114,7 @@ Rows older than two days are deleted by `chat_take` itself.
 Nine tools, all reads (`core/tools.ts`): `search_catalog`, `get_series`, `get_book`,
 `check_availability`, `recommend`, `new_releases`, `list_publishers`, `my_shelf`, `open_page`.
 `open_page` can only produce the app's own pages (`core/routes.ts`): `/`, `/search`, `/new`,
-`/series/:id`, `/book/:id`, `/merch/:id`, `/merchandise`, `/collection`, `/profile`. `/admin` and
+`/series/:id`, `/book/:id`, `/merch/:id`, `/merchandise`, `/collection`, `/profile`, `/ask`. `/admin` and
 external URLs are refused on the server.
 
 The assistant's instructions and its guide to the site are in `core/systemPrompt.ts`. (`core/systemPromptLocal.ts` is the shorter copy the local model gets; keep the two in step.) When the UI
@@ -123,12 +123,12 @@ changes (a button is renamed, a page is added), update the "Site guide" there an
 Two things about the data that shape its answers today:
 
 - Every series on the hosted catalog has the status "ongoing"; none is marked completed. Asked for
-  finished series, the Librarian says the catalog cannot tell, and recommends without that filter.
+  finished series, Booky says the catalog cannot tell, and recommends without that filter.
 - Recommendations are ordered by relevance first (shared genres, the same author, the site's own
   `get_recommendations` when it exists), then by a quality number built from catalog facts: special
   editions, merchandise, how long the series runs, and whether a volume came out in the last twelve
   months. The weights and the reasoning are in `core/recommendScore.ts`. The catalog has no ratings
-  or sales figures, so the Librarian states the fact ("4 special editions") and never says
+  or sales figures, so Booky states the fact ("4 special editions") and never says
   "popular" or "best-selling".
 - Many books on the hosted catalog have no publication date, so "still coming out" only shows for
   publishers that record dates.
@@ -138,7 +138,7 @@ Two things about the data that shape its answers today:
 `supabase/migrations/20261222000200_series_popularity.sql` adds `series_popularity(ids)`: how many
 readers have each series on their shelf (owned or wishlist). It returns counts only, and 0 for any
 series with fewer than 5 readers, so a count never points at one person. When the function exists
-the Librarian folds that count into quality with the largest weight and may say "on 12 readers'
+Booky folds that count into quality with the largest weight and may say "on 12 readers'
 shelves"; when it does not (today), it is skipped silently.
 
 It is **not applied**. Applying it is the owner's call. It belongs with the two other migrations
@@ -147,12 +147,45 @@ that are waiting: `20261207000100_recommendations.sql` (the site's "Recommended 
 function is deployed). Paste each file into the SQL Editor, or run `supabase db push` once to apply
 all three. Nothing needs redeploying afterwards: the function looks for it on every request.
 
+## Before the model speaks
+
+`core/intent.ts` and `core/plan.ts` read the newest message first; the model explains what code found.
+
+1. **Is the last answer being turned down?** ("ไม่ใช่", "เคยอ่านแล้ว", "not this one", mixed wording.)
+   Decided by rules in code, which leave ordinary sentences with "ไม่ใช่" alone. The browser's marks
+   (`rejected`) count as well.
+2. **What must not come back**: everything in `rejected`; after a typed refusal also the newest six
+   cards of `shown` per refusal in a row, and the titles named or linked in those replies. `recommend`
+   and `find_by_description` leave them out. `search_catalog` and `check_availability` do not: a title
+   asked for by name is always found.
+3. **Search again** with the earlier wishes plus the new ones. Every second refusal in a row without a
+   new clue gets one question instead of another list; it is composed in code, without the model.
+4. **The model's reading** (a small JSON, `INTENT_SCHEMA`) is asked for only when the rules cannot read
+   the wish, or for the English keywords of a described cover. It is checked against the visitor's own
+   words. Late (12 s), failed or unusable: the reply goes on as if it had not been asked.
+
+On Claude only refusals and answers to Booky's question are searched by code; first questions stay with
+the model and its tools. The log gets `{at:"intent"}`, `{at:"routed"}` and `{at:"asked"}` lines with
+numbers and tool names, never words of the visitor.
+
+### The score on a card
+
+`match` (0-100) says how well a pick fits this request: the request, the visitor's taste (kept on
+their device, sent as ids, never put into the prompt), catalog details, not suggested before. It is not
+a rating. A book found by its cover gets the share of the details given that its description has; one
+found by its story gets no score, because there is nothing to count.
+
+When `chat_feedback_adjustments` exists (`20261226000100_chat_feedback.sql`, **not applied** today) its
+small number per series moves the catalog part up or down a little. Without the function it is skipped.
+
 ## Layout
 
 ```
 chat/index.ts            Deno entry: CORS, who is asking, clients, streaming response
 chat/deno.json           pinned imports (@anthropic-ai/sdk, @supabase/supabase-js)
-chat/core/loop.ts        validate -> rate limit -> tool loop -> events
+chat/core/loop.ts        validate -> rate limit -> plan -> tool loop -> events
+chat/core/intent.ts      what the message asks for, and whether it turns the last answer down
+chat/core/plan.ts        what is searched before the model speaks, and what is left out
 chat/core/tools.ts       tool definitions and handlers
 chat/core/recommendScore.ts  the quality number behind recommend's order, and its weights
 chat/core/provider.ts    the model interface the loop speaks
@@ -162,6 +195,7 @@ chat/core/supabaseDb.ts  the catalog reads, over a Supabase client
 chat/core/routes.ts      pages open_page may produce
 chat/core/validate.ts, sse.ts, limits.ts, util.ts, types.ts
 _shared/chat-contract.ts copy of src/types/chat.ts
+_shared/chat-refusal.ts reads "not this"; the browser imports the same file (src/lib/chatSession.ts)
 ```
 
 `core/` has no Deno or Node globals, so the tests run it under Node.
@@ -176,7 +210,7 @@ ANTHROPIC_API_KEY=sk-ant-... npm run test:chat   # also sends three real questio
 
 ## Troubleshooting
 
-Every failure reaches the visitor as "The Librarian cannot answer right now"; the log line says why.
+Every failure reaches the visitor as "Booky cannot answer right now"; the log line says why.
 
 | Log line | Meaning | Fix |
 | --- | --- | --- |

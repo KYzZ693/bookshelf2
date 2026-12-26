@@ -262,3 +262,43 @@ Still the owner's: `npm run describe:full` (about 6 h, overnight; only 225 of 5,
 Paused 2026-12-22 (owner's request). The owner approved applying the three migrations and pasted the combined SQL into the SQL Editor, but a check through the publishable key afterwards found none of them (`get_recommendations`, `series_popularity`, `chat_take` all PGRST202, `chat_usage` PGRST205). Next: find out what the SQL Editor's Results said (an error, another project, a selection, or a schema cache that needs `notify pgrst, 'reload schema';`), then verify again. The local chat server was stopped and the models unloaded to free the GPU.
 
 Applied 2026-12-22 (owner approved, owner ran the combined SQL in the SQL Editor): `20261207000100_recommendations`, `20261222000100_chat_usage`, `20261222000200_series_popularity`. Checked through the API: `get_recommendations` returns 6 rows for anon (about 2 s, under the 3 s limit); `series_popularity` returns 100 rows in 0.24 s, all 0 (no series has 5 readers yet); `chat_take` and `chat_usage` are denied to anon (42501) and work for service_role. The service-role check wrote one `chat_usage` row (subject `opus-verify`); the function's housekeeping removes it after two days.
+
+## Librarian v2 (2026-12-26)
+
+Visible name: Booky. Plan: `chatbot-v2.workflow.md`. Numbers and transcripts: `chatbot-v2.eval-before.md`, `chatbot-v2.eval-after.md`.
+
+### Built
+- Code reads the message first (`core/intent.ts`, `core/plan.ts`): refusals, genre, format, length, publisher. It runs the search itself and the model explains the result. What was turned down cannot come back; after two misses in a row Booky asks one question.
+- Recommendations have a match score with its parts, spread over publishers and older titles (`core/recommend.ts`). The score says how well a book fits the request, never how popular it is.
+- Votes on a reply and on each card, with an optional reason and note. They count at once on the device. With the migration they are also saved, undo deletes the saved row, and several people's votes move a book's score a little. "Already read", "not the one I meant" and "wrong information" do not count against a book.
+- A full page at `/ask`, a wider panel, entries in the navbar, on the home page and in search, and an admin page for the feedback.
+- Description search: better cover reading for new covers, first volumes of manga, story similarity.
+- The browser and the server read "not this" with one file, `supabase/functions/_shared/chat-refusal.ts`.
+
+### Measured (qwen3:8b on this machine)
+
+| | Before | After |
+|---|---|---|
+| Rejected cards that came back, 22 refusals | 23 | 0 |
+| Right tool | 28/40 | 40/40 |
+| Phoenix Next + Luckpim share of picks | 37.5% | 18.1% |
+| Publishers among the picks | 24 | 27 |
+| Book found from a description, first six | 3/8 | 8/8, but the last three were fixed after looking at them |
+| Same, on 42 covers nobody tuned on | not measured | 19/42 (45%); **the bar of 80% is missed** |
+| Median reply | 7.0 s | 5.3 s |
+
+Tests: `test:chat` 299 + 113 + 163 + 149 + 17, `test:chat:feedback` 189, `test:db` 457, all passed. Typecheck, build and `check:bundle` pass (budgets unchanged).
+
+### The owner has to
+1. Apply `supabase/migrations/20261226000100_chat_feedback.sql` to the hosted database. Until then votes work on the visitor's device only.
+2. Run `npm run describe:full` (`OLLAMA_URL` pointing at the Ollama to use). Only 1,022 of 40,492 covers are described. `describe:status` estimates about 17 hours for the light novels, novels and first volumes of manga; it can be stopped and continued.
+3. Restart the local chat server (`npm run chat:local`) to load the new code, and again after the index run.
+4. Merge and deploy: committed on `librarian-v2` only, nothing pushed.
+
+### Open
+- Finding a book by its cover: see the table. Measure again after the full index run, on descriptions nobody has worked with.
+- The 8B model sometimes answers a follow-up about a shown book without looking it up, and claims a theme for picks that were only compared with it.
+- Most picks for one genre and type score 100, so the score does not separate them.
+- A vote cast just before closing the tab may not reach the server (the request is not kept alive).
+- The browser sends at most 60 turned-down items: those of this conversation first, then the "already read" ones from others.
+- Claude as the model was tested with fakes only: no API key here.

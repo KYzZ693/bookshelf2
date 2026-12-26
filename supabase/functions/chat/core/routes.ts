@@ -1,4 +1,4 @@
-// The pages the Librarian may offer or open. Anything else (admin, auth pages, external URLs) is refused
+// The pages Booky may offer or open. Anything else (admin, auth pages, external URLs) is refused
 // here, on the server, so a navigate action can only ever point inside the public app.
 import { isUuid, parseIsoDate } from './util.ts'
 
@@ -28,6 +28,7 @@ const NO_PARAMS: Record<string, ParamCheck> = {}
 /** Query parameters each page actually reads (src/pages/*.tsx, src/api/search.ts). */
 const STATIC_ROUTES: Record<string, Record<string, ParamCheck>> = {
   '/': NO_PARAMS,
+  '/ask': NO_PARAMS,
   '/search': {
     q: text,
     publishers: listOf(uuid),
@@ -94,7 +95,7 @@ export function validateAppPath(input: unknown): RouteCheck {
   }
   if (!allowed) {
     return refuse(
-      'not a page the assistant may open. Allowed: /, /search, /new, /series/:id, /book/:id, /merch/:id, /merchandise, /collection, /profile',
+      'not a page the assistant may open. Allowed: /, /ask, /search, /new, /series/:id, /book/:id, /merch/:id, /merchandise, /collection, /profile',
     )
   }
 

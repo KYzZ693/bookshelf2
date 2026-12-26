@@ -1,5 +1,22 @@
 # Workflow: บรรณารักษ์ AI v2 (Librarian v2)
 
+## Owner decision, 2026-12-26: the assistant is called "Booky"
+
+This was decided by the owner after the workflow started. It applies to W4, W5, W6, W8 and W9, and wins over "Librarian" / "บรรณารักษ์" in any older brief.
+
+- Every name a visitor or admin can read becomes **Booky**, spelled that way in Thai and English: panel and /ask titles, buttons ("Ask Booky", "ถาม Booky"), placeholders, tooltips, aria-labels, screen-reader text, empty states, error and queue messages, the document title, the admin feedback view.
+- Both system prompts: it introduces itself as Booky, the assistant of Book Shelf. Voice and truth rules stay the same, and it does not repeat its name in every reply. Asked who it is, it says Booky, an AI assistant for this site.
+- Short labels where space is tight (the phone tab bar) may stay "Ask", with Booky in the accessible name.
+- Internal names stay: file names, function names, CSS classes, the branch, and above all the localStorage keys (`librarian.history.v1.*`, `librarian.current.v1`), or visitors would lose their saved conversations.
+- W4 owns the change in src/, W6 in supabase/functions/chat/ and scripts/chat-local/. W8 checks that no visible "Librarian" or "บรรณารักษ์" is left. W9 fixes what remains and updates tests that assert the old text.
+
+## Decisions for W9, 2026-12-26 (W7 and W8: check these too)
+
+1. Undo must reach the server. Add a delete function to the feedback migration (the owner of a row only, same ownership rule as chat_feedback_save) and call it from src/api/chatFeedback.ts when a vote that was already sent is undone. The migration is not applied anywhere yet, so edit it in place. Test it, including that nobody can delete another person's row.
+2. The reason not_the_one says nothing about the book: leave it out of shared learning, as already_read and wrong_info are, and correct the text in ChatFeedbackAdmin.tsx.
+3. The check "chat_usage and series_popularity are the last two migrations" in supabase/tests/chat.mjs is out of date because of the feedback migration: make it state what it is really about.
+4. Do not start describe:full. It runs after the workflow.
+
 ## Context
 
 AI แชทในเว็บ (โค้ดหลักที่ `supabase/functions/chat/core/`, รันด้วย `qwen3:8b` บนโน้ตบุ๊กผ่าน `scripts/chat-local/`) แนะนำซ้ำเดิม ไม่มีคะแนนให้เห็น เอียงไปบางสำนักพิมพ์ และหน้าแชทเล็ก/หายาก เป้าหมายคือแก้ทั้ง 7 ข้อ โดยมีตัวเลขก่อน/หลังพิสูจน์

@@ -9,7 +9,7 @@ import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { NOW, S, USER, fakeDb } from './chat-fakes.mjs'
+import { NOW, S, USER, fakeDb, listen } from './chat-fakes.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const core = (f) => import(new URL(`../functions/chat/core/${f}`, import.meta.url).href)
@@ -47,7 +47,6 @@ const until = async (fn, ms = 3000) => {
   }
   return false
 }
-const listen = (server) => new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${server.address().port}`)))
 const close = (server) =>
   new Promise((resolve) => {
     server.closeAllConnections?.()
@@ -196,7 +195,7 @@ console.log('== L3. Ollama provider against a stub server')
 
   // a. streamed text
   const a = await run([{ text: ['กดปุ่ม ', '"Want"', ' ใต้ชื่อหนังสือ'] }], ask('เพิ่มเข้า wishlist ยังไง'))
-  check('streamed text: delta, delta, delta, done', JSON.stringify(a.types) === JSON.stringify(['delta', 'delta', 'delta', 'done']) && a.text === 'กดปุ่ม "Want" ใต้ชื่อหนังสือ', a.types)
+  check('text without a lookup is held until it is read, then sent whole', a.types.at(-1) === 'done' && a.types.slice(0, -1).every((t) => t === 'delta') && a.text === 'กดปุ่ม "Want" ใต้ชื่อหนังสือ', a.types)
   const p = a.requests[0]
   check('request: model, stream, thinking off', p.model === 'qwen3:test' && p.stream === true && p.think === false, { model: p.model, stream: p.stream, think: p.think })
   check('request: num_ctx set explicitly, output capped, low temperature', p.options.num_ctx === 8192 && p.options.num_predict > 0 && p.options.temperature <= 0.5, p.options)
@@ -241,11 +240,15 @@ console.log('== L3. Ollama provider against a stub server')
   const e1 = await run([{ breakAfter: [] }, { text: ['ได้เลย'] }], ask('สวัสดี'))
   check('connection dropped before any text: the turn is issued once more', e1.requests.length === 2 && e1.text === 'ได้เลย' && e1.types.at(-1) === 'done', e1.types)
   const e2 = await run([{ breakAfter: [] }, { breakAfter: [] }, { text: ['no'] }], ask('สวัสดี'))
-  check('dropped twice: one error, unavailable, in Thai', e2.requests.length === 2 && endsOnce(e2.types) && e2.events.at(-1).code === 'unavailable' && /บรรณารักษ์/.test(e2.events.at(-1).message), e2.events)
-  const e3 = await run([{ breakAfter: ['ครึ่งแรกของคำตอบที่ยาวพอ', 'จะไปถึงผู้ถามแล้ว'] }, { text: ['no'] }], ask('สวัสดี'))
-  check('dropped after text reached the visitor: no retry, an error', e3.requests.length === 1 && e3.events.at(-1).type === 'error', e3.types)
+  check('dropped twice: one error, unavailable, in Thai', e2.requests.length === 2 && endsOnce(e2.types) && e2.events.at(-1).code === 'unavailable' && /Booky/.test(e2.events.at(-1).message), e2.events)
+  const a2 = await run([{ tools: [search] }, { text: ['มี ', 'WITCH ', 'WATCH'] }], ask('มี witch watch ไหม'))
+  check('text after a lookup streams as it is written', a2.types.filter((t) => t === 'delta').length === 3 && a2.text === 'มี WITCH WATCH', a2.types)
+  const e0 = await run([{ breakAfter: ['ครึ่งแรกของคำตอบที่ยาวพอ', 'แต่ยังไม่มีใครเห็น'] }, { text: ['ได้เลย'] }], ask('สวัสดี'))
+  check('dropped while the text was still held: asked again, the half is never shown', e0.requests.length === 2 && e0.text === 'ได้เลย' && e0.types.at(-1) === 'done', e0.types)
+  const e3 = await run([{ tools: [search] }, { breakAfter: ['ครึ่งแรกของคำตอบที่ยาวพอ', 'จะไปถึงผู้ถามแล้ว'] }, { text: ['no'] }], ask('มี witch watch ไหม'))
+  check('dropped after text reached the visitor: no retry, an error', e3.requests.length === 2 && e3.events.at(-1).type === 'error', e3.types)
   const e4 = await run([{ status: 404, error: 'model "qwen3:test" not found, try pulling it first' }, { text: ['no'] }], ask('hello there'))
-  check('model not pulled (404): final, not retried, unavailable in English', e4.requests.length === 1 && e4.events.at(-1).code === 'unavailable' && /Librarian/.test(e4.events.at(-1).message) && e4.logs.some((l) => l.at === 'reply' && l.error === 'OllamaError' && l.status === 404), e4.logs)
+  check('model not pulled (404): final, not retried, unavailable in English', e4.requests.length === 1 && e4.events.at(-1).code === 'unavailable' && /Booky/.test(e4.events.at(-1).message) && e4.logs.some((l) => l.at === 'reply' && l.error === 'OllamaError' && l.status === 404), e4.logs)
   const e5 = await run([{ text: [], midError: 'CUDA out of memory' }, { text: ['ตอบได้แล้ว'] }], ask('สวัสดี'))
   check('an error line in the stream: retried once', e5.requests.length === 2 && e5.text === 'ตอบได้แล้ว', e5.types)
   const e6 = await run([{ status: 400, error: 'registry.ollama.ai/library/x does not support thinking' }, { text: ['ok'] }], ask('hello there'))

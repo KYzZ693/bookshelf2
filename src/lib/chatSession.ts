@@ -1,11 +1,17 @@
 import { createStore } from './store'
-import { streamChat } from '@/api/chat'
-import type { ChatAction, ChatCard, ChatErrorCode, ChatPageContext, ChatTurn } from '@/types/chat'
+import { mockOn, streamChat } from '@/api/chat'
+import { deleteFeedback, saveFeedback } from '@/api/chatFeedback'
+import type { ChatAction, ChatCard, ChatErrorCode, ChatFeedback, ChatPageContext, ChatRejectReason, ChatRequest, ChatTurn } from '@/types/chat'
+// The server's own reading of "not this", so both sides turn down the same cards. Types only besides it.
+import { readRefusal } from '../../supabase/functions/_shared/chat-refusal.ts'
+import { followUp, thaiConversation } from './chatText'
+import { bindVotesUser, dropVotes, findVote, putVote, refOf, refsOf, rejectedFor, tasteFrom, uniqueRefs, voteId, votes, type Vote } from './chatVotes'
 import { historyKey, readConversations, readCurrent, titleOf, upsert, writeConversations, writeCurrent, type Conversation, type StoredMsg } from './chatHistory'
 
 /**
- * The Librarian conversation: transcript, the reply that is streaming, and the saved history. Loaded with the panel
- * (lazy). Only text turns are sent to the server; cards and actions are kept in memory and in the history for rendering.
+ * The conversation with Booky: transcript, the reply that is streaming, the saved history and the votes on replies.
+ * Loaded with the panel or the /ask page (lazy); both show this one conversation, so there is never a second stream.
+ * The server gets the text turns, plus what was shown and turned down as ids; the cards themselves stay here.
  */
 export interface ChatMsg {
   id: string
@@ -32,23 +38,31 @@ export interface ChatState {
 
 export const MAX_TURNS = 20
 export const MAX_CHARS = 800
-export const NETWORK_ERROR = "Couldn't reach the Librarian. Check your connection and try again."
+const UNANSWERED = 'This question was not answered.'
+const NETWORK_ERROR = "Couldn't reach Booky. Check your connection and try again."
 
 export const chat = createStore<ChatState>({ msgs: [], streaming: false, status: null, announce: '', convId: null, convs: [] })
+
+/** The unsent message. Here, not in a component, so it follows the visitor from the panel to the page. */
+export const draft = createStore('')
 
 // ---- history: the conversation in progress is saved from its first message (see chatHistory.ts) -----------------------
 let user: string | null = null // the signed-in user id, or null for a guest
 let bound = false
 let lastSaved: ChatMsg[] | null = null
 
-const toMsgs = (c: Conversation): ChatMsg[] =>
-  c.msgs.map((m, i) => ({ id: `h${c.id}-${i}`, role: m.role, text: m.text, cards: m.cards, actions: m.actions }))
+function toMsgs(c: Conversation): ChatMsg[] {
+  const msgs: ChatMsg[] = c.msgs.map((m) => ({ ...m }))
+  // A failed reply is not saved, only its question: say so again, with "Try again".
+  if (msgs[msgs.length - 1]?.role === 'user') msgs.push({ ...newMsg('assistant'), error: { code: 'unavailable', message: UNANSWERED } })
+  return msgs
+}
 
 /** What is worth keeping: finished text, cards or actions; failed and empty replies are not. */
 const storable = (msgs: ChatMsg[]): StoredMsg[] =>
   msgs
     .filter((m) => !m.error && (m.text.trim() || m.cards.length || m.actions.length))
-    .map<StoredMsg>((m) => ({ role: m.role, text: m.text, cards: m.cards, actions: m.actions }))
+    .map<StoredMsg>((m) => ({ id: m.id, role: m.role, text: m.text, cards: m.cards, actions: m.actions, ...(m.stopped ? { stopped: true as const } : {}) }))
     .slice(-MAX_TURNS)
 
 /** Read the list from storage, apply `fn`, write it back, and keep the result in memory (also when storage fails). */
@@ -79,15 +93,17 @@ chat.subscribe(() => {
 })
 
 /**
- * Called by the panel once the account is known. History is per account: a different user gets their own list and a
+ * Called by the panel and the page once the account is known. History is per account: a different user gets their own list and a
  * fresh conversation; the same user's open conversation comes back after a reload.
  */
 export function bindHistoryUser(userId: string | null) {
   if (bound && userId === user) return
+  cancelSaves() // another account is signed in now: a vote of the last one must not go out under its name
   controller?.abort()
   controller = null
   user = userId
   bound = true
+  bindVotesUser(user)
   const convs = readConversations(user) ?? []
   const cur = readCurrent()
   const open = cur && cur.user === (user || 'guest') ? convs.find((c) => c.id === cur.id) : undefined
@@ -143,6 +159,20 @@ function turnsBefore(replyId: string): ChatTurn[] {
   return turns
 }
 
+/** What the server cannot see in the text: the cards shown so far, the ones turned down, and what is known of their taste. */
+function memoryBefore(replyId: string): Pick<ChatRequest, 'shown' | 'rejected' | 'taste'> {
+  const { msgs, convId } = chat.get()
+  const before = msgs.slice(0, msgs.findIndex((m) => m.id === replyId))
+  const shown = uniqueRefs([...before].reverse().flatMap((m) => refsOf(m.cards)))
+  const rejected = rejectedFor(votes.get(), convId)
+  const taste = tasteFrom(votes.get())
+  return {
+    ...(shown.length ? { shown } : {}),
+    ...(rejected.length ? { rejected } : {}),
+    ...(taste.liked.length || taste.disliked.length ? { taste } : {}),
+  }
+}
+
 async function run(replyId: string) {
   const ctrl = new AbortController()
   controller = ctrl
@@ -163,7 +193,7 @@ async function run(replyId: string) {
   try {
     const turns = turnsBefore(replyId)
     await streamChat(
-      { turns, page: env!.page(), locale: navigator.language },
+      { turns, page: env!.page(), locale: navigator.language, ...memoryBefore(replyId) },
       {
         signal: ctrl.signal,
         onEvent(e) {
@@ -210,10 +240,9 @@ async function run(replyId: string) {
         patch(replyId, (x) => ({ ...x, error: { code: 'unavailable', message: NETWORK_ERROR } }))
       }
     }
-  } catch (err) {
+  } catch {
     flush()
     if (!ctrl.signal.aborted) {
-      void err
       patch(replyId, (m) => ({ ...m, error: { code: 'unavailable', message: NETWORK_ERROR } }))
     }
   } finally {
@@ -226,12 +255,26 @@ async function run(replyId: string) {
   }
 }
 
-export function send(text: string, e: SendEnv) {
+/** A typed "not this": every book and series of the reply just above is turned down, as if its cards had been. */
+function noteTypedRefusal(text: string) {
+  const { msgs, convId } = chat.get()
+  const last = msgs[msgs.length - 1]
+  if (!convId || last?.role !== 'assistant') return
+  const items = refsOf(last.cards)
+  const refusal = items.length ? readRefusal(text) : null
+  // "Any others?" and "that is wrong, check again" turn nothing down.
+  if (!refusal || refusal.more || refusal.recheck || findVote(votes.get(), last.id)?.verdict === 'down') return
+  putVote({ id: voteId(), conv: convId, msg: last.id, verdict: 'down', items, reason: refusal.reason, typed: true, at: Date.now() })
+}
+
+/** `voted`: the visitor already pressed what this message says, so its words are not read as a refusal again. */
+export function send(text: string, e: SendEnv, voted = false) {
   const t = text.trim().slice(0, MAX_CHARS)
   if (!t) return
   env = e
   if (chat.get().streaming) stop()
   if (!bound) bindHistoryUser(null)
+  if (!voted) noteTypedRefusal(t)
   const turn = newMsg('user', t)
   const reply = newMsg('assistant')
   chat.set((s) => ({ ...s, convId: s.convId ?? `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, msgs: [...s.msgs, turn, reply].slice(-MAX_TURNS * 2), streaming: true, status: null }))
@@ -263,7 +306,7 @@ export function stop() {
     if (last?.role === 'assistant') {
       msgs = !last.text && !last.cards.length && !last.actions.length ? s.msgs.slice(0, -1) : [...s.msgs.slice(0, -1), { ...last, stopped: true }]
     }
-    return { ...s, msgs, streaming: false, status: null }
+    return { ...s, msgs, streaming: false, status: null, announce: 'Stopped.' }
   })
 }
 
@@ -303,7 +346,94 @@ export function restoreConversation(conv: Conversation) {
   commit((l) => upsert(l, conv))
 }
 
+/** Everything on this device for this account: the conversations and what was learned from the votes on them. */
 export function clearHistory() {
   reset(null, [])
   commit(() => [])
+  dropVotes(() => true)
+}
+
+// ---- votes: "fits" / "doesn't fit" on a reply, "not this one" on a card ------------------------------------------------
+/**
+ * A vote counts at once on this device. It goes to the server a few seconds later, so a tap that is undone, or a reason
+ * picked right after it, does not cost a request each. Leaving the page sends what is waiting.
+ */
+const SAVE_DELAY_MS = 6000
+const saves = new Map<string, { timer: number; feedback: ChatFeedback }>()
+/** Votes made here that never went out: undoing one of these has nothing to take back from the server. */
+const unsent = new Set<string>()
+
+/** Takes a waiting save off the list, so its timer sends nothing. */
+function takeSave(id: string): ChatFeedback | undefined {
+  const s = saves.get(id)
+  window.clearTimeout(s?.timer)
+  saves.delete(id)
+  return s?.feedback
+}
+function sendSave(id: string) {
+  const feedback = takeSave(id)
+  if (!feedback) return
+  unsent.delete(id)
+  if (mockOn()) console.info('[chat mock] feedback not sent', feedback)
+  else void saveFeedback(feedback)
+}
+const cancelSaves = () => [...saves.keys()].forEach(takeSave)
+if (typeof window !== 'undefined') window.addEventListener('pagehide', () => [...saves.keys()].forEach(sendSave))
+
+function queueSave(v: Vote) {
+  const { msgs } = chat.get()
+  const at = msgs.findIndex((m) => m.id === v.msg)
+  if (at < 0) return
+  const question = msgs.slice(0, at).reverse().find((m) => m.role === 'user')?.text ?? ''
+  const feedback: ChatFeedback = {
+    id: v.id,
+    conversationId: v.conv,
+    verdict: v.verdict,
+    item: v.item,
+    reason: v.reason,
+    note: v.note?.trim() || undefined,
+    question: question.slice(0, 800),
+    reply: msgs[at].text.slice(0, 2000),
+    cards: msgs[at].cards.flatMap((c) => {
+      const ref = refOf(c)
+      return ref ? [{ ...ref, ...(c.match ? { score: c.match.score } : {}) }] : []
+    }),
+  }
+  takeSave(v.id)
+  saves.set(v.id, { feedback, timer: window.setTimeout(() => sendSave(v.id), SAVE_DELAY_MS) })
+}
+
+function store(v: Vote) {
+  putVote(v)
+  queueSave(v)
+}
+
+/** Votes on a reply, or on one of its cards. Voting again the other way changes the same vote. */
+export function vote(m: ChatMsg, verdict: Vote['verdict'], card?: ChatCard) {
+  const conv = chat.get().convId
+  const item = (card && refOf(card)) || undefined
+  if (!conv || (card && !item)) return
+  const prev = findVote(votes.get(), m.id, item)
+  // "Fits" also takes back a "not these" typed under this reply.
+  if (verdict === 'up') dropVotes((v) => v.msg === m.id && !!v.typed)
+  const id = prev?.id ?? voteId()
+  if (!prev) unsent.add(id)
+  store({ id, conv, msg: m.id, verdict, item, items: item ? [item] : refsOf(m.cards), at: Date.now() })
+}
+
+/** The optional part: a reason, the visitor's words, or taking either back. */
+export function explain(v: Vote, change: { reason?: ChatRejectReason; note?: string }) {
+  store({ ...v, ...change, at: Date.now() })
+}
+
+export function undoVote(v: Vote) {
+  takeSave(v.id)
+  dropVotes((x) => x.id === v.id)
+  if (!unsent.delete(v.id) && !mockOn()) void deleteFeedback(v.id)
+}
+
+/** "Find others": asks again right away, in words the visitor can see in the conversation. */
+export function findAgain(v: Vote, e: SendEnv) {
+  if (chat.get().streaming) return
+  send(followUp(thaiConversation(chat.get().msgs), v.reason, v.note), e, true)
 }

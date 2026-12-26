@@ -4,11 +4,11 @@ import { useStore } from '@/lib/store'
 import { cn } from '@/lib/utils'
 import { useChatAvailable } from './ChatLauncher'
 
-/** Desktop navbar entry point: icon and label, Ctrl/Cmd+J. */
+/** Desktop navbar button: the panel, for asking beside the page you are on (Ctrl/Cmd+J). Not on /ask, which is Booky. */
 export function AskButton() {
   const available = useChatAvailable()
   const { mode } = useStore(chatUi)
-  if (!available) return null
+  if (!available || mode === 'page') return null
   const open = mode !== 'closed'
   return (
     <button
@@ -20,14 +20,16 @@ export function AskButton() {
       aria-expanded={open}
       aria-controls={open ? PANEL_ID : undefined}
       aria-keyshortcuts="Control+J Meta+J"
-      title="Ask the Librarian (Ctrl+J)"
+      title="Ask Booky about this page (Ctrl+J)"
       className={cn(
-        'hidden h-9 items-center md:inline-flex gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors print:hidden',
-        open ? 'border-accent bg-accent-soft text-accent' : 'border-line text-muted hover:border-faint hover:text-ink',
+        'hidden h-9 items-center gap-1.5 md:flex rounded-full border px-3.5 text-sm font-semibold whitespace-nowrap transition-colors print:hidden',
+        open ? 'border-accent bg-accent text-accent-ink' : 'border-accent bg-accent-soft text-accent hover:brightness-95',
       )}
     >
       <MessageCircle className="size-4" aria-hidden />
-      Ask
+      <span>
+        Ask<span className="hidden lg:inline"> Booky</span>
+      </span>
     </button>
   )
 }

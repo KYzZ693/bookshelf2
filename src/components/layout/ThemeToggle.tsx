@@ -14,7 +14,7 @@ export function ThemeToggle() {
       aria-label={`${LABEL[pref]} (click to switch)`}
       title={LABEL[pref]}
     >
-      <Icon className="size-[18px]" />
+      <Icon className="size-4.5" />
     </button>
   )
 }

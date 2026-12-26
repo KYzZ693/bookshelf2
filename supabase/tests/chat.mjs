@@ -15,7 +15,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { G, NOW, P, S, USER, fakeAnthropic, fakeDb, id } from './chat-fakes.mjs'
+import { G, NOW, P, S, USER, fakeAnthropic, fakeDb, id, listen } from './chat-fakes.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const FN = path.join(ROOT, 'supabase', 'functions', 'chat')
@@ -114,7 +114,8 @@ console.log('== 3. Migration on PGlite')
   const files = fs.readdirSync(MIG).filter((f) => f.endsWith('.sql')).sort()
   const mine = '20261222000100_chat_usage.sql'
   const popularity = '20261222000200_series_popularity.sql'
-  check('chat_usage and series_popularity are the last two migrations', files.at(-2) === mine && files.at(-1) === popularity, files.slice(-2))
+  // Later migrations (20261226000100_chat_feedback.sql has its own test file) may follow these two.
+  check('chat_usage comes right before series_popularity', files.includes(mine) && files.indexOf(popularity) === files.indexOf(mine) + 1, files.slice(-3))
   let applied = true
   for (const f of files) {
     try {
@@ -396,7 +397,7 @@ const endsOnce = (types) => types.filter((t) => t === 'done' || t === 'error').l
   const secret = 'ข้อความลับของผู้ใช้ 0812345678'
   const apiError = Object.assign(new Error(`400 bad request echoing ${secret}`), { name: 'APIError', status: 400 })
   const g = await run([{ throws: apiError }], ask(secret))
-  check('Anthropic failure -> error unavailable', g.types.length === 1 && g.events[0].code === 'unavailable' && /บรรณารักษ์/.test(g.events[0].message), g.events)
+  check('Anthropic failure -> error unavailable', g.types.length === 1 && g.events[0].code === 'unavailable' && /Booky/.test(g.events[0].message), g.events)
   check('the log has the error class and status, and no visitor text', g.logs.length === 1 && g.logs[0].error === 'APIError' && g.logs[0].status === 400 && !JSON.stringify(g.logs).includes('ข้อความลับ') && !JSON.stringify(g.logs).includes('0812345678'), g.logs)
   check('an API error is not retried', g.anthropic.requests.length === 1)
   const g2 = await run([{ throws: new SyntaxError('bad tool json') }, { text: ['ตอบได้'] }], ask('ลองใหม่'))
@@ -496,7 +497,7 @@ console.log('== 5b. The real Anthropic SDK against a local stub server')
       }
     })
   })
-  await new Promise((r) => server.listen(0, '127.0.0.1', r))
+  await listen(server)
   const client = new Anthropic({ apiKey: 'test-key-not-real', baseURL: 'http://127.0.0.1:' + server.address().port, maxRetries: 0 })
   const events = []
   await runChat(ask('มี witch watch ไหม'), { anthropic: client, db: fakeDb(), userId: null, now: () => NOW, model: 'claude-opus-5-5', isApiError: (e) => e instanceof Anthropic.APIError, log: () => {} }, (e) => events.push(e))
@@ -701,6 +702,13 @@ if (process.env.CHAT_TEST_CATALOG === '1') {
   for (const [name, ok, evidence] of await catalogSmoke()) check(name, ok, evidence)
 } else {
   console.log('  SKIPPED: set CHAT_TEST_CATALOG=1 to run every tool against the hosted catalog through the publishable key (reads only).')
+}
+
+// ---------------------------------------------------------------------------
+console.log('== 7b. Reading the message, refusals, the search before the model')
+{
+  const { intentTests } = await import('./chat-intent.mjs')
+  await intentTests(check)
 }
 
 // ---------------------------------------------------------------------------

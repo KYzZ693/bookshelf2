@@ -163,7 +163,7 @@ export function QuickSearch({ className }: { className?: string }) {
             </div>
             <button
               onClick={submit}
-              className="flex w-full items-center justify-between border-t border-line bg-surface-2/60 px-4 py-2.5 text-sm font-medium text-accent hover:bg-surface-2"
+              className="flex w-full items-center justify-between border-t border-line px-4 py-2.5 text-sm font-medium text-accent hover:bg-surface-2"
             >
               See all results for “{value.trim()}”
               <ArrowRight className="size-4" />

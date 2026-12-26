@@ -3,10 +3,11 @@
 import type { ChatAction, ChatCard, ChatErrorCode, ChatEvent, ChatRequest } from '../../_shared/chat-contract.ts'
 import type { ChatDeps, Emit } from './types.ts'
 import { MAX_TOOL_ROUNDS, rateLimitedMessage } from './limits.ts'
-import { looksLikeDescription } from './describe.ts'
+import { mayNameHouse, readIntent } from './intent.ts'
+import { fromMemory, LOOK_IT_UP } from './memoryGuard.ts'
+import { planReply, refusalNote } from './plan.ts'
 import type { ModelProvider, ModelToolCall, ModelToolResult, ModelTurn } from './provider.ts'
 import { anthropicProvider } from './providers/anthropic.ts'
-import { looksLikeOpenRecommendation } from './recommendScore.ts'
 import { DESCRIBE_RULES, SYSTEM_PROMPT, requestContext, withDescribeRules } from './systemPrompt.ts'
 import { ThaiTidy, hasParticle } from './tidy.ts'
 import type { ToolContext, ToolOutcome } from './tools.ts'
@@ -27,8 +28,8 @@ const MESSAGES: Record<Exclude<ChatErrorCode, 'rate_limited'>, Record<Lang, stri
     en: 'That request could not be read. Please try sending it again.',
   },
   unavailable: {
-    th: 'ตอนนี้บรรณารักษ์ยังตอบไม่ได้ ลองใหม่อีกครั้งในอีกสักครู่',
-    en: 'The Librarian cannot answer right now. Please try again in a moment.',
+    th: 'ตอนนี้ Booky ยังตอบไม่ได้ ลองใหม่อีกครั้งในอีกสักครู่',
+    en: 'Booky cannot answer right now. Please try again in a moment.',
   },
   refused: {
     th: 'เรื่องนี้ช่วยไม่ได้ ลองถามเกี่ยวกับหนังสือในแคตตาล็อก หนังสือออกใหม่ ชั้นหนังสือของคุณ หรือวิธีใช้เว็บไซต์ได้เลย',
@@ -36,9 +37,10 @@ const MESSAGES: Record<Exclude<ChatErrorCode, 'rate_limited'>, Record<Lang, stri
   },
 }
 
-const NO_TEXT: Record<'action' | 'cards' | 'none', Record<Lang, string>> = {
+const NO_TEXT: Record<'action' | 'cards' | 'unsourced' | 'none', Record<Lang, string>> = {
   action: { th: 'หน้านี้น่าจะตรงกับที่ต้องการ', en: 'This page should be what you are looking for.' },
   cards: { th: 'นี่คือสิ่งที่พบในแคตตาล็อก', en: 'Here is what the catalog has.' },
+  unsourced: { th: 'เรื่องนี้หาในแคตตาล็อกให้ไม่เจอ เลยไม่อยากเดา ลองบอกชื่อเรื่องที่อยากรู้ หรือแนวที่อยากอ่านอีกที', en: 'I could not find that in the catalog, and I would rather not guess. Tell me the title you mean, or the kind of book you would like.' },
   none: { th: 'ยังหาคำตอบให้ไม่ได้ในตอนนี้ ลองถามอีกครั้ง หรือถามให้เจาะจงขึ้น', en: 'I could not work out an answer just now. Please ask again, or be a little more specific.' },
 }
 
@@ -137,17 +139,35 @@ async function reply(
   const provider = providerOf(deps)
   const today = bangkokToday(deps.now())
   const describe = deps.describe ?? null
-  const ctx: ToolContext = { db: deps.db, userId: deps.userId, today, lang, describe, titles: deps.titles ?? null }
+  const ctx: ToolContext = {
+    db: deps.db,
+    userId: deps.userId,
+    today,
+    lang,
+    describe,
+    titles: deps.titles ?? null,
+    shown: request.shown,
+    rejected: request.rejected,
+    taste: request.taste ?? null,
+    storySimilarity: describe ? (query, ids) => describe.similarStories(query, ids) : null,
+  }
 
   // The model wants the first message from the user: a transcript that starts with a reply loses that reply.
   const turns = [...request.turns]
   while (turns.length && turns[0].role !== 'user') turns.shift()
 
+  const said = turns.filter((t) => t.text.trim())
+  // Publisher names are matched in code, when code is going to search. Without the list the model still reads them.
+  const searches = provider.readsAsks || said.length > 1
+  const houses = searches && said.some((t) => t.role === 'user' && mayNameHouse(t.text)) ? (await deps.db.publishers().catch(() => [])).map((p) => p.name) : []
+  const intent = readIntent(said, describe !== null, { houses })
+  const unhappy = refusalNote(intent)
+
   const session = provider.start({
     // The description rules are part of the prompt only when the tool is offered: a stable text either way.
     system: describe ? withDescribeRules(provider.systemPrompt ?? SYSTEM_PROMPT, provider.describePrompt ?? DESCRIBE_RULES) : (provider.systemPrompt ?? SYSTEM_PROMPT),
-    context: requestContext({ today, signedIn: deps.userId !== null, page: request.page, locale: request.locale }),
-    turns: turns.filter((t) => t.text.trim()),
+    context: [requestContext({ today, signedIn: deps.userId !== null, page: request.page, locale: request.locale, lang }), unhappy].filter(Boolean).join('\n'),
+    turns: said,
     tools: toolSpecs({ describe: describe !== null }),
   })
 
@@ -159,7 +179,10 @@ async function reply(
   let endsWithNewline = true
   // Small models add ครับ / ค่ะ against the rules. They are taken out as the text streams, unless the page
   // or a tool result of this reply contains one (a title may), in which case the text is left alone.
-  const tidy = provider.tidyThai && !hasParticle(request.page.title ?? '') ? new ThaiTidy() : null
+  // Chinese words it drops into Thai are handled there too, except characters that a source of this reply has.
+  const tidy = provider.tidyThai ? new ThaiTidy(lang) : null
+  if (hasParticle(request.page.title ?? '')) tidy?.keepParticles()
+  tidy?.allowHan([request.page.title, ...said.filter((t) => t.role === 'user').map((t) => t.text)].join(' '))
   const usage = { input: 0, output: 0, cache_read: 0, cache_write: 0 }
 
   /** Sends a tool's cards and page button to the visitor and gives back what the model reads. */
@@ -183,32 +206,59 @@ async function reply(
       send({ type: 'action', action })
     }
     const content = JSON.stringify(outcome.result)
-    if (tidy && hasParticle(content)) tidy.off()
+    if (hasParticle(content)) tidy?.keepParticles()
+    tidy?.allowHan(content)
     return { id: t.id, name: t.name, content, isError: outcome.isError === true }
   }
 
   let toolRounds = 0
   let retries = 0
+  /** Replies sent back because they came from memory. */
+  let guesses = 0
 
-  // A visitor who plainly describes a book they cannot name: the search runs before the model's first turn.
-  // The same for a request to recommend "anything": the picks come from the catalog, not from the model's memory.
-  const asked = turns.length ? turns[turns.length - 1] : null
-  const routed: ModelToolCall | null =
-    !session.seed || asked?.role !== 'user'
-      ? null
-      : describe && provider.routeDescriptions && looksLikeDescription(asked.text)
-        ? { id: 'routed_1', name: 'find_by_description', input: { description: asked.text.trim().slice(0, 600) } }
-        : provider.routeOpenRecommendations && looksLikeOpenRecommendation(asked.text)
-          ? { id: 'routed_1', name: 'recommend', input: { like: [], genres: [], item_type: null, completed_only: false, max_volumes: null, publisher: null } }
-          : null
-  if (routed && session.seed) {
-    const call = routed
-    send({ type: 'status', label: statusLabel(call.name, call.input, lang) })
-    const outcome = await runTool(call.name, call.input, ctx, { lenient: true })
-    if (!outcome.isError) {
-      session.seed(call, deliver(call, outcome))
-      toolRounds++
+  // Before the model speaks: the search the message calls for, without anything turned down (plan.ts).
+  let announced = ''
+  const status = (tool: string) => {
+    if (tool !== announced) send({ type: 'status', label: statusLabel(tool, {}, lang) })
+    announced = tool
+  }
+  const plan = await planReply({
+    request,
+    turns: said,
+    intent,
+    ctx,
+    provider,
+    session,
+    lang,
+    houses,
+    signal: deps.signal,
+    waitMs: deps.intentWaitMs,
+    status,
+    log,
+  })
+  if (plan.kind === 'ask') {
+    send({ type: 'delta', text: plan.text })
+    log({ at: 'asked', refusals: intent.streak })
+    log({ at: 'done', provider: provider.name, model: null, tool_rounds: 0, signed_in: deps.userId !== null, ...usage })
+    return
+  }
+  if (plan.kind === 'search' && session.seed) {
+    status(plan.calls[0].name)
+    const outcomes = await Promise.all(plan.calls.map(async (call) => ({ call, outcome: await runTool(call.name, call.input, ctx, { lenient: true }) })))
+    // A search that could not run (a name the catalog does not know) is left to the model.
+    outcomes.filter((o) => !o.outcome.isError).forEach(({ call, outcome }, i) => {
+      const note = i === 0 ? plan.note : null
+      // At the very end of what the model reads: a local model follows the language of the Thai rows otherwise.
+      const result = { ...(note ? { about_this_search: note } : {}), ...(outcome.result as Record<string, unknown>), reply: `In ${lang === 'en' ? 'English' : 'Thai'}. Titles exactly as written here, no translation added. No links: the cards have them. Give facts from this result only, no praise and no closing verdict (never "popular", "famous", "great choice").` }
+      session.seed!(call, deliver(call, { ...outcome, result }))
+      toolRounds = 1
       log({ at: 'routed', tool: call.name })
+    })
+    const said = outcomes.length === 1 ? outcomes[0].outcome.say : undefined
+    if (said) {
+      send({ type: 'delta', text: said })
+      log({ at: 'done', provider: provider.name, model: null, tool_rounds: 1, signed_in: deps.userId !== null, ...usage })
+      return
     }
   }
 
@@ -216,6 +266,9 @@ async function reply(
     // After the last tool round the model has to answer in words.
     const lastCall = toolRounds >= MAX_TOOL_ROUNDS
     let textThisCall = false
+    // Nothing was looked up yet: what the model writes now is held until it is known to be more than a guess.
+    const guarded = provider.guardMemory === true && toolRounds === 0
+    let held = ''
     let turn: ModelTurn
     const say = (delta: string) => {
       if (!delta) return
@@ -229,8 +282,26 @@ async function reply(
       turn = await session.turn({
         allowTools: !lastCall,
         signal: deps.signal,
-        onText: (delta) => say(tidy ? tidy.push(delta) : delta),
+        onText: (delta) => {
+          if (guarded) held += delta
+          else say(tidy ? tidy.push(delta) : delta)
+        },
       })
+      if (guarded && (turn.stop === 'end' || turn.stop === 'max_tokens') && !turn.toolCalls.length) {
+        const asked = said[said.length - 1].text
+        const known = [provider.systemPrompt ?? SYSTEM_PROMPT, request.page.title, ...said.map((t) => t.text)].join('\n')
+        if (fromMemory(held, asked, known)) {
+          log({ at: 'from_memory', again: guesses > 0 })
+          if (guesses++) {
+            send({ type: 'delta', text: NO_TEXT.unsourced[lang] })
+            anyText = true
+            break
+          }
+          session.reject(LOOK_IT_UP)
+          continue
+        }
+      }
+      if (guarded && turn.stop !== 'bad_tool_call') say(tidy ? tidy.push(held) : held)
       if (tidy) say(tidy.end())
     } catch (e) {
       tidy?.reset()

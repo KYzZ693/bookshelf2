@@ -2,16 +2,20 @@
 // `recommend` tool). Fakes only: nothing here talks to a network. Run by `npm run test:chat`.
 //
 //   1. quality(): range, monotonicity, weights
-//   2. relevance decides first; quality only orders equal relevance
-//   3. no preference: ordered by quality, two per publisher
+//   2. the request decides first; the catalog part only orders equal fits
+//   3. no preference: no score, publishers take turns
 //   4. readers' shelves (series_popularity): missing, failing, present
 //   5. reasons: true facts in the visitor's language, never a popularity claim
 //   6. supabaseDb: the new reads against a stub client
 //   7. "recommend anything" on a small model: the loop asks the catalog before the model speaks
-import { NOW, P, fakeDb, id } from './chat-fakes.mjs'
+//   8. the match score: whole points that add up, parts without data left out
+//   9. selection: publishers, the older or seldom reached slot, never a worse fit for balance
+//  10. shown, rejected, taste and story similarity through the tool
+//  11. "like X": the main series and its story genres
+import { NOW, P, S, fakeDb, id } from './chat-fakes.mjs'
 
 const core = (f) => import(new URL(`../functions/chat/core/${f}`, import.meta.url).href)
-const { quality, qualityParts, qualityFacts, finalScore, isActive, monthYear, looksLikeOpenRecommendation, QUALITY_WEIGHTS, QUALITY_SPAN, MIN_READERS_SHOWN } = await core('recommendScore.ts')
+const { quality, qualityParts, qualityFacts, isActive, isOlder, monthYear, looksLikeOpenRecommendation, QUALITY_WEIGHTS, MIN_READERS_SHOWN, percentile, genreWeights, genreCoverage, isFormatGenre, requestFit, tasteProfile, tasteFit, matchMaxima, matchOf, selectPicks, rotation } = await core('recommendScore.ts')
 const { runChat } = await core('loop.ts')
 const { ollamaProvider } = await core('providers/ollama.ts')
 const { runTool, toolSpecs } = await core('tools.ts')
@@ -54,7 +58,7 @@ console.log('== 1. quality()')
   check('everything at its ceiling is 1, with and without readers', Math.abs(quality({ specials: 8, merch: 15, volumes: 30, active: true, readers: null }) - 1) < 1e-9 && Math.abs(quality({ specials: 8, merch: 15, volumes: 30, active: true, readers: 100 }) - 1) < 1e-9)
   check('far above the ceilings is still 1', quality({ specials: 500, merch: 900, volumes: 1200, active: true, readers: 100000 }) <= 1)
 
-  const grid = { specials: [0, 1, 2, 4, 8, 40], merch: [0, 1, 5, 15, 60], volumes: [0, 1, 3, 10, 30, 110], active: [false, true], readers: [null, 0, 5, 12, 100, 4000] }
+  const grid = { specials: [0, 1, 2, 4, 8, 40], merch: [0, 1, 5, 15, 60], volumes: [0, 1, 3, 10, 30, 110], active: [null, false, true], readers: [null, 0, 5, 12, 100, 4000] }
   let inRange = true
   let monotone = true
   let count = 0
@@ -64,7 +68,7 @@ console.log('== 1. quality()')
     count++
     if (!(q >= 0 && q <= 1) || !Number.isFinite(q)) inRange = false
     // one step up in any one signal never lowers quality
-    const ups = [{ ...s, specials: specials + 1 }, { ...s, merch: merch + 1 }, { ...s, volumes: volumes + 1 }, { ...s, active: true }, ...(readers === null ? [] : [{ ...s, readers: readers + 1 }])]
+    const ups = [{ ...s, specials: specials + 1 }, { ...s, merch: merch + 1 }, { ...s, volumes: volumes + 1 }, ...(s.active === null ? [] : [{ ...s, active: true }]), ...(readers === null ? [] : [{ ...s, readers: readers + 1 }])]
     if (ups.some((u) => quality(u) < q - 1e-12)) monotone = false
     const parts = qualityParts(s)
     if (Math.abs(Object.values(parts).reduce((a, b) => a + b, 0) - q) > 1e-9 && q < 1) inRange = false
@@ -80,7 +84,7 @@ console.log('== 1. quality()')
   check('readers carry the largest weight when they are known', Object.entries(wr).every(([k, v]) => k === 'readers' || v < wr.readers))
   const c = QUALITY_WEIGHTS.catalog
   check('the catalog signals keep their proportions next to readers', ['specials', 'volumes', 'active', 'merch'].every((k) => Math.abs(wr[k] / (1 - wr.readers) - c[k]) < 1e-9))
-  check('quality is worth less than one shared genre', QUALITY_SPAN > 0 && QUALITY_SPAN < 1 && finalScore(1, 1) < finalScore(2, 0) && finalScore(0, 1) < finalScore(1, 0))
+  check('no recorded date is not a penalty: the other signals share its weight', quality({ specials: 8, merch: 15, volumes: 30, active: null, readers: null }) > 1 - 1e-9 && quality({ ...base, specials: 4, active: null }) > quality({ ...base, specials: 4, active: false }))
 
   check('active: within twelve months either side of today', isActive('2026-12-22', TODAY) && isActive('2025-12-23', TODAY) && isActive('2027-06-01', TODAY) && !isActive('2025-12-01', TODAY) && !isActive('2028-06-01', TODAY) && !isActive(null, TODAY) && !isActive('not a date', TODAY))
   check('month and year: Buddhist era in Thai', monthYear('2026-08-26', 'th') === 'ส.ค. 2569' && monthYear('2026-08-26', 'en') === 'Aug 2026')
@@ -103,14 +107,14 @@ const NOVELS = [
   for (const readers of [undefined, { [GIANT]: 500 }, { [GIANT]: 5_000_000 }]) {
     const label = readers ? `with ${readers[GIANT]} readers` : 'catalog signals only'
     const r = await run(fakeDb({ more: NOVELS, merch: { [GIANT]: 20 }, readers }), { genres: ['Fantasy', 'Romance'], item_type: 'novel' })
-    check(`${label}: both series with two genres come before the one-genre giant`, titles(r).join(' > ') === 'BOTH GENRES, ONE SPECIAL > BOTH GENRES, NOTHING ELSE > ONE GENRE GIANT > ONE GENRE, PLAIN', titles(r))
+    check(`${label}: both series with two genres come before the one-genre giant`, new Set(titles(r).slice(0, 2)).has('BOTH GENRES, ONE SPECIAL') && new Set(titles(r).slice(0, 2)).has('BOTH GENRES, NOTHING ELSE') && titles(r).length === 4, titles(r))
     const g = scoreOf(r, GIANT)
-    check(`${label}: the giant has the highest possible quality and the lower relevance`, g.relevance === 1 && g.quality === 1 && scoreOf(r, id(501)).relevance === 2 && scoreOf(r, id(501)).quality < 0.1 && scoreOf(r, id(502)).relevance === 2, r.scores)
+    check(`${label}: the giant has the highest possible quality and a clearly lower score`, g.quality === 1 && g.relevance < 0.5 && scoreOf(r, id(501)).relevance === 1 && scoreOf(r, id(501)).quality < 0.1 && r.cards.find((c) => c.id === id(501)).match.score - r.cards.find((c) => c.id === GIANT).match.score >= 15, r.cards.map((c) => [c.title, c.match]))
   }
   const mixed = await run(fakeDb({ more: [giant], merch: { [GIANT]: 20 } }), { genres: ['Fantasy', 'Romance'] })
-  check('in the mixed catalog the giant is the first of the one-genre series', mixed.scores.findIndex((x) => x.id === GIANT) === mixed.scores.findIndex((x) => x.relevance === 1) && mixed.scores[0].relevance === 2, mixed.scores)
-  // Three of the four two-genre series there are Luckpim's: the two-per-publisher rule must not trade the third for a one-genre series.
-  check('two per publisher never trades a better fit for a worse one', mixed.scores.slice(0, 4).every((x) => x.relevance === 2) && mixed.scores[4].id === GIANT && mixed.result.items.filter((x) => x.publisher === 'Luckpim').length === 3, mixed.result.items.map((x) => [x.title, x.publisher]))
+  check('in the mixed catalog every series with both genres comes before the giant', mixed.scores.slice(0, 4).every((x) => x.relevance === 1) && mixed.scores.slice(4).every((x) => x.relevance < 0.5), mixed.scores)
+  // Three of the four two-genre series there are Luckpim's: spreading publishers must not trade the third for a one-genre series.
+  check('spreading never trades a better fit for a worse one', mixed.result.items.slice(0, 4).filter((x) => x.publisher === 'Luckpim').length === 3, mixed.result.items.map((x) => [x.title, x.publisher]))
   const oneGenre = await run(fakeDb({ more: [giant] }), { genres: ['Fantasy'] })
   const byPublisher = {}
   for (const x of oneGenre.result.items) byPublisher[x.publisher] = (byPublisher[x.publisher] ?? 0) + 1
@@ -138,7 +142,7 @@ const NOVELS = [
 
   // The same author still outweighs any quality.
   const like = await run(fakeDb({ more: [giant], merch: { [GIANT]: 20 } }), { like: ['frieren'] })
-  check('"like X": the same author comes before a one-genre series of any quality', like.result.items[0].why.includes('Kanehito Yamada') && like.result.items[1].why.includes('Kanehito Yamada') && like.result.items[2].id === GIANT, like.result.items.map((x) => [x.title, x.why]))
+  check('"like X": the same author comes before a one-genre series of any quality', like.result.items[0].why.includes('Kanehito Yamada') && like.result.items[1].why.includes('Kanehito Yamada') && like.scores.find((x) => x.id === GIANT)?.relevance !== 1, like.result.items.map((x) => [x.title, x.why]))
   // A publisher's name entered as an author on many series is not "the same author".
   const label = [
     { id: id(540), title: 'LABELLED SEED', author_names: ['Real Person', 'Label Inc'] },
@@ -146,7 +150,7 @@ const NOVELS = [
     ...Array.from({ length: 10 }, (_, i) => ({ id: id(550 + i), title: `LABEL ONLY ${i}`, author_names: ['Label Inc'], volumes: 30, specials: 8, latest: '2026-12-01', publisher_id: i % 2 ? P.phoenix : P.siam })),
   ]
   const labelled = await run(fakeDb({ more: label }), { like: ['labelled seed'] })
-  check('a name credited on many series does not count as the same author', labelled.result.items[0].id === id(541) && labelled.result.items[0].why === 'same author (Real Person)' && labelled.result.items.every((x) => !/Label Inc/.test(x.why ?? '')) && labelled.scores[0].relevance === 3 && labelled.scores.slice(1).every((x) => x.relevance === 0), labelled.result.items.map((x) => [x.title, x.why]))
+  check('a name credited on many series does not count as the same author', labelled.result.items[0].id === id(541) && labelled.result.items[0].why === 'same author (Real Person)' && labelled.result.items.every((x) => !/Label Inc/.test(x.why ?? '')) && labelled.scores[0].relevance === 1, labelled.result.items.map((x) => [x.title, x.why]))
   const unknown = await run(fakeDb({ more: label, fail: { authorReach: new Error('boom') } }), { like: ['labelled seed'] })
   check('…and when that count cannot be read, the reply still comes', !unknown.isError && unknown.result.items.length === 6)
   check('the limits still apply before scoring', (await run(fakeDb({ more: [giant] }), { genres: ['Fantasy'], max_volumes: 10 })).result.items.every((x) => x.id !== GIANT && x.regular_volumes <= 10))
@@ -156,13 +160,13 @@ const NOVELS = [
 console.log('== 3. No preference')
 {
   const r = await run(fakeDb({ more: [giant], merch: { [GIANT]: 20 } }), {})
-  check('the series with the most to show for is first', r.result.items[0].id === GIANT && r.result.items[1].title === 'WITCH WATCH', titles(r))
-  check('ordered by quality, relevance 0 for all', r.scores.every((x) => x.relevance === 0) && r.scores.every((x, i) => i === 0 || x.quality <= r.scores[i - 1].quality + 1e-12), r.scores)
+  check('no score and no match in what the model reads', r.cards.every((c) => c.match === undefined) && r.result.items.every((x) => x.match === undefined) && /^No score/.test(r.result.order), r.result.order)
+  check('ordered by the rank inside each publisher', r.scores.every((x) => x.relevance === 0) && r.scores.every((x, i) => i === 0 || x.catalog <= r.scores[i - 1].catalog + 1e-9), r.scores)
   const perPublisher = {}
   for (const x of r.result.items) perPublisher[x.publisher] = (perPublisher[x.publisher] ?? 0) + 1
   check('six picks, at most two per publisher', r.result.items.length === 6 && Object.values(perPublisher).every((n) => n <= 2), perPublisher)
-  check('the note says what the order is, and no longer "recent series"', /most to show for/.test(r.result.note) && !/recent series/.test(r.result.note), r.result.note)
-  check('a card without a genre reason still shows its facts', r.cards[0].subtitle.startsWith('มีฉบับพิเศษ 10 แบบ'), r.cards[0].subtitle)
+  check('the note says what the order is, and no longer "recent series"', /their publishers have the most to show for/.test(r.result.note) && !/recent series/.test(r.result.note), r.result.note)
+  check('a card without a genre reason still shows its facts', r.cards.some((c) => /^มีฉบับพิเศษ/.test(c.subtitle ?? '')), r.cards.map((c) => c.subtitle))
   check('the result stays small for an 8K window', JSON.stringify(r.result).length < 3600, JSON.stringify(r.result).length)
 
   const db = fakeDb()
@@ -245,6 +249,7 @@ console.log('== 5. Reasons never claim popularity')
 
   const description = toolSpecs().find((t) => t.name === 'recommend').description
   check('the tool description tells the model not to claim popularity', /never call a pick popular or best-selling/.test(description) && /no ratings or sales figures/.test(description))
+  check('…and that the score is fit with the request, not a rating', /how well the series fits this request/.test(description) && /not a rating of the book/.test(description))
   check('both system prompts forbid it', /never call a book popular, famous, best-selling or highly rated/.test(SYSTEM_PROMPT) && /ดัง, ขายดี/.test(SYSTEM_PROMPT) && /Never invent them or say popular, ดัง, ขายดี/.test(SYSTEM_PROMPT_LOCAL))
   check('the condensed prompt did not grow (7,516 characters before)', SYSTEM_PROMPT_LOCAL.length <= 7516, SYSTEM_PROMPT_LOCAL.length)
 }
@@ -370,6 +375,213 @@ console.log('== 7. "Recommend anything" is routed for a small model')
   const local = ollamaProvider({ model: 'x', fetch: async () => new Response('{}') })
   check('the local provider asks for it', local.routeOpenRecommendations === true && local.routeDescriptions === true)
 }
+
+// ---------------------------------------------------------------------------
+console.log('== 8. The match score')
+const total = (xs) => xs.reduce((a, b) => a + b, 0)
+/** What the contract promises about a match. */
+const sound = (m) => !!m && Number.isInteger(m.score) && total(m.parts.map((p) => p.points)) === m.score && total(m.parts.map((p) => p.max)) === 100 && m.parts.every((p) => Number.isInteger(p.points) && Number.isInteger(p.max) && p.points >= 0 && p.points <= p.max)
+{
+  const all = { request: 0.5, taste: 0.5, catalog: 0.5, fresh: 1 }
+  check('all four parts: 60, 20, 10, 10', JSON.stringify(matchOf(all).parts.map((p) => [p.key, p.max])) === '[["request",60],["taste",20],["catalog",10],["fresh",10]]')
+  check('nothing asked for: no match at all', matchOf({ ...all, request: null }) === null)
+  let ok = true
+  let n = 0
+  for (const taste of [null, 0, 0.33, 0.5, 1]) for (const catalog of [null, 0, 0.17, 0.5, 0.996]) for (const fresh of [null, 0, 1]) for (let request = 0; request <= 1; request += 0.07) {
+    const m = matchOf({ request, taste, catalog, fresh })
+    n++
+    if (!sound(m) || m.score > 100 || m.parts.length !== 1 + [taste, catalog, fresh].filter((x) => x !== null).length) ok = false
+  }
+  check(`whole points that add up to the score, maxima that add up to 100, over ${n} combinations`, ok)
+  check('a part without data is left out and the rest share its points', JSON.stringify(matchMaxima(['request', 'catalog', 'fresh'])) === '{"request":75,"catalog":12,"fresh":13}' && JSON.stringify(matchMaxima(['request', 'catalog'])) === '{"request":86,"catalog":14}' && matchMaxima(['request']).request === 100, [matchMaxima(['request', 'catalog', 'fresh']), matchMaxima(['request', 'catalog'])])
+
+  const w = genreWeights([{ name: 'Romance', series_count: 3000 }, { name: 'School', series_count: 450 }, { name: 'Gore', series_count: 2 }, { name: 'New' }])
+  check('a rarer genre weighs more, within 1 to 2', w('Romance') === 1 && w('School') > 1.3 && w('Gore') === 2 && w('New') === 1 && w('unheard of') === 1)
+  check('without counts all genres weigh the same', genreWeights([{ name: 'Romance' }])('Romance') === 1)
+  const rare = genreCoverage(['Romance', 'Gore'], ['Gore'], w)
+  const common = genreCoverage(['Romance', 'Gore'], ['Romance'], w)
+  check('having the rare one of two genres is worth more than having the common one', rare > common && common > 0 && genreCoverage(['Romance', 'Gore'], ['Romance', 'Gore', 'Drama'], w) === 1)
+  check('either one alone is clearly less than both, more than taste could make up for', 60 * (1 - rare) > 20)
+  check('requestFit leaves out what was not asked for', requestFit({ genres: 1, creator: null, site: null, story: null, limits: null }) === 1 && requestFit({ genres: null, creator: null, site: null, story: null, limits: null }) === null && requestFit({ genres: 1, creator: 0, site: null, story: null, limits: null }) < 0.7)
+
+  check('percentile: the middle when alone or all equal, never 1', percentile(3, [3]) === 0.5 && percentile(0, [0, 0, 0]) === 0.5 && percentile(9, [1, 2, 9]) < 1 && percentile(9, [1, 2, 9]) > percentile(2, [1, 2, 9]) && percentile(1, []) === 0.5)
+  check('…so first of many counts for more than first of three', percentile(1, [0, 0, 1]) < percentile(1, [...Array(99).fill(0), 1]))
+  check('older: dated and past twelve months; undated is unknown, not old', isOlder('2020-01-10', TODAY) && !isOlder(null, TODAY) && !isOlder('2026-08-01', TODAY) && !isOlder('nonsense', TODAY))
+
+  const row = (genre_names, author_names = [], rid = 'x') => ({ id: rid, genre_names, author_names })
+  const p = tasteProfile([{ row: row(['Fantasy', 'Short Stories'], ['Kanehito YAMADA'], 'a'), weight: 2 }], [{ row: row(['Horror'], ['B. Author'], 'b'), weight: 2 }])
+  check('taste: liked above unknown above disliked', tasteFit(p, row(['Fantasy'])) > 0.7 && tasteFit(p, row(['Drama'])) === 0.5 && tasteFit(p, row(['Horror'])) < 0.3 && tasteFit(p, row([])) === 0.5)
+  check('taste: a liked author, in either name order; the disliked series itself is 0', tasteFit(p, row(['Horror'], ['Yamada Kanehito'])) >= 0.9 && tasteFit(p, row(['Fantasy'], ['B. Author'])) <= 0.3 && tasteFit(p, row(['Fantasy'], [], 'b')) === 0)
+  const known = tasteProfile([], [{ row: row(['Fantasy', 'Romance'], [], 'c'), weight: 2 }], ['Fantasy'])
+  check('taste: the genres being asked for are not learnt from refusals, the others are', tasteFit(known, row(['Fantasy'])) === 0.5 && tasteFit(known, row(['Fantasy', 'Romance'])) < 0.3)
+  check('taste: a format is not a taste, and nothing known is null', tasteFit(p, row(['Short Stories'])) === 0.5 && tasteProfile([], []) === null)
+
+  // Through the tool.
+  const wide = await runTool('recommend', rec({ genres: ['Fantasy', 'Romance'] }), { ...ctxOf(fakeDb({ more: [giant] })), shown: [] })
+  check('every card of an ask with a condition carries a sound match, in falling order', wide.cards.length === 6 && wide.cards.every((c) => sound(c.match)) && wide.cards.every((c, i) => i === 0 || c.match.score <= wide.cards[i - 1].match.score), wide.cards.map((c) => c.match))
+  check('one of two asked genres scores clearly below both', wide.cards[3].match.score - wide.cards[4].match.score >= 15, wide.cards.map((c) => c.match.score))
+  check('the model reads the same score, and what it means', wide.result.items.every((x, i) => x.match === wide.cards[i].match.score) && /not a rating/.test(wide.result.score_meaning))
+  check('notes on the parts are short, in Thai, and claim nothing', wide.cards.flatMap((c) => c.match.parts).every((x) => x.note && x.note.length <= 110 && !FORBIDDEN.test(x.note)), wide.cards[0].match)
+  check('without ctx.shown the fresh part is left out', (await run(fakeDb(), { genres: ['Fantasy'] })).cards.every((c) => sound(c.match) && !c.match.parts.some((x) => x.key === 'fresh' || x.key === 'taste')))
+  for (const [label, input] of [['a type', { item_type: 'manga' }], ['a publisher', { publisher: 'luckpim' }], ['a length', { max_volumes: 4 }]]) check(`${label} alone is a condition`, (await run(fakeDb(), input)).cards.every((c) => sound(c.match)))
+  const unfinished = await run(fakeDb(), { genres: ['Comedy'], completed_only: true })
+  check('a wish that had to be ignored costs points', sound(unfinished.cards[0].match) && unfinished.cards[0].match.parts[0].points < unfinished.cards[0].match.parts[0].max, unfinished.cards[0].match)
+  const dateless = fakeDb({ more: [{ id: id(560), title: 'DATED', series_type: 'artbook', publisher_id: P.siam, genre_names: ['Fantasy'], latest: '2018-01-01' }, { id: id(561), title: 'UNDATED', series_type: 'artbook', publisher_id: P.siam, genre_names: ['Fantasy'] }] })
+  const signalsOf = dateless.seriesSignals
+  dateless.seriesSignals = async (ids) => (await signalsOf(ids)).map((s) => (s.id === id(561) ? { ...s, latest_publication_date: null } : s))
+  const undated = await run(dateless, { genres: ['Fantasy'], item_type: 'artbook' })
+  check('a series without a recorded date does not score below a dated one', undated.cards.find((c) => c.id === id(561)).match.score >= undated.cards.find((c) => c.id === id(560)).match.score, undated.cards.map((c) => [c.title, c.match.score]))
+}
+
+// ---------------------------------------------------------------------------
+console.log('== 9. Selection')
+{
+  let n = 0
+  const make = (publisher, fit, score, over = {}) => ({ id: `s${String(++n).padStart(3, '0')}`, publisher, fit, score, shown: false, older: false, seldom: false, family: null, sameCreator: false, ...over })
+  const pubs = (xs) => new Set(xs.map((x) => x.publisher)).size
+  const pick = (items, o = {}) => selectPicks(items, { today: TODAY, ...o })
+
+  const crowded = [...Array.from({ length: 10 }, (_, i) => make('A', 1, 100 - i)), make('B', 1, 80), make('C', 1, 79)]
+  const a = pick(crowded)
+  check('six picks, three publishers, when a large one holds the top ten', a.length === 6 && pubs(a) === 3, a)
+  check('…best score first', a.every((x, i) => i === 0 || x.score <= a[i - 1].score))
+  check('a named publisher or spread off: the order of the scores', pick(crowded, { spread: false }).map((x) => x.score).join() === '100,99,98,97,96,95')
+  const worse = [...Array.from({ length: 6 }, (_, i) => make('A', 1, 100 - i)), make('B', 0.8, 85), make('C', 0.5, 60, { older: true })]
+  check('never a clearly worse fit for balance, nor for the older slot', pick(worse).every((x) => x.publisher === 'A'), pick(worse))
+  const few = [make('A', 1, 99), make('A', 1, 98), make('A', 1, 97), make('B', 0.4, 50)]
+  check('too few series: all of them', pick(few).length === 4)
+  const deep = [...Array.from({ length: 4 }, (_, i) => make('A', 1, 100 - i)), make('A', 0.7, 80), make('A', 0.7, 79), make('B', 0.7, 71), make('C', 0.7, 70)]
+  check('the next step of fit goes to publishers not yet there', pubs(pick(deep)) === 3, pick(deep))
+
+  const six = ['A', 'B', 'C', 'D', 'E', 'F'].map((x, i) => make(x, 1, 100 - i))
+  const withOld = pick([...six, make('G', 1, 88, { older: true }), make('H', 1, 90, { seldom: true })])
+  check('one place goes to an older series that fits as well', withOld.length === 6 && withOld.filter((x) => x.older).length === 1 && withOld.at(-1).older && !withOld.some((x) => x.id === six[5].id), withOld)
+  check('…to a seldom reached one when none is older', pick([...six, make('H', 1, 90, { seldom: true })]).some((x) => x.seldom))
+  check('…and to nobody when one is already among the picks', pick([{ ...six[0], older: true }, ...six.slice(1), make('G', 1, 88, { older: true })]).filter((x) => x.older).length === 1)
+  const tight = pick([make('A', 1, 99), make('A', 1, 98), make('A', 1, 97), make('A', 1, 96), make('B', 1, 80), make('C', 1, 79), make('A', 1, 70, { older: true })])
+  check('…without losing the third publisher', pubs(tight) === 3 && tight.some((x) => x.older), tight)
+
+  const seen = pick([...Array.from({ length: 5 }, (_, i) => make('A', 1, 90 - i, { shown: true })), ...['A', 'A', 'B', 'B'].map((x) => make(x, 1, 85)), make('C', 0.6, 70)])
+  check('unseen ones that fit equally come before anything already shown', seen.filter((x) => !x.shown).length === 4 && seen.filter((x) => x.shown).length === 2 && !seen.some((x) => x.publisher === 'C'), seen)
+  const kin = pick([make('A', 1, 99, { family: 'x' }), make('A', 1, 98, { family: 'x' }), make('B', 1, 97, { family: 'x' }), ...six.map((x) => ({ ...x, score: 50 }))])
+  check('one relative of the liked title is enough', kin.filter((x) => x.family).length === 1)
+  const same = pick([...Array.from({ length: 5 }, () => make('A', 1, 95, { sameCreator: true })), ...six.map((x) => ({ ...x, fit: 0.6, score: 60 }))])
+  check('at most two by the liked author, unless nothing else is left', same.filter((x) => x.sameCreator).length === 2 && pick(Array.from({ length: 5 }, () => make('A', 1, 95, { sameCreator: true }))).length === 5)
+
+  const equals = Array.from({ length: 40 }, (_, i) => make(`P${i}`, 1, 90))
+  const day = (today) => selectPicks(equals, { today }).map((x) => x.id).join()
+  check('equals keep their order within a day and take turns between days', day('2026-12-22') === day('2026-12-22') && day('2026-12-22') !== day('2026-12-23'))
+  const spread = Array.from({ length: 2000 }, (_, i) => rotation(id(i), TODAY))
+  check('the rotation is even, also over ids that differ in one digit', spread.every((x) => x >= 0 && x < 1) && Math.abs(total(spread) / 2000 - 0.5) < 0.03)
+}
+
+// ---------------------------------------------------------------------------
+console.log('== 10. Shown, rejected, taste, story')
+{
+  const call = (db, input, extra, lang = 'th') => runTool('recommend', rec(input), { ...ctxOf(db, lang), ...extra })
+  const refs = (r) => r.cards.map((c) => ({ kind: 'series', id: c.id }))
+  const ask = { genres: ['Fantasy'] }
+  const first = await call(fakeDb(), ask, { shown: [], rejected: [] })
+  const again = await call(fakeDb(), ask, { shown: refs(first), rejected: [] })
+  check('shown: asking again brings the unseen ones first', again.cards.slice(0, 3).every((c) => !refs(first).some((x) => x.id === c.id)), again.cards.map((c) => c.title))
+  check('…and one that comes back has lost the fresh points and is marked', again.cards.filter((c) => refs(first).some((x) => x.id === c.id)).every((c) => c.match.parts.find((p) => p.key === 'fresh').points === 0) && again.cards.every((c, i) => !!again.result.items[i].already_shown === refs(first).some((x) => x.id === c.id)))
+
+  let rejected = []
+  let rounds = 0
+  let back = 0
+  let last
+  do {
+    last = await call(fakeDb(), ask, { shown: rejected, rejected })
+    back += (last.cards ?? []).filter((c) => rejected.some((x) => x.id === c.id)).length
+    rejected = [...rejected, ...refs(last)]
+  } while (last.cards.length && ++rounds < 10)
+  const everyFantasy = fakeDb().catalog.series.filter((s) => s.genre_names.includes('Fantasy')).length
+  check('rejected: nothing ever comes back, until every series that fits was offered once', back === 0 && rejected.length === everyFantasy && rounds < 10, [back, rejected.length, everyFantasy])
+  check('…then it says so instead of repeating', last.result.items.length === 0 && last.result.everything_turned_down === true && new RegExp(`already turned down everything that fits \\(${everyFantasy} series\\)`).test(last.result.note) && !/Loosen/.test(last.result.note), last.result)
+  const finished = await call(fakeDb(), { genres: ['Romance'], completed_only: true }, { rejected: [{ kind: 'series', id: S.long }] })
+  check('…also when the only finished one was turned down: no unfinished one instead', finished.result.items.length === 0 && finished.result.everything_turned_down === true, finished.result)
+
+  const volume = fakeDb().catalog.books.find((b) => b.series_id === S.witch)
+  for (const [label, ref] of [['with its series', { kind: 'book', id: volume.id, seriesId: S.witch }], ['without it: the book is read', { kind: 'book', id: volume.id, reason: 'not_the_one' }]]) {
+    const r = await call(fakeDb(), { genres: ['Comedy'] }, { rejected: [ref] })
+    check(`the series of a rejected book stays away (${label})`, !r.cards?.some((c) => c.id === S.witch) && r.result.everything_turned_down === true, r.result)
+  }
+
+  const taste = await call(fakeDb(), {}, { taste: { liked: [S.witch], disliked: [] } })
+  check('taste without a request still gives no match', taste.cards.every((c) => c.match === undefined))
+  const liked = await call(fakeDb(), ask, { shown: [], taste: { liked: [S.witch], disliked: [id(200)] } })
+  check('taste: its part is there and the match stays sound', liked.cards.every((c) => sound(c.match) && c.match.parts.find((p) => p.key === 'taste')?.max === 20), liked.cards[0].match)
+  check('…and it is not told to the model', !/taste|ชอบ/.test(JSON.stringify(liked.result)))
+  const romance = (r) => r.cards.filter((c) => r.result.items.find((x) => x.id === c.id).genres.includes('Romance')).length
+  const refusedRomance = await call(fakeDb(), ask, { shown: [], rejected: [{ kind: 'series', id: id(200), reason: 'wrong_genre' }, { kind: 'series', id: id(204), reason: 'wrong_genre' }] })
+  check('turned down as the wrong genre: what else they share moves down', romance(refusedRomance) === 0, refusedRomance.result.items.map((x) => x.genres))
+  const readBefore = await call(fakeDb(), ask, { shown: [], rejected: [{ kind: 'series', id: id(200), reason: 'already_read' }] })
+  check('already read says nothing about taste', readBefore.cards.every((c) => !c.match.parts.some((p) => p.key === 'taste')))
+  const tasteDown = fakeDb()
+  const readSignals = tasteDown.seriesSignals
+  tasteDown.seriesSignals = async (ids) => {
+    if (ids.length === 1) throw new Error('boom')
+    return readSignals(ids)
+  }
+  const without = await call(tasteDown, ask, { taste: { liked: [S.witch], disliked: [] } })
+  check('taste that cannot be read is left out, not guessed', without.cards.length === 6 && without.cards.every((c) => sound(c.match) && !c.match.parts.some((p) => p.key === 'taste')))
+
+  const queries = []
+  const near = id(207)
+  const storySimilarity = async (query, ids) => {
+    queries.push([query, ids.length])
+    return new Map([[near, 0.95], [id(201), 0.1]])
+  }
+  const story = await call(fakeDb(), { like: ['witch watch'] }, { storySimilarity })
+  const plain = await call(fakeDb(), { like: ['witch watch'] }, {})
+  check('story similarity: asked with the seed and every candidate', queries.length === 1 && queries[0][0].seedSeriesIds.join() === S.witch && queries[0][0].words === null && queries[0][1] > 6, queries)
+  check('…a close story comes first, a far one does not come', story.cards[0].id === near && !story.cards.some((c) => c.id === id(201)) && story.cards.every((c) => sound(c.match)), story.cards.map((c) => [c.title, c.match.score]))
+  check('…no liked title and no words: it is not asked', (await call(fakeDb(), ask, { storySimilarity }), queries.length === 1))
+  check('…the visitor’s own words are passed on', (await call(fakeDb(), ask, { storySimilarity, storyWords: 'มังกร' }), queries[1][0].words === 'มังกร' && queries[1][0].seedSeriesIds.length === 0))
+  for (const [label, broken] of [['fails', async () => { throw new Error('x') }], ['throws at once', () => { throw new Error('x') }], ['knows nothing', async () => new Map()]]) {
+    const r = await call(fakeDb(), { like: ['witch watch'] }, { storySimilarity: broken })
+    check(`…when it ${label}: the same picks as without it`, JSON.stringify(r.cards) === JSON.stringify(plain.cards))
+  }
+}
+
+// ---------------------------------------------------------------------------
+console.log('== 11. "Like X"')
+{
+  const more = [
+    { id: id(570), title: 'STAR SAGA ภาคโหมโรง', genre_names: ['Comedy', 'Short Stories'], author_names: ['S. Writer'], volumes: 1 },
+    { id: id(571), title: 'STAR SAGA ART BOOK', series_type: 'artbook', volumes: 1 },
+    { id: id(572), title: 'STAR SAGA ดาวตก', genre_names: ['Romance', 'Short Stories'], author_names: ['S. Writer'], volumes: 9 },
+    { id: id(573), title: 'STAR SAGA ดาวรุ่ง', genre_names: ['Romance'], author_names: ['S. Writer'], volumes: 12 },
+    { id: id(574), title: 'TEN TALES', genre_names: ['Short Stories'], publisher_id: P.siam, volumes: 3 },
+    { id: id(575), title: 'LONELY PROLOGUE', genre_names: ['Fantasy', 'Short Stories'], volumes: 1 },
+    { id: id(576), title: 'NO GENRES', volumes: 2 },
+  ]
+  const withFormat = () => {
+    const db = fakeDb({ more })
+    db.catalog.genres.push({ id: id(14), name: 'Short Stories', slug: 'short-stories' })
+    return db
+  }
+  check('formats are told from story genres', isFormatGenre('Short Stories') && isFormatGenre('รวมเรื่องสั้น') && !isFormatGenre('Fantasy') && !isFormatGenre('Slice of Life'))
+  const main = await run(withFormat(), { like: ['star saga'] })
+  check('the main series is the seed, not the prologue, the art book or the first hit', main.result.based_on.like[0] === 'STAR SAGA ดาวรุ่ง' && main.result.based_on.genres.join() === 'Romance' && main.result.note === undefined, main.result.based_on)
+  check('…and at most one of its other editions is recommended', main.result.items.filter((x) => /STAR SAGA/.test(x.title)).length <= 1, titles(main))
+  const exact = await run(withFormat(), { like: ['STAR SAGA ภาคโหมโรง'] })
+  check('a side book named by its own title is the seed', exact.result.based_on.like[0] === 'STAR SAGA ภาคโหมโรง' && exact.result.based_on.genres.join() === 'Comedy', exact.result.based_on)
+  const lonely = await run(withFormat(), { like: ['lonely'] })
+  check('only a side book in the catalog: its story genre counts, the format does not', lonely.result.based_on.genres.join() === 'Fantasy' && !titles(lonely).includes('TEN TALES') && /closest entry is a side book/.test(lonely.result.note), [lonely.result.based_on, titles(lonely), lonely.result.note])
+  const asked = await run(withFormat(), { genres: ['Short Stories'] })
+  check('asked for by name, short stories are a wish like any other', titles(asked).includes('TEN TALES') && asked.cards.every((c) => sound(c.match)), titles(asked))
+  const bare = await run(withFormat(), { like: ['no genres'] })
+  check('a liked title without genres: says so instead of picking at random', bare.result.items.length === 0 && /records no genre/.test(bare.result.note), bare.result)
+  const slow = Object.assign(new Error('timeout'), { code: '57014' })
+  const timedOut = await run(fakeDb({ fail: { searchSeries: slow } }), { like: ['frieren'] })
+  check('a search that timed out is not reported as "not in the catalog"', timedOut.isError === true && !/not in the catalog/i.test(JSON.stringify(timedOut.result)), timedOut.result)
+  const partly = await run(fakeDb({ fail: { searchSeries: slow } }), { like: ['frieren'], genres: ['Fantasy'] })
+  check('…and with a genre given, the genre is used', partly.cards.length === 6 && /Could not be looked up in time/.test(partly.result.note), partly.result.note)
+  const genreOnly = await run(withFormat(), { like: ['lonely'] })
+  check('sharing one broad genre with X is not a near-perfect match', genreOnly.cards.every((c) => c.match.score < 80), genreOnly.cards.map((c) => c.match.score))
+}
+
 
 console.log(`\n== ${pass} passed, ${fail} failed`)
 if (fail) console.log('Failures:\n  ' + failures.join('\n  '))

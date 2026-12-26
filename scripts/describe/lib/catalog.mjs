@@ -16,6 +16,8 @@ const clean = (text) => {
 /** One catalog row of the index, from a `books` row with its joins. */
 export function toCatalogRow(b) {
   const series = b.series ?? null
+  const own = clean(b.synopsis)
+  const synopsis = own ?? clean(series?.description)
   const volume = b.volume_number === null || b.volume_number === undefined ? null : Number(b.volume_number)
   return {
     id: b.id,
@@ -27,8 +29,10 @@ export function toCatalogRow(b) {
     edition: b.edition_type && b.edition_type !== 'regular' ? b.edition_type : null,
     publisher: b.publisher?.name ?? series?.publisher?.name ?? null,
     genres: (series?.series_genres ?? []).map((g) => g.genre?.name).filter(Boolean),
-    // A volume without a synopsis of its own is found through its series' synopsis.
-    synopsis: clean(b.synopsis) ?? clean(series?.description),
+    // A volume without a synopsis of its own is found through its series': the series' own text here,
+    // another volume's when the index is loaded (borrowSynopses in load.mjs). Both are marked.
+    synopsis,
+    synopsis_from: synopsis && !own ? 'series' : null,
     cover_url: b.cover_url || null,
   }
 }

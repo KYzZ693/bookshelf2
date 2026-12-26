@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { cn } from '@/lib/utils'
@@ -6,11 +7,14 @@ import { openLogin } from '@/components/auth/openLogin'
 import { Logo } from './Logo'
 import { NAV_ITEMS } from './nav'
 import { ThemeToggle } from './ThemeToggle'
-import { UserMenu } from './UserMenu'
 import { QuickSearch } from './QuickSearch'
 import { useStore } from '@/lib/store'
 import { heroSearchVisible } from '@/lib/heroSearch'
 import { AskButton } from '@/components/chat/AskButton'
+
+// Only signed-in visitors have it, and the avatar's placeholder is already there while the session is restored.
+const UserMenu = lazy(() => import('./UserMenu').then((m) => ({ default: m.UserMenu })))
+const avatarPlaceholder = <div className="skeleton size-9 rounded-full" aria-hidden />
 
 export function Navbar() {
   const { user, isAdmin, initializing } = useAuth()
@@ -35,6 +39,7 @@ export function Navbar() {
               onMouseEnter={item.preload}
               onFocus={item.preload}
               onClick={(e) => {
+                item.onOpen?.()
                 if (item.auth && !user) {
                   e.preventDefault()
                   openLogin(`Sign in to open ${item.label}.`)
@@ -50,7 +55,7 @@ export function Navbar() {
               {({ isActive }) => (
                 <>
                   <span className="hidden lg:inline">{item.label}</span>
-                  <span className="lg:hidden">{item.short}</span>
+                  <span className="lg:hidden">{item.to === '/ask' ? item.label : item.short}</span>
                   {isActive && <span className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-accent" />}
                 </>
               )}
@@ -67,15 +72,17 @@ export function Navbar() {
                 heroSearch && 'pointer-events-none opacity-0',
               )}
             >
-              <QuickSearch className="lg:w-60 xl:w-80" />
+              <QuickSearch className="lg:w-60" />
             </div>
           )}
           <AskButton />
           <ThemeToggle />
           {initializing ? (
-            <div className="skeleton size-9 rounded-full" aria-hidden />
+            avatarPlaceholder
           ) : user ? (
-            <UserMenu />
+            <Suspense fallback={avatarPlaceholder}>
+              <UserMenu />
+            </Suspense>
           ) : (
             <Button size="sm" onClick={() => openLogin()} className="h-9 px-4">
               Log in

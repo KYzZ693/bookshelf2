@@ -1,4 +1,4 @@
-// The Librarian's local server, without the listening part (server.mjs starts it; the tests build it
+// Booky's local server, without the listening part (server.mjs starts it; the tests build it
 // with fakes). It runs the same core as the Supabase Edge Function (supabase/functions/chat/core),
 // with a local Ollama model instead of Claude:
 //
@@ -46,16 +46,16 @@ const HOUR = 3_600_000
 const TEXT = {
   queued: { th: (n) => `รอคิวอยู่ อีก ${n} คน`, en: (n) => `Waiting in line, ${n} ahead` },
   busy: {
-    th: 'ตอนนี้มีคนถามบรรณารักษ์อยู่หลายคน ลองใหม่อีกครั้งในอีกสักหนึ่งนาที',
-    en: 'The Librarian is busy with other visitors right now. Please try again in a minute.',
+    th: 'ตอนนี้มีคนถาม Booky อยู่หลายคน ลองใหม่อีกครั้งในอีกสักหนึ่งนาที',
+    en: 'Booky is busy with other visitors right now. Please try again in a minute.',
   },
   timeout: {
     th: 'ขออภัย คำตอบนี้ใช้เวลานานเกินไป ลองถามอีกครั้ง หรือถามให้สั้นลง',
     en: 'Sorry, that answer took too long. Please ask again, or ask something shorter.',
   },
   unavailable: {
-    th: 'ตอนนี้บรรณารักษ์ยังตอบไม่ได้ ลองใหม่อีกครั้งในอีกสักครู่',
-    en: 'The Librarian cannot answer right now. Please try again in a moment.',
+    th: 'ตอนนี้ Booky ยังตอบไม่ได้ ลองใหม่อีกครั้งในอีกสักครู่',
+    en: 'Booky cannot answer right now. Please try again in a moment.',
   },
 }
 

@@ -25,6 +25,7 @@ import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { listen } from './chat-fakes.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const OUT = process.env.CHAT_LOCAL_EVAL_OUT || path.join(ROOT, 'prompts', 'chatbot.local-eval.md')
@@ -419,7 +420,7 @@ for (const v of variants) {
       return fetch(url, init)
     },
   })
-  await new Promise((r) => app.server.listen(0, '127.0.0.1', r))
+  await listen(app.server)
   const url = `http://127.0.0.1:${app.server.address().port}`
   await unloadAll()
   const warm = await app.warmUp()

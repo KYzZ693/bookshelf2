@@ -1,35 +1,20 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { matchPath, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUp, ChevronUp, History, X } from 'lucide-react'
-import { chatUi, closeChat, onPhone, PANEL_ID, peekChat, takePending, openChat } from '@/lib/chatStore'
-import { MAX_CHARS, bindHistoryUser, chat, clearChat, openConversation, retry, send, stop, type ChatMsg, type SendEnv } from '@/lib/chatSession'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { matchPath } from 'react-router-dom'
+import { ArrowLeft, ChevronUp, History, Maximize2, X } from 'lucide-react'
+import { chatUi, closeChat, onPhone, openChat, PANEL_ID, rememberPage, warmAsk } from '@/lib/chatStore'
+import { chat, clearChat, openConversation } from '@/lib/chatSession'
 import { useStore } from '@/lib/store'
-import { useAuth } from '@/contexts/AuthContext'
-import type { ChatPageContext } from '@/types/chat'
-import { ChatCards } from './ChatCards'
 import { ChatHistory } from './ChatHistory'
-import { ChatMarkdown } from './ChatMarkdown'
+import { ChatThread, Composer, Starters } from './ChatThread'
+import { focusComposer, useBooky, useKeyboardInset } from './useBooky'
 import './chat.css'
 
 const STARTERS = [
-  'แนะนำมังงะแฟนตาซีที่จบแล้ว',
+  'แนะนำมังงะแฟนตาซีหน่อย',
   'สัปดาห์นี้มีอะไรออกใหม่',
   'Witch Watch ออกถึงเล่มไหนแล้ว',
   'เพิ่มหนังสือเข้า wishlist ยังไง',
 ]
-
-function pageContext(pathname: string, search: string): ChatPageContext {
-  const ctx: ChatPageContext = { path: pathname + search }
-  const series = matchPath('/series/:id', pathname)
-  const book = matchPath('/book/:id', pathname)
-  const merch = matchPath('/merch/:id', pathname)
-  if (series) ctx.seriesId = series.params.id
-  if (book) ctx.bookId = book.params.id
-  if (merch) ctx.merchId = merch.params.id
-  const title = document.title.trim().slice(0, 120)
-  if (title) ctx.title = title
-  return ctx
-}
 
 /** The four starter prompts; on a series or book page one of them is about that page. */
 function startersFor(pathname: string): string[] {
@@ -48,55 +33,26 @@ const plain = (t: string) =>
     .replace(/\s+/g, ' ')
     .trim()
 
+/** The slide-over: for asking about the page you are on. The same conversation as /ask, which the header expands to. */
 export default function ChatPanel() {
-  const { mode, pending } = useStore(chatUi)
-  const { msgs, streaming, status, announce, convId, convs } = useStore(chat)
-  const { user, initializing } = useAuth()
+  const { mode } = useStore(chatUi)
+  const { msgs, streaming, convId, convs } = useStore(chat)
   const [view, setView] = useState<'chat' | 'history'>('chat')
   const historyBtn = useRef<HTMLButtonElement>(null)
   const historyHead = useRef<HTMLHeadingElement>(null)
-  const userId = user?.id ?? null
-  const [ready, setReady] = useState(false)
-  const { pathname, search } = useLocation()
-  const navigate = useNavigate()
-
   const sheetRef = useRef<HTMLElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const stick = useRef(true)
-  const [draft, setDraft] = useState('')
+  const { env, submit, navigate, userId, pathname } = useBooky(() => setView('chat'))
+  useKeyboardInset(mode === 'open')
+  useLayoutEffect(() => setView('chat'), [userId])
 
-  // One stable env for the session module; it always sees the current location.
-  const here = useRef({ pathname, search })
-  here.current = { pathname, search }
-  const env = useMemo<SendEnv>(
-    () => ({
-      page: () => pageContext(here.current.pathname, here.current.search),
-      onAutoNavigate: (path) => {
-        peekChat()
-        navigate(path)
-      },
-    }),
-    [navigate],
-  )
+  const expand = () => {
+    rememberPage()
+    navigate('/ask')
+  }
 
-  const submit = useCallback(
-    (text: string) => {
-      const t = text.trim()
-      if (!t) return
-      stick.current = true
-      send(t, env)
-    },
-    [env],
-  )
-
-  // History is per account: bind once the session is known (a different user gets their own list).
-  useLayoutEffect(() => {
-    if (initializing) return
-    bindHistoryUser(userId)
-    setReady(true)
-    setView('chat')
-  }, [initializing, userId])
+  /** The composer; on phones the sheet itself, so the keyboard stays down. */
+  const focusBox = () => (onPhone() ? sheetRef.current?.focus({ preventScroll: true }) : focusComposer(inputRef.current))
 
   // Where focus goes after the view changes: the list heading, or back to the History button / composer.
   const focusAfter = useRef<'heading' | 'button' | 'composer' | null>(null)
@@ -113,7 +69,7 @@ export default function ChatPanel() {
     focusAfter.current = null
     if (f === 'heading') historyHead.current?.focus({ preventScroll: true })
     else if (f === 'button') historyBtn.current?.focus({ preventScroll: true })
-    else if (f === 'composer') (onPhone() ? sheetRef.current : inputRef.current)?.focus({ preventScroll: true })
+    else if (f === 'composer') focusBox()
   }, [view])
 
   // A closed panel reopens on the conversation, not on the list.
@@ -121,39 +77,14 @@ export default function ChatPanel() {
     if (mode === 'closed') setView('chat')
   }, [mode])
 
-  // A question typed in a search box.
-  const handled = useRef(0)
-  useEffect(() => {
-    if (!ready || !pending || handled.current === pending.id) return
-    handled.current = pending.id
-    takePending(pending.id)
-    setView('chat')
-    submit(pending.text)
-  }, [ready, pending, submit])
-
-  // Focus: into the composer on desktop when the panel opens (the sheet itself on phones, so the keyboard stays down).
+  // Focus goes in when the panel opens.
   const prevMode = useRef<typeof mode>('closed')
   useEffect(() => {
     if (mode === 'open' && prevMode.current !== 'open') {
-      if (onPhone()) sheetRef.current?.focus({ preventScroll: true })
-      else inputRef.current?.focus({ preventScroll: true })
+      focusBox()
     }
     prevMode.current = mode
   }, [mode])
-
-  // Keep the newest text in view unless the visitor scrolled up.
-  useLayoutEffect(() => {
-    const el = scrollRef.current
-    if (el && stick.current) el.scrollTop = el.scrollHeight
-  }, [msgs, status, mode])
-
-  // The composer grows to five lines.
-  useLayoutEffect(() => {
-    const el = inputRef.current
-    if (!el) return
-    el.style.height = 'auto'
-    el.style.height = `${Math.min(el.scrollHeight, 145)}px`
-  }, [draft, mode])
 
   // ---- phone: drag the header down to close ---------------------------------------------------------------------
   const drag = useRef<{ y: number; t: number; dy: number; id: number } | null>(null)
@@ -182,8 +113,6 @@ export default function ChatPanel() {
 
   const lastReply = [...msgs].reverse().find((m) => m.role === 'assistant' && m.text.trim())
   const peekText = streaming ? 'Thinking…' : lastReply ? plain(lastReply.text) : 'Tap to continue'
-  const over = draft.length > 700
-  const starters = startersFor(pathname)
   const inert = mode === 'closed'
 
   return (
@@ -192,7 +121,7 @@ export default function ChatPanel() {
       id={PANEL_ID}
       className="chat-sheet print:hidden"
       role="region"
-      aria-label="Librarian"
+      aria-label="Booky"
       data-mode={mode}
       tabIndex={-1}
       inert={inert}
@@ -217,7 +146,7 @@ export default function ChatPanel() {
           </>
         ) : (
           <>
-            <h2 className="chat-title">Librarian</h2>
+            <h2 className="chat-title">Booky</h2>
             {msgs.length > 0 && (
               <button type="button" className="chat-textbtn" onClick={clearChat}>
                 New conversation
@@ -228,16 +157,19 @@ export default function ChatPanel() {
             </button>
           </>
         )}
-        <button type="button" className="chat-iconbtn" onClick={closeChat} aria-label="Close the Librarian">
+        <button type="button" className="chat-iconbtn" onClick={expand} onPointerEnter={warmAsk} onFocus={warmAsk} aria-label="Open as a full page" title="Open as a full page">
+          <Maximize2 size={18} aria-hidden />
+        </button>
+        <button type="button" className="chat-iconbtn" onClick={closeChat} aria-label="Close Booky">
           <X size={20} aria-hidden />
         </button>
       </header>
 
       <button type="button" className="chat-peek" tabIndex={mode === 'peek' ? 0 : -1} aria-hidden={mode !== 'peek'} inert={mode !== 'peek'} onClick={openChat}>
-        <span className="chat-peek__label">Librarian</span>
+        <span className="chat-peek__label">Booky</span>
         <span className="chat-peek__text">{peekText}</span>
         <ChevronUp size={20} aria-hidden />
-        <span className="sr-only">Open the Librarian</span>
+        <span className="sr-only">Open Booky</span>
       </button>
 
       <div className="chat-body" inert={mode === 'peek'}>
@@ -247,157 +179,25 @@ export default function ChatPanel() {
               convs={convs}
               currentId={convId}
               onOpen={(id) => {
-                stick.current = true
                 openConversation(id)
                 leaveHistory('composer')
               }}
             />
           </div>
         )}
-        <div
-          ref={scrollRef}
-          className="chat-scroll"
+        <ChatThread
+          env={env}
+          navigate={navigate}
           hidden={view === 'history'}
-          onScroll={(e) => {
-            const el = e.currentTarget
-            stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48
-          }}
-        >
-          {msgs.length === 0 ? (
+          empty={
             <div className="chat-empty">
               <p className="chat-empty__lede">Ask in Thai or English. I can recommend books, check a volume, take you to a page, or explain how Book Shelf works.</p>
-              <ul className="chat-starters">
-                {starters.map((s) => (
-                  <li key={s}>
-                    <button type="button" onClick={() => submit(s)}>
-                      <span>{s}</span>
-                      <ArrowRight size={16} aria-hidden />
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <Starters items={startersFor(pathname)} submit={submit} />
             </div>
-          ) : (
-            <div className="chat-thread">
-              {msgs.map((m, i) => (
-                <Turn key={m.id} m={m} live={streaming && i === msgs.length - 1} status={status} isLast={i === msgs.length - 1} env={env} navigate={navigate} />
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
-          {announce}
-        </div>
-
-        <form
-          className="chat-composer"
-          hidden={view === 'history'}
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (streaming) return
-            submit(draft)
-            setDraft('')
-          }}
-        >
-          <div className="chat-composer__row">
-            <textarea
-              ref={inputRef}
-              value={draft}
-              rows={1}
-              maxLength={MAX_CHARS}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-                  e.preventDefault()
-                  e.currentTarget.form?.requestSubmit()
-                }
-              }}
-              placeholder="Ask about a book, a page, or how something works"
-              aria-label="Message to the Librarian"
-              enterKeyHint="send"
-            />
-            {streaming && (
-              <button type="button" className="chat-stop" onClick={stop}>
-                Stop
-              </button>
-            )}
-            <button type="submit" className="chat-send" disabled={streaming || !draft.trim()} aria-label="Send">
-              <ArrowUp size={20} aria-hidden />
-            </button>
-          </div>
-          {over && (
-            <p className="chat-count" aria-live="polite">
-              {draft.length}/{MAX_CHARS}
-            </p>
-          )}
-        </form>
+          }
+        />
+        <Composer inputRef={inputRef} submit={submit} hidden={view === 'history'} />
       </div>
     </section>
-  )
-}
-
-function Turn({
-  m,
-  live,
-  status,
-  isLast,
-  env,
-  navigate,
-}: {
-  m: ChatMsg
-  live: boolean
-  status: string | null
-  isLast: boolean
-  env: SendEnv
-  navigate: (to: string) => void
-}) {
-  if (m.role === 'user') {
-    return (
-      <div className="chat-turn chat-turn--user">
-        <p>{m.text}</p>
-      </div>
-    )
-  }
-  const showStatus = live && (status || !m.text)
-  return (
-    <div className="chat-turn chat-turn--bot">
-      {m.text && <ChatMarkdown text={m.text} />}
-      <ChatCards cards={m.cards} />
-      {m.actions.map((a, i) => (
-        <button
-          key={`${a.path}-${i}`}
-          type="button"
-          className="chat-action"
-          onClick={() => {
-            peekChat()
-            navigate(a.path)
-          }}
-        >
-          <span>{a.label}</span>
-          <ArrowRight size={18} aria-hidden />
-        </button>
-      ))}
-      {showStatus && (
-        <p className="chat-status">
-          {(status ?? 'Thinking').replace(/\s*(…|\.{2,})\s*$/, '')}
-          <span className="chat-dots" aria-hidden>
-            <i>.</i>
-            <i>.</i>
-            <i>.</i>
-          </span>
-        </p>
-      )}
-      {m.stopped && <p className="chat-note">Stopped.</p>}
-      {m.error && (
-        <div className="chat-error" role="alert">
-          <p>{m.error.message}</p>
-          {isLast && !live && (
-            <button type="button" className="chat-textbtn" onClick={() => retry(env)}>
-              Try again
-            </button>
-          )}
-        </div>
-      )}
-    </div>
   )
 }

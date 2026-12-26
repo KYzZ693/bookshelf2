@@ -1,4 +1,9 @@
 @import 'tailwindcss';
+/* No app markup in these: words in them that look like classes only added CSS to the first load. */
+@source not '../supabase';
+@source not '../scripts';
+@source not '../prompts';
+@source not '../prototypes';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -135,6 +140,17 @@
 }
 
 @layer base {
+  /* Navbar controls are 36px high; a finger gets 44 without moving anything. */
+  @media (pointer: coarse) {
+    header.sticky :is(nav a, button) {
+      position: relative;
+    }
+    header.sticky :is(nav a, button)::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+    }
+  }
   html {
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;

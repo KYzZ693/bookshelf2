@@ -2,7 +2,7 @@
 // skip what is already there, so a run can be stopped (Ctrl+C) and started again at any time.
 // Everything that touches the network is passed in, so the tests run them against stubs.
 import { appendJsonl, duration, files, readJsonl, sha1, sleep } from './common.mjs'
-import { coverEmbedText, embedKey, encodeVector, readCovers, storyEmbedText } from './load.mjs'
+import { coverEmbedText, embedKey, encodeVector, firstVolumes, readCovers, storyEmbedText } from './load.mjs'
 
 /**
  * The covers to describe, in a fixed order: the `first` series, then by a hash of the URL (a stable
@@ -24,13 +24,33 @@ export function coverQueue(rows, { first = [], sample = null } = {}) {
   return [...pinned, ...(sample === null ? others : others.slice(0, sample))]
 }
 
+/** Manga is read one cover per series, the first volume: 7,000 covers instead of 35,000. */
+export const coverRows = (rows) => {
+  const has = (r) => r.cover_url
+  return [...rows.filter((r) => r.item_type !== 'manga' && has(r)), ...firstVolumes(rows.filter((r) => r.item_type === 'manga'), has)]
+}
+/** The books whose text is embedded: for manga the first volume that has a synopsis, for the rest every one. */
+export const embedRows = (rows) => {
+  const manga = rows.filter((r) => r.item_type === 'manga')
+  return [...rows.filter((r) => r.item_type !== 'manga'), ...new Set([...firstVolumes(manga, (r) => r.cover_url), ...firstVolumes(manga, (r) => r.synopsis)])]
+}
+
+/**
+ * Whether the cover itself is the problem (gone, not a picture, an answer that cannot be used). Anything
+ * else is the network or Ollama: such a cover is not marked as failed, or one bad hour of a night's run
+ * would write off every cover it met.
+ */
+const coverIsBad = (message) => /^HTTP 4(?!29)|empty image|unsupported image|Input (?:buffer|file)|not complete JSON|five lines/i.test(message)
+
 /**
  * Describes every cover in `queue` that has no description yet.
  *   getImage(url) -> { jpeg, width, height }      describe(jpeg) -> { description, ms }
  *   health() -> { running, busy }                  the chat server: the GPU is the visitors' while it answers
- * Returns { done, skipped, failed, waitedMs, msPerCover }.
+ *   version, outdated: rows are stamped with `version`; with `outdated` those of an older version are read again
+ * After five network or Ollama errors in a row it waits pauseMs and goes on, at most maxPauses times.
+ * Returns { done, skipped, failed, waitedMs, msPerCover, gaveUp }.
  */
-export async function runCovers({ dir, queue, model, getImage, describe, health, log = console.log, now = Date.now, limit = null, retryFailed = false, pollMs = 3000, signal }) {
+export async function runCovers({ dir, queue, model, getImage, describe, health, log = console.log, now = Date.now, limit = null, retryFailed = false, pollMs = 3000, signal, version = 1, outdated = false, pauseMs = 60_000, maxPauses = 60 }) {
   const f = files(dir)
   const have = readCovers(f.covers)
   const failedBefore = new Map()
@@ -39,7 +59,7 @@ export async function runCovers({ dir, queue, model, getImage, describe, health,
   // A stub description is a placeholder: the real model replaces it.
   const isDone = (url) => {
     const row = have.get(url)
-    return !!row && (row.model !== 'stub' || model === 'stub')
+    return !!row && (row.model !== 'stub' || model === 'stub') && (!outdated || (row.v ?? 1) >= version)
   }
   let todo = queue.filter((c) => !isDone(c.url) && (retryFailed || (failedBefore.get(c.url) ?? 0) < 2))
   const skipped = queue.length - todo.length
@@ -51,8 +71,26 @@ export async function runCovers({ dir, queue, model, getImage, describe, health,
   let waitedMs = 0
   let workMs = 0
   const times = []
+  // The next picture is downloaded while the model reads this one: a third of the time was waiting for shops.
+  const pictures = new Map()
+  const picture = (cover) => {
+    if (!pictures.has(cover.url)) {
+      const p = Promise.resolve().then(() => getImage(cover.url))
+      p.catch(() => {}) // reported when its turn comes
+      pictures.set(cover.url, p)
+    }
+    return pictures.get(cover.url)
+  }
+  let inARow = 0
+  let pauses = 0
   for (const [i, cover] of todo.entries()) {
     if (signal?.aborted) break
+    if (inARow >= 5) {
+      if (++pauses > maxPauses) break
+      log(`  Five covers in a row failed on the network or Ollama: waiting ${duration(pauseMs)}...`)
+      for (const until = now() + pauseMs; now() < until && !signal?.aborted; ) await sleep(Math.min(1000, pauseMs))
+      inARow = 0
+    }
     // Visitors first: while the chat server is answering or has a queue, this waits.
     for (let announced = false; ; ) {
       const h = await health()
@@ -68,12 +106,16 @@ export async function runCovers({ dir, queue, model, getImage, describe, health,
 
     const t0 = now()
     try {
-      const image = await getImage(cover.url)
+      const current = picture(cover)
+      pictures.delete(cover.url)
+      if (i + 1 < todo.length) picture(todo[i + 1])
+      const image = await current
       const out = await describe(image.jpeg)
       const ms = now() - t0
-      appendJsonl(f.covers, { url: cover.url, description: out.description, model, ms, w: image.width, h: image.height, at: new Date(now()).toISOString() })
-      have.set(cover.url, { url: cover.url, description: out.description, model })
+      appendJsonl(f.covers, { url: cover.url, description: out.description, model, v: version, ms, w: image.width, h: image.height, ...(out.data ? { data: out.data } : {}), at: new Date(now()).toISOString() })
+      have.set(cover.url, { url: cover.url, description: out.description, model, v: version })
       done++
+      inARow = 0
       times.push(ms)
       workMs += ms
       const recent = times.slice(-30)
@@ -83,11 +125,14 @@ export async function runCovers({ dir, queue, model, getImage, describe, health,
       failed++
       workMs += now() - t0
       const message = e instanceof Error ? e.message : String(e)
-      appendJsonl(f.failed, { url: cover.url, error: message.slice(0, 200), at: new Date(now()).toISOString() })
+      if (coverIsBad(message)) {
+        appendJsonl(f.failed, { url: cover.url, error: message.slice(0, 200), at: new Date(now()).toISOString() })
+        inARow = 0
+      } else inARow++
       log(`  [${i + 1}/${todo.length}] FAILED (${message.slice(0, 80)})  ${String(cover.title ?? '').slice(0, 40)}`)
     }
   }
-  return { done, skipped, failed, waitedMs, remaining: todo.length - done - failed, msPerCover: done ? Math.round(times.reduce((a, b) => a + b, 0) / done) : null, workMs }
+  return { done, skipped, failed, waitedMs, remaining: todo.length - done - failed, msPerCover: done ? Math.round(times.reduce((a, b) => a + b, 0) / done) : null, workMs, gaveUp: pauses > maxPauses }
 }
 
 /**

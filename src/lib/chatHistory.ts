@@ -1,16 +1,21 @@
 import type { ChatAction, ChatCard } from '@/types/chat'
+import { isThai } from './chatText'
 
 /**
- * Librarian chat history: past conversations kept in localStorage on this device, one list per account
+ * Booky's chat history: past conversations kept in localStorage on this device, one list per account
  * (`librarian.history.v1.<user id | guest>`). Storage only: no UI state, no network. Every function tolerates
  * localStorage being full, blocked or holding something unexpected; the chat then works, just unsaved.
  * Part of the lazy panel chunk.
  */
 export interface StoredMsg {
+  /** Kept so a vote on a reply still finds it after a reload. */
+  id: string
   role: 'user' | 'assistant'
   text: string
   cards: ChatCard[]
   actions: ChatAction[]
+  /** The visitor stopped this reply: it stays marked, and without vote buttons. */
+  stopped?: true
 }
 
 export interface Conversation {
@@ -49,11 +54,13 @@ function clean(raw: unknown): Conversation | null {
   if (!c || typeof c.id !== 'string' || !Array.isArray(c.msgs)) return null
   const msgs = c.msgs
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.text === 'string')
-    .map<StoredMsg>((m) => ({
+    .map<StoredMsg>((m, i) => ({
+      id: typeof m.id === 'string' && m.id ? m.id : `h${c.id}-${i}`, // saved before replies had ids
       role: m.role,
       text: m.text,
       cards: Array.isArray(m.cards) ? m.cards.filter(isCard) : [],
       actions: Array.isArray(m.actions) ? m.actions.filter(isAction) : [],
+      ...(m.stopped ? { stopped: true as const } : {}),
     }))
   if (!msgs.length) return null
   const updated = Number(c.updated) || Date.now()
@@ -121,11 +128,9 @@ export function writeCurrent(userId: string | null, id: string | null) {
 }
 
 // ---- display ---------------------------------------------------------------------------------------------------------
-const THAI = /[฀-๿]/
-
 /** "2 ชม.ที่แล้ว" / "2h ago": Thai when the conversation was in Thai. */
 export function relativeTime(then: number, now: number, text: string): string {
-  const th = THAI.test(text)
+  const th = isThai(text)
   const s = Math.max(0, Math.round((now - then) / 1000))
   const m = Math.floor(s / 60)
   const h = Math.floor(m / 60)

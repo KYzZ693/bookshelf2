@@ -2,9 +2,14 @@
 // Replays scripted event streams while the `chat` Edge Function is not deployed. Cards are built from real catalog rows,
 // fetched through the same RPC the search page uses. Turn it on with ?chatMock=1 (kept in localStorage) or
 // localStorage.chatMock = '1'; ?chatMock=0 turns it off.
+// Recommendations behave like v2: a score whose parts add up, nothing that was turned down, and the taste part only when
+// the request carries a taste. "anything" / "อะไรก็ได้" has no score. "slow" streams slowly; "error" and "limit" fail.
+// The last request is in window.__chatMockRequest, and feedback is logged to the console instead of being saved.
 import { supabase } from '@/lib/supabase'
 import type { StreamOptions } from '@/api/chat'
-import type { ChatCard, ChatEvent, ChatRequest } from '@/types/chat'
+import { isThai } from '@/lib/chatText'
+import { readRefusal } from '../../supabase/functions/_shared/chat-refusal.ts'
+import type { ChatCard, ChatEvent, ChatMatch, ChatMatchPart, ChatRequest } from '@/types/chat'
 import type { SearchRow } from '@/types/db'
 
 const sleep = (ms: number, signal?: AbortSignal) =>
@@ -51,29 +56,29 @@ function bookCard(r: SearchRow, shelf?: ChatCard['shelf']): ChatCard {
     coverUrl: r.image_url,
     path: `/book/${r.id}`,
     shelf,
+    seriesId: r.series_id,
   }
 }
 
-/** One card per series: the first row seen, with how many of its volumes matched. */
-function seriesCards(rs: SearchRow[]): ChatCard[] {
-  const seen = new Map<string, ChatCard>()
-  const counts = new Map<string, number>()
-  for (const r of rs) {
-    if (!r.series_id) continue
-    counts.set(r.series_id, (counts.get(r.series_id) ?? 0) + 1)
-    if (seen.has(r.series_id)) continue
-    seen.set(r.series_id, {
-      kind: 'series',
-      id: r.series_id,
-      title: r.series_title ?? r.title,
-      subtitle: null,
-      publisher: r.publisher_name,
-      itemType: r.item_type,
-      coverUrl: r.image_url,
-      path: `/series/${r.series_id}`,
-    })
-  }
-  return [...seen.values()].map((c) => ({ ...c, volumeCount: counts.get(c.id) ?? null }))
+/** Real fantasy series with their real publishers and volume counts. */
+async function fantasySeries(): Promise<ChatCard[]> {
+  const { data, error } = await supabase
+    .from('series_overview')
+    .select('id, title, publisher_name, series_type, cover_url, regular_volume_count')
+    .contains('genre_slugs', ['fantasy'])
+    .order('regular_volume_count', { ascending: false })
+    .limit(150)
+  if (error) console.warn('[chat mock]', error.message)
+  return (data ?? []).map((s) => ({
+    kind: 'series',
+    id: s.id as string,
+    title: s.title as string,
+    publisher: s.publisher_name as string | null,
+    itemType: s.series_type as string,
+    volumeCount: s.regular_volume_count as number,
+    coverUrl: s.cover_url as string | null,
+    path: `/series/${s.id}`,
+  }))
 }
 
 type Step = ChatEvent | { wait: number }
@@ -85,23 +90,65 @@ const words = (text: string): Step[] => {
   return out
 }
 
-const recommend: Script = async () => {
-  const found = await rows('fantasy')
-  const fallback = found.length ? found : await rows('witch')
-  const cards = seriesCards(fallback).slice(0, 6)
+/** Whole points that add up to the score, out of parts that add up to 100. The numbers are made up; the shape is not. */
+function score(card: ChatCard, i: number, req: ChatRequest, thai: boolean): ChatMatch {
+  const taste = req.taste && (req.taste.liked.length || req.taste.disliked.length)
+  const seen = req.shown?.some((s) => s.id === card.id)
+  const parts: ChatMatchPart[] = [
+    { key: 'request', max: taste ? 60 : 75, points: (taste ? 58 : 72) - i * 5, note: thai ? 'แนว Fantasy มีในข้อมูลของเรื่อง' : 'Carries the genre Fantasy' },
+    { key: 'catalog', max: taste ? 10 : 12, points: Math.max(2, 9 - i), note: thai ? `มี ${card.volumeCount ?? 1} เล่มในแคตตาล็อก` : `${card.volumeCount ?? 1} volumes in the catalog` },
+    { key: 'fresh', max: taste ? 10 : 13, points: seen ? 0 : 10, note: seen ? (thai ? 'เคยแนะนำในบทสนทนานี้แล้ว' : 'Already suggested here') : undefined },
+  ]
+  if (taste) {
+    const liked = req.taste!.liked.includes(card.id)
+    parts.splice(1, 0, { key: 'taste', max: 20, points: liked ? 20 : 11 - i, note: thai ? 'เทียบกับเรื่องที่บอกว่าตรง' : 'Compared with what you said fits' })
+  }
+  return { score: parts.reduce((n, p) => n + p.points, 0), parts }
+}
+
+const recommend: Script = async (req) => {
+  const text = req.turns.map((t) => (t.role === 'user' ? t.text : '')).join(' ')
+  const last = req.turns[req.turns.length - 1].text
+  const thai = isThai(last)
+  const open = /อะไรก็ได้|anything/i.test(text)
+  const out = new Set(req.rejected?.map((x) => x.id))
+  const shown = new Set(req.shown?.map((x) => x.id))
+  const fresh = (await fantasySeries()).filter((c) => !out.has(c.id))
+  // New ones first, one per publisher in turn, like the real thing spreads them.
+  const perPublisher = new Map<string, number>()
+  const rank = new Map(fresh.map((c) => {
+    const n = perPublisher.get(c.publisher ?? '') ?? 0
+    perPublisher.set(c.publisher ?? '', n + 1)
+    return [c.id, n + (shown.has(c.id) ? 100 : 0)]
+  }))
+  const cards = fresh
+    .sort((a, b) => rank.get(a.id)! - rank.get(b.id)!)
+    .slice(0, 6)
+    .map((c, i) => (open ? c : { ...c, subtitle: thai ? 'แนว Fantasy' : 'Fantasy', match: score(c, i, req, thai) }))
+  const again = readRefusal(last)
   return [
-    { type: 'status', label: 'กำลังค้นหามังงะแฟนตาซี…' },
+    { type: 'status', label: thai ? 'กำลังค้นหามังงะแฟนตาซี…' : 'Looking for fantasy manga…' },
     { wait: 700 },
     { type: 'cards', cards },
-    ...words('นี่คือมังงะแนวแฟนตาซีที่มีในแคตตาล็อกตอนนี้ **เรียงตามความใกล้เคียง** ลองเปิดดูได้เลย ถ้าอยากได้เฉพาะเรื่องที่จบแล้ว บอกได้นะครับ\n\n- ตัวเลขใหญ่ที่ขอบการ์ดคือจำนวนเล่มในแคตตาล็อก\n- กดการ์ดเพื่อดูทุกฉบับ'),
+    ...words(
+      thai
+        ? again
+          ? `ตัด ${out.size} เรื่องที่ไม่ตรงออกแล้ว ชุดนี้ยังเป็นแนวแฟนตาซี แต่**ไม่ซ้ำกับที่เคยแนะนำ**`
+          : 'นี่คือมังงะแนวแฟนตาซีที่มีในแคตตาล็อก **เรียงจากที่ตรงกับคำขอมากสุด** จากหลายสำนักพิมพ์\n\n- กดคะแนนเพื่อดูว่ามาจากอะไร\n- ถ้าไม่ใช่แบบที่อยากได้ บอกได้เลย'
+        : again
+          ? `I left out ${out.size} that didn't fit. These are still fantasy, and **none of them were suggested before**.`
+          : 'Fantasy manga from the catalog, **best fit first**, across several publishers.',
+    ),
     { type: 'done' },
   ]
 }
 
+const slow: Script = async () => [...words('กำลังตอบแบบช้ามากเพื่อทดสอบปุ่มหยุด '.repeat(30)).map((s) => ('wait' in s ? { wait: 300 } : s)), { type: 'done' }]
+
 const thisWeek: Script = async () => [
   { type: 'status', label: 'กำลังดูรายการออกใหม่สัปดาห์นี้…' },
   { wait: 900 },
-  ...words('สัปดาห์นี้มีหนังสือออกใหม่หลายเล่ม ผมพาไปที่หน้า [New this week](/new) ให้เลย แยกตามสำนักพิมพ์ไว้แล้ว'),
+  ...words('สัปดาห์นี้มีหนังสือออกใหม่หลายเล่ม พาไปที่หน้า [New this week](/new) ให้เลย แยกตามสำนักพิมพ์ไว้แล้ว'),
   { type: 'action', action: { type: 'navigate', path: '/new', label: 'เปิดหน้า New this week', auto: true } },
   { type: 'done' },
 ]
@@ -122,7 +169,7 @@ const witchWatch: Script = async () => {
     ...words(
       top
         ? `Witch Watch ในแคตตาล็อกออกถึง **เล่ม ${top.volume_number}** แล้ว ด้านล่างคือเล่มล่าสุดที่มี`
-        : 'ยังไม่พบ Witch Watch ในแคตตาล็อกครับ ลองพิมพ์ชื่อภาษาไทยหรือภาษาอังกฤษอีกครั้ง',
+        : 'ยังไม่พบ Witch Watch ในแคตตาล็อก ลองพิมพ์ชื่อภาษาไทยหรือภาษาอังกฤษอีกครั้ง',
     ),
     { type: 'done' },
   ]
@@ -146,23 +193,26 @@ const generic: Script = async () => [
 const failing: Script = async () => [
   { type: 'status', label: 'กำลังค้นหา…' },
   { wait: 700 },
-  ...words('ขอตรวจสอบก่อนนะครับ '),
-  { type: 'error', code: 'unavailable', message: 'ตอนนี้ Librarian ใช้งานไม่ได้ ลองใหม่อีกครั้งในอีกสักครู่' },
+  ...words('ขอตรวจสอบก่อน '),
+  { type: 'error', code: 'unavailable', message: 'ตอนนี้ Booky ใช้งานไม่ได้ ลองใหม่อีกครั้งในอีกสักครู่' },
 ]
 
 function pick(text: string): Script {
   const t = text.toLowerCase()
   if (/\b(error|fail)\b|ผิดพลาด/.test(t)) return failing
   if (/rate|limit/.test(t)) return async () => [{ type: 'error', code: 'rate_limited', message: 'ส่งข้อความถี่เกินไป ลองใหม่อีกครั้งในอีกประมาณ 10 นาที' }]
+  if (/\bslow\b/.test(t)) return slow
+  if (readRefusal(text)) return recommend
   if (/wishlist|วิชลิสต์/.test(t)) return wishlist
   if (/witch watch/.test(t)) return witchWatch
   if (/สัปดาห์นี้|ออกใหม่|new this week|this week/.test(t)) return thisWeek
-  if (/แฟนตาซี|fantasy|แนะนำ|recommend/.test(t)) return recommend
+  if (/แฟนตาซี|fantasy|แนะนำ|recommend|อะไรก็ได้|anything/.test(t)) return recommend
   return generic
 }
 
 export async function mockStreamChat(request: ChatRequest, { signal, onEvent }: StreamOptions): Promise<void> {
   const last = request.turns[request.turns.length - 1]?.text ?? ''
+  ;(window as unknown as { __chatMockRequest?: ChatRequest }).__chatMockRequest = request
   await sleep(350, signal)
   const steps = await pick(last)(request)
   for (const step of steps) {

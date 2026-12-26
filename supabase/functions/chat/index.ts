@@ -1,4 +1,4 @@
-// Supabase Edge Function `chat`: the Librarian. Thin Deno entry: CORS, who is asking, the three
+// Supabase Edge Function `chat`: Booky. Thin Deno entry: CORS, who is asking, the three
 // clients (Anthropic, Supabase as the visitor, Supabase as service role for the rate limit), then
 // core/loop.ts does the work and this file streams its events back as text/event-stream.
 //
@@ -75,7 +75,7 @@ Deno.serve(async (req) => {
   if (origin && !cors['Access-Control-Allow-Origin']) return new Response('Origin not allowed', { status: 403, headers: cors })
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { ...cors, Allow: 'POST, OPTIONS' } })
 
-  const unavailable: ChatEvent = { type: 'error', code: 'unavailable', message: 'The Librarian cannot answer right now. Please try again in a moment.' }
+  const unavailable: ChatEvent = { type: 'error', code: 'unavailable', message: 'Booky cannot answer right now. Please try again in a moment.' }
 
   const supabaseUrl = env('SUPABASE_URL')
   const anonKey = env('SUPABASE_ANON_KEY')

@@ -7,11 +7,12 @@
 //   D6. the tool: offered only with an index, output shape, the loop end to end
 //   D7. a misspelt title is searched again with the closest catalog title
 //   D8. ครับ / ค่ะ are taken out of a streamed reply
+//   D9. v2: JSON answers of the vision model, one cover per manga series, borrowed synopses, excluded ids, story similarity
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { NOW, S, USER, fakeDb } from './chat-fakes.mjs'
+import { NOW, S, USER, fakeDb, listen } from './chat-fakes.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const core = (f) => import(new URL(`../functions/chat/core/${f}`, import.meta.url).href)
@@ -23,9 +24,9 @@ const { ThaiTidy, tidyThai } = await core('tidy.ts')
 const { SYSTEM_PROMPT, DESCRIBE_RULES, withDescribeRules } = await core('systemPrompt.ts')
 const { SYSTEM_PROMPT_LOCAL, DESCRIBE_RULES_LOCAL } = await core('systemPromptLocal.ts')
 const { ollamaProvider } = await core('providers/ollama.ts')
-const { loadDescribeData, openDescribeIndex, embedKey, encodeVector, decodeVector, coverEmbedText, storyEmbedText } = await import('../../scripts/describe/lib/load.mjs')
-const { coverQueue, runCovers, runEmbeddings } = await import('../../scripts/describe/lib/pipeline.mjs')
-const { tidyDescription, coverSources, VISION_PROMPT } = await import('../../scripts/describe/lib/vision.mjs')
+const { borrowSynopses, firstVolumes, loadDescribeData, openDescribeIndex, embedKey, encodeVector, decodeVector, coverEmbedText, storyEmbedText } = await import('../../scripts/describe/lib/load.mjs')
+const { coverQueue, coverRows, embedRows, runCovers, runEmbeddings } = await import('../../scripts/describe/lib/pipeline.mjs')
+const { tidyDescription, coverSources, linesFromJson, describeCover, trimBorder, COVER_VERSION, VISION_PROMPT } = await import('../../scripts/describe/lib/vision.mjs')
 const { appendJsonl, readJsonl, files } = await import('../../scripts/describe/lib/common.mjs')
 const { toCatalogRow } = await import('../../scripts/describe/lib/catalog.mjs')
 const { createChatApp } = await import('../../scripts/chat-local/app.mjs')
@@ -436,7 +437,7 @@ console.log('== D6. The tool')
 
   // The local server passes its index on and reports it.
   const app = createChatApp({ model: 'qwen3:test', describe: { index, titles: null, summary: { books: 13, cover_descriptions: 12 } }, db: () => fakeDb(), verifyUser: async () => null, supabaseKey: 'k', fetch: async () => new Response('{}', { status: 500 }), log: () => {} })
-  await new Promise((r) => app.server.listen(0, '127.0.0.1', r))
+  await listen(app.server)
   const health = await (await fetch(`http://127.0.0.1:${app.server.address().port}/health`)).json()
   check('the local server reports its index on /health', health.describe?.books === 13 && health.describe.cover_descriptions === 12, health.describe)
   app.server.closeAllConnections?.()
@@ -487,7 +488,7 @@ console.log('== D8. ครับ / ค่ะ leave the reply')
     const t = new ThaiTidy()
     let out = ''
     pieces.forEach((p, i) => {
-      if (i === off) t.off()
+      if (i === off) t.keepParticles()
       out += t.push(p)
     })
     return out + t.end()
@@ -502,6 +503,16 @@ console.log('== D8. ครับ / ค่ะ leave the reply')
     return t.push('Volume 16 is out.') === 'Volume 16 is out.' && t.end() === ''
   })())
   check('switched off (a title contains a particle): nothing is changed or lost', stream(['สวัสดี', 'ครับ คุณพ่อ', 'ครับ'], 1) === 'สวัสดีครับ คุณพ่อครับ', stream(['สวัสดี', 'ครับ คุณพ่อ', 'ครับ'], 1))
+
+  const han = (text, source = '', lang = 'th') => {
+    const t = new ThaiTidy(lang)
+    t.allowHan(source)
+    let out = ''
+    for (const ch of text) out += t.push(ch)
+    return out + t.end()
+  }
+  check('the Chinese word for "ongoing" becomes Thai, other Chinese words go', han('มีหลายเรื่องที่กำลัง连载อยู่ และ連載中 ลองดู推荐ได้') === 'มีหลายเรื่องที่กำลังตีพิมพ์อยู่ และตีพิมพ์ ลองดูได้' && han('It is 连载 now, volume 3 is out.', '', 'en') === 'It is running now, volume 3 is out.', han('มีหลายเรื่องที่กำลัง连载อยู่ และ連載中 ลองดู推荐ได้'))
+  check('…but a title from a tool result or the visitor keeps its characters', han('เรื่อง 葬送のフリーレン กำลัง连载', 'original_title: 葬送のフリーレン') === 'เรื่อง 葬送のフリーレン กำลังตีพิมพ์')
 
   // In the loop: only for providers that ask for it, and not when a tool result holds a particle.
   const provider = (text, extra) => ({
@@ -530,6 +541,112 @@ console.log('== D8. ครับ / ค่ะ leave the reply')
   check('loop: a small model\'s ครับ never reaches the visitor', (await say(provider('มีในแคตตาล็อกแล้วครับ', { tidyThai: true }))) === 'มีในแคตตาล็อกแล้ว')
   check('loop: the Claude path is not touched', (await say(provider('มีในแคตตาล็อกแล้วครับ', {}))) === 'มีในแคตตาล็อกแล้วครับ')
   check('loop: a page title with a particle switches it off', (await say(provider('เรื่อง สวัสดีครับคุณครู มีแล้วครับ', { tidyThai: true }), { path: '/', title: 'สวัสดีครับคุณครู | Book Shelf' })) === 'เรื่อง สวัสดีครับคุณครู มีแล้วครับ')
+}
+
+console.log('== D9. Covers as JSON, first volumes, borrowed synopses, excluded ids, story similarity')
+{
+  const answer = {
+    shows: 'animal',
+    people: [
+      { sex: 'girl', hair_colour: 'purple', hair_length: 'long', eye_colour: 'brown', clothing: ['pink gloves', 'pink gloves', 'white'], pose: 'standing: arms up' },
+      { sex: 'boy', hair_colour: 'black', hair_length: 'short', eye_colour: 'brown', clothing: ['suit'], pose: '' },
+    ],
+    objects: ['sword', 'Sword', 'yellow banner with Thai text', 'speech bubble', 'a red rose'],
+    place: 'castle',
+    colours: ['pink', 'pink', 'white'],
+  }
+  const text = linesFromJson(answer)
+  check('JSON answer: the same lines as before, repeats, bare colours and print left out', text === 'People: 2: girl, long purple hair, pink gloves, standing arms up; boy, short black hair, suit\nSetting: sword, a red rose, castle\nColors: pink, white', text)
+  const t = coverTokens(text)
+  check('…a colour stays with its person, and "standing: arms" cannot break the clause', t.includes('hair:purple') && t.includes('hair:black') && !t.includes('hair:pink'), t)
+  check('…eye colours are left out of the index, and kept on request', !/eyes/.test(text) && /brown eyes/.test(linesFromJson(answer, { eyes: true })))
+  check('…a runaway list is cut', linesFromJson({ people: [], objects: ['black cat', 'black dog', 'black wolf', 'black bear', 'black horse', 'moon'] }).includes('Setting: moon'), linesFromJson({ people: [], objects: ['black cat', 'black dog', 'black wolf', 'black bear', 'black horse', 'moon'] }))
+  check('…nobody on the cover: no person is made up', /^People: none$/m.test(linesFromJson({ people: [], objects: ['phone'] })) && linesFromJson({ objects: [] }) === null)
+
+  const sent = []
+  const reply = (content) => new Response(JSON.stringify({ message: { content } }))
+  const out = await describeCover(Buffer.from('x'), { model: 'v', ollamaUrl: 'http://ollama.test', doFetch: async (_u, init) => (sent.push(JSON.parse(init.body)), reply(sent.length === 1 ? '{"people": [' : JSON.stringify(answer))) })
+  check('the schema goes with the question, no field asks for printed text, and a cut-off answer is asked for once more', sent.length === 2 && sent[0].format.properties.people.items.required.includes('hair_colour') && !JSON.stringify(sent[0].format).includes('text') && sent[0].options.temperature === 0 && sent[1].options.temperature > 0 && out.description === text && out.data.people.length === 2, sent.length)
+
+  const sharp = (await import('sharp')).default
+  const padded = await sharp({ create: { width: 400, height: 400, channels: 3, background: '#ffffff' } }).composite([{ input: await sharp({ create: { width: 260, height: 360, channels: 3, background: '#aa2244' } }).png().toBuffer(), left: 70, top: 20 }]).jpeg().toBuffer()
+  const cut = await sharp(await trimBorder(padded)).metadata()
+  check('a white border is cut off; a tiny picture on a page is not', Math.abs(cut.width - 260) < 8 && Math.abs(cut.height - 360) < 8 && (await (async () => {
+    const small = await sharp({ create: { width: 400, height: 400, channels: 3, background: '#ffffff' } }).composite([{ input: await sharp({ create: { width: 40, height: 40, channels: 3, background: '#aa2244' } }).png().toBuffer(), left: 70, top: 20 }]).jpeg().toBuffer()
+    return (await trimBorder(small)) === small
+  })()), cut)
+
+  // One cover per manga series
+  const v = (n, series, volume, extra = {}) => ({ id: id(900 + n), series_id: id(series), title: `S${series} ${volume}`, series_title: `S${series}`, volume, item_type: 'manga', edition: null, publisher: null, genres: [], synopsis: null, cover_url: `https://covers.test/m${n}.jpg`, ...extra })
+  const manga = [v(1, 71, 3), v(2, 71, 1, { edition: 'limited' }), v(3, 71, 2, { synopsis: 'เรื่องของนักดาบที่ออกเดินทาง' }), v(4, 71, 1, { cover_url: null }), v(5, 72, null), v(6, 73, 5)]
+  check('manga: the lowest regular volume that has a cover, one per series', firstVolumes(manga, (r) => r.cover_url).map((r) => r.id).sort().join() === [id(903), id(905), id(906)].sort().join(), firstVolumes(manga, (r) => r.cover_url).map((r) => r.title))
+  const novels = [v(7, 74, 1, { item_type: 'novel' }), v(8, 74, 2, { item_type: 'novel' })]
+  check('…novels keep every volume', coverRows([...manga, ...novels]).length === 5)
+  check('…and text vectors follow: every novel, one or two books per manga series', embedRows([...manga, ...novels]).length === 5, embedRows([...manga, ...novels]).map((r) => r.title))
+
+  // Borrowed synopses
+  const rows = [...manga, v(9, 75, 1, { synopsis: 'คำโปรยซีรีส์', synopsis_from: 'series' }), v(10, 75, 2)].map((r) => ({ ...r }))
+  const n = borrowSynopses(rows)
+  check('a book without a synopsis borrows its series\', and says so', n === 3 && rows[0].synopsis === rows[2].synopsis && rows[0].synopsis_from === 'volume' && !rows[2].synopsis_from && rows.find((r) => r.id === id(905)).synopsis === null, rows.map((r) => [r.title, r.synopsis_from]))
+  check('…the index counts them', buildDescribeIndex(rows).info.borrowed_synopsis === 3)
+  check('…the series\' own text is marked too', toCatalogRow({ id: 'b', title: 'T', series: { id: 's', title: 'T', description: 'x' } }).synopsis_from === 'series' && toCatalogRow({ id: 'b', title: 'T', synopsis: 'y', series: { id: 's', title: 'T', description: 'x' } }).synopsis_from === null)
+
+  // Excluded ids
+  const sofa = q('girl with blonde hair sitting on a sofa')
+  const all = await index.search(sofa)
+  const first = all.hits[0].row
+  const noBook = await index.search({ ...sofa, excluded: [first.id] })
+  const noSeries = await index.search({ ...sofa, excluded: new Set([first.series_id]) })
+  check('excluded: a book id does not come back, nor its other edition with the same cover', noBook.hits.every((h) => h.row.id !== first.id && h.row.cover_url !== first.cover_url) && noBook.hits.length > 0, noBook.hits.map((h) => h.row.title))
+  check('excluded: a series id takes all its volumes along', noSeries.hits.every((h) => h.row.series_id !== first.series_id))
+  check('excluded: nothing given, nothing changes', JSON.stringify((await index.search({ ...sofa, excluded: [] })).hits.map((h) => h.row.id)) === JSON.stringify(all.hits.map((h) => h.row.id)))
+
+  // A story, two records of one book, a gesture
+  const tale = 'นางเอกปลอมตัวเป็นผู้ชายไปรบแทนพี่ชายที่ป่วยในยุคจีนโบราณ'
+  const books = buildDescribeIndex([
+    ...[1, 2, 3, 4, 5, 6].map((n) => v(300 + n, 300 + n, 1, { cover: 'People: 1 man, wearing a robe' })),
+    v(310, 310, null, { title: 'A', cover: null, cover_url: 'https://covers.test/%E0%B8%81.jpg', synopsis: tale, synopsis_from: 'volume' }),
+    v(311, 310, null, { title: 'A', cover: null, cover_url: 'https://covers.test/ก.jpg', synopsis: tale }),
+    v(312, 312, 1, { cover: 'People: 1 girl, long red hair, making a peace sign' }),
+    v(313, 313, 1, { cover: 'People: 1 girl, long red hair, reading' }),
+  ])
+  const told = await books.search(q(`หานิยาย ${tale}`))
+  check('a story that mentions a man and old China is matched by its synopsis, not by covers of men in robes', told.hits.length === 1 && told.hits[0].coverScore === 0, told.hits.map((h) => [h.row.id, h.score]))
+  check('two records of one book: one card, the one the synopsis was written for, however its picture address is written', told.hits[0]?.row.id === id(1211), told.hits.map((h) => h.row.id))
+  check('…and turning one down takes the other along', (await books.search({ ...q(`หานิยาย ${tale}`), excluded: [id(1211)] })).hits.every((h) => h.row.id !== id(1210)))
+  check('"ชูสองนิ้ว" is a peace sign', (await books.search(q('หน้าปกเป็นเด็กผู้หญิงผมแดงชูสองนิ้ว'))).hits[0]?.row.id === id(1212))
+
+  // Story similarity: 40 series spread around a circle, so closeness is the angle
+  const at = (deg) => Float32Array.from([Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)])
+  const ring = Array.from({ length: 40 }, (_, i) => v(100 + i, 100 + i, 1, { cover: null, story_vec: at(i * 4) }))
+  const bare = v(200, 200, 1, { cover: null })
+  const sim = buildDescribeIndex([...ring, bare], { embed: async (texts) => texts.map(() => at(0)) })
+  const near = sim.storySimilarity([id(100)], [id(101), id(120), id(139), id(200)])
+  check('stories: closer is higher, all in 0..1, a series without a vector is left out', near.get(id(101)) > near.get(id(120)) && near.get(id(120)) > near.get(id(139)) && [...near.values()].every((x) => x >= 0 && x <= 1) && !near.has(id(200)), [...near])
+  check('stories: null when no seed or no candidate has a vector', sim.storySimilarity([id(200)], [id(101)]) === null && sim.storySimilarity([], [id(101)]) === null && sim.storySimilarity([id(100)], [id(200)]) === null)
+  const two = sim.storySimilarity([id(100), id(139)], [id(138), id(101)])
+  check('stories: close to one of two liked titles is enough', two.get(id(138)) > 0.5 && two.get(id(101)) > 0.5, [...two])
+  const words = await sim.similarStories({ seedSeriesIds: [], words: 'มังกร' }, [id(101), id(139)])
+  check('stories: the visitor\'s words can stand in for a title', words.get(id(101)) > words.get(id(139)))
+  const quiet = buildDescribeIndex(ring, { embed: async () => { throw new Error('down') } })
+  check('stories: no embedder and no seed: an empty map, never an error', (await quiet.similarStories({ seedSeriesIds: [], words: 'x' }, [id(101)])).size === 0)
+
+  // Two ways of reading in one file
+  const dir = tmp()
+  const f = files(dir)
+  const describe = async () => ({ description: 'People: none\nSetting: moon', data: { people: [] }, ms: 1 })
+  const base = { dir, model: 'vision-test', log: () => {}, health: async () => ({ running: false }), getImage: async (url) => ({ jpeg: Buffer.from(url), width: 1, height: 1 }), describe }
+  const queue = [1, 2, 3].map((x) => ({ url: `https://covers.test/v${x}.jpg`, title: 'x' }))
+  appendJsonl(f.covers, { url: queue[0].url, description: 'People: 1 girl', model: 'vision-test' })
+  const kept = await runCovers({ ...base, queue, version: COVER_VERSION })
+  check('versions: a cover read the old way is kept and stays usable', kept.done === 2 && kept.skipped === 1)
+  const redone = await runCovers({ ...base, queue, version: COVER_VERSION, outdated: true })
+  check('versions: --outdated reads just that one again, and stores the whole answer', redone.done === 1 && readJsonl(f.covers).at(-1).v === COVER_VERSION && !!readJsonl(f.covers).at(-1).data)
+  // The network goes away: nothing is written off
+  let calls = 0
+  const night = await runCovers({ ...base, dir: tmp(), queue: Array.from({ length: 12 }, (_, i) => ({ url: `https://covers.test/n${i}.jpg` })), pauseMs: 5, maxPauses: 1, getImage: async () => { calls++; throw new Error('fetch failed') } })
+  check('a lost connection: it waits, gives up in the end, and marks no cover as failed', night.gaveUp && night.done === 0 && calls >= 10 && night.failed >= 10, night)
+  fs.rmSync(dir, { recursive: true, force: true })
 }
 
 console.log(`\n== chat-describe: ${pass} passed, ${fail} failed`)

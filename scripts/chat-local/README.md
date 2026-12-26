@@ -1,4 +1,4 @@
-# The Librarian on your own laptop
+# Booky on your own laptop
 
 This runs the site's chat assistant on a model inside [Ollama](https://ollama.com) on this laptop,
 with no hosted model and no cost per message. A small server on the laptop (`npm run chat:local`)
@@ -52,7 +52,7 @@ The Claude path (the Edge Function) is untouched. Which one the site uses is dec
    VITE_CHAT_URL=http://127.0.0.1:8787/chat
    ```
 
-   then `npm run dev`, open <http://localhost:5173> and ask the Librarian something. (If the
+   then `npm run dev`, open <http://localhost:5173> and ask Booky something. (If the
    scripted test replies show up instead, open `http://localhost:5173/?chatMock=0` once.)
    Remove the line again when you are done, or the dev site keeps using the local server.
 
@@ -128,15 +128,15 @@ the tunnel.
   7. OK. Test it: right-click the task → Run, then open the health page.
   The log file holds one line per reply (time, model, token counts, tool rounds). It never holds
   what visitors wrote.
-- **When the laptop is off or asleep**, the chat panel on the site shows "Couldn't reach the
-  Librarian. Check your connection and try again." Everything else on the site works as usual.
+- **When the laptop is off or asleep**, the chat panel on the site shows "Couldn't reach
+  Booky. Check your connection and try again." Everything else on the site works as usual.
   There is no automatic fallback to Claude yet (see section 5).
 
 ## 4. What to watch
 
 - **Queue.** <http://127.0.0.1:8787/health> → `queue.answering` and `queue.waiting`. The GPU answers
   one visitor at a time; up to 6 more wait in line and see "รอคิวอยู่ อีก N คน"; beyond that
-  visitors are told the Librarian is busy and to try again in a minute. If `waiting` is often above
+  visitors are told Booky is busy and to try again in a minute. If `waiting` is often above
   2 or 3, the laptop is too small for the traffic: that is the moment for the hybrid.
 - **GPU temperature and memory.** In a terminal: `nvidia-smi` (or `nvidia-smi -l 5` to refresh every
   5 seconds), or Task Manager → Performance → GPU. Under steady chat traffic the GPU runs near full
@@ -186,15 +186,18 @@ Before `start-ollama.ps1` (no flash attention, full-size cache, 2 to 4 GB of the
 programs) the 8B ran at under 1 token a second: the settings and a free card are what make it work.
 
 Weaknesses of the 8B that the code now covers: ครับ/ค่ะ are taken out of the reply as it streams, a
-misspelt title ("freiren") is searched again under the nearest catalog title, and a described book
-is searched before the model answers. It can still list cards in the text now and then. `CHAT_LOCAL_NUM_GPU` and `CHAT_LOCAL_NUM_CTX` override the layer count and window.
+misspelt title ("freiren") is searched again under the nearest catalog title, and a described book,
+a wish code can read and a turned-down answer ("ไม่ใช่", "not this one") are searched before the model
+answers (see "Before the model speaks" in `supabase/functions/chat/README.md`). It can still list cards in the text now and then. `CHAT_LOCAL_NUM_GPU` and `CHAT_LOCAL_NUM_CTX` override the layer count and window.
 
 Close games, launchers, Discord and spare browser windows while it serves: when other programs held
 3.8 GB of the card, the same model was six times slower.
 
+Numbers of the current version: `prompts/chatbot-v2.eval-after.md` (`npm run test:chat:v2`).
+
 ## Finding a book from a description
 
-"I can't remember the title, the cover has a blonde girl sitting on a sofa": the local Librarian can
+"I can't remember the title, the cover has a blonde girl sitting on a sofa": the local Booky can
 answer that from an index it keeps on this laptop in `.describe/` (git-ignored). The index holds
 every book's title and synopsis, what a small vision model (`qwen2.5vl:3b`) saw on each cover, and
 `bge-m3` vectors of both. The hosted Claude path does not have this tool.
@@ -219,7 +222,7 @@ npm run describe:status    # what is in the index
   one line about it. `/health` shows it under `describe`. `CHAT_LOCAL_DESCRIBE=0` turns it off.
 - Try a search without the chat: `node scripts/describe/index.mjs search "ปกเป็นผู้หญิงผมบลอนด์นั่งบนโซฟา"`.
 
-While the index covers only part of the catalog the Librarian says so. The question's vector is
+While the index covers only part of the catalog Booky says so. The question's vector is
 computed on the CPU (about 0.1 to 0.2 s), so the chat model keeps the GPU; without `bge-m3` the
 search still works on words alone. Measurements: `prompts/chatbot.local-eval-describe.md`.
 
@@ -238,7 +241,7 @@ share one allowance of 15 messages an hour, which is safe but stingy: tell whoev
 
 - `server.mjs`: reads the settings and starts listening.
 - `app.mjs`: the server: CORS, health, queue, rate limit, timeout.
-- `supabase/functions/chat/core/`: the shared Librarian (tools, rules, tool loop), used by both this
+- `supabase/functions/chat/core/`: the shared chat core (tools, rules, tool loop), used by both this
   server and the Edge Function. `core/providers/ollama.ts` talks to Ollama;
   `core/systemPromptLocal.ts` is the shorter rule set a small model gets.
 - `scripts/describe/`: builds the description index; `core/describe.ts` searches it.

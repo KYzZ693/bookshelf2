@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The Librarian on a local model:  npm run chat:local
+// Booky on a local model:  npm run chat:local
 // Listens on 127.0.0.1 only. Share it with a tunnel (Tailscale Funnel) that connects to it locally;
 // Ollama itself is never exposed. Owner's guide: scripts/chat-local/README.md.
 //
@@ -60,8 +60,8 @@ if (!supabaseUrl || !supabaseKey) {
 const port = int(env('CHAT_LOCAL_PORT'), 8787)
 const ollamaBase = (env('OLLAMA_URL') || 'http://127.0.0.1:11434').replace(/\/+$/, '')
 
-// The description index (find a book from what its cover or story is like). Optional: without it the
-// Librarian simply does not have that tool.
+// The description index (find a book from what its cover or story is like). Optional: without it
+// Booky simply does not have that tool.
 let describe = null
 if (env('CHAT_LOCAL_DESCRIBE') !== '0') {
   try {
@@ -103,7 +103,7 @@ app.server.on('error', (e) => {
 
 // 127.0.0.1 only: nothing on the network can reach this port. The tunnel connects from this machine.
 app.server.listen(port, '127.0.0.1', async () => {
-  console.log(`Librarian (local) listening on http://127.0.0.1:${port}`)
+  console.log(`Booky (local) listening on http://127.0.0.1:${port}`)
   console.log(`  model ${app.model}, context ${app.numCtx} tokens, allowed sites: ${[...app.origins].join(', ')}`)
   console.log(`  health: http://127.0.0.1:${port}/health`)
   if (describe) {

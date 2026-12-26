@@ -1,4 +1,4 @@
-# Starts the Ollama server the way the Librarian's local model needs it on a 6 GB laptop GPU.
+# Starts the Ollama server the way Booky's local model needs it on a 6 GB laptop GPU.
 # Run it in its own PowerShell window and leave that window open:  .\scripts\chat-local\start-ollama.ps1
 #
 # - OLLAMA_FLASH_ATTENTION=1 + OLLAMA_KV_CACHE_TYPE=q8_0 halve the memory the conversation needs,
@@ -20,5 +20,5 @@ $env:OLLAMA_FLASH_ATTENTION = '1'
 $env:OLLAMA_KV_CACHE_TYPE = 'q8_0'
 $env:OLLAMA_HOST = '127.0.0.1:11434'   # localhost only: Ollama has no password, never expose it
 
-Write-Host 'Ollama for the Librarian: models on D:, flash attention on, 8-bit KV cache. Leave this window open.'
+Write-Host 'Ollama for Booky: models on D:, flash attention on, 8-bit KV cache. Leave this window open.'
 & $exe serve

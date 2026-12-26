@@ -1,6 +1,7 @@
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { BookOpen, Building2, Library, Package, Tags, Users, type LucideIcon } from 'lucide-react'
+import { BookOpen, Building2, Library, MessageSquareText, Package, Tags, Users, type LucideIcon } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { cn } from '@/lib/utils'
 import { PageContainer, PageHeader } from '@/components/layout/PageContainer'
@@ -10,6 +11,7 @@ import { MerchAdmin } from './MerchAdmin'
 import { PublishersAdmin } from './PublishersAdmin'
 import { GenresAdmin } from './GenresAdmin'
 import { PeopleAdmin } from './PeopleAdmin'
+import { ChatFeedbackAdmin } from './ChatFeedbackAdmin'
 
 const TABS: { path: string; label: string; icon: LucideIcon; count?: CountTable }[] = [
   { path: 'series', label: 'Series', icon: Library, count: 'series' },
@@ -18,6 +20,7 @@ const TABS: { path: string; label: string; icon: LucideIcon; count?: CountTable 
   { path: 'publishers', label: 'Publishers', icon: Building2, count: 'publishers' },
   { path: 'genres', label: 'Genres', icon: Tags },
   { path: 'people', label: 'People', icon: Users },
+  { path: 'feedback', label: 'Booky feedback', icon: MessageSquareText },
 ]
 
 type CountTable = 'series' | 'books' | 'merchandise' | 'publishers'
@@ -48,12 +51,19 @@ function useCatalogCounts() {
  */
 export function AdminDashboard({ base = "/admin" }: { base?: string }) {
   const counts = useCatalogCounts()
+  const { pathname } = useLocation()
+  const tabs = useRef<HTMLElement>(null)
+  // On a phone the last tabs are off to the side: bring the open one into view.
+  useEffect(() => {
+    tabs.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [pathname, counts.data])
 
   return (
     <PageContainer wide className="max-w-7xl">
       <PageHeader title="Catalog management" description="Changes here update the shared catalog for every reader." />
 
       <nav
+        ref={tabs}
         aria-label="Admin sections"
         className="no-scrollbar -mx-4 mb-6 flex gap-1 overflow-x-auto border-b border-line px-4 sm:mx-0 sm:px-0"
       >
@@ -83,6 +93,7 @@ export function AdminDashboard({ base = "/admin" }: { base?: string }) {
         <Route path="publishers" element={<PublishersAdmin />} />
         <Route path="genres" element={<GenresAdmin />} />
         <Route path="people" element={<PeopleAdmin />} />
+        <Route path="feedback" element={<ChatFeedbackAdmin />} />
         <Route path="*" element={<Navigate to={`${base}/series`} replace />} />
       </Routes>
     </PageContainer>
