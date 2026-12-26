@@ -9,6 +9,7 @@ import { MERCH_LABEL, ROLE_LABEL } from '@/lib/labels'
 import { Highlight } from '@/components/search/Highlight'
 import { resultHref } from '@/components/search/resultHref'
 import { CoverImage } from '@/components/CoverImage'
+import { AskLibrarianRow } from '@/components/chat/AskEntry'
 import type { BookFormat, MerchType, PersonRole, SearchRow } from '@/types/db'
 
 /** Navbar search with an instant-results dropdown. Enter opens the full search page. */
@@ -139,6 +140,16 @@ export function QuickSearch({ className }: { className?: string }) {
             className="absolute right-0 mt-2 w-[min(420px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface shadow-lift"
           >
             <div className="max-h-[70vh] overflow-y-auto p-1.5">
+              <div className="mb-1 empty:hidden">
+                <AskLibrarianRow
+                  text={value}
+                  onAsk={() => {
+                    setOpen(false)
+                    setValue('')
+                    inputRef.current?.blur()
+                  }}
+                />
+              </div>
               {tooShort && <p className="px-3 py-6 text-center text-sm text-muted">Keep typing…</p>}
               {!tooShort && !data && isFetching && <p className="px-3 py-6 text-center text-sm text-muted">Searching…</p>}
               {!tooShort && data && flat.length === 0 && !isFetching && (

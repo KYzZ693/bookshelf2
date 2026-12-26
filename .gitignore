@@ -14,3 +14,13 @@ supabase/.branches
 
 # importer downloads and previews
 scripts/.cache
+
+# publisher pipeline progress (side pane)
+.pipeline
+
+# describe-to-find index (scripts/describe): catalog copy, cover descriptions, embeddings
+.describe
+
+# Claude Code: agent worktrees and local settings
+.claude/worktrees/
+.claude/settings.local.json

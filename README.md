@@ -68,7 +68,7 @@ All structure lives in `supabase/migrations/`. Apply the files in filename order
 | `20261204000100_clean_synopsis_html.sql` | `html_to_plain_text()` plus a trigger that stores synopses and descriptions as plain text, and a one-off clean-up of existing rows. **Not applied to production; needs owner approval** |
 | `20261204000200_search_series.sql` | `search_series()`: search results grouped by series, paged in the database. **Not applied to production; needs owner approval** (until then the search page groups the best 200 volumes in the browser) |
 | `20261204000300_weekly_additions.sql` | `get_recent_additions()` and the per-user `user_digest_state` table behind the weekly "new this week" pop-up. **Not applied to production; needs owner approval** (until then the pop-up stays off) |
-| `20261207000100_recommendations.sql` | `get_recommendations()` behind the "Recommended for you" / "New releases" block on the search page, plus `books_publication_date_idx`. **Not applied to production; needs owner approval** (until then the personal row is off and New releases is built in the browser from the catalog tables) |
+| `20261207000100_recommendations.sql` | `get_recommendations()` behind the "Recommended for you" / "New releases" block on the search page, plus `books_publication_date_idx`. Applied to production on 2026-12-22 |
 | `supabase/seed.sql` | *Optional* demo catalog: 8 **fictional** series with volumes, special editions and merchandise |
 
 **Option A: Supabase CLI (recommended)**

@@ -12,6 +12,8 @@ import { bookPages, isHiddenRoute, sideBookLabel, type SideBookState, type WeekB
 import { OTHER_PUBLISHERS, type PublisherGroup, type ReleaseItem } from '@/lib/releases'
 import { addWeeks, weekRangeShort } from '@/lib/week'
 import { errorMessage } from '@/lib/utils'
+import { chatUi } from '@/lib/chatStore'
+import { useStore } from '@/lib/store'
 import type { ItemCategory } from '@/types/db'
 import { BookCoverArt, type CoverState } from './BookCoverArt'
 import { loadedNewWeekBook, loadNewWeekBook } from './newBookChunk'
@@ -87,6 +89,8 @@ export function SideNewBook() {
   const { user } = useAuth()
   const queryClient = useQueryClient()
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
+  // The Librarian panel takes the right edge while it is open.
+  const chatOpen = useStore(chatUi).mode !== 'closed'
 
   const week = useCurrentWeek()
   const [shownWeek, setShownWeek] = useState(week)
@@ -306,7 +310,7 @@ export function SideNewBook() {
 
   return (
     <>
-      {!hidden && styled && (
+      {!hidden && !chatOpen && styled && (
         <button
           ref={btnRef}
           type="button"

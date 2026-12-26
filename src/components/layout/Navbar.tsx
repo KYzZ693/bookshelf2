@@ -8,11 +8,16 @@ import { NAV_ITEMS } from './nav'
 import { ThemeToggle } from './ThemeToggle'
 import { UserMenu } from './UserMenu'
 import { QuickSearch } from './QuickSearch'
+import { useStore } from '@/lib/store'
+import { heroSearchVisible } from '@/lib/heroSearch'
+import { AskButton } from '@/components/chat/AskButton'
 
 export function Navbar() {
   const { user, isAdmin, initializing } = useAuth()
   const { pathname } = useLocation()
   const onSearchPage = pathname.startsWith('/search')
+  // On the home page the hero has the search box; the navbar's own box appears once that one scrolls away.
+  const heroSearch = useStore(heroSearchVisible)
 
   const items = NAV_ITEMS.filter((i) => !i.admin || isAdmin)
 
@@ -54,7 +59,18 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          {!onSearchPage && <QuickSearch className="hidden lg:block lg:w-60 xl:w-80" />}
+          {!onSearchPage && (
+            <div
+              inert={heroSearch}
+              className={cn(
+                'hidden transition-opacity duration-200 ease-out lg:block',
+                heroSearch && 'pointer-events-none opacity-0',
+              )}
+            >
+              <QuickSearch className="lg:w-60 xl:w-80" />
+            </div>
+          )}
+          <AskButton />
           <ThemeToggle />
           {initializing ? (
             <div className="skeleton size-9 rounded-full" aria-hidden />

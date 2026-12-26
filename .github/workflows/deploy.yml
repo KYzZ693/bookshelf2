@@ -2,6 +2,7 @@
 # Repository settings -> Pages -> Source: "GitHub Actions".
 # Repository settings -> Secrets and variables -> Actions -> Variables:
 #   VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY
+#   VITE_CHAT_URL (optional: the Librarian on a local model, see scripts/chat-local/README.md)
 # (The publishable key is client-safe; NEVER add the service_role key here.)
 name: Deploy to GitHub Pages
 
@@ -33,6 +34,9 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          # Optional. Where the Librarian chat is sent; empty or unset = the Supabase Edge Function `chat`.
+          # Set it to the local server's public URL (https://<machine>.<tailnet>.ts.net/chat), see scripts/chat-local/README.md.
+          VITE_CHAT_URL: ${{ vars.VITE_CHAT_URL }}
           # Served from https://<user>.github.io/<repo>/
           VITE_BASE_PATH: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3

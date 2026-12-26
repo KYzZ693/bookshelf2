@@ -14,8 +14,9 @@ export const SearchBar = forwardRef<
     filtersOpen: boolean
     onToggleFilters: () => void
     autoFocus?: boolean
+    placeholder?: string
   }
->(function SearchBar({ value, onChange, onSubmit, loading, filterCount, filtersOpen, onToggleFilters, autoFocus }, ref) {
+>(function SearchBar({ value, onChange, onSubmit, loading, filterCount, filtersOpen, onToggleFilters, autoFocus, placeholder = 'Search titles, creators, publishers…' }, ref) {
   return (
     <form
       role="search"
@@ -36,9 +37,9 @@ export const SearchBar = forwardRef<
           name="q"
           autoComplete="off"
           enterKeyHint="search"
-          placeholder="Search titles, creators, publishers…"
+          placeholder={placeholder}
           aria-label="Search the catalog"
-          className="h-13 w-full rounded-xl border border-line bg-surface pr-12 pl-12 text-base text-ink placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="h-13 w-full rounded-xl border border-line bg-surface pr-12 pl-12 text-base text-ink serif-placeholder placeholder:text-faint focus:border-accent focus:ring-3 focus:ring-accent/15 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         <div className="absolute top-1/2 right-1.5 flex -translate-y-1/2 items-center">
           {loading ? (

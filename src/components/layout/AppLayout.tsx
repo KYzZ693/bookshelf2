@@ -8,6 +8,7 @@ import { LoadingProgressBar } from '@/components/LoadingProgressBar'
 import { Toaster } from '@/components/ui/Toaster'
 import { LoginGate } from '@/components/auth/LoginGate'
 import { SideNewBook } from '@/components/newbook/SideNewBook'
+import { ChatLauncher } from '@/components/chat/ChatLauncher'
 import { resetCoverPriority } from '@/components/CoverImage'
 
 export function AppLayout() {
@@ -39,6 +40,7 @@ export function AppLayout() {
       </main>
       <Footer />
       <MobileNav />
+      <ChatLauncher />
       <LoginGate />
       <Toaster />
     </div>

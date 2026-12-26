@@ -38,6 +38,31 @@
       ],
       "port": 4174,
       "url": "http://localhost:4174"
+    },
+    {
+      "name": "search-branch-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "--config",
+        ".pipeline/tmp/preview/vite.wt.config.mjs",
+        "--port",
+        "5175",
+        "--strictPort"
+      ],
+      "port": 5175
+    },
+    {
+      "name": "librarian-local",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/chat-local/server.mjs"
+      ],
+      "port": 8787,
+      "url": "http://127.0.0.1:8787",
+      "env": {
+        "CHAT_ALLOWED_ORIGINS": "https://kyzz693.github.io,http://localhost:5173,http://localhost:5174,http://localhost:4173,http://localhost:4174"
+      }
     }
   ]
 }
