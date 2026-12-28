@@ -73,7 +73,9 @@ function cleanTaste(value: unknown): ChatTaste | undefined {
   const ids = (v: unknown) => (Array.isArray(v) ? [...new Set(v.slice(0, MAX_TASTE * 4).filter(isUuid).map((id) => id.toLowerCase()))].slice(0, MAX_TASTE) : [])
   const disliked = ids(value.disliked)
   // In both lists: the newer opinion is not known, so the careful one counts.
-  return { liked: ids(value.liked).filter((id) => !disliked.includes(id)), disliked }
+  const liked = ids(value.liked).filter((id) => !disliked.includes(id))
+  const viewed = ids(value.viewed).filter((id) => !disliked.includes(id))
+  return { liked, disliked, ...(viewed.length ? { viewed } : {}) }
 }
 
 /** The page context is client-supplied: keep only well-formed fields, and never more than a short title. */

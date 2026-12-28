@@ -209,13 +209,17 @@ export function genreTaste(p: TasteProfile, genre: string): number {
   return n ? (n.liked - n.disliked) / (n.liked + n.disliked + 1) : 0
 }
 
-/** 0..1, 0.5 = nothing known about this kind of series. */
-export function tasteFit(p: TasteProfile, row: TasteRow, weight: (name: string) => number = () => 1): number {
+/**
+ * 0..1, 0.5 = nothing known about this kind of series. `near`: how close its story is to the closest of the visitor's
+ * own series. Genres alone give hundreds of series the same value; the story tells them apart.
+ */
+export function tasteFit(p: TasteProfile, row: TasteRow, weight: (name: string) => number = () => 1, near: number | null = null): number {
   if (p.disliked.has(row.id)) return 0
   // Genres nothing is known about do not count: they would only blur the ones that are known.
   const genres = row.genre_names.filter((g) => p.genres.has(g))
   const total = genres.reduce((n, g) => n + weight(g), 0)
-  const value = total ? 0.5 + genres.reduce((n, g) => n + weight(g) * genreTaste(p, g), 0) / total / 2 : 0.5
+  const kind = total ? 0.5 + genres.reduce((n, g) => n + weight(g) * genreTaste(p, g), 0) / total / 2 : 0.5
+  const value = near === null ? kind : (kind + near) / 2
   const authors = row.author_names.map(nameKey)
   if (authors.some((a) => p.likedAuthors.has(a))) return Math.max(value, 0.9)
   if (authors.some((a) => p.dislikedAuthors.has(a))) return Math.min(value, 0.3)
@@ -227,10 +231,13 @@ const MATCH_ORDER: ChatMatchKey[] = ['request', 'taste', 'catalog', 'fresh']
 /** Who gets a spare point when the weights do not divide evenly. fresh before catalog: see selectPicks. */
 const SPARE_ORDER: ChatMatchKey[] = ['request', 'taste', 'fresh', 'catalog']
 
+/** With nothing asked for, the visitor's own series are the request. */
+export const partWeight = (key: ChatMatchKey, present: ChatMatchKey[]) => MATCH_WEIGHTS[key === 'taste' && !present.includes('request') ? 'request' : key]
+
 /** The points each present part can give: whole numbers in the proportions of MATCH_WEIGHTS that add up to 100. */
 export function matchMaxima(present: ChatMatchKey[]): Partial<Record<ChatMatchKey, number>> {
-  const total = present.reduce((n, k) => n + MATCH_WEIGHTS[k], 0)
-  const exact = present.map((key) => ({ key, value: (100 * MATCH_WEIGHTS[key]) / total }))
+  const total = present.reduce((n, k) => n + partWeight(k, present), 0)
+  const exact = present.map((key) => ({ key, value: (100 * partWeight(key, present)) / total }))
   const out: Partial<Record<ChatMatchKey, number>> = Object.fromEntries(exact.map((x) => [x.key, Math.floor(x.value)]))
   const spare = 100 - exact.reduce((n, x) => n + Math.floor(x.value), 0)
   exact.sort((a, b) => (b.value % 1) - (a.value % 1) || SPARE_ORDER.indexOf(a.key) - SPARE_ORDER.indexOf(b.key))
@@ -240,9 +247,9 @@ export function matchMaxima(present: ChatMatchKey[]): Partial<Record<ChatMatchKe
 
 export type MatchValues = Record<ChatMatchKey, number | null>
 
-/** The match as the card shows it. null when nothing was asked for: there is nothing to match against. */
+/** The match as the card shows it. null when nothing was asked for and no taste is known: nothing to match against. */
 export function matchOf(values: MatchValues, notes: Partial<Record<ChatMatchKey, string | null>> = {}): ChatMatch | null {
-  if (values.request === null) return null
+  if (values.request === null && values.taste === null) return null
   const present = MATCH_ORDER.filter((k) => values[k] !== null)
   const maxima = matchMaxima(present)
   const parts = present.map((key): ChatMatchPart => {

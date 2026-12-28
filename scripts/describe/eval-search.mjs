@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // How often the right book is among the first six when someone describes its cover in their own words.
 //
-//   node scripts/describe/eval-search.mjs [--set=dev|test|heldout|final-covers|final-stories] [--data=folder] [--misses] [--lexical] [--type]
+//   node scripts/describe/eval-search.mjs [--set=dev|test|heldout|dev-stories|final-covers|final-stories] [--data=folder] [--misses] [--lexical] [--type]
 //
 // dev, test   the descriptions in gold/covers.json. The word lists were tuned on dev; the weight of the vectors was
 //             chosen on both, so neither is unseen any more
 // heldout     gold/heldout.json: 42 other covers, described before the tuning and not used for it. The one to quote
+// dev-stories   20 stories told in a visitor's own words; the story side may be tuned on them
 // final-covers, final-stories   books chosen before the full index run, for one last measurement. Never tune on them.
 //             Stories go in as the story, in the visitor's own words, as the chat sends them
 // --data reads the index from another folder, to compare a backup with the full index
@@ -25,8 +26,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const { flags } = parseArgs(process.argv.slice(2))
 const read = (name) => JSON.parse(fs.readFileSync(path.join(HERE, 'gold', name), 'utf8'))
 const set = String(flags.set || 'dev')
-const stories = set === 'final-stories'
-const asked = set === 'heldout' || set.startsWith('final-') ? read(`${set}.json`) : read('covers.json').filter((g) => g.split === set)
+const stories = set.endsWith('-stories')
+const asked = set === 'heldout' || set.startsWith('final-') || stories ? read(`${set}.json`) : read('covers.json').filter((g) => g.split === set)
 
 const data = loadDescribeData(flags.data ? path.resolve(String(flags.data)) : DATA_DIR)
 const ollamaUrl = (loadEnv()('OLLAMA_URL') || 'http://127.0.0.1:11434').replace(/\/+$/, '')

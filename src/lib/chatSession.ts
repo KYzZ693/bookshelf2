@@ -6,6 +6,7 @@ import type { ChatAction, ChatCard, ChatErrorCode, ChatFeedback, ChatPageContext
 import { readRefusal } from '../../supabase/functions/_shared/chat-refusal.ts'
 import { followUp, thaiConversation } from './chatText'
 import { bindVotesUser, dropVotes, findVote, putVote, refOf, refsOf, rejectedFor, tasteFrom, uniqueRefs, voteId, votes, type Vote } from './chatVotes'
+import { readRecentSeries } from './recentViews'
 import { historyKey, readConversations, readCurrent, titleOf, upsert, writeConversations, writeCurrent, type Conversation, type StoredMsg } from './chatHistory'
 
 /**
@@ -166,10 +167,11 @@ function memoryBefore(replyId: string): Pick<ChatRequest, 'shown' | 'rejected' |
   const shown = uniqueRefs([...before].reverse().flatMap((m) => refsOf(m.cards)))
   const rejected = rejectedFor(votes.get(), convId)
   const taste = tasteFrom(votes.get())
+  const viewed = readRecentSeries()
   return {
     ...(shown.length ? { shown } : {}),
     ...(rejected.length ? { rejected } : {}),
-    ...(taste.liked.length || taste.disliked.length ? { taste } : {}),
+    ...(taste.liked.length || taste.disliked.length || viewed.length ? { taste: { ...taste, ...(viewed.length ? { viewed } : {}) } } : {}),
   }
 }
 

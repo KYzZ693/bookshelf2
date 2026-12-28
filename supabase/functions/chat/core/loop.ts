@@ -150,6 +150,7 @@ async function reply(
     rejected: request.rejected,
     taste: request.taste ?? null,
     storySimilarity: describe ? (query, ids) => describe.similarStories(query, ids) : null,
+    nearestStory: describe?.nearestStory ?? null,
   }
 
   // The model wants the first message from the user: a transcript that starts with a reply loses that reply.

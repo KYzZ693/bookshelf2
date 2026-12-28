@@ -302,3 +302,12 @@ Tests: `test:chat` 299 + 113 + 163 + 149 + 17, `test:chat:feedback` 189, `test:d
 - A vote cast just before closing the tab may not reach the server (the request is not kept alive).
 - The browser sends at most 60 turned-down items: those of this conversation first, then the "already read" ones from others.
 - Claude as the model was tested with fakes only: no API key here.
+
+## 2026-12-28: the full index, the open items, and the visitor's own series
+
+- Covers read: 12,903, none left except two dead First Page Pro links. Report: `booky-test-big.md` (Thai).
+- `recommend` compares candidates with what the visitor has, wants, opened or liked: genre, author and story (`nearestStory`). Asked for nothing in particular, that is the score. `taste.viewed` is new in the contract (series ids from the device).
+- Fixed: Thai spellings of Latin titles, a creator taken for a title, two titles compared by length, "another publisher" read by the model with genres nobody asked for, "old school" read as School.
+- Through the real chat: story 16/17, cover 29/82; **the cover bar of 80% is missed**. Likely next step: a model that compares text with the cover picture itself.
+- Open: rejected titles named again in the text, "popular" once, "Vols 0" for series with special editions only, `chat-local-eval` does not count searches run by code.
+- The chat server must be restarted to load this code. Nothing pushed, no migration applied.

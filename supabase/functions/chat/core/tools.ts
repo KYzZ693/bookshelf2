@@ -21,7 +21,7 @@ import { coverReason, coverTokens, describesCover, thaiCoverText } from './descr
 import type { ToolSpec } from './provider.ts'
 import { isSideBook, mainSeries, recommend } from './recommend.ts'
 import { BOOK_FORMATS, ITEM_TYPES, STATUSES, validateAppPath } from './routes.ts'
-import { fail, GOOD_MATCH, hasEveryWord, resolveGenres, resolvePublisher, seriesCard, soft, strength } from './toolkit.ts'
+import { fail, GOOD_MATCH, hasEveryWord, onlyACreator, resolveGenres, resolvePublisher, seriesCard, soft, strength } from './toolkit.ts'
 import type { Lang } from './util.ts'
 import { addDays, clip, compact, fold, isoDay, isUuid, mondayOf, num, parseIsoDate, prose, ranges } from './util.ts'
 
@@ -384,9 +384,12 @@ const correctedNote = (asked: string, used: string) =>
 async function searchCatalog(input: SearchInput, ctx: ToolContext): Promise<ToolOutcome> {
   const first = await searchCatalogOnce(input, ctx)
   const match = (first.result as { match?: string } | null)?.match
-  if (!ctx.titles || first.isError || (match !== 'none' && match !== 'closest')) return first
+  if (!ctx.titles || first.isError || match === 'browse') return first
   const m = /^(.*?)(\s+\d{1,3})?$/.exec(clip(input.query, 100) ?? '')
-  const suggestion = m && m[1].length >= 3 ? ctx.titles.suggest(m[1]) : null
+  const series = (first.result as { series?: { title?: string; original_title?: string }[] }).series ?? []
+  const named = (s: { title?: string; original_title?: string }) => [s.title, s.original_title].some((t) => t && fold(t).startsWith(fold(m?.[1] ?? '')))
+  // A good match on a word inside other titles still gives way to the title that is meant (see check_availability).
+  const suggestion = !m || m[1].length < 3 ? null : match !== 'good' ? ctx.titles.suggest(m[1]) : series.some(named) ? null : ctx.titles.heard(m[1])
   if (!suggestion) return first
   const second = await searchCatalogOnce({ ...input, query: suggestion.search + (m?.[2] ?? '') }, ctx)
   if ((second.result as { match?: string } | null)?.match !== 'good') return first
@@ -449,6 +452,7 @@ async function searchCatalogOnce(input: SearchInput, ctx: ToolContext): Promise<
       ),
     )
   }
+  const creator = match === 'good' ? onlyACreator(hits.flatMap((h) => [h.title, h.original_title]), peopleRows.map((p) => p.title), q) : null
   const shown = match === 'good' ? hits.filter((h) => strength(h) >= GOOD_MATCH).slice(0, 6) : match === 'closest' ? hits.slice(0, 3) : hits.slice(0, 6)
   for (const h of shown) {
     cards.push(seriesCard({ ...h, id: h.series_id, volumes: byId.get(h.series_id)?.regular_volume_count ?? null }))
@@ -465,8 +469,11 @@ async function searchCatalogOnce(input: SearchInput, ctx: ToolContext): Promise<
 
   const result = compact({
     match,
+    title_found: creator ? false : null,
     note:
-      match === 'closest'
+      creator
+        ? `No title in the catalog is called "${clip(q, 60)}": these are books by a creator of that name (${clip(creator, 60)}). If a title was asked for, say first that it is not in the catalog.`
+        : match === 'closest'
         ? 'Nothing matched well. These are only the closest titles; they may not be what was asked for.'
         : match === 'none'
           ? 'Nothing in the catalog matched.'
@@ -650,6 +657,7 @@ async function checkAvailability(input: { title: string | null; series_id: strin
   let others: SeriesHitRow[] = []
   let corrected: string | null = null
   let side = false
+  let lookedUp: string | null = null
   const title = clip(input.title, 100)
 
   if (input.series_id) {
@@ -665,15 +673,33 @@ async function checkAvailability(input: { title: string | null; series_id: strin
       hits = groupBooks(await ctx.db.searchBooks(title, {}, 24))
     }
     let good = hits.filter((h) => strength(h) >= GOOD_MATCH || hasEveryWord(h.title, title))
-    if (!good.length && ctx.titles) {
+    if (good.length && onlyACreator(good.flatMap((h) => [h.title, h.original_title]), [title], title)) {
+      // No title has the words: is it an alias the search knows, or the name of whoever made these?
+      const people = (await soft(ctx.db.searchBooks(title, {}, 24), [])).filter((r) => r.kind in PERSON_PARAM).map((r) => r.title)
+      const creator = onlyACreator([], people, title)
+      if (creator) {
+        return {
+          result: {
+            in_catalog: false,
+            note: `No title in the catalog is called "${clip(title, 60)}". The name only matches a creator, ${clip(creator, 60)}, whose books are other works. Say the title is not in the catalog; mention the creator only as someone with the same name.`,
+          },
+          cards: [],
+        }
+      }
+    }
+    // "นารูโตะ" is a word of "เรนเงะกับนารูโตะ", but NARUTO is what it names.
+    const starts = good.some((h) => [h.title, h.original_title].some((t) => t && fold(t).startsWith(fold(title))))
+    const byEar = good.length && !starts ? (ctx.titles?.heard(title) ?? null) : null
+    if ((!good.length || byEar) && ctx.titles) {
       // A misspelt title ("freiren"): look for the closest catalog title before giving up.
-      const suggestion = ctx.titles.suggest(title)
+      const suggestion = byEar ?? ctx.titles.suggest(title)
       if (suggestion) {
         const again = await soft(ctx.db.searchSeries(suggestion.search, {}, 5), [])
         const better = again.filter((h) => strength(h) >= GOOD_MATCH)
         if (better.length) {
           good = better
           corrected = better.find((h) => h.series_id === suggestion.id)?.title ?? better[0].title
+          lookedUp = suggestion.search
         }
       }
     }
@@ -692,8 +718,10 @@ async function checkAvailability(input: { title: string | null; series_id: strin
     }
     // Fan books and preludes carry the name of the series and rank beside it: the series itself is what was asked for.
     const rows = new Map((await soft(ctx.db.seriesOverviews(good.map((h) => h.series_id)), [])).map((o) => [o.id, o]))
-    const main = mainSeries(good, rows, corrected ?? title)
-    side = isSideBook(main, rows.get(main.series_id), corrected ?? title)
+    // By the words searched for, not the title they were found through: that one may be an art book or a prelude.
+    const main = mainSeries(good, rows, lookedUp ?? title)
+    side = isSideBook(main, rows.get(main.series_id), lookedUp ?? title)
+    if (corrected) corrected = main.title
     seriesId = main.series_id
     others = good.filter((h) => h !== main).slice(0, 3)
   }

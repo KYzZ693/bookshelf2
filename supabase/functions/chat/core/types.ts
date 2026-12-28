@@ -106,6 +106,7 @@ export interface SeriesOverviewRow {
 export type SeriesSignalRow = Pick<
   SeriesOverviewRow,
   | 'id'
+  | 'title'
   | 'series_type'
   | 'completion_status'
   | 'publisher_id'
@@ -256,8 +257,8 @@ export interface Db {
   newBooks(weekStart: string, seriesPerPublisher: number): Promise<NewBooksRow[] | null>
   collectionStats(): Promise<CollectionStatsRow>
   myCollection(status: ShelfStatus, limit: number): Promise<CollectionEntryRow[]>
-  /** Series the signed-in visitor owns a volume of. */
-  ownedSeriesIds(): Promise<string[]>
+  /** Series the signed-in visitor has a volume of, and those they only want one of, newest first. */
+  shelfSeriesIds(): Promise<{ owned: string[]; want: string[] }>
   /** The scoring columns of many series at once (a few hundred ids). Order is not kept. */
   seriesSignals(ids: string[]): Promise<SeriesSignalRow[]>
   /** Every series in the catalog that has a special edition or merchandise, with the counts. */
@@ -294,6 +295,8 @@ export interface ToolContext {
   taste?: ChatTaste | null
   /** How close the stories of series are, from the local description index. */
   storySimilarity?: StorySimilarity | null
+  /** Which of the visitor's own series each candidate's story is closest to, from the same index. */
+  nearestStory?: NearestStory | null
   /** Genres the visitor said they do not want: recommend leaves series that carry one out. */
   avoidGenres?: string[]
   /** The visitor asked what a series is about: without a synopsis, code says so instead of the model. */
@@ -322,6 +325,9 @@ export interface StoryQuery {
  * few thousand ids) and is not waited for longer than 1.5 s; failing or being late only means "no data".
  */
 export type StorySimilarity = (query: StoryQuery, seriesIds: string[]) => Promise<Map<string, number>>
+
+/** For each candidate: the seed (never itself) with the closest story, and how close, 0..1 with 0.5 = cannot tell. */
+export type NearestStory = (seedSeriesIds: string[], seriesIds: string[]) => Map<string, { seed: string; value: number }>
 
 export interface ToolOutcome {
   /** Sent to the model as the tool result (JSON). */

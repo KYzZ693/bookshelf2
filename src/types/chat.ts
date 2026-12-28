@@ -45,12 +45,15 @@ export interface ChatRejection extends ChatItemRef {
 }
 
 /**
- * What this visitor told the Librarian before, kept on their device (series ids only, newest first, at most
- * 40 each). It moves the taste part of the score; it is never put into the prompt.
+ * What this visitor told the Librarian before, and the series pages they opened, kept on their device (series ids
+ * only, newest first, at most 40 each). It moves the taste part of the score; it is never put into the prompt.
+ * What they own or want is not sent: the server reads the shelf of a signed-in visitor itself.
  */
 export interface ChatTaste {
   liked: string[]
   disliked: string[]
+  /** Opened lately: the weakest sign of the three. */
+  viewed?: string[]
 }
 
 /** POST {VITE_SUPABASE_URL}/functions/v1/chat, JSON body. Response is text/event-stream. */

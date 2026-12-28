@@ -4,7 +4,7 @@
 import type { ChatRejection, ChatRequest, ChatTurn } from '../../_shared/chat-contract.ts'
 import { describesCover } from './describe.ts'
 import type { Clues, Compare, Intent } from './intent.ts'
-import { asksPlotOfThis, asksWhoMadeThis, askOne, checkReading, INTENT_NOTE, INTENT_SCHEMA, maybeRefusal, mergeClues, readAboutCards, readClues, readIntent, readPlotTitle, readTitle, readWhoTitle, says } from './intent.ts'
+import { asksPlotOfThis, asksWhoMadeThis, askOne, checkReading, INTENT_NOTE, INTENT_SCHEMA, maybeRefusal, mergeClues, readAboutCards, readClues, readIntent, readPlotTitle, readTitle, readLengthDuel, readWhoTitle, says } from './intent.ts'
 import type { ModelProvider, ModelSession, ModelToolCall } from './provider.ts'
 import { looksLikeOpenRecommendation } from './recommendScore.ts'
 import { mainSeries } from './recommend.ts'
@@ -192,6 +192,22 @@ export async function planReply(p: PlanInput): Promise<Plan> {
       const text = await compareCards(cards, about.compare, ctx, lang)
       if (text) return { kind: 'ask', text }
     }
+    const duel = readLengthDuel(newest.text)
+    if (duel) {
+      // Looked up and counted here: the model searched three times over and compared numbers it had made up.
+      p.status('check_availability')
+      const found = await Promise.all(duel.titles.map(async (title) => (await runTool('check_availability', { title, series_id: null, volume: null }, ctx, { lenient: true })).result as { in_catalog?: boolean; series?: { id?: string } } | null))
+      const ids = found.map((r) => (r?.in_catalog ? r.series?.id : undefined))
+      if (ids[0] && ids[1] && ids[0] !== ids[1]) {
+        const text = await compareCards(ids as string[], duel.by, ctx, lang)
+        if (text) return { kind: 'ask', text }
+      }
+      const gone = duel.titles.filter((_, i) => found[i]?.in_catalog === false)
+      if (gone.length) {
+        const names = gone.map((x) => `"${x}"`).join(lang === 'th' ? ' กับ ' : ' and ')
+        return { kind: 'ask', text: lang === 'th' ? `ยังไม่พบ ${names} ในแคตตาล็อก เลยเทียบจำนวนเล่มให้ไม่ได้ ลองพิมพ์ชื่อเรื่องอีกแบบ เช่น ชื่อไทยหรือชื่ออังกฤษ` : `I could not find ${names} in the catalog, so I cannot compare them. Try the title in Thai or English.` }
+      }
+    }
     const nth = about && 'plot' in about ? about.plot : about && 'who' in about ? about.who : null
     const id = nth !== null ? cards[nth] : asksPlotOfThis(newest.text) || asksWhoMadeThis(newest.text) ? (p.request.page.seriesId ?? (cards.length === 1 ? cards[0] : undefined)) : undefined
     ctx.askedPlot = !!(about && 'plot' in about) || asksPlotOfThis(newest.text) || !!readPlotTitle(newest.text)
@@ -202,18 +218,18 @@ export async function planReply(p: PlanInput): Promise<Plan> {
     if (title) {
       const hits = (await soft(ctx.db.searchSeries(title, {}, 8), [])).filter((h) => strength(h) >= GOOD_MATCH || hasEveryWord(h.title, title))
       const hit = hits.length > 1 ? mainSeries(hits, new Map((await soft(ctx.db.seriesOverviews(hits.map((h) => h.series_id)), [])).map((o) => [o.id, o])), title) : hits[0]
-      if (!hit && whose) {
+      if (!hit) {
         // Another spelling may find it. If not, code says so: asked for a name it was not given, the model invents one.
         const found = await runTool('check_availability', { title, series_id: null, volume: null }, ctx, { lenient: true })
         const other = (found.result as { series?: { id?: string } } | null)?.series?.id
         if (other) return { kind: 'search', calls: [{ id: 'routed_1', name: 'get_series', input: { series_id: other, focus: 'overview' } }], note }
+        // Not in the catalog as written: the search says so.
+        if (!whose) return { kind: 'search', calls: [{ id: 'routed_1', name: 'check_availability', input: { title, series_id: null, volume: null } }], note }
         const text = lang === 'th'
           ? `ยังไม่พบเรื่อง "${title}" ในแคตตาล็อก เลยบอกชื่อผู้แต่งให้ไม่ได้ ลองพิมพ์ชื่อเรื่องอีกแบบ เช่น ชื่อไทยหรือชื่ออังกฤษ`
           : `I could not find "${title}" in the catalog, so I cannot tell you who made it. Try the title in Thai or English.`
         return { kind: 'ask', text }
       }
-      // Not in the catalog as written: the search says so, or finds another spelling.
-      if (!hit) return { kind: 'search', calls: [{ id: 'routed_1', name: 'check_availability', input: { title, series_id: null, volume: null } }], note }
       return { kind: 'search', calls: [{ id: 'routed_1', name: 'get_series', input: { series_id: hit.series_id, focus: 'overview' } }], note }
     }
     if (id && session.seed) return { kind: 'search', calls: [{ id: 'routed_1', name: 'get_series', input: { series_id: id, focus: 'overview' } }], note }

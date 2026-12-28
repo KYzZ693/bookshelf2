@@ -8,6 +8,7 @@
 //   D7. a misspelt title is searched again with the closest catalog title
 //   D8. ครับ / ค่ะ are taken out of a streamed reply
 //   D9. v2: JSON answers of the vision model, one cover per manga series, borrowed synopses, excluded ids, story similarity
+import { onlyACreator } from '../functions/chat/core/toolkit.ts'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -464,6 +465,22 @@ console.log('== D7. A misspelt title')
   check('an unknown word suggests nothing', titles.suggest('zzzzqqq') === null && titles.suggest('one piece') === null)
   check('a Thai title with a slip is matched by its trigrams', titles.suggest('ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไม่ได้')?.id === id(302), titles.suggest('ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไม่ได้'))
 
+  // Foreign titles in Thai letters: by how they sound.
+  const heard = buildTitleSuggester([
+    { id: id(311), title: 'BLEACH เทพมรณะ' },
+    { id: id(312), title: 'Bleach เทพมรณะ - Can’t fear your own world' },
+    { id: id(313), title: 'SPYxFAMILY' },
+    { id: id(314), title: 'One Week Family (วัน วีค แฟมิลี่)' },
+    { id: id(315), title: 'มหาเวทย์ผนึกมาร', original_title: 'Jujutsu Kaisen' },
+    { id: id(316), title: 'TOKYO GHOUL' },
+  ])
+  const named = { บลีช: 311, สปายแฟมิลี่: 313, จูจุตสึไคเซ็น: 315, โตเกียวกูล: 316 }
+  check('a foreign title in Thai letters is found by its sound', Object.entries(named).every(([q, n]) => heard.suggest(q)?.id === id(n)), Object.keys(named).map((q) => heard.suggest(q)))
+  check('…by ear only when asked in Thai', heard.heard('บลีช')?.search === 'BLEACH' && heard.heard('bleach') === null, heard.heard('บลีช'))
+  check('…and an ordinary Thai title is not taken for one', ['แมวน้ำบิน', 'กระต่ายบนดวงจันทร์สีเงิน', 'บ้าน'].every((q) => heard.suggest(q) === null))
+  check('a word that only a creator has is no title', onlyACreator(['ปาฏิหาริย์รัก by AKIRA Shoko', 'LE TOUR'], ['Akira', 'AKIRA Shoko'], 'Akira') === 'Akira')
+  check('…a title that has it is, and so is an alias no creator has', onlyACreator(['Yamada-kun to Lv999'], ['YAMADA DAISY'], 'Yamada') === null && onlyACreator(['BERSERK'], [], 'เบอร์เซิร์ก') === null)
+
   const db = fakeDb()
   const ctx = { db, userId: null, today: '2026-12-22', lang: 'th', titles }
   const avail = await runTool('check_availability', { title: 'freiren', series_id: null, volume: 2 }, ctx)
@@ -624,6 +641,8 @@ console.log('== D9. Covers as JSON, first volumes, borrowed synopses, excluded i
   const near = sim.storySimilarity([id(100)], [id(101), id(120), id(139), id(200)])
   check('stories: closer is higher, all in 0..1, a series without a vector is left out', near.get(id(101)) > near.get(id(120)) && near.get(id(120)) > near.get(id(139)) && [...near.values()].every((x) => x >= 0 && x <= 1) && !near.has(id(200)), [...near])
   check('stories: null when no seed or no candidate has a vector', sim.storySimilarity([id(200)], [id(101)]) === null && sim.storySimilarity([], [id(101)]) === null && sim.storySimilarity([id(100)], [id(200)]) === null)
+  const own = sim.nearestStory([id(100), id(139)], [id(100), id(101), id(138), id(200)])
+  check('stories: the closest of several, by name, and never a series as a reason for itself', own.get(id(101))?.seed === id(100) && own.get(id(138))?.seed === id(139) && own.get(id(100))?.seed === id(139) && !own.has(id(200)), [...own])
   const two = sim.storySimilarity([id(100), id(139)], [id(138), id(101)])
   check('stories: close to one of two liked titles is enough', two.get(id(138)) > 0.5 && two.get(id(101)) > 0.5, [...two])
   const words = await sim.similarStories({ seedSeriesIds: [], words: 'มังกร' }, [id(101), id(139)])

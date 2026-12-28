@@ -115,7 +115,7 @@ const GENRES: [RegExp, string][] = [
   [/ดราม่า|\bdrama\b/i, 'Drama'],
   [/ไซไฟ|วิทยาศาสตร์|\bsci-?fi\b|\bscience fiction\b/i, 'Science Fiction'],
   [/ชีวิตประจำวัน|สไลซ์ออฟไลฟ์|\bslice of life\b/i, 'Slice of Life'],
-  [/วัยเรียน|ในโรงเรียน|แนวโรงเรียน|\bschool\b/i, 'School'],
+  [/วัยเรียน|ในโรงเรียน|แนวโรงเรียน|(?<!\bold[- ])\bschool\b/i, 'School'],
   [/กีฬา|\bsports?\b/i, 'Sport'],
   [/ย้อนเวลา|\btime travel\b/i, 'Time Travel'],
   [/กำลังภายใน|\bwuxia\b/i, 'Wuxia'],
@@ -253,6 +253,17 @@ export function readClues(text: string, houses: string[] = []): { clues: Clues; 
 }
 
 /** Something to search by. */
+const HOUSE_WORDS = /(?:ขอ|เอา|มี)?\s*(?:ของ|จาก|เป็น)?\s*(?:สำนักพิมพ์|สนพ\.?|ค่าย)\s*(?:อื่น)?\s*ๆ?\s*(?:บ้าง|ด้วย|ไหม|มั้ย|หน่อย)?|\b(?:from|by)?\s*(?:an?other|other|different)?\s*publishers?\b/gi
+
+/** "นารูโตะกับบลีชเรื่องไหนมีเล่มเยอะกว่า", "which is longer, Naruto or Bleach": two titles to be compared by length. */
+export function readLengthDuel(text: string): { titles: [string, string]; by: 'longest' | 'shortest' } | null {
+  const t = text.trim().replace(/[?？"“”]/g, '')
+  const by = /น้อยกว่า|สั้นกว่า|\b(?:shorter|fewer)\b/i.test(t) ? 'shortest' : /(?:เยอะ|มาก|ยาว)กว่า|\b(?:longer|more volumes)\b/i.test(t) ? 'longest' : null
+  if (!by || !/เล่ม|ยาว|สั้น|volumes?|longer|shorter/i.test(t)) return null
+  const m = /^(?:ระหว่าง\s*)?(.{2,60}?)\s*(?:กับ|หรือ|และ)\s*(.{2,60}?)\s*(?:เรื่อง|อัน|อย่าง)?ไหน/.exec(t) ?? /(?:which|what).*?(?:longer|shorter|volumes)\s*[,:]?\s*(.{2,60}?)\s+or\s+(.{2,60})$/i.exec(t)
+  return m && !/สำนักพิมพ์|เจ้าไหน|publisher/i.test(t) ? { titles: [m[1].trim(), m[2].trim()], by } : null
+}
+
 export const says = (c: Clues) => c.genres.length + c.avoid.length + c.like.length > 0 || !!c.itemType || c.completedOnly || c.maxVolumes !== null || c.older || !!c.publisher || !!c.cover || !!c.story
 
 /** `next` over `prev`: a new genre, format or title replaces the old one; what must not come adds up. */
@@ -343,7 +354,9 @@ export function readIntent(turns: ChatTurn[], canDescribe: boolean, { forced = f
     const own = familyOf(said[i].text, canDescribe, houses)
     // "ไม่ใช่ เอาเรื่องอื่น" after a description is still about that description.
     if (i === from || (own !== 'other' && family === 'other')) family = own
-    const left = letters(refusals[i] ? withoutRefusal(read.rest) : read.rest)
+    // "ขอของสำนักพิมพ์อื่น" is read by code (otherHouse): given to the model, it came back with genres nobody asked for.
+    const rest = OTHER_HOUSE.test(said[i].text) ? read.rest.replace(HOUSE_WORDS, ' ') : read.rest
+    const left = letters(refusals[i] ? withoutRefusal(rest) : rest)
     if (text && (!refusals[i] || left > 2)) words.push(text)
     if (i === last) {
       newClue = before !== JSON.stringify(clues) || left > 2

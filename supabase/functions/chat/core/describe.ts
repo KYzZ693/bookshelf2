@@ -95,6 +95,8 @@ export interface DescribeIndex {
    * liked series or join it. An empty map when there is nothing to compare.
    */
   similarStories(query: { seedSeriesIds: string[]; words: string | null }, seriesIds: string[]): Promise<Map<string, number>>
+  /** NearestStory in types.ts. Empty when there is nothing to compare. */
+  nearestStory(seedSeriesIds: string[], seriesIds: string[]): Map<string, { seed: string; value: number }>
 }
 
 export type Embedder = (texts: string[]) => Promise<ArrayLike<number>[]>
@@ -520,8 +522,18 @@ export const BARS = {
    * Either alone put the right cover first for 5 to 7 of 21 descriptions, together for 11. The share: 0.2 kept 32 of 42 in the first six, 0.1 kept 29.
    */
   coverVector: 0.2,
+  /**
+   * How often and how prominently the words appear (bm25 against the best cover). With 12,903 covers many have the
+   * same words: this is what tells them apart.
+   */
+  coverRank: 1,
+  /**
+   * Things a cover could show, in words that never mention a cover ("a neighbour in a wedding dress"): more often a
+   * story. Next to the synopses such a cover match counts this much.
+   */
+  coverGuess: 0.4,
   /** That sum for a cover where everything agrees: it counts as 1. */
-  coverFull: 2,
+  coverFull: 3,
   /** A cover without enough of the words is still a candidate when its vector is this close, and this far above the usual. */
   coverClose: 0.66,
   coverSpreads: 1.8,
@@ -672,6 +684,26 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
     return out
   }
 
+  function nearestStory(seedSeriesIds: string[], seriesIds: string[]): Map<string, { seed: string; value: number }> {
+    const all = seriesStories()
+    const seeds = [...new Set(seedSeriesIds)].flatMap((seed) => {
+      const v = all.get(seed)
+      return v ? [{ seed, measure: closeness(v) }] : []
+    })
+    const out = new Map<string, { seed: string; value: number }>()
+    for (const id of seriesIds) {
+      const v = all.get(id)
+      if (!v) continue
+      for (const { seed, measure } of seeds) {
+        // A series is not a reason for itself.
+        if (seed === id) continue
+        const value = measure(v)
+        if (value > (out.get(id)?.value ?? -1)) out.set(id, { seed, value })
+      }
+    }
+    return out
+  }
+
   const seedVectors = (ids: string[]) => [...new Set(ids)].map((id) => seriesStories().get(id)).filter((v): v is Float32Array => !!v)
 
   function storySimilarity(seedSeriesIds: string[], candidateSeriesIds: string[]): Map<string, number> | null {
@@ -742,6 +774,7 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
     // cover, are not a description of one, or every cover with a man in a robe would outrank the one synopsis that fits.
     const ofCover = describesCover(description)
     const thaiWords = thaiCoverText(description)
+    const guessed = !query.cover && !ofCover && hasThai(description)
     const meantAsCover = !!query.cover || ofCover || new Set(coverTokens(thaiWords)).size >= 3
     const keywordText = [query.cover, meantAsCover ? thaiWords : ''].filter(Boolean).join(', ')
     const sentenceText = hasThai(description) ? '' : description
@@ -822,9 +855,12 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
           const words = Math.max(keywords?.coverage[i] ?? 0, bySentence > 0 ? (sentence?.coverage[i] ?? 0) : 0)
           // Only one of the two was asked: it stands for both.
           const spreads = (byEnglish ?? byThai ?? 0) + (byThai ?? byEnglish ?? 0)
-          coverScore = Math.max(0.05, Math.min(1, (words + BARS.coverVector * spreads) / BARS.coverFull))
+          const rank = Math.max(keywords?.max ? keywords.bm25[i] / keywords.max : 0, bySentence > 0 && sentence?.max ? sentence.bm25[i] / sentence.max : 0)
+          coverScore = Math.max(0.05, Math.min(1, (words + BARS.coverRank * rank + BARS.coverVector * spreads) / BARS.coverFull))
         }
       } else coverScore = Math.max(lexCover, 0.9 * embCover) + 0.1 * Math.min(lexCover, embCover)
+
+      if (guessed) coverScore *= BARS.coverGuess
 
       const lexStory = lex(story, i, storyBar, hasThai(storyText) ? 1 : 3)
       const embStory = sim(storyCos, i)
@@ -872,7 +908,7 @@ export function buildDescribeIndex(rows: DescribeRow[], options: { embed?: Embed
     return { hits, embeddings: !!(coverVec || storyVec || sentenceVec), asked: { cover: keywordQuery.length + sentenceQuery.length > 0, story: storyQuery.length > 0 } }
   }
 
-  return { info, search, storySimilarity, similarStories }
+  return { info, search, storySimilarity, similarStories, nearestStory }
 }
 
 // ---------------------------------------------------------------------------
@@ -887,6 +923,8 @@ export interface TitleRow {
 export interface TitleSuggester {
   /** The catalog title closest to a misspelt one, or null when nothing is close enough to be worth a search. */
   suggest(query: string): { id: string; title: string; search: string } | null
+  /** The title whose Latin name sounds like a Thai spelling of it ("บลีช" -> BLEACH), or null. */
+  heard(query: string): { id: string; title: string; search: string } | null
 }
 
 /** Edit distance with adjacent swaps counted as one edit, cut off above `max`. */
@@ -913,6 +951,37 @@ export function editDistance(a: string, b: string, max = 2): number {
 
 const latinWords = (s: string) => s.toLowerCase().match(/[a-z]{3,}/g) ?? []
 
+/**
+ * The consonants of a name as they sound, for a foreign title written in Thai letters: "บลีช" and "BLEACH" are both
+ * "plc". Vowels are left out (Thai spells them many ways); sounds Thai letters do not keep apart share one letter.
+ */
+const TH_SOUND: Record<string, string> = Object.fromEntries(
+  Object.entries({ k: 'กขคฆ', n: 'ณนง', c: 'จฉชฌ', s: 'ซศษส', d: 'ดฎ', t: 'ตฏถทธฐฑฒ', b: 'บ', p: 'ปผพภ', f: 'ฝฟ', m: 'ม', r: 'ร', l: 'ลฬ' }).flatMap(([sound, letters]) => [...letters].map((x) => [x, sound])),
+)
+export function soundOf(text: string): string {
+  const latin = text
+    .toLowerCase()
+    .replace(/[^a-z\u0E00-\u0E7F]+/g, '')
+    // A silenced letter ("เบอร์") is not said.
+    .replace(/[ก-ฮ][ิุ]?์/g, '')
+    // c alone is k or s; from here on c stands for ch, sh and j, which Thai writes with the same letters.
+    .replace(/c(?=[eiy])/g, 's')
+    .replace(/c(?!h)/g, 'k')
+    .replace(/t?ch|sh|j/g, 'c')
+    .replace(/ph/g, 'f')
+    .replace(/th/g, 't')
+    .replace(/q/g, 'k')
+    .replace(/x/g, 'ks')
+    .replace(/ng/g, 'n')
+    .replace(/g/g, 'k')
+    .replace(/z/g, 's')
+    .replace(/v/g, 'w')
+    .replace(/([a-z])\1/g, '$1')
+  let out = ''
+  for (const ch of latin) out += /[bcdfklmnprst]/.test(ch) ? ch : (TH_SOUND[ch] ?? '')
+  return out
+}
+
 export function buildTitleSuggester(series: TitleRow[]): TitleSuggester {
   // Latin words of every title -> the series that carry them.
   const byWord = new Map<string, number[]>()
@@ -927,8 +996,33 @@ export function buildTitleSuggester(series: TitleRow[]): TitleSuggester {
     if (hasThai(s.title)) thai.push({ grams: new Set(trigrams(s.title.replace(/[a-z0-9]+/gi, ' '))), at })
   })
   const vocabulary = [...byWord.keys()]
+  // How the Latin words a title begins with sound -> the shortest title that begins so.
+  const bySound = new Map<string, { at: number; search: string }>()
+  series.forEach((s, at) => {
+    for (const name of [s.title, s.original_title ?? '']) {
+      const words = /^[^a-z\u0E00-\u0E7F]*([a-z][a-z' .:-]*)/i.exec(name)?.[1].match(/[a-z']+/gi) ?? []
+      for (let n = 1; n <= Math.min(5, words.length); n++) {
+        const search = words.slice(0, n).join(' ')
+        const sound = soundOf(search)
+        // Two consonants are too little to know a name by; a single short word of a longer title is, too.
+        if (sound.length < 3 || (n < words.length && sound.length < 4)) continue
+        // The x of "SPY x FAMILY" is written and not said.
+        for (const said of new Set([sound, soundOf(search.replace(/(?<=[a-z]{2})x(?=[a-z]{3})|\bx\b/gi, ''))])) {
+          const old = bySound.get(said)
+          if (said.length >= 3 && (!old || s.title.length < series[old.at].title.length)) bySound.set(said, { at, search })
+        }
+      }
+    }
+  })
+
+  const heard = (query: string) => {
+    if (!hasThai(query)) return null
+    const hit = /\s/.test(query.trim()) && soundOf(query).length < 5 ? undefined : bySound.get(soundOf(query))
+    return hit ? { id: series[hit.at].id, title: series[hit.at].title, search: hit.search } : null
+  }
 
   return {
+    heard,
     suggest(query) {
       const words = [...new Set(latinWords(query))]
       if (words.length) {
@@ -964,6 +1058,9 @@ export function buildTitleSuggester(series: TitleRow[]): TitleSuggester {
         return null
       }
       // A Thai title: the series whose title shares most of its trigrams.
+      // A foreign title in Thai letters first ("ฟรีเรน" -> FRIEREN): the search does not know how a name sounds.
+      const byEar = heard(query)
+      if (byEar) return byEar
       const grams = new Set(trigrams(query))
       if (grams.size < 3) return null
       let best: { at: number; dice: number } | null = null

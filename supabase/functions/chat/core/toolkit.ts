@@ -18,6 +18,20 @@ export function hasEveryWord(title: string, typed: string): boolean {
   return words.length >= 2 && words.join('').length >= 6 && words.every((w) => fold(title).includes(w))
 }
 
+const joined = (s: string) => fold(s).replace(/\s+/g, '')
+
+/**
+ * What was typed is the name of a creator and of no title found: "Akira" brings the books of people called Akira.
+ * They score as well as a title does, so without this they pass for the book itself. An alias the search knows
+ * ("เบอร์เซิร์ก" for BERSERK) has no such creator and stays a match.
+ * "… by AKIRA Shoko" inside a title is a credit too.
+ */
+export function onlyACreator(titles: (string | null | undefined)[], creators: string[], typed: string): string | null {
+  const t = joined(typed)
+  if (t.length < 3 || titles.some((x) => x && joined(x.replace(/\sby\s.*$/i, '')).includes(t))) return null
+  return creators.find((c) => joined(c).includes(t)) ?? null
+}
+
 export function seriesCard(s: {
   id: string
   title: string

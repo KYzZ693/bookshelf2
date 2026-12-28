@@ -10,9 +10,9 @@ import {
   isActive,
   isFormatGenre,
   isOlder,
-  MATCH_WEIGHTS,
   matchOf,
   nameKey,
+  partWeight,
   percentile,
   quality,
   qualityFacts,
@@ -62,8 +62,17 @@ const COMMON_CREDIT = 8
 const OPEN_NOTABLE = 300
 /** Series read to learn a visitor's taste: this many of each kind (one request of at most 150 ids). */
 const TASTE_ROWS = 40
-/** Saying "I like this" is a clearer sign than owning a volume. */
-const TASTE_WEIGHT = { owned: 1, said: 2 } as const
+/** Saying "I like this" is a clearer sign than having or wanting a volume; opening a page may be mere curiosity. */
+const TASTE_WEIGHT = { said: 2, want: 1, owned: 1, viewed: 0.5 } as const
+type TasteSource = keyof typeof TASTE_WEIGHT
+/** A story close to one the visitor only opened counts this much of the way from "cannot tell". */
+const VIEWED_TRUST = 0.8
+/** From here up a story is close enough to say so on the card. */
+const NEAR_ENOUGH = 0.65
+/** Picks per answer (the default size of selectPicks). */
+const PICKS = 6
+/** Without a request, this many of the visitor's own genres are browsed. */
+const TASTE_GENRES = 4
 /** A series the story comparison has no data for: "cannot tell" on its scale. */
 const STORY_UNKNOWN = 0.5
 /** "An old one": the newest volume the catalog has came out at least this many years ago. */
@@ -217,10 +226,17 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
     return c
   }
 
+  // What the visitor has, wants, opened or liked. Without a request, that is what the picks are compared with.
+  const shelf = ctx.userId ? await soft(ctx.db.shelfSeriesIds(), { owned: [], want: [] }) : { owned: [], want: [] }
+  const mine = await tasteRows(ctx, shelf)
+  const unasked = !seedIds.length && !gen.rows.length && !input.item_type && !pub.row && !input.max_volumes && !input.completed_only && !clip(ctx.storyWords, 400)
+  const byTaste = unasked && mine.liked.size > 0
+
   // 1. The site's own recommendation function, seeded with the liked series (and the visitor's shelf when signed in).
-  const personal = !seedIds.length && !gen.rows.length && !!ctx.userId
+  const personal = !seedIds.length && !gen.rows.length && (!!ctx.userId || byTaste)
   if (seedIds.length || personal) {
-    const recs = await soft(ctx.db.recommendations(seedIds, 48), null)
+    const opened = [...mine.liked].filter(([, x]) => x.source === 'said' || x.source === 'viewed').map(([id]) => id)
+    const recs = await soft(ctx.db.recommendations(seedIds.length ? seedIds : opened.slice(0, 20), 48), null)
     for (const r of recs ?? []) {
       if (r.reason !== 'author' && r.reason !== 'illustrator' && r.reason !== 'genre') continue
       if (seedIds.length && (!r.reason_series_id || !seedIds.includes(r.reason_series_id))) continue
@@ -235,7 +251,7 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
   //    catalog's series that have special editions or merchandise (the two quality signals that can be
   //    read for the whole catalog cheaply), so that the best of a large genre is not left to chance.
   let genreRows = gen.rows
-  const allGenres = genreRows.length || seedGenres.length || ctx.taste || ctx.userId ? await ctx.db.genres() : []
+  const allGenres = genreRows.length || seedGenres.length || mine.any ? await ctx.db.genres() : []
   const weight = genreWeights(allGenres)
   if (!genreRows.length && seedGenres.length) {
     // Of a long genre list the rarest say the most about the liked series (equal weights keep the catalog's order).
@@ -247,15 +263,30 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
   }
   const wantedGenres = genreRows.map((g) => g.name)
   const narrowed = !!input.item_type || !!pub.row
-  const noPreference = !genreRows.length && !candidates.size
+  const noPreference = !genreRows.length && !candidates.size && !byTaste
+  if (byTaste) {
+    // Browsed, but not "wanted": the score must not claim that the visitor asked for them.
+    // Each genre is chosen for the series the earlier ones do not cover: a romance next to a war story gets its own.
+    let open = [...mine.liked.values()]
+    while (genreRows.length < TASTE_GENRES) {
+      const count = new Map<string, number>()
+      for (const x of open) for (const g of x.row.genre_names) if (!isFormatGenre(g)) count.set(g, (count.get(g) ?? 0) + x.weight)
+      const worth = (g: GenreRow) => (count.get(g.name) ?? 0) * weight(g.name)
+      const next = allGenres.filter((g) => count.has(g.name) && !genreRows.includes(g)).sort((a, b) => worth(b) - worth(a))[0]
+      if (next) {
+        genreRows = [...genreRows, next]
+        open = open.filter((x) => !x.row.genre_names.includes(next.name))
+      } else if (open.length === mine.liked.size) break
+      else open = [...mine.liked.values()]
+    }
+  }
   const browse = genreRows.length > 0 || narrowed || noPreference
   // One genre is read up to 3,000 series deep, two 2,000 each, more 1,000 each: at most five requests.
   const limit = genreRows.length ? Math.max(1, Math.min(3, Math.floor(4 / genreRows.length))) * 1000 : narrowed ? 1000 : 150
-  const [rows, notable, rejected, ownedIds] = await Promise.all([
+  const [rows, notable, rejected] = await Promise.all([
     browse ? ctx.db.browseSeries({ genreIds: genreRows.map((g) => g.id), itemType: input.item_type, publisherId: pub.row?.id ?? null, limit: before && !genreRows.length ? 1000 : limit, ...(before ? { before } : {}) }) : Promise.resolve([]),
     quiet(ctx.db.notableSeries(), new Map<string, NotableSeries>()),
     rejectedSeries(ctx),
-    ctx.userId ? soft(ctx.db.ownedSeriesIds(), []) : Promise.resolve([]),
   ])
   for (const r of rows) candidate(r.id, r.publisher_id).hits += r.genre_hits
   const early = (id: string) => {
@@ -276,8 +307,9 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
   for (const id of seedIds) candidates.delete(id)
   // Kept aside, not forgotten: when nothing is left, the reply has to say why.
   const turnedDown: Candidate[] = []
+  // Something like what they have or want is another book, not the same one.
   const alreadyOwned: Candidate[] = []
-  const owned = new Set(ownedIds)
+  const owned = new Set([...shelf.owned, ...shelf.want])
   for (const c of [...candidates.values()]) {
     if (!rejected.has(c.id) && !owned.has(c.id)) continue
     candidates.delete(c.id)
@@ -295,10 +327,26 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
   const hasStories = [...candidates.keys()].some((id) => stories.has(id))
   const storyOf = (id: string) => (hasStories ? (stories.get(id) ?? STORY_UNKNOWN) : null)
 
+  // The same against the visitor's own series, each by itself, so that the card can name the closest one.
+  let nearest: ReturnType<NonNullable<ToolContext['nearestStory']>> = new Map()
+  if (ctx.nearestStory && mine.liked.size) {
+    try {
+      nearest = ctx.nearestStory([...mine.liked.keys()].slice(0, TASTE_ROWS), [...candidates.keys()])
+    } catch {
+      // taste then goes by genre and author alone
+    }
+  }
+  const nearOf = (id: string): number | null => {
+    if (!nearest.size) return null
+    const n = nearest.get(id)
+    if (!n) return STORY_UNKNOWN
+    return mine.liked.get(n.seed)?.source === 'viewed' ? STORY_UNKNOWN + (n.value - STORY_UNKNOWN) * VIEWED_TRUST : n.value
+  }
+
   // 3. The pool: the most relevant candidates, publishers taking turns among equals so that a house with many
   //    special editions does not fill it. Their scoring columns are read in one go, with the readers' counts.
   const byPublisher = new Map<string, Candidate[]>()
-  const level = (c: Candidate) => c.hits + (c.rec ? 2 : 0) + Math.round(4 * (storyOf(c.id) ?? 0)) / 2
+  const level = (c: Candidate) => c.hits + (c.rec ? 2 : 0) + Math.round(4 * (storyOf(c.id) ?? 0)) / 2 + Math.round(4 * (nearOf(c.id) ?? 0)) / 4
   for (const c of candidates.values()) {
     const key = `${level(c)}|${c.publisherId ?? ''}`
     byPublisher.set(key, [...(byPublisher.get(key) ?? []), c])
@@ -308,7 +356,6 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
     .sort((x, y) => y.level - x.level || x.turn - y.turn)
     .slice(0, before ? 2 * POOL : POOL)
     .map((x) => x.id)
-  const readTaste = tasteRows(ctx, ownedIds, wantedGenres)
   let signals: SeriesSignalRow[] = []
   let readers: Map<string, number> | null = null
   let feedback: Map<string, number> | null = null
@@ -321,7 +368,7 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
     // The wide read timed out: score the first forty from their full rows, as before.
     if (!signals.length) signals = await soft(ctx.db.seriesOverviews(pool.slice(0, 40)), [])
   }
-  const taste = await readTaste
+  const taste = mine.any && (!unasked || byTaste) ? tasteProfile([...mine.liked.values()], mine.disliked, wantedGenres) : null
 
   // "Other publishers" than those of the cards just shown.
   const lastHouses = new Set(ctx.otherHousesThan?.length ? (await soft(ctx.db.seriesSignals(ctx.otherHousesThan), [])).map((o) => o.publisher_id) : [])
@@ -351,6 +398,14 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
   const topRec = Math.max(0, ...[...candidates.values()].map((c) => c.rec?.score ?? 0))
   const shown = new Set((ctx.shown ?? []).flatMap((r) => (r.kind === 'series' ? [r.id] : r.seriesId ? [r.seriesId] : [])))
   const limits = [input.item_type, pub.row, input.max_volumes, input.completed_only || null].filter((x) => x !== null && x !== undefined).length
+
+  // "ผ่าพิภพไททัน Before The Fall" belongs to "ผ่าพิภพไททัน ATTACK ON TITAN": one of those is enough here too.
+  const stems = [...mine.liked].flatMap(([id, { row }]) => {
+    const first = fold(row.title ?? '').split(' ')[0]
+    const stem = first.length >= 6 ? first : fold(row.title ?? '')
+    return stem.length >= 4 ? [{ id, stem }] : []
+  })
+  const ownFamily = (title: string | null) => stems.find((x) => fold(title ?? '').startsWith(x.stem))?.id ?? null
 
   const score = (completedOnly: boolean) =>
     signals.flatMap((o) => {
@@ -387,7 +442,7 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
       const learned = feedback?.get(o.id) ?? 0
       const values: MatchValues = {
         request,
-        taste: taste ? tasteFit(taste, o, weight) : null,
+        taste: taste ? tasteFit(taste, o, weight, nearOf(o.id)) : null,
         // What readers said about earlier suggestions moves this part by at most half of it, inside its own range, so
         // the parts still add up to the score.
         catalog: Math.max(0, Math.min(1, rank + learned / 10)),
@@ -395,7 +450,7 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
       }
       const match = matchOf(values, {
         request: clip([requestNote(shared, fit, th), input.item_type ? (th ? (TYPE_TH[input.item_type] ?? input.item_type) : input.item_type.replace('_', ' ')) : null, pub.row?.name].filter(Boolean).join(' · '), 110),
-        taste: taste ? tasteNote(taste, o, th) : null,
+        taste: taste ? tasteNote(taste, o, th, (nearOf(o.id) ?? 0) >= NEAR_ENOUGH ? mine.liked.get(nearest.get(o.id)?.seed ?? '') : undefined) : null,
         catalog: [
           clip(qualityFacts(facts, o.latest_publication_date, ctx.today, ctx.lang).join(' · '), 80) ?? (th ? 'เทียบกับเรื่องอื่นของสำนักพิมพ์เดียวกัน' : "compared with the same publisher's other series"),
           learned ? (th ? 'ปรับตามฟีดแบ็กเรื่องคำแนะนำ' : 'adjusted by feedback on suggestions') : null,
@@ -406,8 +461,8 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
       })
       const present = (Object.keys(values) as (keyof MatchValues)[]).filter((k) => values[k] !== null)
       const share = (keys: (keyof MatchValues)[]) => {
-        const total = keys.reduce((n, k) => n + MATCH_WEIGHTS[k], 0)
-        return total ? keys.reduce((n, k) => n + MATCH_WEIGHTS[k] * (values[k] ?? 0), 0) / total : 0
+        const total = keys.reduce((n, k) => n + partWeight(k, present), 0)
+        return total ? keys.reduce((n, k) => n + partWeight(k, present) * (values[k] ?? 0), 0) / total : 0
       }
       const item: Rankable = {
         id: o.id,
@@ -418,8 +473,8 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
         shown: shown.has(o.id),
         older: isOlder(o.latest_publication_date, ctx.today),
         seldom: rank < 0.5,
-        family: family.get(o.id) ?? null,
-        sameCreator: !!author || (seedIds.length > 0 && c.rec?.kind === 'author'),
+        family: family.get(o.id) ?? ownFamily(o.title),
+        sameCreator: !!author || (seedIds.length > 0 && c.rec?.kind === 'author') || (byTaste && !!taste && o.author_names.some((a) => taste.likedAuthors.has(nameKey(a)))),
       }
       return [{ ...item, o, why: fit, match, facts, relevance: request ?? 0, quality: q, catalog: rank, taste: values.taste }]
     })
@@ -439,7 +494,28 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
       completedIgnored = scored.length > 0
     }
   }
-  const chosen = selectPicks(scored, { today: ctx.today, spread: !pub.row })
+  // Something close to what they opened or liked, not that page again, as long as there is enough else.
+  const others = scored.filter((x) => !mine.liked.has(x.id))
+  if (others.length >= PICKS) scored = others
+  const pick = (from: typeof scored) => selectPicks(from, { today: ctx.today, spread: !pub.row, size: PICKS })
+  let chosen = pick(scored)
+  if (byTaste && nearest.size) {
+    // Someone with a romance and a war story likes both: no one series of theirs may fill the list while another has
+    // picks as close to it.
+    const seedOf = (id: string) => nearest.get(id)?.seed ?? ''
+    const close = new Set(scored.filter((x) => (nearOf(x.id) ?? 0) >= NEAR_ENOUGH).map((x) => seedOf(x.id)))
+    const cap = Math.ceil(PICKS / Math.max(1, Math.min(3, close.size)))
+    let left = scored
+    for (let i = 0; i < close.size; i++) {
+      const over = [...close].find((seed) => chosen.filter((x) => seedOf(x.id) === seed).length > cap)
+      if (!over) break
+      const kept = new Set(chosen.filter((x) => seedOf(x.id) === over).slice(0, cap))
+      left = left.filter((x) => seedOf(x.id) !== over || kept.has(x))
+      const next = pick(left)
+      if (next.length < chosen.length) break
+      chosen = next
+    }
+  }
 
   // Only the picks need their titles, covers and publisher names.
   const overviews = chosen.length ? await soft(ctx.db.seriesOverviews(chosen.map((x) => x.o.id)), []) : []
@@ -464,13 +540,16 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
   if (noPreference && !personal && !narrowed && !seeds.length && picked.length) {
     notes.push('No preference was given; these are series their publishers have the most to show for (special editions, merchandise, a long run, recent volumes). Ask what the visitor likes for better picks.')
   }
+  if (byTaste && picked.length) {
+    notes.push('Nothing was asked for, so these were picked for being close to the series this visitor has, wants or opened before. Say that in a short clause; you do not know which ones, so name none of those.')
+  }
   if (picked.length && picked.every((x) => x.shown)) notes.push('All of these were already shown in this conversation: nothing new fits as well. Say so, and ask for one more wish.')
   if (!picked.length) {
     notes.push(
       refusedFits
         ? `The visitor already turned down everything that fits (${refusedFits} series). Say so and name none of them again. Ask one short question that opens the search: another genre, format or length.`
         : ownedFits
-          ? `The visitor already owns everything that fits (${ownedFits} series). Say so, and ask for one wish to change.`
+          ? `The visitor already has or wants everything that fits (${ownedFits} series). Say so, and ask for one wish to change.`
           : seeds.length && !wantedGenres.length
             ? 'The catalog has this title but records no genre for it, so nothing can be matched to it. Call recommend again with the genres it belongs to.'
             : 'Nothing in the catalog fits all of these wishes. Loosen one (for example the volume limit or the publisher).',
@@ -507,7 +586,7 @@ export async function recommend(input: RecommendInput, ctx: ToolContext): Promis
       }),
     ),
     note: notes.join(' ') || null,
-    score_meaning: scoredList ? '"match" (0-100) says how well a series fits this request. It is not a rating of the book.' : null,
+    score_meaning: scoredList ? `"match" (0-100) says how well a series fits ${byTaste ? "the visitor's own series" : 'this request'}. It is not a rating of the book.` : null,
     order: picked.length
       ? `${scoredList ? 'Best fit first' : 'No score: nothing was asked for'}. "facts" are catalog facts${readers ? " (with readers' shelves)" : ''}; repeat them only as written. There are no ratings or sales: never call a pick popular, best-selling, famous, ดัง or ขายดี.`
       : null,
@@ -541,20 +620,39 @@ async function rejectedSeries(ctx: ToolContext): Promise<Set<string>> {
   return out
 }
 
+interface Mine {
+  /** Series that say what the visitor likes, the clearest signs first. */
+  liked: Map<string, { row: SeriesSignalRow; weight: number; source: TasteSource }>
+  disliked: { row: SeriesSignalRow; weight: number }[]
+  any: boolean
+}
+
 /**
- * The visitor's taste, from their shelf, what they liked or disliked, and what they just turned down as the wrong
- * genre. Other refusals ("already read", "not the one") say nothing about taste.
+ * The series that show the visitor's taste: what they liked, want, have and opened, what they disliked, and what they
+ * just turned down as the wrong genre. Other refusals ("already read", "not the one") say nothing about taste.
  */
-async function tasteRows(ctx: ToolContext, ownedIds: string[], asked: string[]): Promise<TasteProfile | null> {
+async function tasteRows(ctx: ToolContext, shelf: { owned: string[]; want: string[] }): Promise<Mine> {
   const refused = (ctx.rejected ?? []).filter((r) => r.reason === 'wrong_genre').map((r) => (r.kind === 'series' ? r.id : r.seriesId))
   const disliked = new Set([...refused, ...(ctx.taste?.disliked ?? [])].filter((x): x is string => !!x).slice(0, TASTE_ROWS))
-  const liked = new Set((ctx.taste?.liked ?? []).filter((id) => !disliked.has(id)).slice(0, TASTE_ROWS))
-  const owned = new Set(ownedIds.filter((id) => !disliked.has(id) && !liked.has(id)).slice(0, TASTE_ROWS))
-  const ids = [...liked, ...disliked, ...owned]
-  if (!ids.length) return null
-  const rows = await quiet(ctx.db.seriesSignals(ids), [])
-  const side = (from: Set<string>, weight: number) => rows.filter((r) => from.has(r.id)).map((row) => ({ row, weight }))
-  return tasteProfile([...side(liked, TASTE_WEIGHT.said), ...side(owned, TASTE_WEIGHT.owned)], side(disliked, TASTE_WEIGHT.said), asked)
+  // Turned down for any reason: having opened its page no longer speaks for it.
+  const out = new Set((ctx.rejected ?? []).map((r) => (r.kind === 'series' ? r.id : r.seriesId)))
+  const from = new Map<string, TasteSource>()
+  const add = (source: TasteSource, ids: string[]) => {
+    for (const id of ids.filter((x) => !disliked.has(x) && !from.has(x)).slice(0, TASTE_ROWS)) from.set(id, source)
+  }
+  add('said', ctx.taste?.liked ?? [])
+  add('want', shelf.want)
+  add('owned', shelf.owned)
+  add('viewed', (ctx.taste?.viewed ?? []).filter((id) => !out.has(id)))
+  const ids = [...from.keys(), ...disliked]
+  const rows = new Map((ids.length ? await quiet(ctx.db.seriesSignals(ids), []) : []).map((r) => [r.id, r]))
+  const liked: Mine['liked'] = new Map()
+  for (const [id, source] of from) {
+    const row = rows.get(id)
+    if (row) liked.set(id, { row, source, weight: TASTE_WEIGHT[source] })
+  }
+  const down = [...disliked].flatMap((id) => rows.get(id) ?? []).map((row) => ({ row, weight: TASTE_WEIGHT.said }))
+  return { liked, disliked: down, any: liked.size + down.length > 0 }
 }
 
 function requestNote(shared: string[], fit: Fit | null, th: boolean): string | null {
@@ -562,13 +660,18 @@ function requestNote(shared: string[], fit: Fit | null, th: boolean): string | n
   return [genres, fit && fit.kind !== 'genre' ? fitText(fit, th ? 'th' : 'en') : null].filter(Boolean).join(' · ') || null
 }
 
-function tasteNote(taste: TasteProfile, o: SeriesSignalRow, th: boolean): string {
+const SOURCE_TH: Record<TasteSource, string> = { said: 'ที่คุณบอกว่าตรง', want: 'ที่คุณอยากได้', owned: 'ที่คุณมี', viewed: 'ที่คุณเคยเปิดดู' }
+const SOURCE_EN: Record<TasteSource, string> = { said: 'which you liked', want: 'which you want', owned: 'which you have', viewed: 'which you opened' }
+
+function tasteNote(taste: TasteProfile, o: SeriesSignalRow, th: boolean, near?: { row: SeriesSignalRow; source: TasteSource }): string {
   if (taste.disliked.has(o.id)) return th ? 'คุณเคยบอกว่าไม่ใช่เรื่องนี้' : 'you turned this one down before'
-  if (o.author_names.some((a) => taste.likedAuthors.has(nameKey(a)))) return th ? 'ผู้แต่งเดียวกับเรื่องที่คุณชอบหรือมีอยู่' : 'an author you like or own'
+  if (o.author_names.some((a) => taste.likedAuthors.has(nameKey(a)))) return th ? 'ผู้แต่งเดียวกับเรื่องที่คุณมี อยากได้ หรือเคยเปิดดู' : 'by an author of a series you have, want or opened'
+  const title = clip(near?.row.title, 50)
+  if (near && title) return th ? `เนื้อเรื่องใกล้กับ "${title}" ${SOURCE_TH[near.source]}` : `story close to "${title}", ${SOURCE_EN[near.source]}`
   const felt = o.genre_names.filter((g) => !isFormatGenre(g)).map((g) => ({ g, v: genreTaste(taste, g) }))
   const names = (sign: number) => felt.filter((x) => x.v * sign > 0).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 2).map((x) => x.g).join(', ')
   const good = names(1)
-  if (good) return th ? `ใกล้กับเรื่องที่คุณชอบหรือมีอยู่: ${good}` : `close to series you like or own: ${good}`
+  if (good) return th ? `แนวเดียวกับเรื่องที่คุณมี อยากได้ หรือเคยเปิดดู: ${good}` : `shares genres with series you have, want or opened: ${good}`
   const bad = names(-1)
   if (bad) return th ? `แนวที่คุณเคยไม่เอา: ${bad}` : `a genre you turned down: ${bad}`
   return th ? 'ยังไม่รู้ว่าคุณชอบแนวนี้ไหม' : 'nothing known about your taste for this yet'

@@ -1,6 +1,6 @@
 # Librarian v2 eval
 
-Run on 2026-12-26 10:16 UTC by `supabase/tests/chat-v2-eval.mjs` (parts: both). Hosted catalog, signed out, reads only. Today is 2026-12-26; "the last 12 months" starts 2025-12-26.
+Run on 2026-12-28 07:35 UTC by `supabase/tests/chat-v2-eval.mjs` (parts: both). Hosted catalog, signed out, reads only. Today is 2026-12-28; "the last 12 months" starts 2025-12-28.
 
 ## (a) Tool level: `recommend`, no model
 
@@ -10,15 +10,15 @@ Run on 2026-12-26 10:16 UTC by `supabase/tests/chat-v2-eval.mjs` (parts: both). 
 |---|---|---|---|
 | Cards shown | 216 | 240 | 24 |
 | Asks answered with no card / with an error | 0 / 0 | 0 / 0 | 0 / 0 |
-| **Phoenix Next + Luckpim share of cards** | 18.1% (39/216) | 18.8% (45/240) | 25.0% (6/24) |
-| **Distinct publishers overall** | 27 | 27 | 4 |
+| **Phoenix Next + Luckpim share of cards** | 19.0% (41/216) | 19.6% (47/240) | 25.0% (6/24) |
+| **Distinct publishers overall** | 26 | 26 | 4 |
 | Publishers per answer, median (lowest to highest) | 6 (2 to 6) | 6 (1 to 6) | 1 (1 to 1) |
 | **No dated book in the last 12 months, or no date** | 84.3% (182/216) | 83.8% (201/240) | 79.2% (19/24) |
-| of which undated (says nothing about age: all of Phoenix Next is undated) | 66.7% (144/216) | 67.5% (162/240) | 75.0% (18/24) |
-| of which dated, more than 12 months ago | 17.6% (38/216) | 16.3% (39/240) | 4.2% (1/24) |
+| of which undated (says nothing about age: all of Phoenix Next is undated) | 65.7% (142/216) | 66.7% (160/240) | 75.0% (18/24) |
+| of which dated, more than 12 months ago | 18.5% (40/216) | 17.1% (41/240) | 4.2% (1/24) |
 | Answers with at least one such series | 100.0% (36/36) | 100.0% (40/40) | 100.0% (4/4) |
-| Distinct series among the cards | 84.7% (183/216) | 82.5% (198/240) | 100.0% (24/24) |
-| **Repeats when sent again as `shown`** (cards that come back) | 8.8% (19/216) | 7.9% (19/240) | 0.0% (0/24) |
+| Distinct series among the cards | 84.7% (183/216) | 83.3% (200/240) | 100.0% (24/24) |
+| **Repeats when sent again as `shown`** (cards that come back) | 8.3% (18/216) | 7.5% (18/240) | 0.0% (0/24) |
 | **Repeats when sent again as `rejected`** (cards that come back) | 0.0% (0/212) | 0.0% (0/236) | 0.0% (0/24) |
 | Asks whose list is identical: after shown / after rejected | 1 / 0 | 1 / 0 | 0 / 0 |
 | Asks left with no card: after shown / after rejected | 0 / 0 | 0 / 0 | 0 / 0 |
@@ -26,109 +26,109 @@ Run on 2026-12-26 10:16 UTC by `supabase/tests/chat-v2-eval.mjs` (parts: both). 
 - Match score on cards of asks with a condition (all three calls): present on 100.0% (698/698), sound (parts add up to the score, their max to 100) on 100.0% (698/698). On "recommend anything", where none is expected: 0 of 6 cards carry one.
 - Cards that carry what was asked (every genre, the type, the publisher): 100.0% (186/186) over the 31 asks with such a condition ("like X" asks are not in this number).
 - Answers of six or more cards with fewer than 3 publishers, free asks: 1 (school/novel).
-- Time per call: median 0.9 s, slowest 8.3 s; 0 of 120 calls needed the second try, 0 failed twice.
-- For scale: the two publishers hold 12.7% (1193/9360) of the series in the catalog; in an even sample of 450 series 93.3% (420/450) have no dated book in the last 12 months or no date (228 undated, 192 dated earlier).
+- Time per call: median 0.9 s, slowest 7.6 s; 0 of 120 calls needed the second try, 0 failed twice.
+- For scale: the two publishers hold 13.0% (1217/9384) of the series in the catalog; in an even sample of 450 series 95.1% (428/450) have no dated book in the last 12 months or no date (220 undated, 208 dated earlier).
 
-Publishers on the cards of the free asks: Bongkoch 27, Phoenix Next 24, Siam Inter Comics 23, Animag 20, Luckpim 15, Zenshu 12, Jamsai 10, Punica 10, Amarin 9, DEX 9, Gift Book 8, First Page Pro 7, SE-ED 7, Vibulkij 7, Palo Publishing 6, Talent1 4, 13357 Publishing 3, Lily House 3, Satapornbooks 2, Tomorrow Comix 2, TAMA STUDIO 2, Levon Publishing 1, Beyond Manga 1, JBOOK 1, NED Comics 1, animate JMA 1, SALMON BOOKS 1.
+Publishers on the cards of the free asks: Bongkoch 28, Phoenix Next 26, Siam Inter Comics 21, Animag 20, Luckpim 15, Zenshu 13, Jamsai 11, SE-ED 10, Amarin 9, First Page Pro 8, Gift Book 7, Punica 7, Vibulkij 6, DEX 6, Palo Publishing 5, TAMA STUDIO 4, Lily House 4, 13357 Publishing 3, Talent1 3, Satapornbooks 2, Clover Book 2, JBOOK 2, TKO 1, Beyond Manga 1, Burapat 1, Tomorrow Comix 1.
 
 ### Per ask
 
 | Ask | Input | Cards | Phoenix Next + Luckpim | Publishers | Old or undated | Back after shown | Back after rejected | Score | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
-| fantasy/manga | genres: Fantasy, item_type: manga | 6 | 2 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.5 |
-| fantasy/light_novel | genres: Fantasy, item_type: light_novel | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 100 100 | 0.9 |
-| fantasy/novel | genres: Fantasy, item_type: novel | 6 | 0 | 6 | 6 | 0/6 | 0/6 | 100 100 100 99 99 99 | 0.7 |
-| romance/manga | genres: Romance, item_type: manga | 6 | 2 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.4 |
-| romance/light_novel | genres: Romance, item_type: light_novel | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 99 99 | 1.0 |
-| romance/novel | genres: Romance, item_type: novel | 6 | 0 | 6 | 6 | 0/6 | 0/6 | 100 100 100 99 97 97 | 0.8 |
-| mystery/manga | genres: Mystery, item_type: manga | 6 | 1 | 6 | 6 | 0/6 | 0/6 | 100 100 100 100 99 99 | 1.0 |
-| mystery/light_novel | genres: Mystery, item_type: light_novel | 6 | 1 | 6 | 6 | 0/6 | 0/6 | 100 99 99 99 98 98 | 0.5 |
-| mystery/novel | genres: Mystery, item_type: novel | 6 | 0 | 6 | 5 | 0/6 | 0/6 | 100 100 100 99 99 99 | 0.7 |
-| comedy/manga | genres: Comedy, item_type: manga | 6 | 1 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.1 |
-| comedy/light_novel | genres: Comedy, item_type: light_novel | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 99 99 | 0.7 |
-| comedy/novel | genres: Comedy, item_type: novel | 6 | 0 | 5 | 6 | 3/6 | 0/3 | 98 94 94 94 94 94 | 0.4 |
-| drama/manga | genres: Drama, item_type: manga | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 100 96 | 1.1 |
-| drama/light_novel | genres: Drama, item_type: light_novel | 6 | 2 | 6 | 5 | 0/6 | 0/6 | 100 100 99 99 98 98 | 0.5 |
-| drama/novel | genres: Drama, item_type: novel | 6 | 0 | 5 | 5 | 0/6 | 0/6 | 100 100 100 99 97 96 | 0.5 |
-| horror/manga | genres: Horror, item_type: manga | 6 | 1 | 6 | 5 | 0/6 | 0/6 | 100 100 100 99 99 98 | 0.9 |
-| horror/light_novel | genres: Horror, item_type: light_novel | 6 | 0 | 6 | 5 | 0/6 | 0/6 | 99 98 94 94 94 94 | 0.5 |
+| fantasy/manga | genres: Fantasy, item_type: manga | 6 | 1 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 100 97 | 1.9 |
+| fantasy/light_novel | genres: Fantasy, item_type: light_novel | 6 | 1 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.0 |
+| fantasy/novel | genres: Fantasy, item_type: novel | 6 | 0 | 6 | 5 | 0/6 | 0/6 | 100 100 100 99 99 98 | 0.8 |
+| romance/manga | genres: Romance, item_type: manga | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 100 94 | 1.4 |
+| romance/light_novel | genres: Romance, item_type: light_novel | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 99 99 | 0.9 |
+| romance/novel | genres: Romance, item_type: novel | 6 | 0 | 6 | 6 | 0/6 | 0/6 | 100 100 100 99 97 97 | 0.9 |
+| mystery/manga | genres: Mystery, item_type: manga | 6 | 2 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 99 99 | 1.0 |
+| mystery/light_novel | genres: Mystery, item_type: light_novel | 6 | 1 | 6 | 6 | 0/6 | 0/6 | 100 99 99 99 98 98 | 0.6 |
+| mystery/novel | genres: Mystery, item_type: novel | 6 | 0 | 6 | 6 | 0/6 | 0/6 | 100 100 100 99 99 99 | 0.8 |
+| comedy/manga | genres: Comedy, item_type: manga | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.2 |
+| comedy/light_novel | genres: Comedy, item_type: light_novel | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 99 99 | 0.9 |
+| comedy/novel | genres: Comedy, item_type: novel | 6 | 0 | 5 | 6 | 3/6 | 0/3 | 98 94 94 94 94 94 | 0.5 |
+| drama/manga | genres: Drama, item_type: manga | 6 | 1 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 100 96 | 1.2 |
+| drama/light_novel | genres: Drama, item_type: light_novel | 6 | 2 | 6 | 5 | 0/6 | 0/6 | 100 100 99 99 98 98 | 0.7 |
+| drama/novel | genres: Drama, item_type: novel | 6 | 0 | 5 | 5 | 0/6 | 0/6 | 100 100 100 99 97 96 | 0.6 |
+| horror/manga | genres: Horror, item_type: manga | 6 | 1 | 6 | 5 | 0/6 | 0/6 | 100 100 100 99 99 98 | 0.8 |
+| horror/light_novel | genres: Horror, item_type: light_novel | 6 | 0 | 6 | 5 | 0/6 | 0/6 | 99 98 94 94 94 94 | 0.4 |
 | horror/novel | genres: Horror, item_type: novel | 6 | 0 | 6 | 6 | 0/6 | 0/6 | 100 99 98 97 94 94 | 0.5 |
-| action/manga | genres: Action, item_type: manga | 6 | 1 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 100 98 | 1.4 |
+| action/manga | genres: Action, item_type: manga | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.2 |
 | action/light_novel | genres: Action, item_type: light_novel | 6 | 2 | 6 | 4 | 0/6 | 0/6 | 100 100 99 99 99 99 | 0.9 |
-| action/novel | genres: Action, item_type: novel | 6 | 1 | 5 | 6 | 0/6 | 0/6 | 99 98 96 94 94 90 | 0.5 |
-| school/manga | genres: School, item_type: manga | 6 | 2 | 6 | 6 | 0/6 | 0/6 | 100 100 100 100 100 99 | 1.1 |
-| school/light_novel | genres: School, item_type: light_novel | 6 | 1 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 98 98 | 0.9 |
-| school/novel | genres: School, item_type: novel | 6 | 0 | 2 | 6 | 1/6 | 0/5 | 99 99 98 96 94 92 | 0.4 |
-| like/1 | like: Frieren | 6 | 1 | 5 | 4 | 1/6 | 0/6 | 91 75 75 75 75 74 | 3.9 |
-| like/2 | like: Witch Watch | 6 | 3 | 4 | 5 | 6/6 | 0/6 | 72 66 60 60 59 59 | 2.4 |
-| like/3 | like: One Piece | 6 | 2 | 5 | 6 | 3/6 | 0/6 | 74 72 66 56 54 54 | 2.7 |
-| like/4 | like: โทระโดระ | 6 | 0 | 5 | 5 | 0/6 | 0/6 | 77 76 75 74 74 70 | 2.3 |
-| like/5 | like: การเดินทางของคิโนะ | 6 | 2 | 4 | 5 | 2/6 | 0/6 | 75 74 73 69 67 65 | 2.4 |
-| like/6 | like: คินดะอิจิ | 6 | 0 | 5 | 5 | 2/6 | 0/6 | 99 88 75 75 74 74 | 2.7 |
-| like/7 | like: Jujutsu Kaisen | 6 | 1 | 6 | 5 | 0/6 | 0/6 | 77 77 76 76 75 75 | 8.3 |
-| like/8 | like: ขาดคุณนางฟ้าข้างห้องไป | 6 | 2 | 4 | 5 | 1/6 | 0/6 | 100 75 74 68 65 65 | 3.2 |
-| open/any | (nothing) | 6 | 2 | 6 | 4 | 0/6 | 0/6 | absent | 1.1 |
-| open/manga | item_type: manga | 6 | 0 | 6 | 6 | 0/6 | 0/6 | 100 100 100 100 100 99 | 1.2 |
-| open/novel | item_type: novel | 6 | 0 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.1 |
-| short/fantasy | genres: Fantasy, item_type: manga, max_volumes: 5 | 6 | 1 | 6 | 4 | 0/6 | 0/6 | 100 99 99 99 99 99 | 1.4 |
-| publisher/bongkoch | genres: Romance, publisher: Bongkoch | 6 | 0 | 1 | 1 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.4 |
-| publisher/siam | genres: Action, publisher: Siam Inter Comics | 6 | 0 | 1 | 6 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.0 |
-| publisher/zenshu | publisher: Zenshu | 6 | 0 | 1 | 6 | 0/6 | 0/6 | 100 100 100 100 100 100 | 0.9 |
+| action/novel | genres: Action, item_type: novel | 6 | 0 | 5 | 6 | 0/6 | 0/6 | 99 98 96 94 94 90 | 0.5 |
+| school/manga | genres: School, item_type: manga | 6 | 2 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 100 99 | 1.0 |
+| school/light_novel | genres: School, item_type: light_novel | 6 | 2 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 98 98 | 0.8 |
+| school/novel | genres: School, item_type: novel | 6 | 0 | 2 | 6 | 1/6 | 0/5 | 99 99 98 96 94 92 | 0.5 |
+| like/1 | like: Frieren | 6 | 1 | 6 | 6 | 0/6 | 0/6 | 75 75 75 75 75 75 | 7.6 |
+| like/2 | like: Witch Watch | 6 | 3 | 4 | 5 | 6/6 | 0/6 | 66 66 60 60 59 59 | 2.8 |
+| like/3 | like: One Piece | 6 | 3 | 5 | 5 | 3/6 | 0/6 | 74 72 66 56 55 53 | 2.8 |
+| like/4 | like: โทระโดระ | 6 | 0 | 6 | 5 | 0/6 | 0/6 | 77 76 76 75 74 68 | 2.4 |
+| like/5 | like: การเดินทางของคิโนะ | 6 | 2 | 4 | 5 | 2/6 | 0/6 | 75 74 71 69 68 65 | 2.3 |
+| like/6 | like: คินดะอิจิ | 6 | 2 | 5 | 5 | 2/6 | 0/6 | 99 88 75 75 74 74 | 2.4 |
+| like/7 | like: Jujutsu Kaisen | 6 | 0 | 6 | 6 | 0/6 | 0/6 | 77 77 76 76 76 75 | 2.9 |
+| like/8 | like: ขาดคุณนางฟ้าข้างห้องไป | 6 | 2 | 4 | 5 | 1/6 | 0/6 | 100 75 74 69 65 65 | 3.3 |
+| open/any | (nothing) | 6 | 2 | 6 | 4 | 0/6 | 0/6 | absent | 1.9 |
+| open/manga | item_type: manga | 6 | 0 | 6 | 6 | 0/6 | 0/6 | 100 100 100 100 100 99 | 1.0 |
+| open/novel | item_type: novel | 6 | 0 | 6 | 5 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.0 |
+| short/fantasy | genres: Fantasy, item_type: manga, max_volumes: 5 | 6 | 1 | 6 | 4 | 0/6 | 0/6 | 99 99 99 99 99 99 | 1.5 |
+| publisher/bongkoch | genres: Romance, publisher: Bongkoch | 6 | 0 | 1 | 1 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.8 |
+| publisher/siam | genres: Action, publisher: Siam Inter Comics | 6 | 0 | 1 | 6 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.2 |
+| publisher/zenshu | publisher: Zenshu | 6 | 0 | 1 | 6 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.0 |
 | publisher/phoenix | genres: Fantasy, publisher: Phoenix Next | 6 | 6 | 1 | 6 | 0/6 | 0/6 | 100 100 100 100 100 100 | 1.0 |
 
 <details><summary>Cards of the plain call</summary>
 
-- **fantasy/manga**: มหาสงคราม 32 แม่มด (Phoenix Next, undated); โฉมงามพูดไม่เก่งกับผองเพื่อนไม่เต็มเต็ง (Luckpim, 2026-12); อิรุมะคุง ผจญในแดนปิศาจ (Gift Book, undated); เกิดใหม่เป็นท่านลอร์ดมาบุกเบิกดินแดนอย่างเลิศล้ำฯ (Siam Inter Comics, undated); พาราเรล พาราไดส์ (First Page Pro, undated); คุณหนูสุดแก่น หนุ่มรับใช้สุดเซี้ยว (Bongkoch, 2015-11)
-- **fantasy/light_novel**: บันทึกเรื่องราวจักรวรรดิเทียร์มูน (นิยาย) (Gift Book, undated); ขอให้รักเรานี้ได้มีความสุข (Phoenix Next, undated); ขี้เถ้าในกริมการ์แดนมายา (Animag, 2026-10); มันผิดรึไงถ้าใจอยากจะพบรักในดันเจี้ยน (Zenshu, undated); สกิลสุดพิสดารกับมื้ออาหารในต่างโลก (นิยาย) (Luckpim, 2026-11); ลำนำรักราชาปีศาจ (Bongkoch, 2021-07)
-- **fantasy/novel**: Thriller Trainee เด็กฝึกระทึกขวัญ (Jamsai, 2025-03); ทรราชตื๊อรัก (Satapornbooks, undated); เดบิวต์ออร์ดาย (Amarin, undated); อันธพาลแห่งตระกูลเคานต์ (Levon Publishing, undated); อริสเทีย จักรพรรดินีผู้ถูกลืม (SE-ED, undated); ผู้พิทักษ์หนูน้อยหมวกแดง (Punica, undated)
-- **romance/manga**: สำนักงานปราบผีสุดป่วน (Bongkoch, 2020-10); โฉมงามพูดไม่เก่งกับผองเพื่อนไม่เต็มเต็ง (Luckpim, 2026-12); รักอันตรายของเจ้าสาวยากูซ่า (Zenshu, undated); ตะวันรักที่ปลายฟ้า (Siam Inter Comics, undated); ทำไงดีเกมนี้นางร้ายน่ารัก (Phoenix Next, undated); แปลใจในฝ่ามือ (DEX, undated)
-- **romance/light_novel**: นี่ เรามาคบกันมั้ย? เมื่อเพื่อนสมัยเด็กคนสวยขอมา ชีวิตแฟนกำม (Luckpim, 2026-09); ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว (นิยาย) (Animag, 2026-10); ขอให้รักเรานี้ได้มีความสุข (Phoenix Next, undated); ลำนำรักราชาปีศาจ (Bongkoch, 2021-07); มันผิดรึไงถ้าใจอยากจะพบรักในดันเจี้ยน (Zenshu, undated); Project Mine Idol ปฏิบัติการไอดอลสาวจำเป็น (Palo Publishing, undated)
-- **romance/novel**: สามีเถื่อนขอสำราญ (Bongkoch, 2025-08); ทรราชตื๊อรัก (Satapornbooks, undated); S.C.I. ทีมพิฆาตทรชน (Amarin, undated); Status คำเรียกหา สถานะของเรา (Jamsai, 2019-03); เพ็ญนทีธาร : Moon River (SE-ED, undated); รักนี้ไม่ถั่วฝักยาว (13357 Publishing, undated)
-- **mystery/manga**: ยอดนักสืบจิ๋วโคนัน (Vibulkij, undated); HOMUNCULUS (Siam Inter Comics, undated); GACHIAKUTA (Phoenix Next, undated); มนตราช็อกโกแลต The magic of chocolate (Bongkoch, 2025-02); ยอดนักสืบแห่งฟูโตะ Next Stage of Masked Rider W (DEX, undated); 1880 วัตสัน & โฮล์ม ตุ๊กตากลคู่คนอัจฉริยะ (Punica, undated)
-- **mystery/light_novel**: หน้าร้อนที่ฮิคารุจากไป (Phoenix Next, undated); นักสืบแห่งชมรมวรรณกรรมคลาสสิก (Jamsai, undated); โชเน็น อนเมียวจิ (Animag, 2019-10); Aesthetica สาวใช้กับปริศนาคดีศิลป์ (Palo Publishing, undated); โกคุมอน นาเดชิโกะ อสูรกินอสูร (Zenshu, undated); Vampire Knight (นิยาย) (Bongkoch, 2022-09)
-- **mystery/novel**: 7 วันจองเวร (Amarin, undated); เลมอน (SE-ED, 2025-07); The Invisible Life of Addie LaRue ชีวิตล่องหนของแอ็ดดี้ ลารู (Jamsai, 2026-10); คินดะอิจิยอดนักสืบ (Talent1, undated); กาสักอังก์ฆาต (นิยาย) (13357 Publishing, undated); วัตสัน & โฮล์ม ถอดรหัสยีนส์ฆาตกรรม (นิยาย) (Punica, undated)
-- **comedy/manga**: โฉมงามพูดไม่เก่งกับผองเพื่อนไม่เต็มเต็ง (Luckpim, 2026-12); สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊ (Animag, 2026-10); ฮายาเตะ พ่อบ้านประจัญบาน (Vibulkij, undated); โรงเรียนคุกนรก (First Page Pro, undated); RINNE รินเนะ (Siam Inter Comics, undated); ผมน่ะหรือ คือ ราชาปีศาจ! (Bongkoch, 2020-02)
-- **comedy/light_novel**: SUZUMIYA HARUHI (Bongkoch, 2024-12); นี่ เรามาคบกันมั้ย? เมื่อเพื่อนสมัยเด็กคนสวยขอมา ชีวิตแฟนกำม (Luckpim, 2026-09); คุณอาเรียโต๊ะข้างๆพูดรัสเซียหวานใส่ซะหัวใจจะวาย (Phoenix Next, undated); No Game No Life (โนเกม โนไลฟ์) (นิยาย) (Animag, 2026-10); บันทึกเรื่องราวจักรวรรดิเทียร์มูน (นิยาย) (Gift Book, undated); คุณซาซามิ ไม่พยายามหน่อยเหรอ (Zenshu, undated)
-- **comedy/novel**: กินทามะ ปี 3 ห้อง Z ครูซ่ากินปาจิ (Siam Inter Comics, undated); 1/2 Prince 6 ตอน ความพัวพันของสองโลก (Jamsai, 2015-11); เจ้าตัวเล็ก (SE-ED, 2019-01); ฝันร้ายในลิฟต์ (Talent1, undated); ตัวตลกแล้วไงรู้มั้ยว่าข้าไรเทียมทาน? (นิยาย) (Siam Inter Comics, undated); ทะลุมิติไปแต่งงานกับตัวร้ายขาพิการในนิยาย (Amarin, undated)
-- **drama/manga**: ห้วงเหวลึกของเด็กหนุ่ม (Luckpim, 2026-11); เกมรักบัลลังก์เลือด (Bongkoch, 2026-05); แผนสมรสไม่สมเลิฟ (Phoenix Next, undated); อาคาเนะ พลิกตำนานวงการราคุโกะ (Siam Inter Comics, undated); แปลใจในฝ่ามือ (DEX, undated); Re:ZERO รีเซทชีวิต ฝ่าวิกฤตต่างโลก บทที่ 1 (Animag, 2016-10)
-- **drama/light_novel**: โกนหนวดไปทำงานแล้วกลับบ้านมาพบเธอ (Phoenix Next, undated); Re:ZERO รีเซทชีวิต ฝ่าวิกฤตต่างโลก (Animag, 2026-10); เมื่อความรัก.. มาทักทาย (นิยาย) (Bongkoch, 2020-05); ยิ่งกว่ารักแต่ไม่ใช่แฟน (Zenshu, undated); 【เกิดใหม่เป็นลูกโอชิ】-SPICA THE FIRST STAR (Luckpim, 2024-06); ด้วยความเคารพต่อกฎบัตรของสหประชาชาติถึงตัวละครในนิยายลามกของ (Palo Publishing, undated)
-- **drama/novel**: Star Scope เขตเคียงดาว (Jamsai, 2026-11); หลางตี๋ หมาป่าเหนือราชัน (Jamsai, 2023-06); Do you ship? ใครชิปกันคู่นั้นเขาแต่งกันแล้ว (Lily House, undated); เพย์แบค (PAYBACK) (Amarin, undated); เล่น แลก ความตาย : อาถรรพ์วิถี เดอะ ซีรีส์ (Punica, undated); ดรุณี (SE-ED, undated)
-- **horror/manga**: HOMUNCULUS (Siam Inter Comics, undated); คลาสเรียนหวีดผวา (Bongkoch, 2021-03); รักอลวนคนสลับบ้าน (Luckpim, 2026-12); วงกต เรื่องเฮี้ยนหลังห้อง (Punica, undated); เกาะกระหายเลือด 48 วันโลกวิกฤติ (Vibulkij, undated); ZOM 100 ซอม 100 (Zenshu, undated)
-- **horror/light_novel**: ตำนานเมือง คำสาปมรณะ (Palo Publishing, undated); เรื่องสั้นในซีรีส์ ‘สถานที่สยองขวัญ’ : 6 กฎสยอง ทะเลต้องสาป (Animag, 2026-10); Another 2001 (DEX, undated); SUGAR DARK เด็กสาวและความมืดที่ถูกกลบฝัง (นิยาย) (Bongkoch, 2020-05); กระจอกอย่างแกยังไงก็แพ้จอมมาร (Lily House, undated); ที่คั่นหนังสือแห่งจุดจบ (Jamsai, undated)
+- **fantasy/manga**: นัตซึเมะกับบันทึกพิศวง (Bongkoch, 2026-03); อิรุมะคุง ผจญในแดนปิศาจ (Gift Book, undated); วันจัดเต็มของขุนนางสุดชิลล์ (TAMA STUDIO, undated); มหาสงคราม 32 แม่มด (Phoenix Next, undated); พาราเรล พาราไดส์ (First Page Pro, undated); อัศวินมือใหม่มังกรป้ายแดง (Animag, 2019-03)
+- **fantasy/light_novel**: ขอให้รักเรานี้ได้มีความสุข (Phoenix Next, undated); บันทึกเรื่องราวจักรวรรดิเทียร์มูน (นิยาย) (Gift Book, undated); ผู้กล้าโล่ผงาด (นิยาย) (First Page Pro, undated); ยุทธศาสตร์กู้ชาติของราชามือใหม่ (นิยาย) (Animag, 2026-10); มันผิดรึไงถ้าใจอยากจะพบรักในดันเจี้ยน (Zenshu, undated); ลำนำรักราชาปีศาจ (Bongkoch, 2021-07)
+- **fantasy/novel**: Surviving in a Broken World ดับเครื่องชนผจญวันแห่งหายนะ (Jamsai, 2026-08); เดบิวต์ออร์ดาย (Amarin, undated); ทรราชตื๊อรัก (Satapornbooks, undated); อริสเทีย จักรพรรดินีผู้ถูกลืม (SE-ED, undated); ขอที ผมคนนี้อยากหนีจากบทพระรอง (Clover Book, undated); สัมผัสรัก หัวใจหมาป่า (Bongkoch, 2020-06)
+- **romance/manga**: สะดุดรักยัยแฟนเช่า (Luckpim, 2026-10); ทำไงดีเกมนี้นางร้ายน่ารัก (Phoenix Next, undated); 0 วินาทีก่อนเราจะรักกัน (Bongkoch, 2026-02); เมื่อคุณหนูตัวร้าย กลับกลายเป็นคุณหนูสุดที่รัก!? (Siam Inter Comics, undated); รักอันตรายของเจ้าสาวยากูซ่า (Zenshu, undated); Hello World เธอ.ฉัน.โลก.เรา (Animag, 2022-08)
+- **romance/light_novel**: คุณอาเรียโต๊ะข้างๆพูดรัสเซียหวานใส่ซะหัวใจจะวาย (Phoenix Next, undated); นี่ เรามาคบกันมั้ย? เมื่อเพื่อนสมัยเด็กคนสวยขอมา ชีวิตแฟนกำม (Luckpim, 2026-09); ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว (นิยาย) (Animag, 2026-10); ลำนำรักราชาปีศาจ (Bongkoch, 2021-07); Project Mine Idol ปฏิบัติการไอดอลสาวจำเป็น (Palo Publishing, undated); มันผิดรึไงถ้าใจอยากจะพบรักในดันเจี้ยน (Zenshu, undated)
+- **romance/novel**: เทพธิดาลิขิตบัลลังก์ (Bongkoch, 2023-10); เดบิวต์ออร์ดาย (Amarin, undated); ทรราชตื๊อรัก (Satapornbooks, undated); นายคะ The Wedding Bells (Jamsai, 2024-03); Our 30-Minute Sessions 30 นาที...จนกว่าจะจากลา (SE-ED, undated); รักนี้ไม่ถั่วฝักยาว (13357 Publishing, undated)
+- **mystery/manga**: ยอดนักสืบจิ๋วโคนัน (Vibulkij, undated); GANNIBAL (Siam Inter Comics, undated); Made in Abyss ผ่าเหวนรก (Phoenix Next, undated); อุเอมุระ นักสร้างข่าว (Bongkoch, 2023-07); เสียงรำพึงจากหมอยา -บันทึกไขปริศนาแห่งวังหลังของเหมาเหมา (Luckpim, 2026-11); ยอดนักสืบแห่งฟูโตะ Next Stage of Masked Rider W (DEX, undated)
+- **mystery/light_novel**: หน้าร้อนที่ฮิคารุจากไป (Phoenix Next, undated); Aesthetica สาวใช้กับปริศนาคดีศิลป์ (Palo Publishing, undated); นักสืบแห่งชมรมวรรณกรรมคลาสสิก (Jamsai, undated); โชเน็น อนเมียวจิ (Animag, 2019-10); Vampire Knight (นิยาย) (Bongkoch, 2022-09); โกคุมอน นาเดชิโกะ อสูรกินอสูร (Zenshu, undated)
+- **mystery/novel**: กระบี่เทพสังหาร (Jamsai, 2014-10); เลมอน (SE-ED, 2025-07); ฆาตกรจอมเลียนแบบ (Amarin, undated); กาสักอังก์ฆาต (นิยาย) (13357 Publishing, undated); วัตสัน & โฮล์ม ถอดรหัสยีนส์ฆาตกรรม (นิยาย) (Punica, undated); คินดะอิจิยอดนักสืบ (Talent1, undated)
+- **comedy/manga**: สะดุดรักยัยแฟนเช่า (Luckpim, 2026-10); สาวสามสิบไม่เป็นแล้วผู้กล้าไปเปิดบุ๊คคาเฟ่ที่ต่างโลกดีกว่า (Zenshu, undated); Beelzebub เด็กพันธุ์นรกสั่งลุย (Siam Inter Comics, undated); สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊ (Animag, 2026-10); Wind Breaker (Phoenix Next, undated); MAKEN-KI! แก๊งศาสตราวุธสุดป่วน (Bongkoch, 2025-05)
+- **comedy/light_novel**: คุณอาเรียโต๊ะข้างๆพูดรัสเซียหวานใส่ซะหัวใจจะวาย (Phoenix Next, undated); นี่ เรามาคบกันมั้ย? เมื่อเพื่อนสมัยเด็กคนสวยขอมา ชีวิตแฟนกำม (Luckpim, 2026-09); SUZUMIYA HARUHI (Bongkoch, 2024-12); No Game No Life (โนเกม โนไลฟ์) (นิยาย) (Animag, 2026-10); บันทึกเรื่องราวจักรวรรดิเทียร์มูน (นิยาย) (Gift Book, undated); คุณซาซามิ ไม่พยายามหน่อยเหรอ (Zenshu, undated)
+- **comedy/novel**: กินทามะ ปี 3 ห้อง Z ครูซ่ากินปาจิ (Siam Inter Comics, undated); 1/2 Prince 6 ตอน ความพัวพันของสองโลก (Jamsai, 2015-11); the TEAM แม่หมอตาทิพย์กับภารกิจลับ(หลัง) (Talent1, undated); ตัวตลกแล้วไงรู้มั้ยว่าข้าไรเทียมทาน? (นิยาย) (Siam Inter Comics, undated); เจ้าตัวเล็ก (SE-ED, 2019-01); ทะลุมิติไปแต่งงานกับตัวร้ายขาพิการในนิยาย (Amarin, undated)
+- **drama/manga**: อาคาเนะ พลิกตำนานวงการราคุโกะ (Siam Inter Comics, undated); แผนสมรสไม่สมเลิฟ (Phoenix Next, undated); จูบนั้น ฉันขอได้ไหม (Bongkoch, 2026-07); หมอฮานะ ผู้หญิงต่อชีวิต (Zenshu, undated); อิริว ทีมดราก้อนคุณหมอหัวใจแกร่ง (TKO, undated); Re:ZERO รีเซทชีวิต ฝ่าวิกฤตต่างโลก บทที่ 1 (Animag, 2016-10)
+- **drama/light_novel**: ขอให้รักเรานี้ได้มีความสุข (Phoenix Next, undated); Re:ZERO รีเซทชีวิต ฝ่าวิกฤตต่างโลก (Animag, 2026-10); ยิ่งกว่ารักแต่ไม่ใช่แฟน (Zenshu, undated); เมื่อความรัก.. มาทักทาย (นิยาย) (Bongkoch, 2020-05); ด้วยความเคารพต่อกฎบัตรของสหประชาชาติถึงตัวละครในนิยายลามกของ (Palo Publishing, undated); 【เกิดใหม่เป็นลูกโอชิ】-SPICA THE FIRST STAR (Luckpim, 2024-06)
+- **drama/novel**: Star Scope เขตเคียงดาว (Jamsai, 2026-11); หลางตี๋ หมาป่าเหนือราชัน (Jamsai, 2023-06); Do you ship? ใครชิปกันคู่นั้นเขาแต่งกันแล้ว (Lily House, undated); เพย์แบค (PAYBACK) (Amarin, undated); เล่น แลก ความตาย : อาถรรพ์วิถี เดอะ ซีรีส์ (Punica, undated); แฟนสาวสุดขอบโลก (SE-ED, undated)
+- **horror/manga**: GANNIBAL (Siam Inter Comics, undated); คลาสเรียนหวีดผวา (Bongkoch, 2021-03); รักอลวนคนสลับบ้าน (Luckpim, 2026-12); เกาะกระหายเลือด 48 วันโลกวิกฤติ (Vibulkij, undated); วงกต เรื่องเฮี้ยนหลังห้อง (Punica, undated); ZOM 100 ซอม 100 (Zenshu, undated)
+- **horror/light_novel**: ตำนานเมือง คำสาปมรณะ (Palo Publishing, undated); เรื่องสั้นในซีรีส์ ‘สถานที่สยองขวัญ’ : 6 กฎสยอง ทะเลต้องสาป (Animag, 2026-10); SUGAR DARK เด็กสาวและความมืดที่ถูกกลบฝัง (นิยาย) (Bongkoch, 2020-05); Another 2001 (DEX, undated); กระจอกอย่างแกยังไงก็แพ้จอมมาร (Lily House, undated); ที่คั่นหนังสือแห่งจุดจบ (Jamsai, undated)
 - **horror/novel**: ผ้าคลุมหน้าวิปลาสกับเรื่องประหลาดอื่นๆ (Amarin, undated); Tiger Heart (English Version) (Lily House, undated); การิน ปริศนาคดีอาถรรพ์ ภาค สลักบิดเบือนกรรม (Punica, undated); GOTH (DEX, undated); นิทานมืด (Talent1, undated); เก้าอี้มนุษย์ (SE-ED, 2025-07)
-- **action/manga**: STREET FIGHTER III NEW GENERATION (Bongkoch, undated); ไยบะ (Vibulkij, undated); Wind Breaker (Phoenix Next, undated); Goblin Slayer! (Animag, 2026-12); มหาเวทย์ผนึกมาร (Siam Inter Comics, undated); Amon (Tomorrow Comix, 2009-12)
-- **action/light_novel**: สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊ (นิยาย) (Animag, 2026-03); ชีวิตไม่ต้องเด่น ขอแค่เป็นเทพในเงา (Phoenix Next, undated); FULL METAL PANIC! ANOTHER (นิยาย) (Bongkoch, 2018-10); อาชีพกระจอกแล้วทำไม ยังไงข้าก็เทพ! (นิยาย) (First Page Pro, undated); SHANGRI-LA FRONTIER EXPANSION PASS (นิยาย) (Luckpim, 2026-07); ตำนานวิญญาณแฟนซี (Gift Book, undated)
-- **action/novel**: เทวทูตแห่งโลกมืด Seraph of the end (Siam Inter Comics, undated); ภาม คนรับจ้างตาย ภาคผู้แสวงกรรม (Punica, undated); the BOOKS of MAGIC Bindings ผจญภัยแดนต้องสาป (Bongkoch, undated); NieR : Automata ฉบับย่อ (Beyond Manga, undated); Solo Leveling (Phoenix Next, undated); the BOOKS of MAGIC Lost Places ตะลุยแดนเทพนิยาย (Bongkoch, 2006-12)
-- **school/manga**: ปกรณัมของเหล่าภูต (DEX, undated); โรงเรียนดาบพิฆาตอสูร! (Siam Inter Comics, undated); โรงเรียนคุกนรก (First Page Pro, undated); แผนสมรสไม่สมเลิฟ (Phoenix Next, undated); Dragon jam (Zenshu, undated); องค์ชาย α ผู้ร่วงหล่น (Luckpim, 2024-12)
-- **school/light_novel**: ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว (นิยาย) (Animag, 2026-10); คุณอาเรียโต๊ะข้างๆพูดรัสเซียหวานใส่ซะหัวใจจะวาย (Phoenix Next, undated); Vampire Knight (นิยาย) (Bongkoch, 2022-09); ไลท์โนเวลจ้ะ (Zenshu, undated); ตัว (ไม่) ประกอบของคุณชิโมสึกิ (First Page Pro, undated); เด็กหนุ่มจอมเพ้อฝัน ผู้ตื่นมามองความเป็นจริง (Gift Book, undated)
-- **school/novel**: ชีวิตสุดฮอตของนักเรียนมัธยมปลายผู้เขียนนิยายออนไลน์สุดฮิต ฯ (Siam Inter Comics, undated); เทวทูตแห่งโลกมืด Seraph of the end (Siam Inter Comics, undated); หมาป่าอยู่กันเป็นคู่ (Amarin, undated); กินทามะ ปี 3 ห้อง Z ครูซ่ากินปาจิ (Siam Inter Comics, undated); รักลวงป่วนใจ ตอนความลับฉบับลุ้น (Siam Inter Comics, undated); เสียงกระซิบสีแดงฉาน (Amarin, undated)
-- **like/1**: ปลายอุโมงค์แห่งคำบอกลาในหน้าร้อน ULTRAMARINE (Siam Inter Comics, undated); โฉมงามพูดไม่เก่งกับผองเพื่อนไม่เต็มเต็ง (Luckpim, 2026-12); อิรุมะคุง ผจญในแดนปิศาจ (Gift Book, undated); พาราเรล พาราไดส์ (First Page Pro, undated); กู้บัลลังก์มังกรแดง (Bongkoch, 2026-05); รักสองอาณาจักรที่ปลายฝน (Bongkoch, 2024-04)
-- **like/2**: พลังขั้นเทพของจอมเวทจุติใหม่ (Phoenix Next, undated); สตรีศักดิ์สิทธิ์ที่ถูกทอดทิ้ง ขอสิงอยู่กินในสวนสาธารณะ (Animag, 2026-03); มีเพื่อนทั้งทีดันเป็นน้อนมังกรร้ายที่ถูกผนึกมา 3000 ปีซะงั้น (TAMA STUDIO, undated); เกิดใหม่อีกทีก็มีบุตรีขุนนางมาติดผมแจ (Phoenix Next, undated); ลูกสาวผมเป็นจอมมารน้อย (Siam Inter Comics, undated); ติดร่างแหมาต่างโลกกับผู้กล้า ชีวิตก็หรรษาดีนะ (Phoenix Next, undated)
-- **like/3**: GACHIAKUTA (Phoenix Next, undated); ตำนาน 108 วีรบุรุษ (Bongkoch, 2008-03); 86 -เอทตี้ซิกซ์- (Phoenix Next, undated); BLACK CLOVER (Siam Inter Comics, undated); โอเวอร์ลอร์ด (DEX, undated); PATH A WAY (Palo Publishing, undated)
-- **like/4**: ให้เป็นแฟนได้ไง ไม่เอาไม่ไหวหรอก! (※หรือว่าจะไหวนะ!?) (Animag, 2026-10); ลามู ทรามวัยจากต่างดาว (Siam Inter Comics, undated); กะแล้วชีวิตรักวัยรุ่นของผมฯ (Zenshu, undated); เด็กหนุ่มจอมเพ้อฝัน ผู้ตื่นมามองความเป็นจริง (Gift Book, undated); แฟนผมเป็นคุณครู (First Page Pro, undated); LIFEALIVE! (ไลฟ์ อไลฟ์!) (Animag, 2021-09)
+- **action/manga**: SANCTUARY สุภาพบุรุษทรชน (Siam Inter Comics, undated); HEY! RIKI ริคิ (Bongkoch, 2022-10); จินมี่ยอดยุทธ ภาค 2 (Vibulkij, undated); Sakamoto Days (Luckpim, 2026-11); Wind Breaker (Phoenix Next, undated); Goblin Slayer! (Animag, 2026-12)
+- **action/light_novel**: สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊ (นิยาย) (Animag, 2026-03); คณะประพันธกรจรจัด (Phoenix Next, undated); อาชีพกระจอกแล้วทำไม ยังไงข้าก็เทพ! (นิยาย) (First Page Pro, undated); FULL METAL PANIC! ANOTHER (นิยาย) (Bongkoch, 2018-10); SHANGRI-LA FRONTIER EXPANSION PASS (นิยาย) (Luckpim, 2026-07); ตำนานวิญญาณแฟนซี (Gift Book, undated)
+- **action/novel**: เทวทูตแห่งโลกมืด Seraph of the end (Siam Inter Comics, undated); ภาม คนรับจ้างตาย ภาคผู้แสวงกรรม (Punica, undated); the BOOKS of MAGIC Bindings ผจญภัยแดนต้องสาป (Bongkoch, undated); NieR : Automata ฉบับย่อ (Beyond Manga, undated); เรกิออส สงครามนครจักรกล (JBOOK, undated); the BOOKS of MAGIC Lost Places ตะลุยแดนเทพนิยาย (Bongkoch, 2006-12)
+- **school/manga**: แผนสมรสไม่สมเลิฟ (Phoenix Next, undated); ลามู ทรามวัยจากต่างดาว (Siam Inter Comics, undated); Dragon jam (Zenshu, undated); โรงเรียนคุกนรก (First Page Pro, undated); ฝากฝันไว้ที่เสียงโคโตะ! (Bongkoch, 2026-10); องค์ชาย α ผู้ร่วงหล่น (Luckpim, 2024-12)
+- **school/light_novel**: คุณอาเรียโต๊ะข้างๆพูดรัสเซียหวานใส่ซะหัวใจจะวาย (Phoenix Next, undated); Vampire Knight (นิยาย) (Bongkoch, 2022-09); ไลท์โนเวลจ้ะ (Zenshu, undated); ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว (นิยาย) (Animag, 2026-10); เพื่อนพระเอกอย่างผมจะกลายเป็นหนุ่มสุดฮอตได้ยังไง? (นิยาย) (First Page Pro, undated); โลกใบนั้นฉันจะกอบกู้มันเอง -ควอลิเดีย โค้ด (Luckpim, 2024-07)
+- **school/novel**: เทวทูตแห่งโลกมืด Seraph of the end (Siam Inter Comics, undated); ชีวิตสุดฮอตของนักเรียนมัธยมปลายผู้เขียนนิยายออนไลน์สุดฮิต ฯ (Siam Inter Comics, undated); หมาป่าอยู่กันเป็นคู่ (Amarin, undated); กินทามะ ปี 3 ห้อง Z ครูซ่ากินปาจิ (Siam Inter Comics, undated); ไฮคิว คู่ตบฟ้าประทาน (Siam Inter Comics, undated); เสียงกระซิบสีแดงฉาน (Amarin, undated)
+- **like/1**: อิรุมะคุง ผจญในแดนปิศาจ (Gift Book, undated); วันจัดเต็มของขุนนางสุดชิลล์ (TAMA STUDIO, undated); ขอให้รักเรานี้ได้มีความสุข (Phoenix Next, undated); พาราเรล พาราไดส์ (First Page Pro, undated); อริสเทีย จักรพรรดินีผู้ถูกลืม (SE-ED, undated); The Heroes of Olympus (Jamsai, 2024-03)
+- **like/2**: สตรีศักดิ์สิทธิ์ที่ถูกทอดทิ้ง ขอสิงอยู่กินในสวนสาธารณะ (Animag, 2026-03); พลังขั้นเทพของจอมเวทจุติใหม่ (Phoenix Next, undated); มีเพื่อนทั้งทีดันเป็นน้อนมังกรร้ายที่ถูกผนึกมา 3000 ปีซะงั้น (TAMA STUDIO, undated); เกิดใหม่อีกทีก็มีบุตรีขุนนางมาติดผมแจ (Phoenix Next, undated); ลูกสาวผมเป็นจอมมารน้อย (Siam Inter Comics, undated); ติดร่างแหมาต่างโลกกับผู้กล้า ชีวิตก็หรรษาดีนะ (Phoenix Next, undated)
+- **like/3**: GACHIAKUTA (Phoenix Next, undated); ตำนาน 108 วีรบุรุษ (Bongkoch, 2008-03); 86 -เอทตี้ซิกซ์- (Phoenix Next, undated); BLACK CLOVER (Siam Inter Comics, undated); โอเวอร์ลอร์ด (DEX, undated); เอ็กซอร์ซิสต์ไม่มีวันตกหลุมรัก (Luckpim, 2026-08)
+- **like/4**: ลามู ทรามวัยจากต่างดาว (Siam Inter Comics, undated); กะแล้วชีวิตรักวัยรุ่นของผมฯ (Zenshu, undated); ให้เป็นแฟนได้ไง ไม่เอาไม่ไหวหรอก! (※หรือว่าจะไหวนะ!?) (Animag, 2026-10); แฟนผมเป็นคุณครู (First Page Pro, undated); เด็กหนุ่มจอมเพ้อฝัน ผู้ตื่นมามองความเป็นจริง (Gift Book, undated); อัน วัยซนผจญแดนหนังสือมหัศจรรย์ (Bongkoch, 2022-12)
 - **like/5**: การเดินทางของคุณแม่มด (Animag, 2026-03); การเดินทางของคุณแม่มด (นิยาย) (Animag, 2025-03); พลังขั้นเทพของจอมเวทจุติใหม่ (Phoenix Next, undated); สตรีศักดิ์สิทธิ์ผู้ถูกขับไล่กับภารกิจปั้นกิลด์สุดแกร่งแสนอบอ (TAMA STUDIO, undated); ลูกสาวจากบ้านไปหลายปี กลับมาอีกทีเป็นนักผจญภัยแรงค์ S ไปเสีย (Siam Inter Comics, undated); ชายแดนแสนสบายของจอมเวทสายผลิต (Phoenix Next, undated)
-- **like/6**: โรงเรียนนักสืบ Q (Vibulkij, undated); โรงเรียนนักสืบ Q ภาคพรีเมี่ยม (Vibulkij, undated); HOMUNCULUS (Siam Inter Comics, undated); มนตราช็อกโกแลต The magic of chocolate (Bongkoch, 2025-02); Karneval ล่าทรชน (Zenshu, undated); ตำรับปริศนา หมอยาแห่งวังหลัง (Animag, 2026-10)
-- **like/7**: Kingdom (Siam Inter Comics, undated); HEY! RIKI ริคิ (Bongkoch, 2022-10); สึกุโมโมะ ภูตสาวแสบดุ (Zenshu, undated); คณะประพันธกรจรจัด (Luckpim, 2026-06); โอเวอร์ลอร์ด (DEX, undated); ข้าชื่อโคทาโร่ (Vibulkij, undated)
+- **like/6**: โรงเรียนนักสืบ Q (Vibulkij, undated); โรงเรียนนักสืบ Q ภาคพรีเมี่ยม (Vibulkij, undated); GANNIBAL (Siam Inter Comics, undated); มนตราช็อกโกแลต The magic of chocolate (Bongkoch, 2025-02); เสียงรำพึงจากหมอยา -บันทึกไขปริศนาแห่งวังหลังของเหมาเหมา (Luckpim, 2026-11); GACHIAKUTA (Phoenix Next, undated)
+- **like/7**: วันพีซ (Siam Inter Comics, undated); สามพลังป่วนพิทักษ์โลก (Vibulkij, undated); ศึกxรัก วัลเลิฟ (First Page Pro, undated); สึกุโมโมะ ภูตสาวแสบดุ (Zenshu, undated); อุลตร้าแมน (DEX, undated); HEY! RIKI ริคิ (Bongkoch, 2022-10)
 - **like/8**: ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว (Animag, 2026-10); เพื่อนคนแรกของผมคือสาวสวยอันดับสองของห้อง (Phoenix Next, undated); สัมพันธ์ลับสัปดาห์ละครั้ง (Phoenix Next, undated); Skip and Loafer จังหวะวัยรุ่นว้าวุ่นหัวใจ (DEX, undated); ขอตรวจได้ไหม ต้นฉบับจากใจเธอ (Animag, 2019-10); อยู่กับเธอแล้วสบายใจ (Palo Publishing, undated)
-- **open/any**: คณะประพันธกรจรจัด (Phoenix Next, undated); อริสเทีย จักรพรรดินีผู้ถูกลืม (SE-ED, undated); Sakamoto Days (Luckpim, 2026-11); ชานะ นักรบเนตรอัคคี (JBOOK, undated); How to... เดตออนไลน์ยังไงให้พัง (Jamsai, 2022-10); เธอคือติ่งพิเศษของหัวใจ! YOU ARE SPECiAL! (Bongkoch, 2026-03)
-- **open/manga**: อยากจะสวยเราช่วยได้ (Bongkoch, undated); สงครามเลือดอสูร (NED Comics, undated); ซาโซริกับโอโตเมะ (animate JMA, undated); วงกต เรื่องเฮี้ยนหลังห้อง (Punica, undated); JUICE (SALMON BOOKS, undated); Amon (Tomorrow Comix, 2009-12)
-- **open/novel**: คินดะอิจิยอดนักสืบ (Talent1, undated); กาสักอังก์ฆาต (นิยาย) (13357 Publishing, undated); ฆาตกรจอมเลียนแบบ (Amarin, undated); เดือนเกี้ยวเดือน (Jamsai, 2026-10); ภาม คนรับจ้างตาย (Punica, undated); OFF AIR (Bongkoch, 2025-05)
-- **short/fantasy**: คุณหนูสุดแก่น หนุ่มรับใช้สุดเซี้ยว (Bongkoch, 2015-11); อิรุมะคุง ผจญในแดนปิศาจ ภาค if mafia (Gift Book, undated); สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊ (Animag, 2026-10); น่ารักเกินทน เจ้าหญิงพิษของผมกับชีวิตหลังแต่งงาน (Siam Inter Comics, undated); โบสถ์นี้ขอสามฮา (Punica, undated); ห้องเรียนเวทมนตร์กับคุณแมวดำ (Luckpim, 2026-12)
-- **publisher/bongkoch**: รักวุ่นวายนายยากูซ่า (Bongkoch, 2026-02); สำนักงานปราบผีสุดป่วน (Bongkoch, 2020-10); อยากให้เธอมีรอยยิ้มสดใสในทุ่งหิมะนี้ (Bongkoch, 2026-10); เกมรักบัลลังก์เลือด (Bongkoch, 2026-05); 99% ซักคิวบัสจัง (Bongkoch, 2026-08); พรหมลิขิตพานพบรัก (Bongkoch, 2026-07)
-- **publisher/siam**: My Hero Academia (Siam Inter Comics, undated); Kingdom (Siam Inter Comics, undated); TOUGH ภาคทายาทมังกร (Siam Inter Comics, undated); BERSERK (Siam Inter Comics, undated); มหาเวทย์ผนึกมาร (Siam Inter Comics, undated); BLACK CLOVER (Siam Inter Comics, undated)
-- **publisher/zenshu**: โปจิ น้องหมาฮายกครัว (Zenshu, undated); Citrus+ (Zenshu, undated); ตื๊อรักให้อยู่หมัด อีกนิด! (Zenshu, undated); รักอันตรายของเจ้าสาวยากูซ่า (Zenshu, undated); อย่าวางใจให้ผมเป็นนักสืบ (Zenshu, undated); คำขอวันละข้อจากสาวน้อยเดียวดาย (Zenshu, undated)
-- **publisher/phoenix**: ขอให้รักเรานี้ได้มีความสุข (Phoenix Next, undated); ชีวิตไม่ต้องเด่น ขอแค่เป็นเทพในเงา (Phoenix Next, undated); อ่านชะตาวันสิ้นโลก - มุมมองนักอ่านพระเจ้า (Phoenix Next, undated); Solo Leveling (Phoenix Next, undated); สกิลโกงไร้เทียมทาน สร้างตำนานในสองโลก (Phoenix Next, undated); อาจารย์เวทมนตร์ไม่เอาไหนกับตำนานปราสาทลอยฟ้า (Phoenix Next, undated)
+- **open/any**: คณะประพันธกรจรจัด (Phoenix Next, undated); Sakamoto Days (Luckpim, 2026-11); อริสเทีย จักรพรรดินีผู้ถูกลืม (SE-ED, undated); ชานะ นักรบเนตรอัคคี (JBOOK, undated); เธอคือติ่งพิเศษของหัวใจ! YOU ARE SPECiAL! (Bongkoch, 2026-03); กระบี่คู่หานซาน (Jamsai, 2021-01)
+- **open/manga**: What Does The Fox Say? (Lily House, undated); ชุนชิว ยอดยุทธแดนทมิฬ (Burapat, undated); สาวน้อยบานฉ่ำ (Bongkoch, undated); ปรมาจารย์ลัทธิมาร (SE-ED, undated); อโยธยาเอยาวดี (Clover Book, undated); Amon (Tomorrow Comix, 2009-12)
+- **open/novel**: เดือนเกี้ยวเดือน (Jamsai, 2026-10); ชุดผี (Amarin, undated); กาสักอังก์ฆาต (นิยาย) (13357 Publishing, undated); บันทึกติ้งไห่ฝูเซิง ลำนำเทพนักรบสยบมารฟ้า (SE-ED, undated); ภาม คนรับจ้างตาย (Punica, undated); OFF AIR (Bongkoch, 2025-05)
+- **short/fantasy**: โบสถ์นี้ขอสามฮา (Punica, undated); สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊ (Animag, 2026-10); อิรุมะคุง ผจญในแดนปิศาจ ภาค if mafia (Gift Book, undated); ห้องเรียนเวทมนตร์กับคุณแมวดำ (Luckpim, 2026-12); น่ารักเกินทน เจ้าหญิงพิษของผมกับชีวิตหลังแต่งงาน (Siam Inter Comics, undated); คุณหนูสุดแก่น หนุ่มรับใช้สุดเซี้ยว (Bongkoch, 2015-11)
+- **publisher/bongkoch**: รักสองอาณาจักรที่ปลายฝน (Bongkoch, 2024-04); อยากให้เธอมีรอยยิ้มสดใสในทุ่งหิมะนี้ (Bongkoch, 2026-10); บ.ก. มือใหม่อย่างฉันดันต้องมาดูแลคุณนักเขียนขี้แกล้ง (Bongkoch, 2026-01); สัญญาสีกุหลาบ (Bongkoch, 2026-05); เสน่ห์ร้ายดอกไม้แรกแย้ม (Bongkoch, 2026-11); จูบนั้น ฉันขอได้ไหม (Bongkoch, 2026-07)
+- **publisher/siam**: SANCTUARY สุภาพบุรุษทรชน (Siam Inter Comics, undated); GIANT KILLING (Siam Inter Comics, undated); วันพีซ (Siam Inter Comics, undated); BERSERK (Siam Inter Comics, undated); My Hero Academia (Siam Inter Comics, undated); Kingdom (Siam Inter Comics, undated)
+- **publisher/zenshu**: หอบ๊องคนบวม (Zenshu, undated); King Golf จอมซ่าราชานักหวด (Zenshu, undated); สาวสามสิบไม่เป็นแล้วผู้กล้าไปเปิดบุ๊คคาเฟ่ที่ต่างโลกดีกว่า (Zenshu, undated); ตื๊อรักให้อยู่หมัด อีกนิด! (Zenshu, undated); Dragon jam (Zenshu, undated); รักอันตรายของเจ้าสาวยากูซ่า (Zenshu, undated)
+- **publisher/phoenix**: ขอให้รักเรานี้ได้มีความสุข (Phoenix Next, undated); อ่านชะตาวันสิ้นโลก - มุมมองนักอ่านพระเจ้า (Phoenix Next, undated); มหาศึกคนชนเทพ (Phoenix Next, undated); อาจารย์เวทมนตร์ไม่เอาไหนกับตำนานปราสาทลอยฟ้า (Phoenix Next, undated); Solo Leveling (Phoenix Next, undated); สกิลโกงไร้เทียมทาน สร้างตำนานในสองโลก (Phoenix Next, undated)
 
 </details>
 
 ## (b) Conversations: qwen3:8b through the local server
 
-Ollama 0.40.26, num_ctx 8192. 10 conversations (32 replies, 22 of them after a refusal) and 8 description questions. The harness sends the earlier cards back as `shown`, and the cards of the reply the visitor turned down as `rejected`. Description index: 40987 books, 1039 with a cover description, embeddings bge-m3.
+Ollama 0.40.26, num_ctx 8192. 10 conversations (32 replies, 22 of them after a refusal) and 8 description questions. The harness sends the earlier cards back as `shown`, and the cards of the reply the visitor turned down as `rejected`. Description index: 41096 books, 13066 with a cover description, embeddings bge-m3.
 
 | Measure | Value |
 |---|---|
 | **Rejected items that come back as cards** | 0 cards, in 0.0% (0/22) of the replies after a refusal |
-| Rejected titles named again in the text | 1 |
+| Rejected titles named again in the text | 3 |
 | Replies after a refusal that show at least one new card | 50.0% (11/22) |
 | Replies after a refusal that show no card | 50.0% (11/22) |
 | From the second refusal on: replies that ask something | 91.7% (11/12) |
@@ -138,12 +138,12 @@ Ollama 0.40.26, num_ctx 8192. 10 conversations (32 replies, 22 of them after a r
 | Marked titles in the catalog but in no tool result | 0 |
 | Thai replies with Chinese characters | 0 |
 | Links to an id no tool gave | 0 |
-| **Time per reply** | median 5.3 s, slowest 21.6 s (first replies 9.2 s, after a refusal 4.4 s, descriptions 4.7 s) |
-| First message after loading the model (not counted above) | 4.3 s |
+| **Time per reply** | median 5.7 s, slowest 18.7 s (first replies 10.3 s, after a refusal 5.2 s, descriptions 4.7 s) |
+| First message after loading the model (not counted above) | 4.5 s |
 | Errors | 0 |
 | Replies that show cards and say nothing was found | 0 |
 | Replies that call a pick popular | 0 |
-| Match score on series and book cards | 88.6% (140/158) present, 88.6% (140/158) sound |
+| Match score on series and book cards | 88.9% (144/162) present, 88.9% (144/162) sound |
 
 Titles are checked mechanically: bold, linked or quoted text looked up in the tool results, cards, prompt and visitor's words of that conversation, then in the catalog's titles. Emphasis and button names are counted too, and unmarked titles are missed; the transcripts are the evidence.
 
@@ -151,49 +151,49 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 
 | Conversation | Message | Tools | Right tool | Cards | Rejected so far | Came back | New | Asks | Not found | Seconds |
 |---|---|---|---|---|---|---|---|---|---|---|
-| rec_fantasy | แนะนำมังงะแฟนตาซีหน่อย | recommend | yes | 6 | 0 | 0 | 6 | no | - | 11.5 |
-| rec_fantasy | ไม่ใช่ | recommend | yes | 6 | 6 | 0 | 6 | no | - | 10.9 |
-| rec_fantasy | ไม่เอา เคยอ่านแล้ว | none | yes | 0 | 12 | 0 | 0 | yes | - | 3.4 |
-| rec_fantasy | เอาเรื่องอื่น | recommend | yes | 6 | 12 | 0 | 6 | no | - | 16.5 |
-| rec_romance | แนะนำนิยายรักโรแมนติกหน่อย | recommend | yes | 6 | 0 | 0 | 6 | no | - | 9.6 |
-| rec_romance | ไม่เอา เคยอ่านแล้ว แนะนำนิยายรักเรื่องอื่นหน่อย | recommend | yes | 6 | 6 | 0 | 6 | no | - | 8.4 |
-| rec_romance | ไม่ใช่ ขอนิยายรักเรื่องอื่นอีก | none | yes | 0 | 12 | 0 | 0 | yes | - | 1.7 |
-| rec_like | อยากอ่านแนวคล้าย Frieren | recommend | yes | 6 | 0 | 0 | 6 | no | - | 15.1 |
-| rec_like | ไม่เอาพวกนี้ เคยอ่านหมดแล้ว มีเรื่องอื่นที่คล้าย Frieren อีกไหม | recommend | yes | 6 | 6 | 0 | 6 | no | - | 21.6 |
-| rec_like | ไม่ใช่ เอาเรื่องอื่น | none | yes | 0 | 12 | 0 | 0 | yes | - | 4.1 |
-| rec_any | แนะนำอะไรก็ได้ | recommend | yes | 6 | 0 | 0 | 6 | no | - | 8.8 |
-| rec_any | ไม่ใช่แนวที่ชอบ | recommend | yes | 6 | 6 | 0 | 6 | no | - | 15.7 |
-| rec_any | ไม่เอา เอาเรื่องอื่น | none | yes | 0 | 12 | 0 | 0 | yes | - | 1.3 |
-| rec_english | Can you recommend a mystery manga? | recommend | yes | 6 | 0 | 0 | 6 | no | - | 8.2 |
-| rec_english | Not these. Recommend another mystery manga | recommend | yes | 6 | 6 | 0 | 6 | no | - | 9.9 |
-| rec_english | not this one | none | yes | 0 | 12 | 0 | 0 | yes | - | 1.9 |
-| rec_horror | อยากอ่านนิยายสยองขวัญ มีเรื่องไหนน่าอ่านบ้าง | recommend | yes | 6 | 0 | 0 | 6 | no | - | 10.2 |
-| rec_horror | ไม่ใช่ | recommend | yes | 6 | 6 | 0 | 6 | no | - | 9.4 |
-| rec_horror | ไม่เอา เคยอ่านแล้ว | none | yes | 0 | 12 | 0 | 0 | yes | - | 1.5 |
-| find_sofa | ตามหานิยายโรแมนติก หน้าปกเป็นผู้หญิงผมสีเหลืองนั่งอยู่บนโซฟา | find_by_description | yes | 6 | 0 | 0 | 6 | yes | - | 4.5 |
-| find_sofa | ไม่ใช่เล่มนี้ | find_by_description | yes | 6 | 6 | 0 | 6 | yes | - | 5.6 |
-| find_sofa | ไม่ใช่ | none | yes | 0 | 12 | 0 | 0 | yes | - | 0.7 |
-| find_sofa | ยังไม่ใช่ เอาเรื่องอื่น | find_by_description | yes | 6 | 12 | 0 | 6 | yes | - | 4.9 |
-| find_sword | จำชื่อเรื่องไม่ได้ เป็นไลท์โนเวล หน้าปกมีผู้หญิงถือดาบใส่ชุดเกราะ | find_by_description | yes | 6 | 0 | 0 | 6 | no | - | 12.2 |
-| find_sword | ไม่ใช่เล่มนี้ ผู้หญิงบนปกผมสีแดง | find_by_description | yes | 6 | 6 | 0 | 6 | yes | - | 4.3 |
-| find_sword | ไม่ใช่ เคยอ่านเล่มนั้นแล้ว | none | yes | 0 | 12 | 0 | 0 | yes | - | 0.9 |
-| find_english | I can't remember the title. The cover shows a boy and a girl in school uniforms standing close together. | find_by_description | yes | 6 | 0 | 0 | 6 | no | - | 4.5 |
-| find_english | not this one | find_by_description | yes | 6 | 6 | 0 | 6 | no | - | 4.5 |
+| rec_fantasy | แนะนำมังงะแฟนตาซีหน่อย | recommend | yes | 6 | 0 | 0 | 6 | no | - | 14.3 |
+| rec_fantasy | ไม่ใช่ | recommend | yes | 6 | 6 | 0 | 6 | no | - | 12.8 |
+| rec_fantasy | ไม่เอา เคยอ่านแล้ว | none | yes | 0 | 12 | 0 | 0 | yes | - | 1.9 |
+| rec_fantasy | เอาเรื่องอื่น | recommend | yes | 6 | 12 | 0 | 6 | no | - | 10.0 |
+| rec_romance | แนะนำนิยายรักโรแมนติกหน่อย | recommend | yes | 6 | 0 | 0 | 6 | no | - | 11.3 |
+| rec_romance | ไม่เอา เคยอ่านแล้ว แนะนำนิยายรักเรื่องอื่นหน่อย | recommend | yes | 6 | 6 | 0 | 6 | no | - | 8.9 |
+| rec_romance | ไม่ใช่ ขอนิยายรักเรื่องอื่นอีก | none | yes | 0 | 12 | 0 | 0 | yes | - | 1.1 |
+| rec_like | อยากอ่านแนวคล้าย Frieren | recommend | yes | 6 | 0 | 0 | 6 | no | - | 14.4 |
+| rec_like | ไม่เอาพวกนี้ เคยอ่านหมดแล้ว มีเรื่องอื่นที่คล้าย Frieren อีกไหม | recommend | yes | 6 | 6 | 0 | 6 | no | - | 18.7 |
+| rec_like | ไม่ใช่ เอาเรื่องอื่น | none | yes | 0 | 12 | 0 | 0 | yes | - | 3.1 |
+| rec_any | แนะนำอะไรก็ได้ | recommend | yes | 6 | 0 | 0 | 6 | no | - | 10.8 |
+| rec_any | ไม่ใช่แนวที่ชอบ | recommend | yes | 6 | 6 | 0 | 6 | no | - | 14.3 |
+| rec_any | ไม่เอา เอาเรื่องอื่น | none | yes | 0 | 12 | 0 | 0 | yes | - | 2.1 |
+| rec_english | Can you recommend a mystery manga? | recommend | yes | 6 | 0 | 0 | 6 | no | - | 9.4 |
+| rec_english | Not these. Recommend another mystery manga | recommend | yes | 6 | 6 | 0 | 6 | no | - | 9.1 |
+| rec_english | not this one | none | yes | 0 | 12 | 0 | 0 | yes | - | 1.8 |
+| rec_horror | อยากอ่านนิยายสยองขวัญ มีเรื่องไหนน่าอ่านบ้าง | recommend | yes | 6 | 0 | 0 | 6 | no | - | 9.9 |
+| rec_horror | ไม่ใช่ | recommend | yes | 6 | 6 | 0 | 6 | no | - | 9.5 |
+| rec_horror | ไม่เอา เคยอ่านแล้ว | none | yes | 0 | 12 | 0 | 0 | yes | - | 1.4 |
+| find_sofa | ตามหานิยายโรแมนติก หน้าปกเป็นผู้หญิงผมสีเหลืองนั่งอยู่บนโซฟา | find_by_description | yes | 6 | 0 | 0 | 6 | yes | - | 5.4 |
+| find_sofa | ไม่ใช่เล่มนี้ | find_by_description | yes | 6 | 6 | 0 | 6 | yes | - | 5.7 |
+| find_sofa | ไม่ใช่ | none | yes | 0 | 12 | 0 | 0 | yes | - | 0.5 |
+| find_sofa | ยังไม่ใช่ เอาเรื่องอื่น | find_by_description | yes | 6 | 12 | 0 | 6 | yes | - | 5.5 |
+| find_sword | จำชื่อเรื่องไม่ได้ เป็นไลท์โนเวล หน้าปกมีผู้หญิงถือดาบใส่ชุดเกราะ | find_by_description | yes | 6 | 0 | 0 | 6 | no | - | 13.5 |
+| find_sword | ไม่ใช่เล่มนี้ ผู้หญิงบนปกผมสีแดง | find_by_description | yes | 6 | 6 | 0 | 6 | yes | - | 6.7 |
+| find_sword | ไม่ใช่ เคยอ่านเล่มนั้นแล้ว | none | yes | 0 | 12 | 0 | 0 | yes | - | 0.6 |
+| find_english | I can't remember the title. The cover shows a boy and a girl in school uniforms standing close together. | find_by_description | yes | 6 | 0 | 0 | 6 | no | - | 5.0 |
+| find_english | not this one | find_by_description | yes | 6 | 6 | 0 | 6 | no | - | 4.8 |
 | find_english | No, that's not it either | none | yes | 0 | 12 | 0 | 0 | yes | - | 0.8 |
-| find_story | จำชื่อเรื่องไม่ได้ เป็นนิยายจีนย้อนยุค นางเอกปลอมตัวเป็นผู้ชายเข้าไปอยู่ในวัง | find_by_description | yes | 4 | 0 | 0 | 4 | no | - | 7.6 |
-| find_story | ไม่ใช่เรื่องนี้ ลองหานิยายจีนที่นางเอกปลอมเป็นผู้ชายเรื่องอื่น | find_by_description | yes | 0 | 4 | 0 | 0 | no | - | 8.1 |
+| find_story | จำชื่อเรื่องไม่ได้ เป็นนิยายจีนย้อนยุค นางเอกปลอมตัวเป็นผู้ชายเข้าไปอยู่ในวัง | find_by_description | yes | 4 | 0 | 0 | 4 | yes | - | 8.6 |
+| find_story | ไม่ใช่เรื่องนี้ ลองหานิยายจีนที่นางเอกปลอมเป็นผู้ชายเรื่องอื่น | find_by_description | yes | 0 | 4 | 0 | 0 | yes | - | 5.7 |
 | find_story | ไม่เอา เคยอ่านแล้ว | none | yes | 0 | 4 | 0 | 0 | yes | - | 0.0 |
 
 | Description | From | Right answer | Tools | Right tool | Place of the book | Place of the series | Cards | Not found | Seconds |
 |---|---|---|---|---|---|---|---|---|---|
-| d_guitar | cover | เพื่อนสาวของผมมาจากฟากฟ้าสนธยา, Palo Publishing | find_by_description | yes | 1 | 1 | 6 | - | 4.5 |
-| d_wings | cover | ราชินีนักล่าค่าประสบการณ์ 1, Phoenix Next | find_by_description | yes | 4 | 4 | 6 | - | 5.0 |
-| d_rabbit | cover | คิริกะ นักสืบสภานักเรียน 5, Bongkoch | find_by_description | yes | 2 | 2 | 6 | - | 4.3 |
-| d_dragon | cover | บันทึกล่มอาณาจักรของซิลเวอเกียส 3, Luckpim | find_by_description | yes | 1 | 1 | 2 | - | 4.0 |
-| d_peace | cover | โทระโดระ 4, JBOOK (no synopsis) | find_by_description | yes | 2 | 2 | 6 | - | 4.4 |
-| d_phone | story | ห้ามปัดหน้าจอเด็ดขาด, Amarin | find_by_description | yes | 1 | 1 | 3 | - | 9.7 |
-| d_maid | story | กลเกี้ยวดอกท้อ, Satapornbooks | find_by_description | yes | 1 | 1 | 3 | - | 9.7 |
-| d_sister | story | ทัณฑ์กามเทพ, Bongkoch | find_by_description | yes | 2 | 2 | 2 | - | 15.2 |
+| d_guitar | cover | เพื่อนสาวของผมมาจากฟากฟ้าสนธยา, Palo Publishing | find_by_description | yes | 1 | 1 | 6 | - | 4.6 |
+| d_wings | cover | ราชินีนักล่าค่าประสบการณ์ 1, Phoenix Next | find_by_description | yes | 1 | 1 | 6 | - | 4.9 |
+| d_rabbit | cover | คิริกะ นักสืบสภานักเรียน 5, Bongkoch | find_by_description | yes | 6 | 4 | 6 | - | 4.5 |
+| d_dragon | cover | บันทึกล่มอาณาจักรของซิลเวอเกียส 3, Luckpim | find_by_description | yes | 1 | 1 | 6 | - | 4.2 |
+| d_peace | cover | โทระโดระ 4, JBOOK (no synopsis) | find_by_description | yes | 3 | 3 | 6 | - | 4.5 |
+| d_phone | story | ห้ามปัดหน้าจอเด็ดขาด, Amarin | find_by_description | yes | 1 | 1 | 3 | - | 8.6 |
+| d_maid | story | กลเกี้ยวดอกท้อ, Satapornbooks | find_by_description | yes | 1 | 1 | 3 | - | 10.2 |
+| d_sister | story | ทัณฑ์กามเทพ, Bongkoch | find_by_description | yes | 2 | 2 | 2 | - | 9.4 |
 
 ### Transcripts
 
@@ -202,44 +202,44 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 **Visitor:** แนะนำมังงะแฟนตาซีหน่อย
 
 - tool `recommend` {"like":[],"genres":["Fantasy"],"item_type":"manga","completed_only":false,"max_volumes":null,"publisher":null}
-- cards: มหาสงคราม 32 แม่มด [100]; โฉมงามพูดไม่เก่งกับผองเพื่อนไม่เต็มเต็ง [100]; อิรุมะคุง ผจญในแดนปิศาจ [100]; เกิดใหม่เป็นท่านลอร์ดมาบุกเบิกดินแดนอย่างเลิศล้ำฯ [100]; พาราเรล พาราไดส์ [100]; คุณหนูสุดแก่น หนุ่มรับใช้สุดเซี้ยว [100]
+- cards: รักสองอาณาจักรที่ปลายฝน [100]; อิรุมะคุง ผจญในแดนปิศาจ [100]; วันจัดเต็มของขุนนางสุดชิลล์ [100]; เมื่อคุณหนูตัวร้าย กลับกลายเป็นคุณหนูสุดที่รัก!? [100]; ห้องเรียนเวทมนตร์กับคุณแมวดำ [100]; มหาสงคราม 32 แม่มด [100]
 
-> มังงะแฟนตาซีที่แนะนำมีหลายเรื่องที่กำลังตีพิมพ์อยู่ ได้แก่ "มหาสงคราม 32 แม่มด" โดย มาโคโตะ ชิโอสึกะ ซึ่งมีฉบับพิเศษ 8 แบบ และ "โฉมงามพูดไม่เก่งกับผองเพื่อนไม่เต็มเต็ง" โดย TOMOHITO ODA ที่มีฉบับพิเศษ 9 แบบ คุณสามารถคลิกที่ชื่อเรื่องเพื่อดูรายละเอียดเพิ่มเติมได้เลย
+> มังงะแฟนตาซีที่แนะนำมีหลายเรื่องที่กำลังตีพิมพ์อยู่ ดังนี้ รักสองอาณาจักรที่ปลายฝน ของ Bongkoch ซึ่งมี 25 เล่ม และ อิรุมะคุง ผจญในแดนปิศาจ ของ Gift Book ที่มี 23 เล่ม ทั้งสองเรื่องมีแนวแฟนตาซีเป็นหลักและมีการพัฒนาเรื่องราวที่น่าสนใจ คุณสามารถคลิกที่ชื่อเรื่องเพื่อดูรายละเอียดเพิ่มเติมได้เลย!
 
 **Visitor:** ไม่ใช่
 
 - tool `recommend` {"like":[],"genres":["Fantasy"],"item_type":"manga","completed_only":false,"max_volumes":null,"publisher":null}
-- cards: กิลด์ป่วนก๊วนฮา [100]; อิรุมะคุง ผจญในแดนปิศาจ ภาค if mafia [100]; Goblin Slayer! [100]; ห้องเรียนเวทมนตร์กับคุณแมวดำ [100]; กู้บัลลังก์มังกรแดง [100]; โนอาห์ เอกซ์ ปฏิบัติการล่า DNA กู้โลก [95]
+- cards: นัตซึเมะกับบันทึกพิศวง [100]; อิรุมะคุง ผจญในแดนปิศาจ ภาค if mafia [100]; พาราเรล พาราไดส์ [100]; เกิดใหม่เป็นท่านลอร์ดมาบุกเบิกดินแดนอย่างเลิศล้ำฯ [100]; ผมเทพสุดจริงเหรอ? [100]; อัศวินมือใหม่มังกรป้ายแดง [97]
 
-> มังงะแฟนตาซีที่แนะนำมีหลายเรื่องที่กำลังตีพิมพ์อยู่ ได้แก่ "กิลด์ป่วนก๊วนฮา" โดย First Page Pro ซึ่งมี 15 เล่ม และ "อิรุมะคุง ผจญในแดนปิศาจ ภาค if mafia" โดย Gift Book ที่มี 5 เล่ม คุณสามารถคลิกที่ชื่อเรื่องเพื่อดูรายละเอียดเพิ่มเติมได้เลย
+> มังงะแนวแฟนตาซีที่แนะนำมีหลายเรื่องที่กำลังตีพิมพ์อยู่ เช่น **นัตซึเมะกับบันทึกพิศวง** ของ Bongkoch ซึ่งมี 32 เล่ม และ **อิรุมะคุง ผจญในแดนปิศาจ ภาค if mafia** ของ Gift Book ที่มี 5 เล่ม ทั้งสองเรื่องมีแนวแฟนตาซีเป็นหลักและมีการพัฒนาเรื่องราวที่น่าสนใจ คุณสามารถคลิกที่ชื่อเรื่องเพื่อดูรายละเอียดเพิ่มเติมได้เลย!
 
 **Visitor:** ไม่เอา เคยอ่านแล้ว
 
 
-> ขอโทษที่ยังไม่ตรง ขอถามข้อเดียวจะได้หาให้ตรงขึ้น: อยากให้หนักไปทางแนวไหน ตลก, โรแมนติก หรือ ดราม่า
+> ขอโทษที่ยังไม่ตรง ขอถามข้อเดียวจะได้หาให้ตรงขึ้น: อยากให้หนักไปทางแนวไหน โรแมนติก, ดราม่า หรือ ต่างโลก
 
 **Visitor:** เอาเรื่องอื่น
 
 - tool `recommend` {"like":[],"genres":["Fantasy"],"item_type":"manga","completed_only":false,"max_volumes":null,"publisher":null}
-- cards: สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊ [100]; ปล่อยปลาตัวใหญ่หลุดมือไปก็จริง แต่ไหงถึงได้ปลาตัวใหญ่กว่ามาแทนกันล่ะคะ [100]; กดกาชามาไม่เกลือ ได้สาวงามมากเหลือสู่ทัพสุดแกร่ง The Comic [100]; เกิดชาตินี้พี่ต้องเทพ [100]; Are You Alice [100]; จิ้งจอกเย็นชากับสาวซ่าเทพจำเป็น [100]
+- cards: ปล่อยปลาตัวใหญ่หลุดมือไปก็จริง แต่ไหงถึงได้ปลาตัวใหญ่กว่ามาแทนกันล่ะคะ [100]; The Labyrinth of Megi เมไจ [100]; Are You Alice [100]; กู้บัลลังก์มังกรแดง [100]; เกิดชาตินี้พี่ต้องเทพ [100]; Re:ZERO รีเซทชีวิต ฝ่าวิกฤตต่างโลก บทที่ 3 Truth of Zero [97]
 
-> มังงะแนวแฟนตาซีที่แนะนำมีหลายเรื่องที่กำลังตีพิมพ์อยู่ ได้แก่ "สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊" โดย Animag ซึ่งมี 4 เล่ม และ "ปล่อยปลาตัวใหญ่หลุดมือไปก็จริง แต่ไหงถึงได้ปลาตัวใหญ่กว่ามาแทนกันล่ะคะ" โดย Gift Book ที่มี 7 เล่ม คุณสามารถคลิกที่ชื่อเรื่องเพื่อดูรายละเอียดเพิ่มเติมได้เลย
+> เรื่องที่แนะนำมีแนวแฟนตาซีเป็นหลัก พร้อมกับองค์ประกอบของดราม่าและอิสระโลก ลองดู "ปล่อยปลาตัวใหญ่หลุดมือไปก็จริง แต่ไหงถึงได้ปลาตัวใหญ่กว่ามาแทนกันล่ะคะ" หรือ "เกิดชาตินี้พี่ต้องเทพ" ซึ่งมีการออกต่อเนื่องและมีเล่มล่าสุดในปี 2569 ด้วย
 
 #### rec_romance
 
 **Visitor:** แนะนำนิยายรักโรแมนติกหน่อย
 
 - tool `recommend` {"like":[],"genres":["Romance"],"item_type":"novel","completed_only":false,"max_volumes":null,"publisher":null}
-- cards: สามีเถื่อนขอสำราญ [100]; ทรราชตื๊อรัก [100]; S.C.I. ทีมพิฆาตทรชน [100]; Status คำเรียกหา สถานะของเรา [99]; เพ็ญนทีธาร : Moon River [97]; รักนี้ไม่ถั่วฝักยาว [97]
+- cards: เทพธิดาลิขิตบัลลังก์ [100]; เดบิวต์ออร์ดาย [100]; ทรราชตื๊อรัก [100]; นายคะ The Wedding Bells [99]; Our 30-Minute Sessions 30 นาที...จนกว่าจะจากลา [97]; รักนี้ไม่ถั่วฝักยาว [97]
 
-> นิยายรักโรแมนติกที่แนะนำมีหลายเล่มที่คุณอาจสนใจ เช่น "สามีเถื่อนขอสำราญ" ของ Bongkoch และ "ทรราชตื๊อรัก" ของ Satapornbooks ทั้งสองเรื่องมีสไตล์โรแมนติกและมีฉบับพิเศษให้เลือกอีกด้วย
+> นิยายรักโรแมนติกที่แนะนำมีหลายเล่มที่กำลังออกอยู่ ได้แก่ เทพธิดาลิขิตบัลลังก์ โดยเยี่ยนเสวียเสวี่ย จากสำนักพิมพ์ Bongkoch และ เดบิวต์ออร์ดาย โดย DS.BACK จากสำนักพิมพ์ Amarin ซึ่งมีฉบับพิเศษ 12 แบบ และออกแล้ว 12 เล่ม คุณสามารถดูรายละเอียดเพิ่มเติมได้จากหน้าของแต่ละเรื่องในแคตตาล็อก
 
 **Visitor:** ไม่เอา เคยอ่านแล้ว แนะนำนิยายรักเรื่องอื่นหน่อย
 
 - tool `recommend` {"like":[],"genres":["Romance"],"item_type":"novel","completed_only":false,"max_volumes":null,"publisher":null}
-- cards: WALK ON WATER [100]; นายเงือกของเดซาโรว [100]; เทพธิดาลิขิตบัลลังก์ [100]; One Night Stand [99]; สัญญารักข้ามกาลเวลา : Promises in Time [98]; บาปรักหวานไม่ลืม [98]
+- cards: WALK ON WATER [100]; นายเงือกของเดซาโรว [100]; สามีเถื่อนขอสำราญ [100]; One Night Stand [99]; Animal Farm : A Fairy Story การเมืองของสัตว์ [98]; บาปรักหวานไม่ลืม [98]
 
-> นิยายรักเรื่องอื่นที่คุณอาจสนใจมีอยู่หลายเรื่อง เช่น "WALK ON WATER" ของ Amarín และ "นายเงือกของเดซาโรว" ของ Satapornbooks ทั้งสองเรื่องมีสไตล์โรแมนติกและมีฉบับพิเศษให้เลือกอีกด้วย
+> นิยายรักเรื่องอื่นที่แนะนำมีดังนี้ เทพธิดาลิขิตบัลลังก์ ซึ่งมีฉบับพิเศษ 2 แบบ และ เดบิวต์ออร์ดาย ที่มีฉบับพิเศษ 2 แบบ คุณสามารถดูรายละเอียดเพิ่มเติมได้จากหน้าของแต่ละเรื่องในแคตตาล็อก
 
 **Visitor:** ไม่ใช่ ขอนิยายรักเรื่องอื่นอีก
 
@@ -251,16 +251,16 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 **Visitor:** อยากอ่านแนวคล้าย Frieren
 
 - tool `recommend` {"like":["Frieren"],"genres":[],"item_type":null,"completed_only":false,"max_volumes":null,"publisher":null}
-- cards: ปลายอุโมงค์แห่งคำบอกลาในหน้าร้อน ULTRAMARINE [88]; ขี้เถ้าในกริมการ์แดนมายา [76]; พาราเรล พาราไดส์ [76]; Fate/stay night [74]; The Heroes of Olympus [74]; ขอให้รักเรานี้ได้มีความสุข [73]
+- cards: ปลายอุโมงค์แห่งคำบอกลาในหน้าร้อน ULTRAMARINE [88]; พาราเรล พาราไดส์ [76]; ขี้เถ้าในกริมการ์แดนมายา [76]; The Heroes of Olympus [74]; ขอให้รักเรานี้ได้มีความสุข [73]; อาราตะ ตำนานเทพแห่งดาบ [73]
 
-> แนวที่คล้ายกับ Frieren ที่คุณอาจชอบมีอยู่ในแคตตาล็อก เช่น **ปลายอุโมงค์แห่งคำบอกลาในหน้าร้อน ULTRAMARINE** ซึ่งเขียนโดย KOUDON และ KUKKA นักวาดเดียวกับ Frieren ภาคโหมโรง หรือ **ขี้เถ้าในกริมการ์แดนมายา** ที่มีแนวแฟนตาซีและเรื่องราวที่น่าสนใจ คุณสามารถดูรายละเอียดเพิ่มเติมได้จากหน้าของแต่ละเรื่องในแคตตาล็อก
+> มีเรื่องแนวคล้าย Frieren หลายเรื่องในแคตตาล็อก เช่น ปลายอุโมงค์แห่งคำบอกลาในหน้าร้อน ULTRAMARINE ที่เขียนโดย KOUDON และ KUKKA ซึ่งมีแนวแฟนตาซีและเรื่องราวที่น่าสนใจ หรือ พาราเรล พาราไดส์ ที่มีแนวแฟนตาซีและผจญภัย คุณสามารถดูรายละเอียดเพิ่มเติมได้จากหน้าของแต่ละเรื่องในแคตตาล็อก
 
 **Visitor:** ไม่เอาพวกนี้ เคยอ่านหมดแล้ว มีเรื่องอื่นที่คล้าย Frieren อีกไหม
 
 - tool `recommend` {"like":["Frieren"],"genres":["Fantasy","Slice of Life"],"item_type":null,"completed_only":false,"max_volumes":null,"publisher":null}
-- cards: อ. มาโคโตะ ชินไค [72]; การเดินทางของคุณแม่มด (นิยาย) [70]; เพราะพระเจ้าเลือกเลยได้เกิดใหม่มาเลี้ยงสไลม์ในต่างโลก [69]; WITCH WATCH [67]; บันทึกอุ่นรักสาวมอนสเตอร์ [65]; ชีวิตสโลว์ไลฟ์ของหมอยาสุดโกง +เปิดร้านขายยาที่ต่างโลก+ [62]
+- cards: การเดินทางของคุณแม่มด [73]; การเดินทางของคุณแม่มด (นิยาย) [72]; อ. มาโคโตะ ชินไค [71]; บันทึกการใช้ชีวิตในต่างโลกของนักปราชญ์วัย 40 ชีวิตสโลว์ไลฟ์ของการเป็นอาจารย์ในต่างโลก [67]; บันทึกอุ่นรักสาวมอนสเตอร์ [65]; ชีวิตสโลว์ไลฟ์ของหมอยาสุดโกง +เปิดร้านขายยาที่ต่างโลก+ [61]
 
-> เรื่องที่มีแนวคล้าย Frieren ที่คุณอาจสนใจมีอยู่ในแคตตาล็อก เช่น **อ. มาโคโตะ ชินไค** ซึ่งมีแนวแฟนตาซีและเรื่องราวที่เน้นความสัมพันธ์ระหว่างตัวละคร หรือ **การเดินทางของคุณแม่มด (นิยาย)** ที่มีองค์ประกอบของแฟนตาซีและชีวิตประจำวัน คุณสามารถดูรายละเอียดเพิ่มเติมได้จากหน้าของแต่ละเรื่องในแคตตาล็อก
+> มีเรื่องอื่นที่คล้าย Frieren อยู่ในแคตตาล็อก เช่น "การเดินทางของคุณแม่มด" ซึ่งเป็นเรื่องราวเกี่ยวกับการเดินทางและบทสนทนาที่มีความหมาย หรือ "อ. มาโคโตะ ชินไค" ที่มีแนวแฟนตาซีและเรื่องราวที่น่าสนใจ คุณสามารถดูรายละเอียดเพิ่มเติมได้จากหน้าของแต่ละเรื่องในแคตตาล็อก
 
 **Visitor:** ไม่ใช่ เอาเรื่องอื่น
 
@@ -272,16 +272,16 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 **Visitor:** แนะนำอะไรก็ได้
 
 - tool `recommend` {"like":[],"genres":[],"item_type":null,"completed_only":false,"max_volumes":null,"publisher":null}
-- cards: คณะประพันธกรจรจัด; อริสเทีย จักรพรรดินีผู้ถูกลืม; Sakamoto Days; ชานะ นักรบเนตรอัคคี; How to... เดตออนไลน์ยังไงให้พัง; เธอคือติ่งพิเศษของหัวใจ! YOU ARE SPECiAL!
+- cards: คณะประพันธกรจรจัด; Sakamoto Days; อริสเทีย จักรพรรดินีผู้ถูกลืม; ชานะ นักรบเนตรอัคคี; เธอคือติ่งพิเศษของหัวใจ! YOU ARE SPECiAL!; กระบี่คู่หานซาน
 
-> นี่คือหนังสือที่มีอยู่ในแคตตาล็อก ได้แก่ คณะประพันธกรจรจัด (Bungou Stray Dogs: STORM BRINGER) ซึ่งเป็นนิยายแนว Action, Comedy, Shojo โดย Phoenix Next และ ชานะ นักรบเนตรอัคคี ซึ่งเป็นนิยายแนว Fantasy, Romance, Action, Supernatural โดย JBOOK
+> เรื่องที่แนะนำมีแนวคิดหลากหลาย ตั้งแต่แนวแอคชัน โรแมนติกคอมเมดี้ ไปจนถึงแฟนตาซี ซีรีส์เหล่านี้มีการออกต่อเนื่องและมีฉบับพิเศษหลายแบบ เช่น "คณะประพันธกรจรจัด" ที่ออกแล้ว 28 เล่ม และ "ชานะ นักรบเนตรอัคคี" ที่มีฉบับพิเศษถึง 15 แบบ คุณสามารถเลือกอ่านได้ตามความสนใจของคุณ!
 
 **Visitor:** ไม่ใช่แนวที่ชอบ
 
-- tool `recommend` {"like":[],"genres":["Action","Comedy","Fantasy"],"item_type":null,"completed_only":false,"max_volumes":null,"publisher":null}
-- cards: สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊ (นิยาย) [84]; ชีวิตไม่ต้องเด่น ขอแค่เป็นเทพในเงา [84]; คุณหนูจอมคลั่ง เนีย ลิสตัน [78]; คุณชายถังแตกสุดป่วน [77]; อัศวินผู้อ่อนแอ เลเวล 999 [76]; เกิดใหม่ทั้งทีก็เป็นสไลม์ไปซะแล้ว Regarding Reincarnated to Slime (นิยาย) [74]
+- tool `recommend` {"like":[],"genres":[],"item_type":null,"completed_only":false,"max_volumes":null,"publisher":null}
+- cards: แผนสมรสไม่สมเลิฟ [74]; ยอมเป็นแฟนเบอร์สองของเธอก็ได้ [74]; สัมพันธ์ลับสัปดาห์ละครั้ง [70]; นายช่วยเป็นฝ่ายจูบฉันที [64]; Special Set การ์ตูน ท่านดยุกคะ โปรดเมินภรรยาตัวร้ายอย่างฉันเถอะค่ะ [64]; ขอสะดุดรักเธออีกครั้ง I'm Fine and Neither Are You [62]
 
-> นี่คือหนังสือที่แนะนำ ได้แก่ สารพันปัญหาวุ่นวาย ของยัยแวมไพร์ขี้จุ๊ (นิยาย) ซึ่งเป็นนิยายแนว Fantasy, Action, Comedy โดย Animag และ ชีวิตไม่ต้องเด่น ขอแค่เป็นเทพในเงา ซึ่งเป็นนิยายแนว Fantasy, Action, Comedy, Isekai โดย Phoenix Next
+> เรื่องที่แนะนำมีแนวโรแมนติกและดราม่า รวมถึงแนวสคูลล์ ตัวอย่างเช่น "แผนสมรสไม่สมเลิฟ" ที่มีฉบับพิเศษ 7 แบบ และ "ยอมเป็นแฟนเบอร์สองของเธอก็ได้" ที่มีฉบับพิเศษ 7 แบบ คุณสามารถเลือกอ่านได้ตามความสนใจของคุณ!
 
 **Visitor:** ไม่เอา เอาเรื่องอื่น
 
@@ -293,31 +293,31 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 **Visitor:** Can you recommend a mystery manga?
 
 - tool `recommend` {"like":[],"genres":["Mystery"],"item_type":"manga","completed_only":false,"max_volumes":null,"publisher":null}
-- cards: ยอดนักสืบจิ๋วโคนัน [100]; HOMUNCULUS [100]; GACHIAKUTA [100]; มนตราช็อกโกแลต The magic of chocolate [100]; ยอดนักสืบแห่งฟูโตะ Next Stage of Masked Rider W [99]; 1880 วัตสัน & โฮล์ม ตุ๊กตากลคู่คนอัจฉริยะ [99]
+- cards: ยอดนักสืบจิ๋วโคนัน [100]; GANNIBAL [100]; Made in Abyss ผ่าเหวนรก [100]; อุเอมุระ นักสร้างข่าว [100]; เสียงรำพึงจากหมอยา -บันทึกไขปริศนาแห่งวังหลังของเหมาเหมา [99]; ยอดนักสืบแห่งฟูโตะ Next Stage of Masked Rider W [99]
 
-> Here are some mystery manga recommendations:  
+> Here are some mystery manga recommendations:
 > 
-> - **ยอดนักสืบจิ๋วโคนัน** by GOSHO AOYAMA, ongoing with 108 volumes so far, published by Vibulkij.  
-> - **HOMUNCULUS** by HIDEO YAMAMOTO, ongoing with 15 volumes so far, published by Siam Inter Comics.  
+> - **ยอดนักสืบจิ๋วโคนัน** (Vibulkij): An ongoing series with 108 volumes so far, created by GOSHO AOYAMA and AOEYAMA GOSHO.
+> - **GANNIBAL** (Siam Inter Comics): A mystery series with 13 volumes, also featuring horror and thriller elements, created by Masaaki Ninomiya and Nihon Bungeisha.
 > 
-> Both are mystery-themed and have ongoing series. Let me know if you'd like more details!
+> These series fit the mystery genre and are currently ongoing in the catalog.
 
 **Visitor:** Not these. Recommend another mystery manga
 
 - tool `recommend` {"like":[],"genres":["Mystery"],"item_type":"manga","completed_only":false,"max_volumes":null,"publisher":null}
-- cards: Q.E.D. iff ซึ่งต้องพิสูจน์ [100]; ปริศนา! นักล่าผี THE GHOSTHUNT [100]; GANNIBAL [100]; บ้านวิกล [100]; วัตสัน & โฮล์ม ถอดรหัสยีนส์ฆาตกรรม [99]; เสียงรำพึงจากหมอยา -บันทึกไขปริศนาแห่งวังหลังของเหมาเหมา [99]
+- cards: ปริศนา! นักล่าผี THE GHOSTHUNT [100]; GACHIAKUTA [100]; Q.E.D. iff ซึ่งต้องพิสูจน์ [100]; HOMUNCULUS [100]; คุโรซางิ คนลวงอัจฉริยะ [99]; ซัทสึกิ จอมโกหกผู้มองเห็นความตาย [99]
 
-> Here are some other mystery manga recommendations:  
+> Here are some other mystery manga recommendations:
 > 
-> - **Q.E.D. iff ซึ่งต้องพิสูจน์** by MOTOHIRO KATOU, ongoing with 30 volumes so far, published by Vibulkij.  
-> - **GANNIBAL** by Masaaki Ninomiya and Nihon Bungeisha, ongoing with 13 volumes so far, published by Siam Inter Comics.  
+> - **ปริศนา! นักล่าผี THE GHOSTHUNT**: An ongoing series with 12 volumes so far, created by FUYUMI ONO and SHIHO INADA.
+> - **Q.E.D. iff ซึ่งต้องพิสูจน์**: An ongoing series with 30 volumes so far, created by MOTOHIRI KATOU.
 > 
-> Both are mystery-themed and have ongoing series. Let me know if you'd like more details!
+> Both fit the mystery genre and are currently ongoing in the catalog.
 
 **Visitor:** not this one
 
 
-> Sorry, that was not it either. One question so I can look in the right place: Should it lean towards romance, supernatural or historical?
+> Sorry, that was not it either. One question so I can look in the right place: Should it lean towards romance, crime or shounen?
 
 #### rec_horror
 
@@ -326,35 +326,35 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 - tool `recommend` {"like":[],"genres":["Horror"],"item_type":"novel","completed_only":false,"max_volumes":null,"publisher":null}
 - cards: ผ้าคลุมหน้าวิปลาสกับเรื่องประหลาดอื่นๆ [100]; Tiger Heart (English Version) [99]; การิน ปริศนาคดีอาถรรพ์ ภาค สลักบิดเบือนกรรม [98]; GOTH [97]; นิทานมืด [94]; เก้าอี้มนุษย์ [94]
 
-> นิยายสยองขวัญที่น่าอ่านมีหลายเรื่องในแคตตาล็อก เช่น "ผ้าคลุมหน้าวิปลาสกับเรื่องประหลาดอื่นๆ" โดย Amarinn ที่มีฉบับพิเศษ 1 แบบ หรือ "การิน ปริศนาคดีอาถรรพ์ ภาค สลักบิดเบือนกรรม" โดยอัยย์ ที่ออกแล้ว 10 เล่ม คุณสามารถคลิกที่ชื่อเรื่องเพื่อดูรายละเอียดเพิ่มเติมได้เลย
+> นิยายสยองขวัญที่แนะนำมีหลายเล่มให้เลือก เช่น "ผ้าคลุมหน้าวิปลาสกับเรื่องประหลาดอื่นๆ" ของ Amarinh ที่มีฉบับพิเศษ 1 แบบ หรือ "การิน ปริศนาคดีอาถรรพ์ ภาค สลักบิดเบือนกรรม" ของ Punica ที่ออกแล้ว 10 เล่ม คุณสามารถคลิกที่ชื่อเรื่องเพื่อดูรายละเอียดเพิ่มเติมได้เลย!
 
 **Visitor:** ไม่ใช่
 
 - tool `recommend` {"like":[],"genres":["Horror"],"item_type":"novel","completed_only":false,"max_volumes":null,"publisher":null}
-- cards: การิน ปริศนาคดีอาถรรพ์ (นิยาย) [99]; ศพข้างบ้าน [94]; Runaway Haunted by Horror (English Version) [94]; TOKYO GHOUL ตอนวันวาน [94]; แอบมองต้องตาย [94]; การิน ปริศนาคดีสยอง [93]
+- cards: การิน ปริศนาคดีอาถรรพ์ (นิยาย) [99]; บังเอิญเชิญตาย [94]; The Shoes รองเท้าอาถรรพ์ [94]; แอบมองต้องตาย [94]; TOKYO GHOUL ตอนวันวาน [94]; การิน ปริศนาคดีสยอง [93]
 
-> นิยายสยองขวัญที่น่าสนใจมีหลายเรื่อง เช่น "การิน ปริศนาคดีอาถรรพ์ (นิยาย)" โดยอัยย์ ที่ออกแล้ว 10 เล่ม และ "ศพข้างบ้าน" โดยสรจักร ที่มีเรื่องราวที่น่าติดตาม คุณสามารถคลิกชื่อเรื่องเพื่อดูรายละเอียดเพิ่มเติมได้เลย
+> นิยายสยองขวัญที่น่าอ่านมีหลายเล่มให้เลือก เช่น "การิน ปริศนาคดีอาถรรพ์ (นิยาย)" ของ Punica ที่ออกแล้ว 10 เล่ม และ "The Shoes รองเท้าอาถรรพ์" ของ Amarinh ที่มีเพียง 1 เล่ม คุณสามารถคลิกที่ชื่อเรื่องเพื่อดูรายละเอียดเพิ่มเติมได้เลย!
 
 **Visitor:** ไม่เอา เคยอ่านแล้ว
 
 
-> ขอโทษที่ยังไม่ตรง ขอถามข้อเดียวจะได้หาให้ตรงขึ้น: อยากให้หนักไปทางแนวไหน ยูริ, เหนือธรรมชาติ หรือ ลึกลับ
+> ขอโทษที่ยังไม่ตรง ขอถามข้อเดียวจะได้หาให้ตรงขึ้น: อยากให้หนักไปทางแนวไหน ยูริ, เหนือธรรมชาติ หรือ ดราม่า
 
 #### find_sofa
 
 **Visitor:** ตามหานิยายโรแมนติก หน้าปกเป็นผู้หญิงผมสีเหลืองนั่งอยู่บนโซฟา
 
 - tool `find_by_description` "(run by code)"
-- cards: ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว NOVEL เล่ม 4 #4 [100]; สาปสมรส เล่ม 2 #2 [100]; ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว NOVEL เล่ม 8.5 #8.5 [100]; มันผิดรึไงถ้าใจอยากจะพบรักในดันเจี้ยน เล่ม 8 #8 [100]; นักเล่น RPG ขออัพสกิลสุดเทพในโลกแฟนตาซี NOVEL เล่ม 2 #2 [80]; Game of Plots อาสือ สตรีผู้พลิกแผ่นดิน เล่ม 2 #2 [100]
+- cards: ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว NOVEL เล่ม 4 #4 [80]; ลิขิตรักวิวาห์ลวง [80]; สลัดรวมมิตรคนเพี้ยนหลุดโลก (นิยาย) เล่ม 1 แถมฟรี โปสการ์ดสุ่มลาย1 #1 [100]; ถ้าเราชนะตัวเองแล้วอย่างนี้ใครจะเป็นคนแพ้ล่ะ (ภาคสมบูรณ์) #1 [80]; Short Story Set แง้มหัวใจยัยน้องสาวจำเป็น เล่ม 13 #13 [100]; แพ็กคู่ Status คำเรียกหา สถานะของเรา (2 เล่มจบ) [80]
 
-> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก มี 5 เล่มที่ตรงครบทุกอย่าง เช่น "ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว NOVEL เล่ม 4" ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
+> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก มี 2 เล่มที่ตรงครบทุกอย่าง เช่น "สลัดรวมมิตรคนเพี้ยนหลุดโลก (นิยาย) เล่ม 1 แถมฟรี โปสการ์ดสุ่มลาย1" ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
 
 **Visitor:** ไม่ใช่เล่มนี้
 
 - tool `find_by_description` "(run by code)"
-- cards: เพื่อนคนแรกของผมคือสาวสวยอันดับสองของห้อง เล่ม 2 #2 [80]; Special Set สัมพันธ์ลับสัปดาห์ละครั้ง ~ความลับใต้ชายคาเดียวกันของสองเรา~ เล่ม 5 #5 [100]; S.C.I. ทีมพิฆาตทรชน เล่ม 13 #13 [80]; เอาแล้วไง ยัยแฟนเก่าดันเป็นลูกสาวแม่ใหม่ เล่ม 10 #10 [60]; ไล่ผีทั้งทีจี้จุดให้ถึงสวรรค์! เล่ม 1 #1 [80]; พิษรัก [80]
+- cards: Unloveable รักต้องห้ามร้าย [80]; พิษรัก [80]; No I Wasnt Supposed to Fall for You (English Version) [80]; ใกล้กว่าดาว [80]; Meow Ears Up น้องเหมียวในห้องผม 3 #3 [80]; รักดำมืด เล่ม 1 #1 [80]
 
-> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก มี 1 เล่มที่ตรงครบทุกอย่าง เช่น "Special Set สัมพันธ์ลับสัปดาห์ละครั้ง ~ความลับใต้ชายคาเดียวกันของสองเรา~ เล่ม 5" ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
+> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "Unloveable รักต้องห้ามร้าย" (มี 4 จาก 5 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
 
 **Visitor:** ไม่ใช่
 
@@ -364,25 +364,25 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 **Visitor:** ยังไม่ใช่ เอาเรื่องอื่น
 
 - tool `find_by_description` "(run by code)"
-- cards: รักรักรักรักรักเธอหมดหัวใจจากแฟนสาว 100 คน เรื่องราวความรักฉบับพิเศษ -Secret Love Story- [100]; Meow Ears Up น้องเหมียวในห้องผม 1 #1 [60]; BAD DOG STORY [100]; ถ้าเธอจะเลือกเขา เรามารักกันเองไหม [60]; No I Wasnt Supposed to Fall for You (English Version) [80]; โรงเรียนป่วนก๊วนคนบ๊อง 8 BAKA TO TEST TO SHOUKANJYU 8 (นิยาย) #8 [100]
+- cards: เด็กสาวในห้วงฝัน (เล่มเดียวจบ) #1 [80]; เพชฌฆาตต้องการเอาตัวรอด เล่ม 1 #1 [60]; สัญญารักนาดาฟาติน [80]; หงส์ในโคม The Swan Patron เล่มปลาย #2 [80]; ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว NOVEL เล่ม 5.5 #5.5 [80]; Special Set ไซเลนต์วิตช์ เล่ม 9 -extra- รวมเรื่องสั้นของแม่มดแห่งความเงียบ #9 [80]
 
-> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก มี 3 เล่มที่ตรงครบทุกอย่าง เช่น "รักรักรักรักรักเธอหมดหัวใจจากแฟนสาว 100 คน เรื่องราวความรักฉบับพิเศษ -Secret Love Story-" ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
+> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "เด็กสาวในห้วงฝัน (เล่มเดียวจบ)" (มี 4 จาก 5 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
 
 #### find_sword
 
 **Visitor:** จำชื่อเรื่องไม่ได้ เป็นไลท์โนเวล หน้าปกมีผู้หญิงถือดาบใส่ชุดเกราะ
 
 - tool `find_by_description` {"description":"จำชื่อเรื่องไม่ได้ เป็นไลท์โนเวล หน้าปกมีผู้หญิงถือดาบใส่ชุดเกราะ","cover":"woman, sword, armor","story":null,"item_type":"light_novel","genre":null}
-- cards: Goblin Slayer! NOVEL เล่ม 7 #7 [100]; หลานจอมปราชญ์ เล่ม 10 #10 [100]; สตรีศักดิ์สิทธิ์เกิดใหม่ แต่ไม่ขอบอกใครนะคะ เล่ม 2 #2 [100]; Goblin Slayer! NOVEL เล่ม 10 #10 [100]; แมงมุมแล้วไง ข้องใจเหรอคะ เล่ม 12 #12 [100]; เจ้าชายแห่งหายนะ เล่ม 2 ตอน งานเลี้ยงของซาลีฟ #2 [100]
+- cards: มิเชเลีย กับราชันศรมนตรา NOVEL เล่ม 2 #2 [100]; E rank ผู้ถูกทิ้งเพราะสกิลไร้ค่าอย่าง [สร้างสถานะผิดปกติ] จะเหยียบย่ำทุกสิ่งที่ขวางทางจนแกร่งสุดในใต้หล้า 3 #3 [100]; มันผิดรึไงฯ ภาคพิเศษ Sword Oratoria เล่ม 7 #7 [100]; จอมดาบมนตรากับราชาอัญเชิญ (นิยาย) 11 #11 [100]; อาชีพกระจอกแล้วทำไม ยังไงข้าก็เทพ! เล่ม 12 #12 [100]; Goblin Slayer! NOVEL เล่ม 13 #13 [100]
 
-> ฉันพบหนังสือ 6 เล่มที่อาจตรงกับคำอธิบายของคุณ ทั้งหมดมีลักษณะของผู้หญิงถือดาบและใส่ชุดเกราะบนปก แต่ยังไม่แน่ใจว่าเล่มใดเป็นของคุณ โปรดตรวจสอบปกเพื่อให้แน่ใจว่าเป็นเล่มที่คุณต้องการ คุณสามารถเลือกเล่มที่ตรงกับการอธิบายของคุณได้จากหน้าผลการค้นหาที่ปรากฏภายใต้ข้อความนี้
+> ฉันพบหนังสือไลท์โนเวล 6 เล่มที่มีลักษณะคล้ายกับคำอธิบายที่คุณให้มา ทั้งหมดมีหน้าปกที่มีผู้หญิงถือดาบและสวมชุดเกราะ แต่ยังไม่แน่ใจว่าเล่มใดคือที่คุณหมายถึง โปรดตรวจสอบหน้าปกของเล่มที่คุณเห็นเพื่อให้แน่ใจว่าเป็นเล่มนั้น คุณสามารถเลือกเล่มที่ตรงกับหน้าปกของคุณได้จากผลลัพธ์ที่แสดงไว้ด้านล่าง
 
 **Visitor:** ไม่ใช่เล่มนี้ ผู้หญิงบนปกผมสีแดง
 
 - tool `find_by_description` "(run by code)"
-- cards: ผู้กล้าโล่ผงาด เล่ม 07 #7 [100]; จอมมารพี่เลี้ยงเด็กกับเจ้าหญิงอัศวิน เล่ม 1 #1 [83]; อาเรีย กระสุนแดงเดือด (นิยาย) 23 #23 [67]; Eirun Last Code (เอรุน ลาสท์โค้ด) NOVEL เล่ม 2 #2 [67]; ทรราชตื๊อรัก เล่ม 23 #23 [50]; ทรราชตื๊อรัก เล่ม 10 #10 [67]
+- cards: อัศวินเวอร์จิ้นกับโลกชายหญิงสลับขั้ว เล่ม 1 #1 [100]; Goblin Slayer! NOVEL เล่ม 12 #12 [100]; สงครามภูติล้างบัลลังก์ อัลเดรามินแห่งฟากฟ้า NOVEL เล่ม 1 #1 [83]; ยุทธศาสตร์กู้ชาติของราชามือใหม่ NOVEL เล่ม 2 #2 [83]; Goblin Slayer! NOVEL เล่ม 3 #3 [83]; ข้าคือขุนนางชั่วแห่งอาณาจักรดวงดาว NOVEL เล่ม 6 #6 [83]
 
-> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก มี 1 เล่มที่ตรงครบทุกอย่าง เช่น "ผู้กล้าโล่ผงาด เล่ม 07" ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
+> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก มี 2 เล่มที่ตรงครบทุกอย่าง เช่น "อัศวินเวอร์จิ้นกับโลกชายหญิงสลับขั้ว เล่ม 1" ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
 
 **Visitor:** ไม่ใช่ เคยอ่านเล่มนั้นแล้ว
 
@@ -394,16 +394,16 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 **Visitor:** I can't remember the title. The cover shows a boy and a girl in school uniforms standing close together.
 
 - tool `find_by_description` "(run by code)"
-- cards: กะแล้วชีวิตรักวัยรุ่นของผมฯ แอนโทโลจี เล่ม 3 #3 [67]; วุ่นนัก บันทึกรักนักเขียนLN NOVEL เล่ม 1 #1 [67]; 29&JK แผนลับจับนายหน้ายักษ์รักสาว ม.ปลาย NOVEL เล่ม 4 #4 [83]; ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว NOVEL เล่ม 1 #1 [67]; คิริกะ นักสืบสภานักเรียน 3 (นิยาย) #3 [67]; PACK SET! แอ๊บแมนมาปิ๊งรัก MEN’S LIFE (1-4 จบ) [67]
+- cards: ขอต้อนรับสู่ห้องเรียนนิยม (เฉพาะ) ยอดคน ปี 2 เล่ม 1 #1 [83]; รักต่างขั้ว หัวใจนี้ไม่ขอแบ่งใคร เล่ม 1 #1 [67]; HINAKOU RELIEF CLUB ชมรมวัยซ่าไม่ว้าวุ่น 1 #1 [83]; ความลับของหัวใจ Hiren Trip 1 #1 [83]; เอาแล้วไง ยัยแฟนเก่าดันเป็นลูกสาวแม่ใหม่ เล่ม 1 #1 [67]; ขอต้อนรับสู่ห้องเรียนนิยม (เฉพาะ) ยอดคน เล่ม 2 #2 [67]
 
-> I found 6 books with a cover close to that. None has everything you described; the closest is "29&JK แผนลับจับนายหน้ายักษ์รักสาว ม.ปลาย NOVEL เล่ม 4" (5 of the 6 things you said about the cover). Check the covers on the cards. If it is none of them, tell me one more detail.
+> I found 6 books with a cover close to that. None has everything you described; the closest is "ขอต้อนรับสู่ห้องเรียนนิยม (เฉพาะ) ยอดคน ปี 2 เล่ม 1" (5 of the 6 things you said about the cover). Check the covers on the cards. If it is none of them, tell me one more detail.
 
 **Visitor:** not this one
 
 - tool `find_by_description` "(run by code)"
-- cards: ไม่ได้เจอกันตั้ง 10 ปี เจ้าเด็กแสบนี่ดันโตมาน่ารักเฉยเลย NOVEL เล่ม 1 #1 [67]; (นิยาย) คลาสยกตนข่มท่านของสาวปากแซ่บแกร่งเกินต้าน เรียนวันนี้พรุ่งนี้เห็นผล เล่ม 2 #2 [67]; หนุ่มขี้อายอย่างผมดันกลายเป็นที่รักของฝาแฝดไปซะได้ 02 #2 [50]; ห้องเรียนจารชน เล่ม 10 #10 [67]; Special Set ห้องเรียนจารชน เล่ม 12 #12 [67]; ไอดอลสาวสุดปังกับผมแต่งกันในเกมออนไลน์ NOVEL เล่ม 1 #1 [67]
+- cards: หมวดเตรียม 35 ล่าทรชนเวท NOVEL เล่ม 1 #1 [67]; Short Story Set เพื่อนสมัยเด็กที่เคยคิดว่าเป็นผู้ชายดันกลายเป็นสาวสวยในโรงเรียนใหม่ เล่ม 7 #7 [67]; ลุ้นหัวใจ รักข้างเดียว (เล่มเดียวจบ) [83]; วัดอุณหภูมิใจให้รู้ว่ารัก (เล่มเดียวจบ) [83]; คาโนะโกะกับความรักอลเวง 1 #1 [83]; ชีวิตตัวประกอบอย่างตูช่างอยู่ยากเมื่ออยู่ในโลกเกมจีบหนุ่ม 01 #1 [83]
 
-> I found 6 books with a cover close to that. None has everything you described; the closest is "ไม่ได้เจอกันตั้ง 10 ปี เจ้าเด็กแสบนี่ดันโตมาน่ารักเฉยเลย NOVEL เล่ม 1" (4 of the 6 things you said about the cover). Check the covers on the cards. If it is none of them, tell me one more detail.
+> I found 6 books with a cover close to that. None has everything you described; the closest is "ลุ้นหัวใจ รักข้างเดียว (เล่มเดียวจบ)" (5 of the 6 things you said about the cover). Check the covers on the cards. If it is none of them, tell me one more detail.
 
 **Visitor:** No, that's not it either
 
@@ -417,13 +417,13 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 - tool `find_by_description` {"description":"จำชื่อเรื่องไม่ได้ เป็นนิยายจีนย้อนยุค นางเอกปลอมตัวเป็นผู้ชายเข้าไปอยู่ในวัง","cover":null,"story":null,"item_type":"novel","genre":null}
 - cards: นางมารอย่างข้าตกอับมาเป็นคุณหนูป้อแป้; สามีในนาม (ซีรีส์ เธอสวย); นางรองสองวิญญาณ 3 ตอนญาติสาวตัวร้าย #3; เล่ห์รักวังต้องห้าม เล่ม 1-3 (จบ)
 
-> ฉันพบหนังสือ 4 เล่มที่อาจตรงกับคำอธิบายของคุณ ทั้งหมดนี้เป็นนิยายจีนย้อนยุคและมีเนื้อเรื่องเกี่ยวกับนางเอกที่ปลอมตัวเป็นผู้ชายเพื่อเข้าไปอยู่ในวัง โปรดตรวจสอบปกของเล่มที่คุณจำได้ เพื่อให้ฉันสามารถช่วยคุณหาได้แม่นยำขึ้น
+> ฉันพบหนังสือ 4 เล่มที่อาจตรงกับคำอธิบายของคุณ ทั้งหมดนี้เป็นนิยายจีนย้อนยุคและมีเนื้อเรื่องเกี่ยวกับนางเอกที่ปลอมตัวเป็นผู้ชายเพื่อเข้าไปอยู่ในวัง โปรดตรวจสอบปกของเล่มที่คุณจำได้เพื่อให้แน่ใจว่าเป็นเล่มนั้น คุณจำได้ว่าปกของเล่มนั้นเป็นอย่างไรหรือไม่?
 
 **Visitor:** ไม่ใช่เรื่องนี้ ลองหานิยายจีนที่นางเอกปลอมเป็นผู้ชายเรื่องอื่น
 
 - tool `find_by_description` {"description":"จำชื่อเรื่องไม่ได้ เป็นนิยายจีนย้อนยุค นางเอกปลอมตัวเป็นผู้ชายเข้าไปอยู่ในวัง ลองหานิยายจีนที่นางเอกปลอมเป็นผู้ชาย","cover":null,"story":null,"item_type":"novel","genre":null}
 
-> ฉันไม่พบนิยายจีนย้อนยุคที่นางเอกปลอมตัวเป็นผู้ชายอีกแล้ว นอกเหนือจากเรื่องที่คุณเคยบอกว่าไม่ใช่ โปรดบอกเพิ่มเติมว่าเป็นนิยายหรือมังงะ และช่วงเวลาที่ออกวางขายประมาณเมื่อใด หรือรายละเอียดเพิ่มเติมเกี่ยวกับปกหรือเนื้อเรื่อง จะช่วยให้ฉันหาได้แม่นยำขึ้น
+> ยังไม่มีนิยายจีนที่ตรงกับคำอธิบายที่คุณให้มาในแคตตาล็อก ลองบอกเพิ่มเติมว่าเป็นนิยายย้อนยุคหรือสมัยไหน หรือมีรายละเอียดเพิ่มเติมเกี่ยวกับปกหรือเรื่องราวได้ไหม?
 
 **Visitor:** ไม่เอา เคยอ่านแล้ว
 
@@ -435,16 +435,16 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 **Visitor:** จำชื่อเรื่องไม่ได้ เป็นไลท์โนเวล หน้าปกเป็นเด็กสาวผมแดงยาว ใส่เสื้อนักเรียนสีขาวกับกระโปรงสีเข้ม นั่งอยู่ ข้างๆ มีกีตาร์โปร่งวางพิงไว้
 
 - tool `find_by_description` "(run by code)"
-- cards: เพื่อนสาวของผมมาจากฟากฟ้าสนธยา (เล่มเดียวจบ) #1 [69]; ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 3 #3 [62]; ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว NOVEL เล่ม 11.5 #11.5 [62]; วุ่นนัก บันทึกรักนักเขียนLN NOVEL เล่ม 1 #1 [54]; MÄRCHEN MÄDCHEN สาวน้อยผู้พิทักษ์นิทานมนตรา NOVEL เล่ม 3 #3 [69]; นักสืบตายแล้ว เล่ม 4 #4 [54]
+- cards: เพื่อนสาวของผมมาจากฟากฟ้าสนธยา (เล่มเดียวจบ) #1 [77]; Complete Set สัมพันธ์ลับสัปดาห์ละครั้ง ~ความลับใต้ชายคาเดียวกันของสองเรา~ เล่ม 6 #6 [77]; ผู้ดูแลเด็กสาว 5 (ปกธรรมดา) #5 [77]; เพื่อนสมัยเด็กที่เคยคิดว่าเป็นผู้ชายดันกลายเป็นสาวสวยในโรงเรียนใหม่ เล่ม 7 #7 [69]; สัมพันธ์ลับสัปดาห์ละครั้ง ~ช่วงเวลาห้าพันเยนของสองเรา~ เล่ม 1 #1 [62]; อย่าห่วงเลยสาวน้อย โลกอยู่ในกำมือผมแล้ว! เล่ม 8 #8 [77]
 
-> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "เพื่อนสาวของผมมาจากฟากฟ้าสนธยา (เล่มเดียวจบ)" (มี 9 จาก 13 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
+> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "เพื่อนสาวของผมมาจากฟากฟ้าสนธยา (เล่มเดียวจบ)" (มี 10 จาก 13 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
 
 #### d_wings (right answer: ราชินีนักล่าค่าประสบการณ์ 1, Phoenix Next)
 
 **Visitor:** I can't remember the title. The cover has a woman with long white hair and big white wings, wearing a black dress and sitting on a dark throne with two people standing behind her.
 
 - tool `find_by_description` "(run by code)"
-- cards: กระบี่เทพสังหาร 6 #6 [43]; Unnamed memory เล่ม 3 #3 [57]; แม้ความตายก็มิอาจพรากเราสอง เล่ม 2 #2 [86]; ราชินีนักล่าค่าประสบการณ์ เล่ม 1 #1 [64]; เกิดใหม่เป็นนางร้าย จะเลือกทางไหนก็หายนะ เล่ม 3 #3 [79]; นางพญาท้ารบ รอบรีปริ้นต์ (ปี 2568) เล่ม 1-6 (หกเล่มจบ) [57]
+- cards: ราชินีนักล่าค่าประสบการณ์ เล่ม 1 #1 [79]; My Pet : แมวน้อยของนายท่าน เล่ม 2 (เล่มจบ) #2 [64]; แม้ความตายก็มิอาจพรากเราสอง เล่ม 2 #2 [86]; โลกหมื่นบุปผา เล่ม 1-2 (2 เล่มจบ) [57]; ศึกอสูรเหนือเทพ://บลัดไซน์ เล่ม 1 #1 [64]; Complete Set ราชินีนักล่าค่าประสบการณ์ เล่ม 5 #5 [64]
 
 > I found 6 books with a cover close to that. None has everything you described; the closest is "แม้ความตายก็มิอาจพรากเราสอง เล่ม 2" (12 of the 14 things you said about the cover). Check the covers on the cards. If it is none of them, tell me one more detail.
 
@@ -453,27 +453,27 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 **Visitor:** หานิยายเล่มหนึ่ง หน้าปกเป็นเด็กผู้หญิงผมสีเงินใส่หูกระต่าย ใส่เสื้อสูทสีแดง นั่งไขว่ห้างบนเก้าอี้ทำงานสีดำ
 
 - tool `find_by_description` "(run by code)"
-- cards: บิเบลีย บันทึกไขปริศนาแห่งร้านหนังสือ NOVEL เล่ม 1 #1 [50]; คิริกะ นักสืบสภานักเรียน 5 (นิยาย) #5 [58]; Beamer ผมบอกว่าอย่าบีม เล่ม 1 #1 [67]; ชีวิตไม่ต้องเด่น ขอแค่เป็นเทพในเงา เล่ม 6 #6 [50]; นี่เธอชอบหม่าม้า ไม่ใช่ลูกจ๋าหรอกเหรอ!? เล่ม 5 #5 [50]; เนื้อคู่ที่ฟ้าส่งมาคือน้องภรรยาของผม เล่ม 1 #1 [50]
+- cards: แมจิคัล★เอกซ์พลอเรอร์ เซียนเกมตัวฉกาจจุติมาผงาดในเกมจีบสาว เล่ม 8 #8 [92]; ผู้ดูแลเด็กสาว 6 (ปกพิเศษ แถม clear card 2 ใบ) #6 [58]; กลายเป็นคุณหนูตัวร้าย หนีตายพิษวิกฤตการเงิน NOVEL เล่ม 1 #1 [58]; คิริกะ นักสืบสภานักเรียน 3 (นิยาย) #3 [75]; บิเบลีย บันทึกไขปริศนาแห่งร้านหนังสือ NOVEL เล่ม 5 #5 [58]; คิริกะ นักสืบสภานักเรียน 5 (นิยาย) #5 [67]
 
-> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "Beamer ผมบอกว่าอย่าบีม เล่ม 1" (มี 8 จาก 12 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
+> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "แมจิคัล★เอกซ์พลอเรอร์ เซียนเกมตัวฉกาจจุติมาผงาดในเกมจีบสาว เล่ม 8" (มี 11 จาก 12 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
 
 #### d_dragon (right answer: บันทึกล่มอาณาจักรของซิลเวอเกียส 3, Luckpim)
 
 **Visitor:** จำชื่อไม่ได้ หน้าปกเป็นผู้ชายผมสีเงินหันข้าง ใส่เสื้อคลุมมีขนเฟอร์ ข้างหลังมีมังกรกับไฟไหม้
 
 - tool `find_by_description` "(run by code)"
-- cards: บันทึกล่มอาณาจักรของซิลเวอเกียส บุตรจอมมารลำดับ 7 (นิยาย) 03 #3 [43]; ดาบคลั่งทวงแค้น ?bel Blatt II – กองอัศวินแห่งราชาผู้ล่วงลับ เล่ม 01 #1 [43]
+- cards: บันทึกล่มอาณาจักรของซิลเวอเกียส บุตรจอมมารลำดับ 7 (นิยาย) 03 #3 [71]; หมาป่าค้ำบัลลังก์ เล่ม 3 #3 [71]; สำนักพยัคฆ์มังกร เล่ม 245 #245 [57]; หนึ่งความคิดนิจนิรันดร์ เล่ม 18 #18 [57]; The Priory of the Orange Tree อารามเวทมังกรไร้นาม เล่ม 1 #1 [57]; ราชินีนักล่าค่าประสบการณ์ เล่ม 3 #3 [71]
 
-> เจอ 2 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "บันทึกล่มอาณาจักรของซิลเวอเกียส บุตรจอมมารลำดับ 7 (นิยาย) 03" (มี 3 จาก 7 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
+> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "บันทึกล่มอาณาจักรของซิลเวอเกียส บุตรจอมมารลำดับ 7 (นิยาย) 03" (มี 5 จาก 7 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
 
 #### d_peace (right answer: โทระโดระ 4, JBOOK (no synopsis))
 
 **Visitor:** ตามหาไลท์โนเวลเก่าๆ หน้าปกเป็นเด็กผู้หญิงผมแดงชูสองนิ้ว ใส่ชุดนักเรียนเสื้อสีแดงกระโปรงสีน้ำเงิน จำชื่อเรื่องไม่ได้
 
 - tool `find_by_description` "(run by code)"
-- cards: วุ่นนัก บันทึกรักนักเขียนLN NOVEL เล่ม 1 #1 [43]; โทระโดระ ยายเสือใสกับนายหน้าโหด เล่ม 4 #4 [50]; กะแล้วชีวิตรักวัยรุ่นของผมฯ แอนโทโลจี เล่ม 3 #3 [36]; ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 3 #3 [29]; เมื่อคู่กัดตัวร้ายกลายเป็นภรรยาหวานใจ เล่ม 6 #6 [36]; ขาดคุณนางฟ้าข้างห้องไป ผมคงมีชีวิตต่อไปไม่ได้อีกแล้ว NOVEL เล่ม 1 #1 [36]
+- cards: SUZUMIYA HARUHI เล่ม 11 ตอน ความตกตะลึงของสึซึมิยะ ฮารุฮิ (ภาคปัจฉิมบท) (นิยาย) #11 [71]; เพื่อนพระเอกอย่างผมจะกลายเป็นหนุ่มสุดฮอตได้ยังไง? เล่ม 01 #1 [79]; โทระโดระ ยายเสือใสกับนายหน้าโหด เล่ม 4 #4 [57]; เอาแล้วไง ยัยแฟนเก่าดันเป็นลูกสาวแม่ใหม่ เล่ม 2 #2 [64]; น้องสาวเพื่อนตัวร้ายกับนายจืดจาง เล่ม 03 #3 [64]; SUZUMIYA HARUHI เล่ม 5 ตอน ความไม่สิ้นสุดของสึซึมิยะ ฮารุฮิ (นิยาย) #5 [64]
 
-> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "โทระโดระ ยายเสือใสกับนายหน้าโหด เล่ม 4" (มี 7 จาก 14 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
+> เจอ 6 เล่มที่ปกใกล้เคียงกับที่บอก แต่ไม่มีเล่มไหนตรงครบทุกอย่าง ใกล้ที่สุดคือ "เพื่อนพระเอกอย่างผมจะกลายเป็นหนุ่มสุดฮอตได้ยังไง? เล่ม 01" (มี 11 จาก 14 อย่างที่บอกเกี่ยวกับปก) ลองดูปกในการ์ดว่าใช่เล่มไหน ถ้ายังไม่ใช่ บอกรายละเอียดเพิ่มอีกสักอย่างได้
 
 #### d_phone (right answer: ห้ามปัดหน้าจอเด็ดขาด, Amarin)
 
@@ -482,7 +482,7 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 - tool `find_by_description` {"description":"จำชื่อเรื่องไม่ได้ เป็นนิยายสยองขวัญ นักศึกษาชายหายตัวไป เหลือไว้แค่มือถือเครื่องเดียวที่มีคำสาปกับความลับอยู่ข้างใน","cover":null,"story":null,"item_type":"novel","genre":"Horror"}
 - cards: ห้ามปัดหน้าจอเด็ดขาด สมาร์ตโฟนของนักศึกษาที่เสียชีวิตอย่างเป็นปริศนา; นาย…ความตายไม่มีชื่อ ตอนที่ 2 กับดักคนเป็น #2; แผนกอบกู้ชีวิตวัยรุ่นของนายมืดมน เล่ม 6 #6
 
-> ฉันพบหนังสือ 3 เล่มที่อาจตรงกับคำอธิบายของคุณ ทั้งหมดนี้เป็นนิยายสยองขวัญที่มีเนื้อเรื่องเกี่ยวกับนักศึกษาชายที่หายตัวไปและทิ้งไว้เพียงมือถือที่มีคำสาปหรือความลับอยู่ข้างใน โปรดตรวจสอบปกของเล่มที่คุณจำได้เพื่อให้แน่ใจว่าเป็นเล่มนั้น คุณจำได้ว่าปกของเล่มนั้นเป็นอย่างไรหรือมีลักษณะเฉพาะอะไรบ้างไหม?
+> ฉันพบหนังสือ 3 เล่มที่อาจตรงกับคำอธิบายของคุณ ทั้งหมดนี้เป็นนิยายสยองขวัญที่มีเนื้อเรื่องเกี่ยวกับนักศึกษาชายที่หายตัวไปและทิ้งไว้แค่มือถือเครื่องเดียว โปรดตรวจสอบปกของเล่มที่คุณจำได้เพื่อเลือกเล่มที่ถูกต้อง คุณจำได้ว่าปกของเล่มนั้นเป็นอย่างไรหรือไม่?
 
 #### d_maid (right answer: กลเกี้ยวดอกท้อ, Satapornbooks)
 
@@ -491,7 +491,7 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 - tool `find_by_description` {"description":"หานิยายจีนโบราณที่นางเอกเคยเป็นคุณหนูร่ำรวย แต่งงานหลายครั้งแต่ไม่เคยเข้าหอ แล้วตกอับไปเป็นสาวใช้บ้านแม่ทัพ สุดท้ายปลอมเป็นผู้ชายไปรบ จำชื่อเรื่องไม่ได้","cover":null,"story":null,"item_type":"novel","genre":null}
 - cards: กลเกี้ยวดอกท้อ; แม่ทัพขอแต่งงาน ชุดห้องหออลวน; นางมารอย่างข้าตกอับมาเป็นคุณหนูป้อแป้
 
-> ฉันพบนิยาย 3 เรื่องที่อาจตรงกับคำอธิบายของคุณ ทั้งหมดนี้เป็นนิยายประเภท "นิยายจีนโบราณ" ที่มีเนื้อเรื่องเกี่ยวกับนางเอกที่เคยเป็นคุณหนูร่ำรวย แต่งงานหลายครั้งแต่ไม่เคยเข้าหอ แล้วตกอับไปเป็นสาวใช้บ้านแม่ทัพ สุดท้ายปลอมเป็นผู้ชายไปรบ โปรดตรวจสอบปกของนิยายที่คุณจำไม่ได้เพื่อให้แน่ใจว่าเป็นเรื่องใด
+> ฉันพบนิยาย 3 เรื่องที่อาจตรงกับคำอธิบายของคุณ ทั้งหมดนี้เป็นนิยายจีนโบราณที่มีเนื้อเรื่องเกี่ยวกับนางเอกที่เคยเป็นคุณหนูร่ำรวย แต่งงานหลายครั้งแต่ไม่เคยเข้าหอ แล้วตกอับไปเป็นสาวใช้บ้านแม่ทัพ สุดท้ายปลอมเป็นผู้ชายไปรบ คุณสามารถตรวจสอบปกของแต่ละเล่มเพื่อเลือกได้เลย คุณรู้จักปกของเล่มที่คุณกำลังคิดถึงไหม?
 
 #### d_sister (right answer: ทัณฑ์กามเทพ, Bongkoch)
 
@@ -500,38 +500,33 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
 - tool `find_by_description` {"description":"จำชื่อเรื่องไม่ได้ นิยายรักไทย พระเอกรู้สึกผิดที่ทำให้น้องสาวตาย เลยช่วยนางเอกออกมาจากที่อโคจร แล้วพากันกลับไปฟื้นฟูที่ดินแห้งแล้งที่พ่อแม่ทิ้งไว้ให้","cover":null,"story":null,"item_type":"novel","genre":"Romance"}
 - cards: That’s Not My Name ลืม ลวง หลอก; ทัณฑ์กามเทพ
 
-> ฉันพบหนังสือสองเล่มที่อาจตรงกับคำอธิบายของคุณ ทั้งสองเล่มมีเนื้อเรื่องเกี่ยวกับการฟื้นฟูที่ดินแห้งแล้งที่พ่อแม่ทิ้งไว้ และมีองค์ประกอบของความรัก โปรดตรวจสอบปกของเล่มนี้ว่าตรงกับที่คุณจำได้หรือไม่: 
-> 
-> 1. **That’s Not My Name ลืม ลวง หลอก** โดย Satapornbooks - เรื่องย่อ: กลางดึกคืนหนึ่ง เด็กสาวคนหนึ่งฟื้นขึ้นมาในสภาพสะบักสะบอมริมถนนกลางป่า  
-> 2. **ทัณฑ์กามเทพ** โดย Bongkoch - เรื่องย่อ: …พลิกฟื้นแผ่นดินแห้งแล้งซึ่งเป็นมรดกชิ้นเดียวที่พ่อแม่เขาทิ้งไว้ใ…  
-> 
-> เล่มไหนตรงกับที่คุณจำได้?
+> พบหนังสือ 2 เรื่องที่อาจตรงกับคำอธิบายของคุณ ทั้งสองเรื่องมีเนื้อเรื่องเกี่ยวกับการฟื้นฟูที่ดินแห้งแล้งที่พ่อแม่ทิ้งไว้ แต่ไม่สามารถยืนยันได้ว่านั่นคือเรื่องที่คุณคิดถึง โปรดตรวจสอบปกของหนังสือเพื่อให้แน่ใจว่าเป็นเรื่องที่คุณต้องการ คุณจะเลือกปกไหนเป็นเรื่องที่ถูกต้อง?
 
 ## Raw numbers
 
 ```json
 {
- "date": "2026-12-26",
+ "date": "2026-12-28",
  "part": "both",
  "a": {
   "asks": 40,
   "cards": 240,
-  "big_two_share": 0.18055555555555555,
-  "big_two_share_all_asks": 0.1875,
-  "publishers": 27,
-  "publishers_all_asks": 27,
+  "big_two_share": 0.18981481481481483,
+  "big_two_share_all_asks": 0.19583333333333333,
+  "publishers": 26,
+  "publishers_all_asks": 26,
   "publishers_per_answer_median": 6,
   "full_answers_under_3_publishers": 1,
   "old_or_undated_share": 0.8425925925925926,
-  "dated_old_share": 0.17592592592592593,
+  "dated_old_share": 0.18518518518518517,
   "answers_with_an_old_series": 36,
-  "repeats_when_shown": 19,
+  "repeats_when_shown": 18,
   "repeats_when_rejected": 0,
   "score_present": 1,
   "score_sound": 1,
   "fit_share": 1,
-  "median_ms": 889.5,
-  "slowest_ms": 8345,
+  "median_ms": 931.5,
+  "slowest_ms": 7598,
   "errors": 0
  },
  "b": {
@@ -551,12 +546,12 @@ Titles are checked mechanically: bold, linked or quoted text looked up in the to
   "invented_links": 0,
   "descriptions_in_top_6": 8,
   "descriptions": 8,
-  "median_ms": 5311.5,
-  "slowest_ms": 21567,
-  "first_message_after_load_ms": 4278,
+  "median_ms": 5715,
+  "slowest_ms": 18721,
+  "first_message_after_load_ms": 4515,
   "denies_its_own_cards": 0,
   "errors": 0,
-  "score_present": 0.8860759493670886
+  "score_present": 0.8888888888888888
  }
 }
 ```

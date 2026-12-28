@@ -1,6 +1,7 @@
 /**
  * Series the visitor opened on this device, newest first (max 20). Never stored on the server: it only
- * leaves the device as the `p_viewed_series` argument of get_recommendations, and it is cleared on sign-out.
+ * leaves the device as the `p_viewed_series` argument of get_recommendations and with a question to Booky
+ * (ChatRequest.taste.viewed), and it is cleared on sign-out.
  */
 const KEY = 'bookshelf:recent-series:v1'
 const MAX = 20

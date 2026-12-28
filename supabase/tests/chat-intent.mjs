@@ -5,7 +5,7 @@ import http from 'node:http'
 import { NOW, S, fakeAnthropic, fakeDb, id, listen } from './chat-fakes.mjs'
 
 const core = (f) => import(new URL(`../functions/chat/core/${f}`, import.meta.url).href)
-const { readRefusal, readIntent, readClues, checkReading, askOne, readAboutCards, readPlotTitle, readWhoTitle, INTENT_SCHEMA, INTENT_NOTE } = await core('intent.ts')
+const { readRefusal, readIntent, readClues, readLengthDuel, checkReading, askOne, readAboutCards, readPlotTitle, readWhoTitle, INTENT_SCHEMA, INTENT_NOTE } = await core('intent.ts')
 const { validateRequest, MAX_REFS, MAX_TASTE } = await core('validate.ts')
 const { validateAppPath } = await core('routes.ts')
 const { runChat } = await core('loop.ts')
@@ -132,6 +132,9 @@ export async function intentTests(check) {
   check('publishers: a short name or a common word is one only next to a word that says so', !['มี Hachi ไหม', 'อยากอ่านเรื่องที่ตัวเอกนิสัยแจ่มใส', 'recommend an index of dexterity manga'].some(houseOf) && houseOf('แนะนำมังงะ ไม่เอา Luckpim') === null)
   const keptHouse = readIntent([u('แนะนำนิยายของ Punica หน่อย'), a('...'), u('ไม่ใช่ เอาเรื่องอื่น')], true, { houses: HOUSES })
   const otherHouse = readIntent([u('แนะนำนิยายของ Punica หน่อย'), a('...'), u('ไม่เอา เอาสำนักพิมพ์อื่น')], true, { houses: HOUSES })
+  const houseOnly = ['ขอของสำนักพิมพ์อื่น', 'มีของสำนักพิมพ์อื่นไหม', 'ไม่เอา เอาสำนักพิมพ์อื่น', 'from another publisher please'].map((t) => readIntent([u('มีนิยายวายแนะนำไหม'), a('...'), u(t)], true, { houses: HOUSES }))
+  check('"another publisher" alone leaves nothing for the model to read, and the genre stands', houseOnly.every((i) => i.sure && i.otherHouse && i.clues.genres.join() === "Boys' Love"), houseOnly.map((i) => [i.sure, i.otherHouse, i.clues.genres, i.words]))
+  check('…but another wish next to it is still read', !readIntent([u('มีนิยายวายแนะนำไหม'), a('...'), u('ขอของสำนักพิมพ์อื่นที่พระเอกเป็นหมอ')], true, { houses: HOUSES }).sure)
   check('publishers: kept over a refusal, dropped by "another publisher"', keptHouse.clues.publisher === 'Punica' && keptHouse.clues.itemType === 'novel' && otherHouse.clues.publisher === null && otherHouse.clues.itemType === 'novel', [keptHouse, otherHouse])
 
   // --- the model's reading, checked
@@ -236,6 +239,8 @@ export async function intentTests(check) {
   const elsewhere = await withOllama({}, chat([u('แนะนำแฟนตาซีหน่อย'), a('ลองดู'), u('ขอของสำนักพิมพ์อื่นบ้าง')], { shown: lastList }))
   check('"from another publisher": the same wish, none of the last publishers, nothing turned down', elsewhere.seeded?.name === 'recommend' && elsewhere.seeded.arguments.genres.join() === 'Fantasy' && elsewhere.cards.length > 0 && elsewhere.cards.every((x) => x.publisher !== 'Luckpim') && readRefusal('ขอของสำนักพิมพ์อื่นบ้าง')?.more === true, elsewhere.cards.map((x) => x.publisher))
   const age = (t) => readClues(t).clues.older
+  check('two titles compared by length are read, publishers are not', ['นารูโตะกับบลีชเรื่องไหนมีเล่มเยอะกว่า', 'One Piece หรือ Naruto เรื่องไหนยาวกว่ากัน', 'Which has more volumes, Naruto or Bleach?'].every((t) => readLengthDuel(t)?.titles.length === 2) && ['Phoenix Next กับ Luckpim เจ้าไหนมีหนังสือเยอะกว่ากัน', 'เรื่องไหนสั้นกว่า', 'ขอเรื่องที่ยาวกว่านี้'].every((t) => readLengthDuel(t) === null))
+  check('"old school" is an age, not the genre School', !readClues('old school romance manga').clues.genres.includes('School') && readClues('school romance manga').clues.genres.includes('School'), readClues('old school romance manga').clues)
   check('old books: read as a wish, "too old" and an old man are not one', ['แนะนำมังงะเก่าๆ คลาสสิกหน่อย', 'การ์ตูนตลกรุ่นเก่า', 'some older romance manga'].every(age) && !['เก่าไปหน่อย', 'an old man on the cover'].some(age))
   const oldDb = fakeDb({ more: [{ id: id(700), title: 'OLD ONE', genre_names: ['Fantasy'], latest: '2009-05-01' }] })
   const olds = await runTool('recommend', { like: [], genres: ['Fantasy'], item_type: null, completed_only: false, max_volumes: null, publisher: null }, { db: oldDb, userId: null, today: '2026-12-22', lang: 'th', wantOlder: true })

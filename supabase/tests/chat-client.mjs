@@ -25,6 +25,7 @@ const timers = new Map()
 let timer = 0
 globalThis.window = { addEventListener() {}, setTimeout: (fn) => (timers.set(++timer, fn), timer), clearTimeout: (n) => timers.delete(n), matchMedia: () => ({ matches: false }) }
 globalThis.localStorage = storage()
+globalThis.window.localStorage = globalThis.localStorage
 globalThis.sessionStorage = storage()
 globalThis.requestAnimationFrame = (fn) => setTimeout(fn, 0)
 globalThis.cancelAnimationFrame = clearTimeout
@@ -93,6 +94,15 @@ check('a refusal turns the last cards down, with its reason', ids(r.rejected).jo
 s.clearChat()
 r = await say('แนะนำมังงะแฟนตาซีหน่อย')
 check('…in that conversation only: it covers the whole reply and cannot be undone elsewhere', !r.rejected, r.rejected)
+
+localStorage.setItem('bookshelf:recent-series:v1', JSON.stringify([id(8), 'junk', id(9)]))
+r = await say('แนะนำอะไรก็ได้')
+check('series opened on this device go with the question', r.taste?.viewed?.join() === [id(8), id(9)].join() && r.taste.liked.length === 0, r.taste)
+localStorage.removeItem('bookshelf:recent-series:v1')
+r = await say('แนะนำอะไรก็ได้')
+check('…and are gone once the list is cleared', !r.taste, r.taste)
+s.clearChat()
+r = await say('แนะนำมังงะแฟนตาซีหน่อย')
 
 console.log('== C2. Pressed')
 s.vote(lastReply(), 'down', card(1))

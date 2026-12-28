@@ -307,7 +307,7 @@ console.log('== 6. supabaseDb: the new reads')
 
   client = stub((req) => ({ data: req.in[1].map((s) => ({ id: s, series_type: 'manga', completion_status: 'ongoing', publisher_id: null, genre_names: null, author_names: ['A'], regular_volume_count: '7', special_volume_count: null, merchandise_count: 2, latest_publication_date: '2026-01-01' })), error: null }))
   const signals = await supabaseDb(client, null).seriesSignals(ids(400))
-  check('seriesSignals: 400 ids in slices of 150 from series_overview, numbers and lists normalised', signals.length === 400 && client.requests.map((r) => r.in[1].length).join() === '150,150,100' && client.requests.every((r) => r.table === 'series_overview' && !/description|cover_url|title/.test(r.columns)) && signals[0].regular_volume_count === 7 && signals[0].special_volume_count === 0 && Array.isArray(signals[0].genre_names))
+  check('seriesSignals: 400 ids in slices of 150 from series_overview, numbers and lists normalised', signals.length === 400 && client.requests.map((r) => r.in[1].length).join() === '150,150,100' && client.requests.every((r) => r.table === 'series_overview' && !/description|cover_url|original_title/.test(r.columns)) && signals[0].regular_volume_count === 7 && signals[0].special_volume_count === 0 && Array.isArray(signals[0].genre_names))
 
   client = stub((req) => {
     if (req.table === 'merchandise') return { data: [{ series_id: id(1) }, { series_id: id(1) }, { series_id: id(2) }, { series_id: null }], error: null }
@@ -384,7 +384,8 @@ const sound = (m) => !!m && Number.isInteger(m.score) && total(m.parts.map((p) =
 {
   const all = { request: 0.5, taste: 0.5, catalog: 0.5, fresh: 1 }
   check('all four parts: 60, 20, 10, 10', JSON.stringify(matchOf(all).parts.map((p) => [p.key, p.max])) === '[["request",60],["taste",20],["catalog",10],["fresh",10]]')
-  check('nothing asked for: no match at all', matchOf({ ...all, request: null }) === null)
+  check('nothing asked for and no taste known: no match at all', matchOf({ ...all, request: null, taste: null }) === null)
+  check('nothing asked for: the taste stands in for the request', JSON.stringify(matchOf({ ...all, request: null }).parts.map((p) => [p.key, p.max])) === '[["taste",75],["catalog",12],["fresh",13]]', matchOf({ ...all, request: null }))
   let ok = true
   let n = 0
   for (const taste of [null, 0, 0.33, 0.5, 1]) for (const catalog of [null, 0, 0.17, 0.5, 0.996]) for (const fresh of [null, 0, 1]) for (let request = 0; request <= 1; request += 0.07) {
@@ -508,7 +509,36 @@ console.log('== 10. Shown, rejected, taste, story')
   }
 
   const taste = await call(fakeDb(), {}, { taste: { liked: [S.witch], disliked: [] } })
-  check('taste without a request still gives no match', taste.cards.every((c) => c.match === undefined))
+  check('nothing asked for: picks close to what they liked, scored by that, without the liked one itself', taste.cards.length > 0 && taste.cards.every((c) => sound(c.match) && c.match.parts[0].key === 'taste' && c.id !== S.witch), taste.cards.map((c) => c.match))
+  check('…and the model is told why, but no titles', /has, wants or opened/.test(taste.result.note) && !/WITCH/i.test(taste.result.note), taste.result.note)
+  const onlyDown = await call(fakeDb(), {}, { taste: { liked: [], disliked: [S.witch] } })
+  check('only a dislike known and nothing asked for: no match', onlyDown.cards.every((c) => c.match === undefined))
+
+  // Owned, wanted and opened, each on its own.
+  const inFantasy = (await call(fakeDb(), ask, { shown: [] })).cards.map((c) => c.id)
+  const target = inFantasy[inFantasy.length - 1]
+  const nearestStory = (seeds, ids) => new Map(ids.filter((x) => x !== seeds[0]).map((x) => [x, { seed: seeds[0], value: x === target ? 1 : 0.2 }]))
+  const shelfDb = (shelf) => Object.assign(fakeDb(), { shelfSeriesIds: async () => ({ owned: [], want: [], ...shelf }) })
+  for (const [label, db, ctx, words] of [
+    ['owned', shelfDb({ owned: [S.long] }), { userId: 'u' }, 'ที่คุณมี'],
+    ['wanted', shelfDb({ want: [S.long] }), { userId: 'u' }, 'ที่คุณอยากได้'],
+    ['opened', fakeDb(), { taste: { liked: [], disliked: [], viewed: [S.long] } }, 'ที่คุณเคยเปิดดู'],
+  ]) {
+    const r = await call(db, ask, { shown: [], nearestStory, ...ctx })
+    const note = r.cards[0].match.parts.find((p) => p.key === 'taste')?.note ?? ''
+    check(`${label}: the series with the closest story comes first and its card says why`, r.cards[0].id === target && note.includes(words) && r.cards.every((c) => sound(c.match)), [r.cards.map((c) => c.match.score), note])
+    check(`…${label}: equal fits no longer share one score`, new Set(r.cards.map((c) => c.match.score)).size > 1, r.cards.map((c) => c.match.score))
+  }
+  // Two very different series: S.long's kind scores higher everywhere, S.witch's must still get its share.
+  const all = fakeDb().catalog.series.map((x) => x.id)
+  const twoSeeds = (seeds, ids) => new Map(ids.map((x) => (all.indexOf(x) % 2 ? [x, { seed: S.long, value: 1 }] : [x, { seed: S.witch, value: 0.7 }])))
+  const both = await call(fakeDb(), {}, { shown: [], taste: { liked: [], disliked: [], viewed: [S.long, S.witch] }, nearestStory: twoSeeds })
+  const ofWitch = both.cards.filter((c) => all.indexOf(c.id) % 2 === 0).length
+  check('nothing asked for: two different tastes share the list', both.cards.length === 6 && ofWitch >= 2 && ofWitch <= 4, both.cards.map((c) => [c.title, c.match.score]))
+  const wants = await call(shelfDb({ want: [inFantasy[0]], owned: [inFantasy[1]] }), ask, { shown: [], userId: 'u' })
+  check('what they have or want already is not suggested to them', !wants.cards.some((c) => c.id === inFantasy[0] || c.id === inFantasy[1]), wants.cards.map((c) => c.title))
+  const brokenNear = await call(fakeDb(), ask, { shown: [], taste: { liked: [S.long], disliked: [] }, nearestStory: () => { throw new Error('x') } })
+  check('a story comparison that fails leaves genres and authors', brokenNear.cards.length === 6 && brokenNear.cards.every((c) => sound(c.match)))
   const liked = await call(fakeDb(), ask, { shown: [], taste: { liked: [S.witch], disliked: [id(200)] } })
   check('taste: its part is there and the match stays sound', liked.cards.every((c) => sound(c.match) && c.match.parts.find((p) => p.key === 'taste')?.max === 20), liked.cards[0].match)
   check('…and it is not told to the model', !/taste|ชอบ/.test(JSON.stringify(liked.result)))

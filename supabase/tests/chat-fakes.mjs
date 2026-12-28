@@ -260,8 +260,9 @@ export function fakeDb(options = {}) {
         })
         .slice(0, limit)
     },
-    async ownedSeriesIds() {
-      return [...new Set(Object.entries(collection).filter(([, st]) => st === 'owned').map(([bookId]) => cat.books.find((x) => x.id === bookId).series_id))]
+    async shelfSeriesIds() {
+      const of = (status) => [...new Set(Object.entries(collection).filter(([, st]) => st === status).map(([bookId]) => cat.books.find((x) => x.id === bookId).series_id))]
+      return { owned: of('owned'), want: of('want') }
     },
     async seriesSignals(ids) {
       return ids.map((i) => cat.series.find((s) => s.id === i)).filter(Boolean).map(overview)

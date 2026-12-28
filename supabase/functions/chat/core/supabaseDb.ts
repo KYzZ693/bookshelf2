@@ -33,7 +33,7 @@ const OVERVIEW_COLUMNS =
   'id, title, original_title, description, cover_url, series_type, completion_status, publisher_id, publisher_name, genre_names, regular_volume_count, special_volume_count, merchandise_count, latest_publication_date, author_names, illustrator_names, translator_names'
 /** What recommend scores by: no description, cover or titles, so a few hundred rows stay small and fast. */
 const SIGNAL_COLUMNS =
-  'id, series_type, completion_status, publisher_id, genre_names, author_names, regular_volume_count, special_volume_count, merchandise_count, latest_publication_date'
+  'id, title, series_type, completion_status, publisher_id, genre_names, author_names, regular_volume_count, special_volume_count, merchandise_count, latest_publication_date'
 /** PostgREST returns at most this many rows per request on the hosted project. */
 const PAGE = 1000
 /** Ids go in the URL: this many uuids stay well under the gateway's URL limit. */
@@ -334,10 +334,12 @@ export function supabaseDb(client: SupabaseClient, userId: string | null): Db {
       return rows.map((r): CollectionEntryRow => ({ ...(r as unknown as CollectionEntryRow), volume_number: num(r.volume_number) }))
     },
 
-    async ownedSeriesIds() {
-      if (!userId) return []
-      const rows = unwrap<{ series_id: string }[]>(await client.from('my_collection').select('series_id').eq('status', 'owned').limit(2000)) ?? []
-      return [...new Set(rows.map((r) => r.series_id))]
+    async shelfSeriesIds() {
+      if (!userId) return { owned: [], want: [] }
+      const rows = unwrap<{ series_id: string; status: string }[]>(await client.from('my_collection').select('series_id, status').order('created_at', { ascending: false }).limit(2000)) ?? []
+      const of = (status: string) => [...new Set(rows.filter((r) => r.status === status && r.series_id).map((r) => r.series_id))]
+      const owned = of('owned')
+      return { owned, want: of('want').filter((id) => !owned.includes(id)) }
     },
 
     async seriesSignals(ids) {
