@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useRef, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useDeferredValue, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { AlertCircle, BookOpen, CornerDownLeft, Search, ShieldCheck, X } from 'lucide-react'
@@ -10,11 +10,18 @@ import { Skeleton, SkeletonShelf } from '@/components/ui/Skeleton'
 import { LazyMount } from '@/components/ui/LazyMount'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Button } from '@/components/ui/Button'
-import { PublisherShelf } from '@/components/home/PublisherShelf'
 import { AskHomeEntry } from '@/components/chat/AskEntry'
+import { ShelfPlaceholder } from '@/components/home/ShelfPlaceholder'
 import { openLogin } from '@/components/auth/openLogin'
 import { heroSearchVisible } from '@/lib/heroSearch'
 import { cn, errorMessage } from '@/lib/utils'
+import { RecentSearchField } from '@/components/search/RecentSearches'
+import { useRecentSearches } from '@/hooks/useRecentSearches'
+
+// The publisher shelf is its own chunk, fetched as soon as this page's code runs; a same-size placeholder
+// holds its place meanwhile, so nothing below it moves.
+const shelfChunk = import('@/components/home/PublisherShelf')
+const PublisherShelf = lazy(() => shelfChunk.then((m) => ({ default: m.PublisherShelf })))
 
 const GROUPINGS: { value: ShelfGrouping; label: string }[] = [
   { value: 'author', label: 'Author' },
@@ -75,7 +82,7 @@ export default function HomePage() {
         </div>
       ) : (
         <>
-          <div className="flex flex-col gap-3 border-t border-line px-4 pt-6 sm:px-6 lg:flex-row lg:items-center sm:justify-between lg:px-8">
+          <div className="flex flex-col gap-3 border-t border-line px-4 pt-6 sm:px-6 sm:pt-8 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <h2 className={sectionTitle}>Browse by genre</h2>
             <div className="flex items-center gap-3">
               <span id="group-label" className="shrink-0 text-sm text-muted">
@@ -165,6 +172,7 @@ function Intro() {
   const navigate = useNavigate()
   const [q, setQ] = useState('')
   const formRef = useRef<HTMLFormElement>(null)
+  const { record: recordSearch } = useRecentSearches()
   const name = profile?.display_name || profile?.username
   const publisherCount = publishers?.filter(hasSeries).length
 
@@ -182,6 +190,7 @@ function Intro() {
 
   function search(term: string) {
     const t = term.trim()
+    recordSearch(t)
     navigate(t ? `/search?q=${encodeURIComponent(t)}` : '/search')
   }
 
@@ -191,13 +200,13 @@ function Intro() {
   }
 
   const link = 'font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent tabular-nums'
-  const example = 'inline-flex min-h-9 items-center px-0.5 font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent'
+  const example = 'inline-flex min-h-8 items-center px-0.5 font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent'
 
   return (
     <section className="pt-5 sm:pt-9" aria-labelledby="home-title">
-      <div className="grid gap-4 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-end lg:gap-6 lg:px-8">
+      <div className="grid gap-4 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-end lg:gap-10 lg:px-8">
         <div className="min-w-0">
-          <h1 id="home-title" className="font-serif text-[2rem] leading-[1.3] text-ink sm:text-[2.5rem]">
+          <h1 id="home-title" className="font-serif text-[2rem] leading-[1.25] text-ink sm:text-[2.5rem] sm:leading-[1.3]">
             {initializing ? <Skeleton className="h-10 w-72" /> : user ? `${greeting()}${name ? `, ${name}` : ''}` : 'Manga, light novels and collectibles'}
           </h1>
           <div className="mt-1.5 min-h-6 text-[15px] leading-relaxed text-muted">
@@ -210,7 +219,7 @@ function Intro() {
                 to mark what you own<span className="hidden sm:inline"> and what you want</span>.
               </p>
             ) : stats.isPending ? (
-              <Skeleton className="h-5 w-72" />
+              <Skeleton className="h-5 w-64" />
             ) : (stats.data?.owned_count ?? 0) + (stats.data?.want_count ?? 0) === 0 ? (
               <p>Your shelf is empty. Open any volume and mark it Owned or Want.</p>
             ) : (
@@ -230,35 +239,38 @@ function Intro() {
 
         <div className="min-w-0">
           <form ref={formRef} role="search" onSubmit={submit}>
-            <div className="relative flex h-13 items-center rounded-xl border border-line bg-surface text-muted focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15">
-              <Search className="pointer-events-none absolute left-4 size-5" aria-hidden />
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                type="search"
-                name="q"
-                enterKeyHint="search"
-                autoComplete="off"
-                placeholder="Title, volume, author or publisher…"
-                aria-label="Search the catalog"
-                className="h-full min-w-0 flex-1 bg-transparent pr-2 pl-12 text-base text-ink serif-placeholder placeholder:text-faint focus:outline-none [&::-webkit-search-cancel-button]:hidden"
-              />
-              {q && (
-                <>
-                  <span className="mr-1 hidden h-7 items-center gap-1 rounded-md border border-line px-2 text-xs whitespace-nowrap text-muted sm:inline-flex" aria-hidden>
-                    Enter <CornerDownLeft className="size-3" />
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQ('')}
-                    className="mr-1 grid size-10 shrink-0 place-items-center rounded-full hover:bg-surface-2 hover:text-ink"
-                    aria-label="Clear search text"
-                  >
-                    <X className="size-4" aria-hidden />
-                  </button>
-                </>
-              )}
-            </div>
+            {/* While the box is focused and empty, recent searches float under it. */}
+            <RecentSearchField empty={q === ''} onPick={(picked) => navigate(`/search?q=${encodeURIComponent(picked)}`)}>
+              <div className="relative flex h-13 items-center rounded-xl border border-line bg-surface text-muted focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/15">
+                <Search className="pointer-events-none absolute left-4 size-5" aria-hidden />
+                <input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  type="search"
+                  name="q"
+                  enterKeyHint="search"
+                  autoComplete="off"
+                  placeholder="Title, volume, author or publisher…"
+                  aria-label="Search the catalog"
+                  className="h-full min-w-0 flex-1 bg-transparent pr-2 pl-12 text-base text-ink serif-placeholder placeholder:text-faint focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                />
+                {q && (
+                  <>
+                    <span className="mr-1 hidden h-7 items-center gap-1 rounded-md border border-line px-2 text-xs whitespace-nowrap text-muted sm:inline-flex" aria-hidden>
+                      Enter <CornerDownLeft className="size-3" />
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQ('')}
+                      className="mr-1.5 grid size-10 shrink-0 place-items-center rounded-full hover:bg-surface-2 hover:text-ink"
+                      aria-label="Clear search text"
+                    >
+                      <X className="size-4" aria-hidden />
+                    </button>
+                  </>
+                )}
+              </div>
+            </RecentSearchField>
           </form>
           <p className="mt-1 hidden text-[13px] text-muted sm:block">
             Try{' '}
@@ -275,7 +287,9 @@ function Intro() {
         </div>
       </div>
 
-      <PublisherShelf />
+      <Suspense fallback={<ShelfPlaceholder />}>
+        <PublisherShelf />
+      </Suspense>
     </section>
   )
 }

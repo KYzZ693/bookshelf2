@@ -6,6 +6,7 @@ import { prefetchSeries } from '@/api/catalog'
 import type { SeriesHit } from '@/api/search'
 import { CoverImage } from '@/components/CoverImage'
 import { Highlight } from '@/components/search/Highlight'
+import { MatchedName } from '@/components/search/MatchedName'
 import { useHoverIntent } from '@/hooks/useHoverIntent'
 import { preloadSeriesPage } from '@/lib/preload'
 import { cn, formatVolume } from '@/lib/utils'
@@ -67,6 +68,7 @@ export const SeriesResultCard = memo(function SeriesResultCard({
           <h3 className="line-clamp-2 text-[13px] leading-[1.5] font-semibold text-ink group-hover:text-accent">
             {query ? <Highlight text={hit.title} query={query} /> : hit.title}
           </h3>
+          {query && <MatchedName seriesId={hit.series_id} title={hit.title} originalTitle={hit.original_title} query={query} />}
           <p className="text-xs leading-[1.5] font-medium text-ink tabular-nums">{count}</p>
           {(hit.publisher_name || finished) && (
             <p className="flex items-center gap-1.5 text-xs leading-[1.5] text-muted">

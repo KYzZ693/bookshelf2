@@ -72,7 +72,7 @@ export function Navbar() {
                 heroSearch && 'pointer-events-none opacity-0',
               )}
             >
-              <QuickSearch className="lg:w-60" />
+              <QuickSearch className="lg:w-60 xl:w-80" />
             </div>
           )}
           <AskButton />

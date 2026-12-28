@@ -3,7 +3,10 @@ import { supabase } from '@/lib/supabase'
 import { unwrap } from '@/lib/utils'
 import { useAuth } from '@/contexts/AuthContext'
 import type { CollectionStatus, CompletionStatus, EditionType, ItemCategory, SearchRow } from '@/types/db'
+import { MIN_QUERY_LENGTH, splitVolumeQuery } from '@/lib/searchText'
 import { qk } from './keys'
+
+export { MIN_QUERY_LENGTH }
 
 export interface SearchParamsState {
   q: string
@@ -73,9 +76,6 @@ export function countActiveFilters(s: SearchParamsState) {
 }
 
 const nullIfEmpty = <T,>(a: T[]) => (a.length ? a : null)
-
-/** One letter matches nearly everything, so the database waits for a second one. */
-export const MIN_QUERY_LENGTH = 2
 
 /** One series in the results: how many of its volumes matched, and its best match. */
 export interface SeriesHit {
@@ -191,15 +191,9 @@ async function runSeriesSearch(p: SearchParamsState, limit: number, signal?: Abo
   }
 }
 
-const VOLUME_AT_END = /^(.*?)\s*(?:(?:เล่มที่|เล่ม|volume|vol\.?|v\.?|no\.?|#)\s*)?(\d{1,3}(?:\.\d)?)\s*$/
-
 /** The volume number a query ends in ("witch watch 3" -> 3), read the way search_books reads it. */
 export function parseVolumeQuery(q: string): number | null {
-  const v = q.trim().toLowerCase().slice(0, 100)
-  if (!v || /^[0-9x-]{10,17}$/.test(v)) return null // an ISBN is not a volume number
-  const m = VOLUME_AT_END.exec(v)
-  if (!m || m[1].trim().length < 2) return null
-  return Number(m[2])
+  return splitVolumeQuery(q).volume
 }
 
 /**

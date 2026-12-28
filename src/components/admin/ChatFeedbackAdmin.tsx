@@ -339,7 +339,7 @@ function OverTime({ buckets, unit }: { buckets: TimeBucket[]; unit: FeedbackSumm
                 <p className="text-muted">{bucketLabel(current, unit)}</p>
                 {(['up', 'down'] as const).map((v) => (
                   <p key={v} className="mt-1 flex items-center gap-1.5">
-                    <span className={cn('h-0.5 w-3', v === 'up' ? UP_FILL : DOWN_FILL)} />
+                    <span className={cn('h-0.5 w-4', v === 'up' ? UP_FILL : DOWN_FILL)} />
                     <strong className="font-semibold text-ink tabular-nums">{current[v].toLocaleString()}</strong>
                     <span className="text-muted">{VERDICT_LABEL[v]}</span>
                   </p>
@@ -397,7 +397,7 @@ function Reasons({ reasons }: { reasons: FeedbackSummary['reasons'] }) {
               <span className="text-ink">{REASON_LABEL[r.reason] ?? r.reason}</span>
               <span className="mt-1 flex items-center gap-2">
                 <span
-                  className={cn('h-2.5 rounded-r-[4px]', DOWN_FILL)}
+                  className={cn('h-2.5 rounded-r-sm', DOWN_FILL)}
                   style={{ width: `calc((100% - 3.5rem) * ${r.count / max})` }}
                   aria-hidden
                 />
@@ -529,7 +529,7 @@ function NoteRow({ row }: { row: FeedbackRow }) {
   const Icon = row.verdict === 'up' ? ThumbsUp : ThumbsDown
   return (
     <li className="px-3 py-3 sm:px-4">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5 font-medium text-ink">
           <Icon className="size-3.5" aria-hidden />
           {VERDICT_LABEL[row.verdict]}
@@ -552,13 +552,13 @@ function NoteRow({ row }: { row: FeedbackRow }) {
         </p>
       )}
       {row.note && (
-        <p dir="auto" className="mt-1.5 text-sm break-words whitespace-pre-wrap text-ink">
+        <p dir="auto" className="mt-1.5 text-sm break-words whitespace-pre-line text-ink">
           {row.note}
         </p>
       )}
       <details className="mt-1.5 text-sm">
         <summary className="w-fit cursor-pointer py-1 text-xs text-muted hover:text-ink">Question and reply</summary>
-        <div className="mt-1 space-y-2 rounded-xl bg-surface-2 p-3 break-words whitespace-pre-wrap text-ink">
+        <div className="mt-1 space-y-2 rounded-xl bg-surface-2 p-3 break-words whitespace-pre-line text-ink">
           <p className="text-xs text-muted">Question</p>
           <p dir="auto">{row.question}</p>
           <p className="text-xs text-muted">Booky’s reply</p>

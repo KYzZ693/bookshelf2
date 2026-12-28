@@ -6,7 +6,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = process.env.SUPABASE_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MIG = path.join(ROOT, 'migrations');
@@ -1484,6 +1484,232 @@ async function main() {
     r = await err(`select * from public.get_recent_additions()`);
     check('9. get_recent_additions is unchanged (anon still denied)', !r.ok && /permission denied/i.test(r.message), r.message ?? r.rows?.length);
     await reset();
+  }
+
+  // -------------------------------------------------------------------------
+  console.log('== 21. hidden search names (series_search_names, search_norm, 20261210000100)');
+  await reset();
+  {
+    // Sections 18-20 re-run older migrations (their own re-runnable checks), which puts the older search_books
+    // back. In production this migration is the newest: run it again, as the last word.
+    await db.exec(fs.readFileSync(path.join(MIG, '20261210000100_series_search_names.sql'), 'utf8'));
+    r = await one(`select public.search_norm('Yūsha') a, public.search_norm('Yûsha') b, public.search_norm('ＹŪＳＨＡ') c,
+                          public.search_norm('Ōkami to Kōshinryō') d, public.search_norm('薬屋のひとりごと') e,
+                          public.search_norm('ร้านขายยา') f, public.search_norm('ｶﾞﾝﾀﾞﾑ') g, public.search_norm(null) h`);
+    check('search_norm: macrons, circumflexes and full-width Latin fold; Thai and Japanese stay',
+      r.a === 'yusha' && r.b === 'yusha' && r.c === 'yusha' && r.d === 'okami to koshinryo' && r.e === '薬屋のひとりごと' && r.f === 'ร้านขายยา' && r.g === 'ガンダム' && r.h === null, r);
+    r = await one(`select p.provolatile, p.proconfig from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'search_norm'`);
+    check('search_norm is immutable with no SET clause (inlinable, indexable)', r.provolatile === 'i' && r.proconfig === null, r);
+
+    const lantern = (await one(`select id from public.series where title = 'The Lantern Keeper of Ashvale'`)).id;
+    const before = {
+      series: await q(`select series_id, score, match_count, best_book_id from public.search_series('lantern')`),
+      books: await q(`select kind, id, score from public.search_books('lantern keeper 2', p_limit => 200)`),
+      none: await q(`select series_id from public.search_series('moribito')`),
+    };
+    check('before any name is loaded, the hidden name finds nothing', before.none.length === 0, before.none.length);
+
+    // RLS: public read, admin-only writes
+    const ins = `insert into public.series_search_names (series_id, name, lang, source, source_url) values ($1, $2, $3, 'test', 'https://example.test/x')`;
+    await asRole('anon', null);
+    r = await err(ins, [lantern, 'anon name', 'en']); check('anon cannot insert a search name', !r.ok, r.message);
+    await asRole('authenticated', B);
+    r = await err(ins, [lantern, 'non-admin name', 'en']); check('non-admin cannot insert a search name', !r.ok, r.message);
+    await asRole('authenticated', A);
+    r = await err(ins, [lantern, '灯火の守り人', 'ja']); check('admin can insert a search name', r.ok, r.message);
+    await reset();
+    await q(ins, [lantern, 'Tōka no Moribito', 'ja-Latn']);
+    await q(ins, [lantern, 'Guardian of the Lamp', 'en']);
+    await q(ins, [lantern, 'ผู้พิทักษ์โคมไฟ', 'th']);
+    r = await err(ins, [lantern, 'guardian OF the lamp', 'en']); check('the same name twice for one series is refused (case-insensitive)', !r.ok && r.code === '23505', r.message);
+    r = await err(ins, [lantern, 'x', 'ko']); check('an unknown language is refused', !r.ok && r.code === '23514', r.message);
+    r = await err(ins, [lantern, '', 'en']); check('an empty name is refused', !r.ok && r.code === '23514', r.message);
+    r = await err(`insert into public.series_search_names (series_id, name, lang, source) select $1, 'Guardian of the Lamp', 'en', 'test' on conflict do nothing`, [lantern]);
+    check('the loader\'s "on conflict do nothing" skips a name that is already there', r.ok && r.affected === 0, r.ok ? { affected: r.affected } : r.message);
+    await asRole('authenticated', B);
+    r = await err(`update public.series_search_names set name = 'hacked'`); check('non-admin update changes 0 rows', r.ok && r.affected === 0, r.ok ? { affected: r.affected } : r.message);
+    r = await err(`delete from public.series_search_names`); check('non-admin delete removes 0 rows', r.ok && r.affected === 0, r.ok ? { affected: r.affected } : r.message);
+
+    for (const role of ['anon', 'authenticated']) {
+      await asRole(role, role === 'anon' ? null : B);
+      r = await err(`select count(*)::int n from public.series_search_names`);
+      check(`[${role}] can read the names`, r.ok && r.rows[0].n === 4, r.rows ?? r.message);
+      const found = async (query) => (await err(`select * from public.search_series($1)`, [query]));
+      const finds = [
+        ['kanji, 2 characters', '灯火'], ['kana + kanji inside the name', 'の守り'], ['the whole Japanese name', '灯火の守り人'],
+        ['romaji without the macron', 'toka no moribito'], ['romaji with the macron', 'Tōka no Moribito'], ['romaji with a circumflex', 'tôka no'],
+        ['full-width romaji', 'ＴＯＫＡ　ｎｏ'.replace('　', ' ')], ['English', 'guardian of the lamp'], ['Thai', 'ผู้พิทักษ์'],
+        ['a typo in the romaji', 'toka no moribto'], ['a typo in the Japanese', '灯火の守リ人'],
+      ];
+      for (const [label, query] of finds) {
+        r = await found(query);
+        check(`[${role}] series: ${label} ("${query}") finds the series, shown under its own title`,
+          r.ok && r.rows.some(x => x.series_id === lantern && x.title === 'The Lantern Keeper of Ashvale'), r.ok ? r.rows.map(x => [x.title, x.score]) : r.message);
+      }
+      r = await found('moribito');
+      const hit = r.rows?.find(x => x.series_id === lantern);
+      check(`[${role}] series: a name match scores like original_title (0.8 x 0.85)`, r.ok && hit && Math.abs(Number(hit.score) - 0.68) < 0.001 && Number(hit.match_count) === lanternVols.length + (await one(`select count(*)::int n from public.books where series_id = $1 and edition_type <> 'regular'`, [lantern])).n, hit);
+      r = await found('guardian of the lamp');
+      check(`[${role}] series: the whole name scores 1.0 x 0.85`, r.ok && Math.abs(Number(r.rows[0]?.score) - 0.85) < 0.001, r.ok ? r.rows.map(x => [x.title, x.score]) : r.message);
+      r = await found('moribito 2');
+      check(`[${role}] series: "moribito 2" -> volume 2 is the best match`, r.ok && r.rows[0]?.series_id === lantern && Number(r.rows[0].best_volume) === 2 && r.rows[0].best_is_volume_hit === true, r.ok ? r.rows.slice(0, 2).map(x => [x.title, x.best_volume, x.best_is_volume_hit, x.score]) : r.message);
+      r = await err(`select * from public.search_books('moribito 2')`);
+      check(`[${role}] books: "moribito 2" puts volume 2 first`, r.ok && r.rows[0]?.kind === 'book' && r.rows[0].series_id === lantern && Number(r.rows[0].volume_number) === 2 && r.rows[0].edition_type === 'regular', r.ok ? r.rows.slice(0, 3).map(x => [x.title, x.volume_number]) : r.message);
+      r = await err(`select * from public.search_books('灯火の守り人 เล่ม 3')`);
+      check(`[${role}] books: Japanese name + Thai volume keyword`, r.ok && Number(r.rows[0]?.volume_number) === 3 && r.rows[0].series_id === lantern, r.ok ? r.rows.slice(0, 3).map(x => [x.title, x.volume_number]) : r.message);
+      r = await err(`select * from public.search_books('guardian of the lamp', p_limit => 200)`);
+      const lanternMerch = (await one(`select count(*)::int n from public.merchandise where series_id = $1`, [lantern])).n;
+      check(`[${role}] books: every volume of the series, and its merchandise, through the name`,
+        r.ok && r.rows.filter(x => x.kind === 'book').every(x => x.series_id === lantern) && r.rows.filter(x => x.kind === 'book').length === Number(hit?.match_count)
+          && r.rows.filter(x => x.kind === 'merchandise').length === lanternMerch,
+        r.ok ? [summarize(r.rows), lanternMerch] : r.message);
+      r = await found('zzzqqqxxx');
+      check(`[${role}] series: nonsense still finds nothing`, r.ok && r.rows.length === 0, r.ok ? r.rows.length : r.message);
+      r = await found('%_\\');
+      check(`[${role}] series: wildcards are still literal`, r.ok && !r.rows.some(x => x.series_id === lantern), r.ok ? r.rows.length : r.message);
+    }
+    await reset();
+    // Names never lower a result or change one that matches by title.
+    const after = {
+      series: await q(`select series_id, score, match_count, best_book_id from public.search_series('lantern')`),
+      books: await q(`select kind, id, score from public.search_books('lantern keeper 2', p_limit => 200)`),
+    };
+    check('title queries give the same rows, order and scores as before the names', JSON.stringify(after.series) === JSON.stringify(before.series) && JSON.stringify(after.books) === JSON.stringify(before.books), [after.series.length, after.books.length]);
+    // A title match outranks a name match of another series.
+    const other = (await one(`insert into public.series (title, series_type) values ('T21 Moribito Days', 'manga') returning id`)).id;
+    await q(`insert into public.books (series_id, title, volume_number) values ($1, 'T21 Moribito Days 1', 1)`, [other]);
+    r = await q(`select series_id, score from public.search_series('moribito')`);
+    check('a title match ranks above a hidden-name match', r.length === 2 && r[0].series_id === other && r[1].series_id === lantern && Number(r[0].score) > Number(r[1].score), r);
+    // The trigram index answers both operators the functions use.
+    await db.exec(`set enable_seqscan = off`);
+    const plan = async (sql) => (await q(`explain (costs off) ${sql}`)).map(x => x['QUERY PLAN']).join('\n');
+    const p1 = await plan(`select 1 from public.series_search_names n where n.name_norm like '%moribito%'`);
+    const p2 = await plan(`select 1 from public.series_search_names n where 'moribto'::text operator(extensions.<%) n.name_norm`);
+    await db.exec(`reset enable_seqscan`);
+    check('the trigram index serves LIKE and <% on the stored normalised name', /series_search_names_norm_trgm/.test(p1) && /series_search_names_norm_trgm/.test(p2), [p1, p2]);
+    // Names follow their series.
+    await q(`delete from public.series where id = $1`, [other]);
+    const tmp = (await one(`insert into public.series (title, series_type) values ('T21 Cascade', 'manga') returning id`)).id;
+    await q(ins, [tmp, 'T21 hidden', 'en']);
+    await q(`delete from public.series where id = $1`, [tmp]);
+    r = await one(`select count(*)::int n from public.series_search_names where name = 'T21 hidden'`);
+    check('deleting a series deletes its names', r.n === 0, r);
+
+    {
+      // The loader's SQL (scripts/load-search-names.mjs): keyed on source_ref, re-runnable, and its rollback
+      // removes only what it added.
+      const { planNames, insertSql, rollbackSql } = await import(pathToFileURL(path.resolve(ROOT, '..', 'scripts', 'load-search-names.mjs')).href);
+      await q(`update public.series set source_ref = 't21:series:lantern' where id = $1`, [lantern]);
+      const snapshot = await q(`select source_ref, title, original_title from public.series where source_ref is not null`);
+      const { rows: plan } = planNames({ series: {
+        't21:series:lantern': [
+          { name: 'Rantan no Bannin Ō', lang: 'ja-Latn', source: 'anilist', source_url: 'https://example.test/1' },
+          { name: "Keeper's Light", lang: 'en', source: 'anilist', source_url: 'https://example.test/1' },
+          { name: 'Guardian of the Lamp', lang: 'en', source: 'anilist' },          // already there, from source "test"
+          { name: 'Lantern Keeper', lang: 'en', source: 'anilist' },                // inside the title: dropped
+        ],
+        't21:series:missing': [{ name: 'Nobody', lang: 'en', source: 'anilist' }],
+      } }, snapshot);
+      const names0 = (await one(`select count(*)::int n from public.series_search_names`)).n;
+      r = await errExec(insertSql(plan));
+      const names1 = (await one(`select count(*)::int n from public.series_search_names`)).n;
+      check('loader SQL: inserts the new names (and the long-vowel spellings), skips the one already there', r.ok && plan.length === 5 && names1 - names0 === 4, r.ok ? [plan.map(x => x.name), names1 - names0] : r.message);
+      r = await errExec(insertSql(plan));
+      check('loader SQL: running it again adds nothing', r.ok && (await one(`select count(*)::int n from public.series_search_names`)).n === names1, r.message);
+      r = await q(`select series_id, best_volume from public.search_series('rantan no bannin ou 2')`);
+      check('loader SQL: "rantan no bannin ou 2" finds volume 2 through the long-vowel spelling', r[0]?.series_id === lantern && Number(r[0].best_volume) === 2, r);
+      r = await q(`select series_id from public.search_series('keeper''s light')`);
+      check('loader SQL: a name with an apostrophe is stored and found', r[0]?.series_id === lantern, r);
+      r = await errExec(rollbackSql(plan));
+      const left = await q(`select name, source from public.series_search_names where series_id = $1 order by name`, [lantern]);
+      check('loader rollback: removes its own rows only', r.ok && left.length === 4 && left.every(x => x.source === 'test'), r.ok ? left : r.message);
+      await q(`update public.series set source_ref = null where id = $1`, [lantern]);
+    }
+
+    {
+      // Loosely typed romaji: punctuation reads as spaces, and the words of the query match the words of a
+      // name one by one, in any order, particles optional.
+      r = await one(`select public.search_norm('Otonari no Tenshi-sama') a, public.search_norm('Re:Zero kara') b, public.search_norm('  Hero''s, "Tokyo"!  ') c,
+                            public.search_norm('%_\\') d, public.search_norm('転生したら・スライム') e, public.search_norm('เกิดใหม่ทั้งที (นิยาย)') f`);
+      check('search_norm: punctuation reads as spaces', r.a === 'otonari no tenshi sama' && r.b === 're zero kara' && r.c === 'hero s tokyo' && r.d === '' && r.e === '転生したら スライム' && r.f === 'เกิดใหม่ทั้งที นิยาย', r);
+      r = await one(`select public.search_words_match('otonari no tenshi sama', array['otonari','tenshi','sama']) a, public.search_words_match('otonari no tenshi sama', array['sama','ten','oto']) b,
+                            public.search_words_match('otonari no tenshi sama', array['otonari','akuma']) c, public.search_words_match('otonari no tenshi sama', array['nari','tenshi']) d,
+                            public.search_words_match('otonari', '{}') e`);
+      check('search_words_match: every word starts a word of the name, any order', r.a === true && r.b === true && r.c === false && r.d === false && r.e === false, r);
+      const mk = async (title, vols) => {
+        const id = (await one(`insert into public.series (title, series_type) values ($1, 'light_novel') returning id`, [title])).id;
+        for (let v = 1; v <= vols; v++) await q(`insert into public.books (series_id, title, volume_number) values ($1, $2, $3)`, [id, `${title} ${v}`, v]);
+        return id;
+      };
+      const angel = await mk('T21 นางฟ้าข้างห้อง', 4), rezero = await mk('T21 รีเซทชีวิต', 2), hero = await mk('T21 ผู้กล้า', 1), devil = await mk('T21 ปีศาจข้างห้อง', 3);
+      await q(ins, [angel, 'Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken', 'ja-Latn']);
+      // Only the full romaji: MangaUpdates lists no short form, so loose queries must match the full name alone.
+      await q(ins, [rezero, 'Re:Zero kara Hajimeru Isekai Seikatsu', 'ja-Latn']);
+      await q(ins, [devil, 'Otonari no Akuma-san', 'ja-Latn']);
+      const { planNames, insertSql } = await import(pathToFileURL(path.resolve(ROOT, '..', 'scripts', 'load-search-names.mjs')).href);
+      await q(`update public.series set source_ref = 't21:series:hero' where id = $1`, [hero]);
+      await db.exec(insertSql(planNames({ series: { 't21:series:hero': [{ name: 'Yūsha', lang: 'ja-Latn', source: 'anilist' }] } }, [{ source_ref: 't21:series:hero', title: 'T21 ผู้กล้า', original_title: null }]).rows));
+      for (const role of ['anon', 'authenticated']) {
+        await asRole(role, role === 'anon' ? null : B);
+        const top = async (query) => (await q(`select series_id, score, best_volume, best_is_volume_hit from public.search_series($1)`, [query]));
+        for (const query of ['otonari tenshi sama', 'tenshi sama otonari', 'otonari no tenshi', 'Otonari-Tenshi sama', 'oto ten sam', 'otonari tenshi dame ningen']) {
+          r = await top(query);
+          check(`[${role}] loose romaji: "${query}" finds the series first`, r[0]?.series_id === angel && Number(r[0].score) >= 0.6, r.map(x => [x.series_id === angel, x.score]));
+        }
+        r = await top('otonari tenshi sama');
+        check(`[${role}] loose romaji: the word-by-word match scores a little below "contains" (0.75 x 0.85)`, Math.abs(Number(r[0]?.score) - 0.6375) < 0.001 && !r.some(x => x.series_id === devil), r.map(x => x.score));
+        r = await top('otonari no tenshi');
+        check(`[${role}] loose romaji: a contiguous match keeps its higher score (0.9 x 0.85)`, Math.abs(Number(r[0]?.score) - 0.765) < 0.001, r.map(x => x.score));
+        r = await top('otonari tenshi sama 3');
+        check(`[${role}] loose romaji: "otonari tenshi sama 3" ranks volume 3 first`, r[0]?.series_id === angel && Number(r[0].best_volume) === 3 && r[0].best_is_volume_hit === true, r.slice(0, 2));
+        r = await q(`select kind, series_id, volume_number from public.search_books('otonari tenshi sama 3')`);
+        check(`[${role}] loose romaji: search_books puts volume 3 first too`, r[0]?.kind === 'book' && r[0].series_id === angel && Number(r[0].volume_number) === 3, r.slice(0, 3));
+        for (const query of ['re zero', 're:zero', 'rezero kara'.replace('rezero', 're zero'), 'zero isekai seikatsu']) {
+          r = await top(query);
+          check(`[${role}] loose romaji: "${query}" finds "Re:Zero kara Hajimeru Isekai Seikatsu"`, r[0]?.series_id === rezero, r.map(x => [x.series_id === rezero, x.score]));
+        }
+        r = await top('yuusha');
+        check(`[${role}] loose romaji: "yuusha" finds "Yūsha" (the loader's long-vowel row)`, r[0]?.series_id === hero, r);
+        r = await top('yusha');
+        check(`[${role}] loose romaji: "yusha" finds "Yūsha"`, r[0]?.series_id === hero, r);
+        r = await top('otonari akuma');
+        check(`[${role}] loose romaji: "otonari akuma" does not find the tenshi series`, r.length > 0 && r[0].series_id === devil && !r.some(x => x.series_id === angel), r.map(x => [x.series_id === angel, x.series_id === devil, x.score]));
+        r = await top('tenshi akuma sama');
+        // Nothing matches plainly, so the typo path answers (as it does for titles): closest names, at a low score only.
+        check(`[${role}] loose romaji: a word that is in no name is no word-by-word match (only the typo path's low score)`, r.every(x => Number(x.score) < 0.5), r.map(x => x.score));
+        r = await top('no ni wa');
+        check(`[${role}] loose romaji: particles alone are not a word-by-word query`, !r.some(x => x.series_id === angel), r);
+      }
+      await reset();
+      await q(`delete from public.series where id = any ($1::uuid[])`, [[angel, rezero, hero, devil]]);
+    }
+
+    // Rollback file: the previous functions come back, the table and search_norm go; then the migration runs again.
+    const rollbackFile = path.join(ROOT, 'rollbacks', '20261210000100_series_search_names.rollback.sql');
+    const migrationFile = path.join(MIG, '20261210000100_series_search_names.sql');
+    const src = async (name) => (await one(`select md5(p.prosrc) h from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = $1`, [name]))?.h;
+    const withNames = [await src('search_series'), await src('search_books')];
+    r = await errExec(fs.readFileSync(rollbackFile, 'utf8'));
+    check('rollback runs', r.ok, r.message);
+    r = await one(`select to_regclass('public.series_search_names') t, (select count(*)::int from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = 'search_norm') f`);
+    check('rollback drops the table and search_norm', r.t === null && r.f === 0, r);
+    const rolled = {
+      series: await q(`select series_id, score, match_count, best_book_id from public.search_series('lantern')`),
+      books: await q(`select kind, id, score from public.search_books('lantern keeper 2', p_limit => 200)`),
+      none: await q(`select series_id from public.search_series('moribito')`),
+    };
+    check('after the rollback search works as before the migration', JSON.stringify(rolled.series) === JSON.stringify(before.series) && JSON.stringify(rolled.books) === JSON.stringify(before.books) && rolled.none.length === 0, [rolled.series.length, rolled.books.length]);
+    {
+      // the restored bodies are the ones in the two older migrations, byte for byte
+      const body = (file, name) => { const t = fs.readFileSync(path.join(MIG, file), 'utf8'); const i = t.indexOf(`create or replace function public.${name}(`); const a = t.indexOf('as $$', i) + 5; return t.slice(a, t.indexOf('$$;', a)); };
+      const now = await q(`select p.proname, p.prosrc from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname in ('search_series', 'search_books')`);
+      const same = (name, file) => now.find(x => x.proname === name)?.prosrc.replace(/\r/g, '') === body(file, name).replace(/\r/g, '');
+      check('rollback restores the previous function bodies exactly', same('search_series', '20261205000100_search_series_browse_fast_path.sql') && same('search_books', '20261206000100_fast_shelves_and_search_scoring.sql'), now.map(x => [x.proname, x.prosrc.length]));
+    }
+    r = await errExec(fs.readFileSync(migrationFile, 'utf8'));
+    check('the migration runs again after a rollback', r.ok && (await src('search_series')) === withNames[0] && (await src('search_books')) === withNames[1], r.message);
+    r = await errExec(fs.readFileSync(migrationFile, 'utf8'));
+    check('the migration is re-runnable', r.ok, r.message);
   }
 
   // BENCH=1: a catalog about the size of the real one, to compare the two search functions.
