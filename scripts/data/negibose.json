@@ -1,0 +1,365 @@
+{
+  "publisher": "Negibose",
+  "key": "negibose",
+  "source": "https://miimaiapp.com/",
+  "sources": [
+    "https://miimaiapp.com/"
+  ],
+  "generated_at": "2026-12-07T10:32:41.378Z",
+  "summary": {
+    "series": 4,
+    "books": 12,
+    "merchandise": 0,
+    "with_cover": 0,
+    "with_synopsis": 0,
+    "with_isbn": 0,
+    "with_price": 0,
+    "with_date": 0,
+    "with_authors": 12,
+    "series_with_genres": 0,
+    "seed_titles": 4,
+    "matched_on_miimai": 4,
+    "not_found": 0
+  },
+  "warnings": [
+    "Only 4 Negibose titles could be found (miimai searches for about 30 likely titles); the real list is probably longer (recon estimated ~20 titles)",
+    "Volumes, authors and synopses come from miimai (user-maintained collector database, ~2015-2019): volume counts are the Thai volumes miimai knew of, not checked against the books; no ISBN, price, date or cover"
+  ],
+  "matched": [
+    {
+      "seed": "อาสึมังกะไดโอ โรงเรียนป่วนนักเรียนเป๋อ",
+      "miimai": "อาสึมังกะไดโอ โรงเรียนป่วนนักเรียนเป๋อ",
+      "id": "7xDxkQVW7qzEkLnaX95a2w",
+      "score": 1,
+      "count": "4 (จบ)",
+      "volumes": 4,
+      "complete": true
+    },
+    {
+      "seed": "พลีสทีชเชอร์สอนนักรักซะ",
+      "miimai": "พลีสทีชเชอร์สอนนักรักซะ",
+      "id": "k2Nqa8KjXZ0RuajzsW57aA",
+      "score": 1,
+      "count": "2 (จบ)",
+      "volumes": 2,
+      "complete": true
+    },
+    {
+      "seed": "แฝดรักอลเวง",
+      "miimai": "แฝดรักอลเวง",
+      "id": "mjB2ntVnUjPTYqYmdLsgOw",
+      "score": 1,
+      "count": "1 (จบ)",
+      "volumes": 1,
+      "complete": true
+    },
+    {
+      "seed": "พลพรรคป่วน ก๊วนการ์ตูน",
+      "miimai": "พลพรรคป่วน ก๊วนการ์ตูน",
+      "id": "7Cg49rNRqOyxHMG2-FpEjQ",
+      "score": 1,
+      "count": "5 (จบ)",
+      "volumes": 5,
+      "complete": true
+    }
+  ],
+  "series": [
+    {
+      "ref": "negibose:series:แฝดรักอลเวง",
+      "title": "แฝดรักอลเวง",
+      "original_title": "Onegai Twin",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "negibose:mjB2ntVnUjPTYqYmdLsgOw:1",
+          "title": "แฝดรักอลเวง",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/mjB2ntVnUjPTYqYmdLsgOw",
+          "publication_date": null,
+          "authors": [
+            "Akikan"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "negibose:series:พลพรรคป่วน-ก๊วนการ์ตูน",
+      "title": "พลพรรคป่วน ก๊วนการ์ตูน",
+      "original_title": "Comic Party",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "negibose:7Cg49rNRqOyxHMG2-FpEjQ:1",
+          "title": "พลพรรคป่วน ก๊วนการ์ตูน เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/7Cg49rNRqOyxHMG2-FpEjQ",
+          "publication_date": null,
+          "authors": [
+            "AQUAPLUS",
+            "INUI Sekihiko"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "negibose:7Cg49rNRqOyxHMG2-FpEjQ:2",
+          "title": "พลพรรคป่วน ก๊วนการ์ตูน เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/7Cg49rNRqOyxHMG2-FpEjQ",
+          "publication_date": null,
+          "authors": [
+            "AQUAPLUS",
+            "INUI Sekihiko"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "negibose:7Cg49rNRqOyxHMG2-FpEjQ:3",
+          "title": "พลพรรคป่วน ก๊วนการ์ตูน เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/7Cg49rNRqOyxHMG2-FpEjQ",
+          "publication_date": null,
+          "authors": [
+            "AQUAPLUS",
+            "INUI Sekihiko"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "negibose:7Cg49rNRqOyxHMG2-FpEjQ:4",
+          "title": "พลพรรคป่วน ก๊วนการ์ตูน เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/7Cg49rNRqOyxHMG2-FpEjQ",
+          "publication_date": null,
+          "authors": [
+            "AQUAPLUS",
+            "INUI Sekihiko"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "negibose:7Cg49rNRqOyxHMG2-FpEjQ:5",
+          "title": "พลพรรคป่วน ก๊วนการ์ตูน เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/7Cg49rNRqOyxHMG2-FpEjQ",
+          "publication_date": null,
+          "authors": [
+            "AQUAPLUS",
+            "INUI Sekihiko"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "negibose:series:พลีสทีชเชอร์สอนนักรักซะ",
+      "title": "พลีสทีชเชอร์สอนนักรักซะ",
+      "original_title": "Onegai Teacher",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "negibose:k2Nqa8KjXZ0RuajzsW57aA:1",
+          "title": "พลีสทีชเชอร์สอนนักรักซะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/k2Nqa8KjXZ0RuajzsW57aA",
+          "publication_date": null,
+          "authors": [
+            "HAYASHIYA Shizuru"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "negibose:k2Nqa8KjXZ0RuajzsW57aA:2",
+          "title": "พลีสทีชเชอร์สอนนักรักซะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/k2Nqa8KjXZ0RuajzsW57aA",
+          "publication_date": null,
+          "authors": [
+            "HAYASHIYA Shizuru"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "negibose:series:อาสึมังกะไดโอ-โรงเรียนป่วนนักเรียนเป๋อ",
+      "title": "อาสึมังกะไดโอ โรงเรียนป่วนนักเรียนเป๋อ",
+      "original_title": "Azumanga Daioh",
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "negibose:7xDxkQVW7qzEkLnaX95a2w:1",
+          "title": "อาสึมังกะไดโอ โรงเรียนป่วนนักเรียนเป๋อ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/7xDxkQVW7qzEkLnaX95a2w",
+          "publication_date": null,
+          "authors": [
+            "AZUMA Kiyohiko"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "negibose:7xDxkQVW7qzEkLnaX95a2w:2",
+          "title": "อาสึมังกะไดโอ โรงเรียนป่วนนักเรียนเป๋อ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/7xDxkQVW7qzEkLnaX95a2w",
+          "publication_date": null,
+          "authors": [
+            "AZUMA Kiyohiko"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "negibose:7xDxkQVW7qzEkLnaX95a2w:3",
+          "title": "อาสึมังกะไดโอ โรงเรียนป่วนนักเรียนเป๋อ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/7xDxkQVW7qzEkLnaX95a2w",
+          "publication_date": null,
+          "authors": [
+            "AZUMA Kiyohiko"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "negibose:7xDxkQVW7qzEkLnaX95a2w:4",
+          "title": "อาสึมังกะไดโอ โรงเรียนป่วนนักเรียนเป๋อ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://miimaiapp.com/item/7xDxkQVW7qzEkLnaX95a2w",
+          "publication_date": null,
+          "authors": [
+            "AZUMA Kiyohiko"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

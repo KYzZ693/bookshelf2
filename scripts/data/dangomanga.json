@@ -1,0 +1,3558 @@
+{
+  "publisher": "Dango Manga",
+  "key": "dangomanga",
+  "source": "https://www.naiin.com/publisher/007110",
+  "sources": [
+    "https://web.archive.org/web/20250124132105id_/https://www.naiin.com/publisher/007110",
+    "https://web.archive.org/web/20231130012230id_/https://www.naiin.com/publisher/007110",
+    "https://web.archive.org/web/20221209024220id_/https://www.naiin.com/publisher/007110",
+    "https://web.archive.org/web/20220128224757id_/https://www.naiin.com/publisher/007110",
+    "https://web.archive.org/web/20250516082358id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20250217080012id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20241009011128id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20240720223742id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20240420045203id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20231214194758id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20230602223659id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20230127213935id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20221227120437id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0/all/feed/feed",
+    "https://web.archive.org/web/20221227120423id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20220929150336id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20220628220658id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20220123001814id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20211024002452id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0",
+    "https://web.archive.org/web/20210806004503id_/https://www.phanpha.com/cartoon/Dango-Manga---%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B9%82%E0%B8%87%E0%B8%B0%E0%B8%A1%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B0"
+  ],
+  "generated_at": "2026-12-07T10:29:34.607Z",
+  "summary": {
+    "series": 46,
+    "books": 141,
+    "merchandise": 0,
+    "with_cover": 0,
+    "with_synopsis": 0,
+    "with_isbn": 76,
+    "with_price": 69,
+    "with_date": 0,
+    "with_authors": 141,
+    "series_with_genres": 3,
+    "naiin_products_listed": 141,
+    "archived_pages_read": 19
+  },
+  "warnings": [
+    "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 7: product page never archived; title and author only (dangomanga:naiin-632587)",
+    "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 6: product page never archived; title and author only (dangomanga:naiin-632584)",
+    "ฆาตกรต่อเนื่องมาเยือนต่างโลก เล่ม 2: product page never archived; title and author only (dangomanga:naiin-624513)",
+    "จดหมายสื่อรักจากดาราสาววัยใส เล่ม 2: product page never archived; title and author only (dangomanga:naiin-624499)",
+    "ฆาตกรต่อเนื่องมาเยือนต่างโลก เล่ม 1: product page never archived; title and author only (dangomanga:naiin-624500)",
+    "คุณอามามิยะ น่ารักที่สุดในโลก เล่ม 1 (นิยาย): product page never archived; title and author only (dangomanga:naiin-624502)",
+    "คุณอามามิยะ น่ารักที่สุดในโลก เล่ม 1: product page never archived; title and author only (dangomanga:naiin-624503)",
+    "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์ เล่ม 4: product page never archived; title and author only (dangomanga:naiin-621908)",
+    "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์ เล่ม 5: product page never archived; title and author only (dangomanga:naiin-621904)",
+    "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์ เล่ม 3: product page never archived; title and author only (dangomanga:naiin-621906)",
+    "กาชาแฟนสาว เล่ม 2: product page never archived; title and author only (dangomanga:naiin-620710)",
+    "กาชาแฟนสาว เล่ม 3: product page never archived; title and author only (dangomanga:naiin-620712)",
+    "กาชาแฟนสาว เล่ม 1: product page never archived; title and author only (dangomanga:naiin-620716)",
+    "อ้วนซ่า หน้าโทรล เล่ม 3: product page never archived; title and author only (dangomanga:naiin-618111)",
+    "ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวท เล่ม 4: product page never archived; title and author only (dangomanga:naiin-618064)",
+    "จดหมายสื่อรักจากดาราสาววัยใส เล่ม 1: product page never archived; title and author only (dangomanga:naiin-618113)",
+    "คนจะรวย ต่างโลกก็พาซวยไม่ได้ เล่ม 4: product page never archived; title and author only (dangomanga:naiin-615376)",
+    "สึยุโนะจังแสนซนกับคนคลั่งรักแร้ เล่ม 4: product page never archived; title and author only (dangomanga:naiin-615375)",
+    "เรื่องราวสุดพิสดารของทหารรับจ้างถังแตก เล่ม 2: product page never archived; title and author only (dangomanga:naiin-614214)",
+    "เรื่องราวสุดพิสดารของทหารรับจ้างถังแตก เล่ม 1: product page never archived; title and author only (dangomanga:naiin-614216)",
+    "วันว่างๆ ของขุนนางสายชิล เล่ม 7: product page never archived; title and author only (dangomanga:naiin-611708)",
+    "วันว่างๆ ของขุนนางสายชิล เล่ม 8: product page never archived; title and author only (dangomanga:naiin-611709)",
+    "เผอิญกลับบ้านเองได้ตลอดเวลาก็ไปเป็นพ่อค้าที่ต่างโลกซะเลย เล่ม 1: product page never archived; title and author only (dangomanga:naiin-611707)",
+    "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 4: product page never archived; title and author only (dangomanga:naiin-606762)",
+    "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 5: product page never archived; title and author only (dangomanga:naiin-606769)",
+    "ขอต้อนรับสู่ญี่ปุ่นนะคุณเอลฟ์ เล่ม 2: product page never archived; title and author only (dangomanga:naiin-606770)",
+    "อมนุษย์พันธุ์ซ่า ล่าสะท้านโตเกียว เล่ม 1: product page never archived; title and author only (dangomanga:naiin-606772)",
+    "ขอต้อนรับสู่ญี่ปุ่นนะคุณเอลฟ์ เล่ม 1: product page never archived; title and author only (dangomanga:naiin-606763)",
+    "Rosen Garten Saga เล่ม 7: product page never archived; title and author only (dangomanga:naiin-606760)",
+    "พลิกชีวิต ปรสิตมรณะ เล่ม 8 (จบ): product page never archived; title and author only (dangomanga:naiin-606764)",
+    "Rosen Garten Saga เล่ม 6: product page never archived; title and author only (dangomanga:naiin-606761)",
+    "HITS คู่หูนักฆ่ากับคดีสุดป่วน เล่ม 4: product page never archived; title and author only (dangomanga:naiin-606759)",
+    "พลิกชีวิต ปรสิตมรณะ เล่ม 6: product page never archived; title and author only (dangomanga:naiin-606771)",
+    "ช่างฝีมือเวทดาลิยา ขอมุ่งหน้าสู่วันฟ้าใส เล่ม 4: product page never archived; title and author only (dangomanga:naiin-606766)",
+    "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า เล่ม 7: product page never archived; title and author only (dangomanga:naiin-606768)",
+    "พลิกชีวิต ปรสิตมรณะ เล่ม 7: product page never archived; title and author only (dangomanga:naiin-606765)",
+    "จังหวะหัวใจ นายข้าวกล่อง เล่ม 2: product page never archived; title and author only (dangomanga:naiin-601211)",
+    "รักวุ่นวายของนายมืดมนกับนายแยงกี้ตัวร้ายแต่งหญิง เล่ม 2: product page never archived; title and author only (dangomanga:naiin-601210)",
+    "School Zone เล่ม 3: product page never archived; title and author only (dangomanga:naiin-594807)",
+    "เรื่องราวอีเหละเขะขะของแม่ลูกแม่มด 2: product page never archived; title and author only (dangomanga:naiin-594808)",
+    "จันทราลับฟ้า เมอร์เซเดส เล่ม 1: product page never archived; title and author only (dangomanga:naiin-594810)",
+    "เรื่องราวอีเหละเขะขะของแม่ลูกแม่มด 3: product page never archived; title and author only (dangomanga:naiin-594817)",
+    "มหาศึกวีรชนข้ามภพ เล่ม 4: product page never archived; title and author only (dangomanga:naiin-592997)",
+    "Rosen Garten Saga เล่ม 5: product page never archived; title and author only (dangomanga:naiin-592998)",
+    "คุณหนูแวมไพร์คล้ายจะเก็บอาการไม่อยู่ 2: product page never archived; title and author only (dangomanga:naiin-592411)",
+    "สาววายกับเจ้าชายอสูร 1: product page never archived; title and author only (dangomanga:naiin-592413)",
+    "คุณหนูแวมไพร์คล้ายจะเก็บอาการไม่อยู่ 3 (จบ): product page never archived; title and author only (dangomanga:naiin-592415)",
+    "บุตรีนางร้ายต้องโทษ ถึงคราย้อนเวลามาเป็นนางมารสมบูรณ์แบบ เล่ม 1: product page never archived; title and author only (dangomanga:naiin-592407)",
+    "คุณเมดบ้านผมทำเอาใจเต้นไม่พักเลย 1: product page never archived; title and author only (dangomanga:naiin-588910)",
+    "เรื่องราวอีเหละเขะขะของแม่ลูกแม่มด 1: product page never archived; title and author only (dangomanga:naiin-578106)",
+    "ชีวิตพลิกผันเมื่อเจ้าชายในฝันขอแต่งงาน 2: product page never archived; title and author only (dangomanga:naiin-571627)",
+    "จังหวะหัวใจ นายข้าวกล่อง เล่ม 1: product page never archived; title and author only (dangomanga:naiin-569631)",
+    "การผจญภัยของเทมเมอร์มือใหม่กับสไลม์สุดด๋อย เล่ม 3: product page never archived; title and author only (dangomanga:naiin-568240)",
+    "ช่างฝีมือเวท ดาลิยาขอมุ่งหน้าสู่ฯ เล่ม 2: product page never archived; title and author only (dangomanga:naiin-566355)",
+    "เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก 2: product page never archived; title and author only (dangomanga:naiin-561874)",
+    "พลิกชีวิต ปรสิตมรณะ เล่ม 3: product page never archived; title and author only (dangomanga:naiin-561876)",
+    "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า เล่ม 4: product page never archived; title and author only (dangomanga:naiin-561877)",
+    "พลิกชีวิต ปรสิตมรณะ เล่ม 2: product page never archived; title and author only (dangomanga:naiin-553749)",
+    "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า เล่ม 2: product page never archived; title and author only (dangomanga:naiin-553748)",
+    "วันว่างๆ ของขุนนางสายชิล เล่ม 3: product page never archived; title and author only (dangomanga:naiin-549423)",
+    "วันว่างๆ ของขุนนางสายชิล เล่ม 4: product page never archived; title and author only (dangomanga:naiin-549424)",
+    "คู่ปรับแยงกี้ รักนี้ต้องขยาย (เล่มเดียวจ: product page never archived; title and author only (dangomanga:naiin-561863)",
+    "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าฯ ล.1: product page never archived; title and author only (dangomanga:naiin-561871)",
+    "จุมพิตป่วน ก๊วนเด็กหอ เล่ม 1: product page never archived; title and author only (dangomanga:naiin-546417)",
+    "วันว่างๆ ของขุนนางสายชิล เล่ม 2: product page never archived; title and author only (dangomanga:naiin-542276)",
+    "ช่างฝีมือเวท ดาลิยาขอมุ่งหน้าสู่วันฟ้าใส เล่ม 1: product page never archived; title and author only (dangomanga:naiin-539032)",
+    "การผจญภัยของเทมเมอร์มือใหม่ กับ สไลม์สุดด๋อย เล่ม 2: product page never archived; title and author only (dangomanga:naiin-539033)",
+    "merged 10 title spelling variant(s) into one series each: \"เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก -อัครทูตจอมซุ่มซ่ามของทวยเทพ\" -> \"เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก\"; \"คนจะรวย ต่างโลกก็พาซวยไม่ได้ -ทวีทุกสรรพสิ่งด้วยสกิลเพาะปลูก\" -> \"คนจะรวย ต่างโลกก็พาซวยไม่ได้\"; \"เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าฯ\" -> \"เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์\"; \"ช่างฝีมือเวท ดาลิยาขอมุ่งหน้าสู่ฯ\" -> \"ช่างฝีมือเวทดาลิยา ขอมุ่งหน้าสู่วันฟ้าใส\"; \"ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวทฯ\" -> \"ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวท\"; \"ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวท\" -> \"ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวทด้วยดาบเวทของจอมดาบเวท\"; \"ถูกท่านจอมมารอัญเชิญมาทั้งทีฯ\" -> \"ถูกท่านจอมมารอัญเชิญมาทั้งทีแต่คุยกันไม่รู้เรื่องซะงั้น\"; \"เป็นสาวน้อยเวทมนตร์แล้วไงถ้าใจฉันฮีโร่\" -> \"เป็นสาวน้อยเวทมนตร์แล้วไงถ้าใจฉันเป็นฮีโร่\"; \"เผอิญกลับบ้านเองได้ตลอดเวลาก็ไปเป็นพ่อค้าที่ต่างโลกซะ\" -> \"เผอิญกลับบ้านเองได้ตลอดเวลาก็ไปเป็นพ่อค้าที่ต่างโลกซะเลย\"; \"อดีตขุนนางสาวโสดกับชีวิตโลดโผนผจญภัย\" -> \"อดีตขุนนางสาวโสดกับชีวิตโลดโผนผจญภัยเพื่อลูกสาวสุดน่ารัก\"",
+    "Phanpha (archived /cartoon/Dango-Manga, 15 pages, 11 items): 0 book(s) added, 6 existing book(s) completed (same ISBN, or same series and volume)",
+    "Source: archived copies (web.archive.org) of naiin.com/publisher/007110 and its product pages; books Naiin never listed, or listed only between captures, are missing",
+    "no cover URL or synopsis is taken from Naiin or Phanpha: archived retailer pages are used for catalog facts only (coordinator decisions cr-4, cr-5); 7 unverified Phanpha image URLs are in cover_candidates for stage 3"
+  ],
+  "cover_candidates": {
+    "dangomanga:naiin-534527": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169377405.JPG",
+    "dangomanga:naiin-539033": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169388616-PreOrder.jpg",
+    "dangomanga:naiin-536620": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169377443-PreOrder.JPG",
+    "dangomanga:naiin-539032": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169377450-PreOrder.jpg",
+    "dangomanga:naiin-536621": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169377436-PreOrder.JPG",
+    "dangomanga:naiin-534524": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169377412.JPG",
+    "dangomanga:naiin-534526": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786169367429-PreOrder.jpg"
+  },
+  "series": [
+    {
+      "ref": "dangomanga:series:กาชาแฟนสาว",
+      "title": "กาชาแฟนสาว",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-620716",
+          "title": "กาชาแฟนสาว เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/620716",
+          "publication_date": null,
+          "authors": [
+            "โยชิมุเนะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-620710",
+          "title": "กาชาแฟนสาว เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/620710",
+          "publication_date": null,
+          "authors": [
+            "โยชิมุเนะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-620712",
+          "title": "กาชาแฟนสาว เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/620712",
+          "publication_date": null,
+          "authors": [
+            "โยชิมุเนะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:การผจญภัยของเทมเมอร์มือใหม่กับสไลม์สุดด๋อย",
+      "title": "การผจญภัยของเทมเมอร์มือใหม่กับสไลม์สุดด๋อย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Fantasy"
+      ],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-534527",
+          "title": "การผจญภัยของเทมเมอร์มือใหม่กับสไลม์สุดด๋อย เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169377405",
+          "product_url": "https://www.naiin.com/product/detail/534527",
+          "publication_date": null,
+          "authors": [
+            "Honobonoru500"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-539033",
+          "title": "การผจญภัยของเทมเมอร์มือใหม่ กับ สไลม์สุดด๋อย เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169388616",
+          "product_url": "https://www.naiin.com/product/detail/539033",
+          "publication_date": null,
+          "authors": [
+            "Honobonoru500"
+          ],
+          "illustrators": [
+            "ฟุคิโนะ ฟุยุ (Tou Fukino)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-568240",
+          "title": "การผจญภัยของเทมเมอร์มือใหม่กับสไลม์สุดด๋อย เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/568240",
+          "publication_date": null,
+          "authors": [
+            "Honobonoru500"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-589732",
+          "title": "การผจญภัยของเทมเมอร์มือใหม่กับสไลม์สุดด๋อย เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318799",
+          "product_url": "https://www.naiin.com/product/detail/589732",
+          "publication_date": null,
+          "authors": [
+            "Honobonoru500"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก",
+      "title": "เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-546416",
+          "title": "เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169377467",
+          "product_url": "https://www.naiin.com/product/detail/546416",
+          "publication_date": null,
+          "authors": [
+            "ยาชู"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-561874",
+          "title": "เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/561874",
+          "publication_date": null,
+          "authors": [
+            "ยาชู"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-565721",
+          "title": "เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318270",
+          "product_url": "https://www.naiin.com/product/detail/565721",
+          "publication_date": null,
+          "authors": [
+            "ยาชู"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-590889",
+          "title": "เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318928",
+          "product_url": "https://www.naiin.com/product/detail/590889",
+          "publication_date": null,
+          "authors": [
+            "ยาชู"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-590888",
+          "title": "เกิดใหม่เป็นขุนนางไปผจญภัยในต่างโลก เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318935",
+          "product_url": "https://www.naiin.com/product/detail/590888",
+          "publication_date": null,
+          "authors": [
+            "ยาชู"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:ขอต้อนรับสู่ญี่ปุ่นนะคุณเอลฟ์",
+      "title": "ขอต้อนรับสู่ญี่ปุ่นนะคุณเอลฟ์",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-606763",
+          "title": "ขอต้อนรับสู่ญี่ปุ่นนะคุณเอลฟ์ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606763",
+          "publication_date": null,
+          "authors": [
+            "ซุซุกิ มากิชิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606770",
+          "title": "ขอต้อนรับสู่ญี่ปุ่นนะคุณเอลฟ์ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606770",
+          "publication_date": null,
+          "authors": [
+            "ซุซุกิ มากิชิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:ขอให้อยู่รอดปลอดภัยในต่างโลก",
+      "title": "ขอให้อยู่รอดปลอดภัยในต่างโลก",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-570827",
+          "title": "ขอให้อยู่รอดปลอดภัยในต่างโลก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169388661",
+          "product_url": "https://www.naiin.com/product/detail/570827",
+          "publication_date": null,
+          "authors": [
+            "อันไท"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-593003",
+          "title": "ขอให้อยู่รอดปลอดภัยในต่างโลก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318867",
+          "product_url": "https://www.naiin.com/product/detail/593003",
+          "publication_date": null,
+          "authors": [
+            "อันไท"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:คนจะรวย-ต่างโลกก็พาซวยไม่ได้",
+      "title": "คนจะรวย ต่างโลกก็พาซวยไม่ได้",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-546415",
+          "title": "คนจะรวย ต่างโลกก็พาซวยไม่ได้ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169377474",
+          "product_url": "https://www.naiin.com/product/detail/546415",
+          "publication_date": null,
+          "authors": [
+            "ซุย จูอิจิยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-566356",
+          "title": "คนจะรวย ต่างโลกก็พาซวยไม่ได้ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318232",
+          "product_url": "https://www.naiin.com/product/detail/566356",
+          "publication_date": null,
+          "authors": [
+            "ซุย จูอิจิยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-573612",
+          "title": "คนจะรวย ต่างโลกก็พาซวยไม่ได้ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786168318263",
+          "product_url": "https://www.naiin.com/product/detail/573612",
+          "publication_date": null,
+          "authors": [
+            "ซุย จูอิจิยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-615376",
+          "title": "คนจะรวย ต่างโลกก็พาซวยไม่ได้ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/615376",
+          "publication_date": null,
+          "authors": [
+            "ซุย จูอิจิยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:คุณเมดบ้านผมทำเอาใจเต้นไม่พักเลย",
+      "title": "คุณเมดบ้านผมทำเอาใจเต้นไม่พักเลย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-588910",
+          "title": "คุณเมดบ้านผมทำเอาใจเต้นไม่พักเลย เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/588910",
+          "publication_date": null,
+          "authors": [
+            "7zu7"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:คุณหนูแวมไพร์คล้ายจะเก็บอาการไม่อยู่",
+      "title": "คุณหนูแวมไพร์คล้ายจะเก็บอาการไม่อยู่",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-578110",
+          "title": "คุณหนูแวมไพร์คล้ายจะเก็บอาการไม่อยู่ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318546",
+          "product_url": "https://www.naiin.com/product/detail/578110",
+          "publication_date": null,
+          "authors": [
+            "นาโอะ คาไซ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-592411",
+          "title": "คุณหนูแวมไพร์คล้ายจะเก็บอาการไม่อยู่ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/592411",
+          "publication_date": null,
+          "authors": [
+            "นาโอะ คาไซ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-592415",
+          "title": "คุณหนูแวมไพร์คล้ายจะเก็บอาการไม่อยู่ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/592415",
+          "publication_date": null,
+          "authors": [
+            "นาโอะ คาไซ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:คุณอามามิยะ-น่ารักที่สุดในโลก",
+      "title": "คุณอามามิยะ น่ารักที่สุดในโลก",
+      "original_title": null,
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-624502",
+          "title": "คุณอามามิยะ น่ารักที่สุดในโลก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/624502",
+          "publication_date": null,
+          "authors": [
+            "อามิโนะฮาดะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:คุณอามามิยะ-น่ารักที่สุดในโลก-manga",
+      "title": "คุณอามามิยะ น่ารักที่สุดในโลก",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-624503",
+          "title": "คุณอามามิยะ น่ารักที่สุดในโลก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/624503",
+          "publication_date": null,
+          "authors": [
+            "อามิโนะฮาดะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:คู่ปรับแยงกี้-รักนี้ต้องขยาย",
+      "title": "คู่ปรับแยงกี้ รักนี้ต้องขยาย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-561863",
+          "title": "คู่ปรับแยงกี้ รักนี้ต้องขยาย (เล่มเดียวจ",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/561863",
+          "publication_date": null,
+          "authors": [
+            "คุโรตะ คุโรดะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:ฆาตกรต่อเนื่องมาเยือนต่างโลก",
+      "title": "ฆาตกรต่อเนื่องมาเยือนต่างโลก",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-624500",
+          "title": "ฆาตกรต่อเนื่องมาเยือนต่างโลก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/624500",
+          "publication_date": null,
+          "authors": [
+            "อิจิโกะ ฮิโตสึบุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-624513",
+          "title": "ฆาตกรต่อเนื่องมาเยือนต่างโลก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/624513",
+          "publication_date": null,
+          "authors": [
+            "อิจิโกะ ฮิโตสึบุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:จดหมายสื่อรักจากดาราสาววัยใส",
+      "title": "จดหมายสื่อรักจากดาราสาววัยใส",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-618113",
+          "title": "จดหมายสื่อรักจากดาราสาววัยใส เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/618113",
+          "publication_date": null,
+          "authors": [
+            "จากะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-624499",
+          "title": "จดหมายสื่อรักจากดาราสาววัยใส เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/624499",
+          "publication_date": null,
+          "authors": [
+            "จากะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:จังหวะหัวใจ-นายข้าวกล่อง",
+      "title": "จังหวะหัวใจ นายข้าวกล่อง",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-569631",
+          "title": "จังหวะหัวใจ นายข้าวกล่อง เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/569631",
+          "publication_date": null,
+          "authors": [
+            "คิโคริ โมริโนะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-601211",
+          "title": "จังหวะหัวใจ นายข้าวกล่อง เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/601211",
+          "publication_date": null,
+          "authors": [
+            "คิโคริ โมริโนะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:จันทราลับฟ้า-เมอร์เซเดส",
+      "title": "จันทราลับฟ้า เมอร์เซเดส",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-594810",
+          "title": "จันทราลับฟ้า เมอร์เซเดส เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/594810",
+          "publication_date": null,
+          "authors": [
+            "FireHead"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:จุมพิตป่วน-ก๊วนเด็กหอ",
+      "title": "จุมพิตป่วน ก๊วนเด็กหอ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-546417",
+          "title": "จุมพิตป่วน ก๊วนเด็กหอ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/546417",
+          "publication_date": null,
+          "authors": [
+            "อาซึมายะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-568241",
+          "title": "จุมพิตป่วน ก๊วนเด็กหอ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318256",
+          "product_url": "https://www.naiin.com/product/detail/568241",
+          "publication_date": null,
+          "authors": [
+            "อาซึมายะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์",
+      "title": "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-561871",
+          "title": "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/561871",
+          "publication_date": null,
+          "authors": [
+            "มิโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-561866",
+          "title": "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318157",
+          "product_url": "https://www.naiin.com/product/detail/561866",
+          "publication_date": null,
+          "authors": [
+            "มิโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-621906",
+          "title": "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/621906",
+          "publication_date": null,
+          "authors": [
+            "มิโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-621908",
+          "title": "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/621908",
+          "publication_date": null,
+          "authors": [
+            "มิโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-621904",
+          "title": "เจ้าหญิงแกะไร้เดียงสาเป็นหมาป่าเจ้าเล่ห์ เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/621904",
+          "publication_date": null,
+          "authors": [
+            "มิโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:ฉันคือคุณแมรี่-ตอนนี้อยู่ที่ต่างโลกน่ะ",
+      "title": "ฉันคือคุณแมรี่ ตอนนี้อยู่ที่ต่างโลกน่ะ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-624497",
+          "title": "ฉันคือคุณแมรี่ ตอนนี้อยู่ที่ต่างโลกน่ะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168341285",
+          "product_url": "https://www.naiin.com/product/detail/624497",
+          "publication_date": null,
+          "authors": [
+            "อิจิโระ ซาซากิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:ช่างฝีมือเวทดาลิยา-ขอมุ่งหน้าสู่วันฟ้าใส",
+      "title": "ช่างฝีมือเวทดาลิยา ขอมุ่งหน้าสู่วันฟ้าใส",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-539032",
+          "title": "ช่างฝีมือเวท ดาลิยาขอมุ่งหน้าสู่วันฟ้าใส เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169377450",
+          "product_url": "https://www.naiin.com/product/detail/539032",
+          "publication_date": null,
+          "authors": [
+            "ฮิซายะ อามากิชิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-566355",
+          "title": "ช่างฝีมือเวทดาลิยา ขอมุ่งหน้าสู่วันฟ้าใส เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/566355",
+          "publication_date": null,
+          "authors": [
+            "ฮิซายะ อามากิชิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-578112",
+          "title": "ช่างฝีมือเวทดาลิยา ขอมุ่งหน้าสู่วันฟ้าใส เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318324",
+          "product_url": "https://www.naiin.com/product/detail/578112",
+          "publication_date": null,
+          "authors": [
+            "ฮิซายะ อามากิชิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606766",
+          "title": "ช่างฝีมือเวทดาลิยา ขอมุ่งหน้าสู่วันฟ้าใส เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606766",
+          "publication_date": null,
+          "authors": [
+            "ฮิซายะ อามากิชิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:ชีวิตพลิกผันเมื่อเจ้าชายในฝันขอแต่งงาน",
+      "title": "ชีวิตพลิกผันเมื่อเจ้าชายในฝันขอแต่งงาน",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-546413",
+          "title": "ชีวิตพลิกผันเมื่อเจ้าชายในฝันขอแต่งงาน เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169396314",
+          "product_url": "https://www.naiin.com/product/detail/546413",
+          "publication_date": null,
+          "authors": [
+            "โยริ มาโกเมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-571627",
+          "title": "ชีวิตพลิกผันเมื่อเจ้าชายในฝันขอแต่งงาน เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/571627",
+          "publication_date": null,
+          "authors": [
+            "โยริ มาโกเมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวทด้วยดาบเวทของจอมดาบเวท",
+      "title": "ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวทด้วยดาบเวทของจอมดาบเวท",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-561875",
+          "title": "ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวทด้วยดาบเวทของจอมดาบเวท เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786168318133",
+          "product_url": "https://www.naiin.com/product/detail/561875",
+          "publication_date": null,
+          "authors": [
+            "มิโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-578120",
+          "title": "ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวทด้วยดาบเวทของจอมดาบเวท เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318430",
+          "product_url": "https://www.naiin.com/product/detail/578120",
+          "publication_date": null,
+          "authors": [
+            "ฟุคุริว"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-578114",
+          "title": "ชีวิตฮาเร็มในต่างโลก เพื่อดาบเวทด้วยดาบเวทของจอมดาบเวท เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318447",
+          "product_url": "https://www.naiin.com/product/detail/578114",
+          "publication_date": null,
+          "authors": [
+            "ฟุคุริว"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-618064",
+          "title": "ชีวิตฮาเร็มในต่างโลกเพื่อดาบเวทด้วยดาบเวทของจอมดาบเวท เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/618064",
+          "publication_date": null,
+          "authors": [
+            "ฟุคุริว"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:ถูกท่านจอมมารอัญเชิญมาทั้งทีแต่คุยกันไม่รู้เรื่องซะงั้น",
+      "title": "ถูกท่านจอมมารอัญเชิญมาทั้งทีแต่คุยกันไม่รู้เรื่องซะงั้น",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-543876",
+          "title": "ถูกท่านจอมมารอัญเชิญมาทั้งทีแต่คุยกันไม่รู้เรื่องซะงั้น เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169388678",
+          "product_url": "https://www.naiin.com/product/detail/543876",
+          "publication_date": null,
+          "authors": [
+            "อุตาชิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-569640",
+          "title": "ถูกท่านจอมมารอัญเชิญมาทั้งทีแต่คุยกันไม่รู้เรื่องซะงั้น เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318409",
+          "product_url": "https://www.naiin.com/product/detail/569640",
+          "publication_date": null,
+          "authors": [
+            "อุตาชิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-581940",
+          "title": "ถูกท่านจอมมารอัญเชิญมาทั้งทีแต่คุยกันไม่รู้เรื่องซะงั้น เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318416",
+          "product_url": "https://www.naiin.com/product/detail/581940",
+          "publication_date": null,
+          "authors": [
+            "อุตาชิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-581939",
+          "title": "ถูกท่านจอมมารอัญเชิญมาทั้งทีแต่คุยกันไม่รู้เรื่องซะงั้น เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318614",
+          "product_url": "https://www.naiin.com/product/detail/581939",
+          "publication_date": null,
+          "authors": [
+            "อุตาชิมะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:บุตรีนางร้ายต้องโทษ-ถึงคราย้อนเวลามาเป็นนางมารสมบูรณ์แบบ",
+      "title": "บุตรีนางร้ายต้องโทษ ถึงคราย้อนเวลามาเป็นนางมารสมบูรณ์แบบ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-592407",
+          "title": "บุตรีนางร้ายต้องโทษ ถึงคราย้อนเวลามาเป็นนางมารสมบูรณ์แบบ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/592407",
+          "publication_date": null,
+          "authors": [
+            "บาคุฟุ นารายามะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:เป็นสาวน้อยเวทมนตร์แล้วไงถ้าใจฉันเป็นฮีโร่",
+      "title": "เป็นสาวน้อยเวทมนตร์แล้วไงถ้าใจฉันเป็นฮีโร่",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-547622",
+          "title": "เป็นสาวน้อยเวทมนตร์แล้วไงถ้าใจฉันเป็นฮีโร่ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169388685",
+          "product_url": "https://www.naiin.com/product/detail/547622",
+          "publication_date": null,
+          "authors": [
+            "โซโก คุดัน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-580220",
+          "title": "เป็นสาวน้อยเวทมนตร์แล้วไงถ้าใจฉันเป็นฮีโร่ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318379",
+          "product_url": "https://www.naiin.com/product/detail/580220",
+          "publication_date": null,
+          "authors": [
+            "โซโก คุดัน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-584418",
+          "title": "เป็นสาวน้อยเวทมนตร์แล้วไงถ้าใจฉันเป็นฮีโร่ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318386",
+          "product_url": "https://www.naiin.com/product/detail/584418",
+          "publication_date": null,
+          "authors": [
+            "โซโก คุดัน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:เผอิญกลับบ้านเองได้ตลอดเวลาก็ไปเป็นพ่อค้าที่ต่างโลกซะเลย",
+      "title": "เผอิญกลับบ้านเองได้ตลอดเวลาก็ไปเป็นพ่อค้าที่ต่างโลกซะเลย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-611707",
+          "title": "เผอิญกลับบ้านเองได้ตลอดเวลาก็ไปเป็นพ่อค้าที่ต่างโลกซะเลย เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/611707",
+          "publication_date": null,
+          "authors": [
+            "ฮิอิโระ ชิโมสึกิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-611710",
+          "title": "เผอิญกลับบ้านเองได้ตลอดเวลาก็ไปเป็นพ่อค้าที่ต่างโลกซะเลย เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786168318775",
+          "product_url": "https://www.naiin.com/product/detail/611710",
+          "publication_date": null,
+          "authors": [
+            "ฮิอิโระ ชิโมสึกิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:พลิกชีวิต-ปรสิตมรณะ",
+      "title": "พลิกชีวิต ปรสิตมรณะ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-547621",
+          "title": "พลิกชีวิต ปรสิตมรณะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786169396307",
+          "product_url": "https://www.naiin.com/product/detail/547621",
+          "publication_date": null,
+          "authors": [
+            "ชินยะ มุราตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-553749",
+          "title": "พลิกชีวิต ปรสิตมรณะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/553749",
+          "publication_date": null,
+          "authors": [
+            "ชินยะ มุราตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-561876",
+          "title": "พลิกชีวิต ปรสิตมรณะ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/561876",
+          "publication_date": null,
+          "authors": [
+            "ชินยะ มุราตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-581500",
+          "title": "พลิกชีวิต ปรสิตมรณะ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318584",
+          "product_url": "https://www.naiin.com/product/detail/581500",
+          "publication_date": null,
+          "authors": [
+            "ชินยะ มุราตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-587716",
+          "title": "พลิกชีวิต ปรสิตมรณะ เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318591",
+          "product_url": "https://www.naiin.com/product/detail/587716",
+          "publication_date": null,
+          "authors": [
+            "ชินยะ มุราตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606771",
+          "title": "พลิกชีวิต ปรสิตมรณะ เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606771",
+          "publication_date": null,
+          "authors": [
+            "ชินยะ มุราตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606765",
+          "title": "พลิกชีวิต ปรสิตมรณะ เล่ม 7",
+          "volume_number": 7,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606765",
+          "publication_date": null,
+          "authors": [
+            "ชินยะ มุราตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606764",
+          "title": "พลิกชีวิต ปรสิตมรณะ เล่ม 8",
+          "volume_number": 8,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606764",
+          "publication_date": null,
+          "authors": [
+            "ชินยะ มุราตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:มหาศึกวีรชนข้ามภพ",
+      "title": "มหาศึกวีรชนข้ามภพ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-542904",
+          "title": "มหาศึกวีรชนข้ามภพ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169377498",
+          "product_url": "https://www.naiin.com/product/detail/542904",
+          "publication_date": null,
+          "authors": [
+            "มิกิฮิสะ โคนิชิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-565722",
+          "title": "มหาศึกวีรชนข้ามภพ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318171",
+          "product_url": "https://www.naiin.com/product/detail/565722",
+          "publication_date": null,
+          "authors": [
+            "มิกิฮิสะ โคนิชิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-573617",
+          "title": "มหาศึกวีรชนข้ามภพ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318300",
+          "product_url": "https://www.naiin.com/product/detail/573617",
+          "publication_date": null,
+          "authors": [
+            "มิกิฮิสะ โคนิชิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-592997",
+          "title": "มหาศึกวีรชนข้ามภพ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/592997",
+          "publication_date": null,
+          "authors": [
+            "มิกิฮิสะ โคนิชิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:รักไม่หยุดฉุดไม่อยู่ของคุณคุโรซากิ",
+      "title": "รักไม่หยุดฉุดไม่อยู่ของคุณคุโรซากิ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-578111",
+          "title": "รักไม่หยุดฉุดไม่อยู่ของคุณคุโรซากิ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318423",
+          "product_url": "https://www.naiin.com/product/detail/578111",
+          "publication_date": null,
+          "authors": [
+            "ปิโกะ โอคาดะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-581937",
+          "title": "รักไม่หยุดฉุดไม่อยู่ของคุณคุโรซากิ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318607",
+          "product_url": "https://www.naiin.com/product/detail/581937",
+          "publication_date": null,
+          "authors": [
+            "ปิโกะ โอคาดะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:รักวุ่นวายของนายมืดมนกับแยงกี้ตัวร้าย-สายแต่งหญิง",
+      "title": "รักวุ่นวายของนายมืดมนกับแยงกี้ตัวร้าย สายแต่งหญิง",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-578126",
+          "title": "รักวุ่นวายของนายมืดมนกับแยงกี้ตัวร้าย สายแต่งหญิง เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169388647",
+          "product_url": "https://www.naiin.com/product/detail/578126",
+          "publication_date": null,
+          "authors": [
+            "โทรุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-601210",
+          "title": "รักวุ่นวายของนายมืดมนกับแยงกี้ตัวร้าย สายแต่งหญิง เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/601210",
+          "publication_date": null,
+          "authors": [
+            "โทรุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:เรื่องราวสุดพิสดารของทหารรับจ้างถังแตก",
+      "title": "เรื่องราวสุดพิสดารของทหารรับจ้างถังแตก",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-614216",
+          "title": "เรื่องราวสุดพิสดารของทหารรับจ้างถังแตก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/614216",
+          "publication_date": null,
+          "authors": [
+            "ไมน์"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-614214",
+          "title": "เรื่องราวสุดพิสดารของทหารรับจ้างถังแตก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/614214",
+          "publication_date": null,
+          "authors": [
+            "ไมน์"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:เรื่องราวอีเหละเขะขะของแม่ลูกแม่มด",
+      "title": "เรื่องราวอีเหละเขะขะของแม่ลูกแม่มด",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-578106",
+          "title": "เรื่องราวอีเหละเขะขะของแม่ลูกแม่มด เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/578106",
+          "publication_date": null,
+          "authors": [
+            "ปิโรยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-594808",
+          "title": "เรื่องราวอีเหละเขะขะของแม่ลูกแม่มด เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/594808",
+          "publication_date": null,
+          "authors": [
+            "ปิโรยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-594817",
+          "title": "เรื่องราวอีเหละเขะขะของแม่ลูกแม่มด เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/594817",
+          "publication_date": null,
+          "authors": [
+            "ปิโรยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:โลกนี้-โลกหน้า-ข้าก็เป็นพระเจ้า",
+      "title": "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-536621",
+          "title": "โลกนี้โลกหน้าข้าก็เป็นพระเจ้า เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786169377436",
+          "product_url": "https://www.naiin.com/product/detail/536621",
+          "publication_date": null,
+          "authors": [
+            "อากาชิโระ อาโออิ"
+          ],
+          "illustrators": [
+            "ฮังเก็ตสึบันซนโช (Hangetsuban Sonshou)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-553748",
+          "title": "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/553748",
+          "publication_date": null,
+          "authors": [
+            "อากาชิโระ อาโออิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-559298",
+          "title": "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318041",
+          "product_url": "https://www.naiin.com/product/detail/559298",
+          "publication_date": null,
+          "authors": [
+            "อากาชิโระ อาโออิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-561877",
+          "title": "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/561877",
+          "publication_date": null,
+          "authors": [
+            "อากาชิโระ อาโออิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-578109",
+          "title": "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318577",
+          "product_url": "https://www.naiin.com/product/detail/578109",
+          "publication_date": null,
+          "authors": [
+            "อากาชิโระ อาโออิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-592996",
+          "title": "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318737",
+          "product_url": "https://www.naiin.com/product/detail/592996",
+          "publication_date": null,
+          "authors": [
+            "อากาชิโระ อาโออิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606768",
+          "title": "โลกนี้ โลกหน้า ข้าก็เป็นพระเจ้า เล่ม 7",
+          "volume_number": 7,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606768",
+          "publication_date": null,
+          "authors": [
+            "อากาชิโระ อาโออิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:โลกยุคใหม่ของฉันกับเธอ",
+      "title": "โลกยุคใหม่ของฉันกับเธอ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-550977",
+          "title": "โลกยุคใหม่ของฉันกับเธอ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169396321",
+          "product_url": "https://www.naiin.com/product/detail/550977",
+          "publication_date": null,
+          "authors": [
+            "อากิโตะ ไอฮาระ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-550976",
+          "title": "โลกยุคใหม่ของฉันกับเธอ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169396338",
+          "product_url": "https://www.naiin.com/product/detail/550976",
+          "publication_date": null,
+          "authors": [
+            "อากิโตะ ไอฮาระ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-592409",
+          "title": "โลกยุคใหม่ของฉันกับเธอ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318904",
+          "product_url": "https://www.naiin.com/product/detail/592409",
+          "publication_date": null,
+          "authors": [
+            "อากิโตะ ไอฮาระ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-592410",
+          "title": "โลกยุคใหม่ของฉันกับเธอ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318911",
+          "product_url": "https://www.naiin.com/product/detail/592410",
+          "publication_date": null,
+          "authors": [
+            "อากิโตะ ไอฮาระ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:วันว่างๆ-ของขุนนางสายชิล",
+      "title": "วันว่างๆ ของขุนนางสายชิล",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Fantasy"
+      ],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-534524",
+          "title": "วันว่างๆ ของขุนนางสายชิล เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169377412",
+          "product_url": "https://www.naiin.com/product/detail/534524",
+          "publication_date": null,
+          "authors": [
+            "Misaki"
+          ],
+          "illustrators": [
+            "โมโมจิ (Momochi)"
+          ],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-542276",
+          "title": "วันว่างๆ ของขุนนางสายชิล เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/542276",
+          "publication_date": null,
+          "authors": [
+            "Misaki"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-549423",
+          "title": "วันว่างๆ ของขุนนางสายชิล เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/549423",
+          "publication_date": null,
+          "authors": [
+            "Misaki"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-549424",
+          "title": "วันว่างๆ ของขุนนางสายชิล เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/549424",
+          "publication_date": null,
+          "authors": [
+            "Misaki"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-570826",
+          "title": "วันว่างๆ ของขุนนางสายชิล เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318461",
+          "product_url": "https://www.naiin.com/product/detail/570826",
+          "publication_date": null,
+          "authors": [
+            "Misaki"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-580219",
+          "title": "วันว่างๆ ของขุนนางสายชิล เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318478",
+          "product_url": "https://www.naiin.com/product/detail/580219",
+          "publication_date": null,
+          "authors": [
+            "Misaki"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-611708",
+          "title": "วันว่างๆ ของขุนนางสายชิล เล่ม 7",
+          "volume_number": 7,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/611708",
+          "publication_date": null,
+          "authors": [
+            "Misaki"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-611709",
+          "title": "วันว่างๆ ของขุนนางสายชิล เล่ม 8",
+          "volume_number": 8,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/611709",
+          "publication_date": null,
+          "authors": [
+            "Misaki"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:สาววายกับเจ้าชายอสูร",
+      "title": "สาววายกับเจ้าชายอสูร",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-592413",
+          "title": "สาววายกับเจ้าชายอสูร เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/592413",
+          "publication_date": null,
+          "authors": [
+            "โอโดรุโดคุริงโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:สึยุโนะจังแสนซนกับคนคลั่งรักแร้",
+      "title": "สึยุโนะจังแสนซนกับคนคลั่งรักแร้",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-578108",
+          "title": "สึยุโนะจังแสนซนกับคนคลั่งรักแร้ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318485",
+          "product_url": "https://www.naiin.com/product/detail/578108",
+          "publication_date": null,
+          "authors": [
+            "ทาเครุ ฟุรุโมโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-583089",
+          "title": "สึยุโนะจังแสนซนกับคนคลั่งรักแร้ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318492",
+          "product_url": "https://www.naiin.com/product/detail/583089",
+          "publication_date": null,
+          "authors": [
+            "ทาเครุ ฟุรุโมโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-583090",
+          "title": "สึยุโนะจังแสนซนกับคนคลั่งรักแร้ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318508",
+          "product_url": "https://www.naiin.com/product/detail/583090",
+          "publication_date": null,
+          "authors": [
+            "ทาเครุ ฟุรุโมโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-615375",
+          "title": "สึยุโนะจังแสนซนกับคนคลั่งรักแร้ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/615375",
+          "publication_date": null,
+          "authors": [
+            "ทาเครุ ฟุรุโมโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:เส้นทางสายมืดของอัศวินศักดิ์สิทธิ์",
+      "title": "เส้นทางสายมืดของอัศวินศักดิ์สิทธิ์",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-589733",
+          "title": "เส้นทางสายมืดของอัศวินศักดิ์สิทธิ์ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318669",
+          "product_url": "https://www.naiin.com/product/detail/589733",
+          "publication_date": null,
+          "authors": [
+            "ยูซาคุ ซาคาอิชิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:อดีตขุนนางสาวโสดกับชีวิตโลดโผนผจญภัยเพื่อลูกสาวสุดน่ารัก",
+      "title": "อดีตขุนนางสาวโสดกับชีวิตโลดโผนผจญภัยเพื่อลูกสาวสุดน่ารัก",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-556852",
+          "title": "อดีตขุนนางสาวโสดกับชีวิตโลดโผนผจญภัยเพื่อลูกสาวสุดน่ารัก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169396369",
+          "product_url": "https://www.naiin.com/product/detail/556852",
+          "publication_date": null,
+          "authors": [
+            "ไทโกะบัง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-556854",
+          "title": "อดีตขุนนางสาวโสดกับชีวิตโลดโผนผจญภัยเพื่อลูกสาวสุดน่ารัก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169396376",
+          "product_url": "https://www.naiin.com/product/detail/556854",
+          "publication_date": null,
+          "authors": [
+            "ไทโกะบัง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-592995",
+          "title": "อดีตขุนนางสาวโสดกับชีวิตโลดโผนผจญภัยเพื่อลูกสาวสุดน่ารัก เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318713",
+          "product_url": "https://www.naiin.com/product/detail/592995",
+          "publication_date": null,
+          "authors": [
+            "ไทโกะบัง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:อมนุษย์พันธุ์ซ่า-ล่าสะท้านโตเกียว",
+      "title": "อมนุษย์พันธุ์ซ่า ล่าสะท้านโตเกียว",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-606772",
+          "title": "อมนุษย์พันธุ์ซ่า ล่าสะท้านโตเกียว เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606772",
+          "publication_date": null,
+          "authors": [
+            "อากิระ สุกิโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:อ้วนซ่า-หน้าโทรล",
+      "title": "อ้วนซ่า หน้าโทรล",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-547620",
+          "title": "อ้วนซ่า หน้าโทรล เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169388692",
+          "product_url": "https://www.naiin.com/product/detail/547620",
+          "publication_date": null,
+          "authors": [
+            "ยูคิจิ นาคายามะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-557741",
+          "title": "อ้วนซ่า หน้าโทรล เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786168318010",
+          "product_url": "https://www.naiin.com/product/detail/557741",
+          "publication_date": null,
+          "authors": [
+            "ยูคิจิ นาคายามะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-618111",
+          "title": "อ้วนซ่า หน้าโทรล เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/618111",
+          "publication_date": null,
+          "authors": [
+            "ยูคิจิ นาคายามะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:อัญเชิญอยู่ได้ไม่ไหวแล้วนะครับ",
+      "title": "อัญเชิญอยู่ได้ไม่ไหวแล้วนะครับ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-568854",
+          "title": "อัญเชิญอยู่ได้ไม่ไหวแล้วนะครับ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169388654",
+          "product_url": "https://www.naiin.com/product/detail/568854",
+          "publication_date": null,
+          "authors": [
+            "ไซโตสะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-568851",
+          "title": "อัญเชิญอยู่ได้ไม่ไหวแล้วนะครับ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318195",
+          "product_url": "https://www.naiin.com/product/detail/568851",
+          "publication_date": null,
+          "authors": [
+            "ไซโตสะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-580218",
+          "title": "อัญเชิญอยู่ได้ไม่ไหวแล้วนะครับ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318317",
+          "product_url": "https://www.naiin.com/product/detail/580218",
+          "publication_date": null,
+          "authors": [
+            "ไซโตสะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-593001",
+          "title": "อัญเชิญอยู่ได้ไม่ไหวแล้วนะครับ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318836",
+          "product_url": "https://www.naiin.com/product/detail/593001",
+          "publication_date": null,
+          "authors": [
+            "ไซโตสะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:ฮารุสาว-ม-ปลาย-ไปขายตัวในต่างโลก",
+      "title": "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-578107",
+          "title": "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318522",
+          "product_url": "https://www.naiin.com/product/detail/578107",
+          "publication_date": null,
+          "authors": [
+            "โค ฮิราโทริ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-578115",
+          "title": "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318515",
+          "product_url": "https://www.naiin.com/product/detail/578115",
+          "publication_date": null,
+          "authors": [
+            "โค ฮิราโทริ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-588909",
+          "title": "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318539",
+          "product_url": "https://www.naiin.com/product/detail/588909",
+          "publication_date": null,
+          "authors": [
+            "โค ฮิราโทริ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606762",
+          "title": "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606762",
+          "publication_date": null,
+          "authors": [
+            "โค ฮิราโทริ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606769",
+          "title": "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606769",
+          "publication_date": null,
+          "authors": [
+            "โค ฮิราโทริ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-632584",
+          "title": "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/632584",
+          "publication_date": null,
+          "authors": [
+            "โค ฮิราโทริ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-632587",
+          "title": "ฮารุสาว ม.ปลาย ไปขายตัวในต่างโลก เล่ม 7",
+          "volume_number": 7,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/632587",
+          "publication_date": null,
+          "authors": [
+            "โค ฮิราโทริ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:hits-คู่หูนักฆ่ากับคดีสุดป่วน",
+      "title": "HITS คู่หูนักฆ่ากับคดีสุดป่วน",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-536620",
+          "title": "HITS คู่หูนักฆ่ากับคดีสุดป่วน เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786169377443",
+          "product_url": "https://www.naiin.com/product/detail/536620",
+          "publication_date": null,
+          "authors": [
+            "โยคุซารุ ชิบาตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-552780",
+          "title": "HITS คู่หูนักฆ่ากับคดีสุดป่วน เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318027",
+          "product_url": "https://www.naiin.com/product/detail/552780",
+          "publication_date": null,
+          "authors": [
+            "โยคุซารุ ชิบาตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-559306",
+          "title": "HITS คู่หูนักฆ่ากับคดีสุดป่วน เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786168318065",
+          "product_url": "https://www.naiin.com/product/detail/559306",
+          "publication_date": null,
+          "authors": [
+            "โยคุซารุ ชิบาตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606759",
+          "title": "HITS คู่หูนักฆ่ากับคดีสุดป่วน เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606759",
+          "publication_date": null,
+          "authors": [
+            "โยคุซารุ ชิบาตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:obey-me",
+      "title": "Obey Me!",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-606767",
+          "title": "Obey Me! เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786168318959",
+          "product_url": "https://www.naiin.com/product/detail/606767",
+          "publication_date": null,
+          "authors": [
+            "NTT โซลแมร์"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:rosen-garten-saga",
+      "title": "Rosen Garten Saga",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Fantasy"
+      ],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-534526",
+          "title": "Rosen Garten Saga เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786169377429",
+          "product_url": "https://www.naiin.com/product/detail/534526",
+          "publication_date": null,
+          "authors": [
+            "Sakimori Fuji"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-548535",
+          "title": "Rosen Garten Saga เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786169396345",
+          "product_url": "https://www.naiin.com/product/detail/548535",
+          "publication_date": null,
+          "authors": [
+            "Sakimori Fuji"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-557821",
+          "title": "Rosen Garten Saga เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786168318072",
+          "product_url": "https://www.naiin.com/product/detail/557821",
+          "publication_date": null,
+          "authors": [
+            "Sakimori Fuji"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-578104",
+          "title": "Rosen Garten Saga เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786168318560",
+          "product_url": "https://www.naiin.com/product/detail/578104",
+          "publication_date": null,
+          "authors": [
+            "Sakimori Fuji"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-592998",
+          "title": "Rosen Garten Saga เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/592998",
+          "publication_date": null,
+          "authors": [
+            "Sakimori Fuji"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606761",
+          "title": "Rosen Garten Saga เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606761",
+          "publication_date": null,
+          "authors": [
+            "Sakimori Fuji"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-606760",
+          "title": "Rosen Garten Saga เล่ม 7",
+          "volume_number": 7,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/606760",
+          "publication_date": null,
+          "authors": [
+            "Sakimori Fuji"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "dangomanga:series:school-zone",
+      "title": "School Zone",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [],
+      "books": [
+        {
+          "ref": "dangomanga:naiin-546414",
+          "title": "SCHOOL ZONE เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9786169388609",
+          "product_url": "https://www.naiin.com/product/detail/546414",
+          "publication_date": null,
+          "authors": [
+            "นิงกิยาอุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-573614",
+          "title": "School Zone เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786168318188",
+          "product_url": "https://www.naiin.com/product/detail/573614",
+          "publication_date": null,
+          "authors": [
+            "นิงกิยาอุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "dangomanga:naiin-594807",
+          "title": "School Zone เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/594807",
+          "publication_date": null,
+          "authors": [
+            "นิงกิยาอุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

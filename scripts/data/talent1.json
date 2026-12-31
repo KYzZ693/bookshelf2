@@ -1,0 +1,1234 @@
+{
+  "publisher": "Talent1",
+  "key": "talent1",
+  "source": "https://www.naiin.com/publisher/004089",
+  "sources": [
+    "https://web.archive.org/web/20241005194856id_/https://www.naiin.com/publisher/004089",
+    "https://web.archive.org/web/20211027171316id_/https://www.naiin.com/publisher/004089",
+    "https://web.archive.org/web/20210515063327id_/https://www.naiin.com/publisher/004089",
+    "https://web.archive.org/web/20191014014948id_/https://www.naiin.com/publisher/004089"
+  ],
+  "generated_at": "2026-12-07T10:39:11.184Z",
+  "summary": {
+    "series": 29,
+    "books": 43,
+    "merchandise": 0,
+    "with_cover": 0,
+    "with_synopsis": 0,
+    "with_isbn": 38,
+    "with_price": 19,
+    "with_date": 0,
+    "with_authors": 43,
+    "series_with_genres": 0,
+    "naiin_products_listed": 43,
+    "archived_pages_read": 4
+  },
+  "warnings": [
+    "คินดะอิจิยอดนักสืบ 32 ภ.ปัจฉิมบท กระดิ่ง: product page never archived; title and author only (talent1:naiin-180605)",
+    "คินดะอิจิยอดนักสืบ ตอนที่31 ปีศาจฆาตกร: product page never archived; title and author only (talent1:naiin-165119)",
+    "บริษัทจัดส่งแมวขโมย: product page never archived; title and author only (talent1:naiin-88730)",
+    "กรงซ่อนเงา: product page never archived; title and author only (talent1:naiin-88731)",
+    "สตรอเบอร์รี่รีไนต์ ราตรีสีเลือด: product page never archived; title and author only (talent1:naiin-82933)",
+    "2 books of the same volume number carry their part in edition_notes (ภาคต้น / ภาคจบ, ปฐมบท / ปัจฉิมบท)",
+    "8 non-fiction series (travel / photo books) typed 'other': Aqua Paradise - พลอย จริยะเวช; Coffee Journey Bangkok & Asia; Coffee Journey Europe; Enjoy Breakfast; Hidden Treasures; Morning Journey Zine; PURE Photobook by คุณจอร์จ ธาดา; Unique Hong Kong; import them only if the catalog wants non-fiction (--types)",
+    "Volume numbers: a title without a number next to numbered volumes (e.g. บริษัทจัดส่งแมวขโมย) keeps volume_number null; not guessed",
+    "Source: archived copies (web.archive.org) of naiin.com/publisher/004089 and its product pages; books Naiin never listed, or listed only between captures, are missing",
+    "no cover URL or synopsis is taken from Naiin or Phanpha: archived retailer pages are used for catalog facts only (coordinator decisions cr-4, cr-5); 0 unverified Phanpha image URLs are in cover_candidates for stage 3"
+  ],
+  "cover_candidates": {},
+  "series": [
+    {
+      "ref": "talent1:series:กรงซ่อนเงา",
+      "title": "กรงซ่อนเงา",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-88731",
+          "title": "กรงซ่อนเงา",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/88731",
+          "publication_date": null,
+          "authors": [
+            "ฮนตะ เท็ตสึยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:กล่องจำลองฝัน",
+      "title": "กล่องจำลองฝัน",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-100442",
+          "title": "กล่องจำลองฝัน",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 235,
+          "currency": "THB",
+          "isbn": "9786167757025",
+          "product_url": "https://www.naiin.com/product/detail/100442",
+          "publication_date": null,
+          "authors": [
+            "โอตสึ อิจิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:คินดะอิจิยอดนักสืบ",
+      "title": "คินดะอิจิยอดนักสืบ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-105481",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 26 สาวน้อยในแจกัน",
+          "volume_number": 26,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757063",
+          "product_url": "https://www.naiin.com/product/detail/105481",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-113696",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 27 เสือดำจาก",
+          "volume_number": 27,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757117",
+          "product_url": "https://www.naiin.com/product/detail/113696",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-127529",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 28 โรงละครผีสิง",
+          "volume_number": 28,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757148",
+          "product_url": "https://www.naiin.com/product/detail/127529",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-138034",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 29 หน้ากากมรณะ",
+          "volume_number": 29,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757216",
+          "product_url": "https://www.naiin.com/product/detail/138034",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-155216",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 30 ปฏิทินแม่มด",
+          "volume_number": 30,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 280,
+          "currency": "THB",
+          "isbn": "9786167757285",
+          "product_url": "https://www.naiin.com/product/detail/155216",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-165119",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 31 ปีศาจฆาตกร",
+          "volume_number": 31,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/165119",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-180604",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 32 ภ.ปฐมบท กระดิ่งลม",
+          "volume_number": 32,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ภาคปฐมบท",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 330,
+          "currency": "THB",
+          "isbn": "9786167757384",
+          "product_url": "https://www.naiin.com/product/detail/180604",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-180605",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 32 ภ.ปัจฉิมบท กระดิ่ง",
+          "volume_number": 32,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "ภาคปัจฉิมบท",
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/180605",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:ฆาตกรรมตำนานเลือด",
+      "title": "ฆาตกรรมตำนานเลือด",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-127536",
+          "title": "ฆาตกรรมตำนานเลือด",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 220,
+          "currency": "THB",
+          "isbn": "9786167757131",
+          "product_url": "https://www.naiin.com/product/detail/127536",
+          "publication_date": null,
+          "authors": [
+            "อิมามุระ อายะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:ฆาตกรรมมาดามบัตเตอร์ฟลาย",
+      "title": "ฆาตกรรมมาดามบัตเตอร์ฟลาย",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-92535",
+          "title": "ฆาตกรรมมาดามบัตเตอร์ฟลาย",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786169114178",
+          "product_url": "https://www.naiin.com/product/detail/92535",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:ฆาตกรไร้เงา",
+      "title": "ฆาตกรไร้เงา",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-82921",
+          "title": "ฆาตกรไร้เงา",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786169114130",
+          "product_url": "https://www.naiin.com/product/detail/82921",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:ชิงช้าสวรรค์ฝันร้าย",
+      "title": "ชิงช้าสวรรค์ฝันร้าย",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-105438",
+          "title": "ชิงช้าสวรรค์ฝันร้าย",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757056",
+          "product_url": "https://www.naiin.com/product/detail/105438",
+          "publication_date": null,
+          "authors": [
+            "คิโนะชิตะ ฮันตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:นางโจรมายา",
+      "title": "นางโจรมายา",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-91361",
+          "title": "นางโจรมายา",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786169114192",
+          "product_url": "https://www.naiin.com/product/detail/91361",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:นิทานมืด",
+      "title": "นิทานมืด",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-127538",
+          "title": "นิทานมืด",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 290,
+          "currency": "THB",
+          "isbn": "9786167757179",
+          "product_url": "https://www.naiin.com/product/detail/127538",
+          "publication_date": null,
+          "authors": [
+            "โอตสึ อิจิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:บริษัทจัดส่งแมวขโมย",
+      "title": "บริษัทจัดส่งแมวขโมย",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-127534",
+          "title": "บริษัทจัดส่งแมวขโมย เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757124",
+          "product_url": "https://www.naiin.com/product/detail/127534",
+          "publication_date": null,
+          "authors": [
+            "นางาชิมะ เอมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-88730",
+          "title": "บริษัทจัดส่งแมวขโมย",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/88730",
+          "publication_date": null,
+          "authors": [
+            "นางาชิมะ เอมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:ฝันร้ายในลิฟต์",
+      "title": "ฝันร้ายในลิฟต์",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-127533",
+          "title": "ฝันร้ายในลิฟต์",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757186",
+          "product_url": "https://www.naiin.com/product/detail/127533",
+          "publication_date": null,
+          "authors": [
+            "คิโนะชิตะ ฮันตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:แมวสามสียอดนักสืบ",
+      "title": "แมวสามสียอดนักสืบ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-110523",
+          "title": "แมวสามสียอดนักสืบ เล่ม 20 ฆาตกรรมอลวน",
+          "volume_number": 20,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 210,
+          "currency": "THB",
+          "isbn": "9786167757094",
+          "product_url": "https://www.naiin.com/product/detail/110523",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-138035",
+          "title": "แมวสามสียอดนักสืบ เล่ม 21 สนามสอบมหาภัย",
+          "volume_number": 21,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 230,
+          "currency": "THB",
+          "isbn": "9786167757223",
+          "product_url": "https://www.naiin.com/product/detail/138035",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-155218",
+          "title": "แมวสามสียอดนักสืบ เล่ม 22 ปริศนาโฮล์มส์หรีออก",
+          "volume_number": 22,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 200,
+          "currency": "THB",
+          "isbn": "9786167757254",
+          "product_url": "https://www.naiin.com/product/detail/155218",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-165306",
+          "title": "แมวสามสียอดนักสืบ เล่ม 23 ฆ่าตัวตายที่ชายหาด",
+          "volume_number": 23,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 260,
+          "currency": "THB",
+          "isbn": "9786167757353",
+          "product_url": "https://www.naiin.com/product/detail/165306",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-180603",
+          "title": "แมวสามสียอดนักสืบ เล่ม 24 เหตุเกิดจากรับปริญญ",
+          "volume_number": 24,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 220,
+          "currency": "THB",
+          "isbn": "9786167757377",
+          "product_url": "https://www.naiin.com/product/detail/180603",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:ยุ่งนัก-ลัก-ลูกสาวยากูซ่า",
+      "title": "ยุ่งนัก 'ลัก'ลูกสาวยากูซ่า",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-91362",
+          "title": "ยุ่งนัก 'ลัก'ลูกสาวยากูซ่า",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786169114185",
+          "product_url": "https://www.naiin.com/product/detail/91362",
+          "publication_date": null,
+          "authors": [
+            "ฮิงาชิกาวะ โทคุยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:เรื่องเล่าจากเงาสลัว",
+      "title": "เรื่องเล่าจากเงาสลัว",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-110524",
+          "title": "เรื่องเล่าจากเงาสลัว",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757070",
+          "product_url": "https://www.naiin.com/product/detail/110524",
+          "publication_date": null,
+          "authors": [
+            "ชุคาวะ มินาโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:สตรอเบอร์รี่ไนต์-เกมสังหาร",
+      "title": "สตรอเบอร์รี่ไนต์ เกมสังหาร",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-100441",
+          "title": "สตรอเบอร์รี่ไนต์ เกมสังหาร",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757049",
+          "product_url": "https://www.naiin.com/product/detail/100441",
+          "publication_date": null,
+          "authors": [
+            "ฮนดะ เท็ตสึยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:สตรอเบอร์รี่รีไนต์-ราตรีสีเลือด",
+      "title": "สตรอเบอร์รี่รีไนต์ ราตรีสีเลือด",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-82933",
+          "title": "สตรอเบอร์รี่รีไนต์ ราตรีสีเลือด",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/82933",
+          "publication_date": null,
+          "authors": [
+            "ฮนดะ เท็ตสึยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:สมการเปื้อนเลือด",
+      "title": "สมการเปื้อนเลือด",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-88729",
+          "title": "สมการเปื้อนเลือด",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 315,
+          "currency": "THB",
+          "isbn": "9786169114161",
+          "product_url": "https://www.naiin.com/product/detail/88729",
+          "publication_date": null,
+          "authors": [
+            "ฮิงาชิโนะ เคโงะ (Keigo Higashino)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:แสบท้าสืบ-เมื่อสามหนุ่มซ่าต้องไขคดีฆ่าในห้องปิดตาย",
+      "title": "แสบท้าสืบ เมื่อสามหนุ่มซ่าต้องไขคดีฆ่าในห้องปิดตาย",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-82919",
+          "title": "แสบท้าสืบ เมื่อสามหนุ่มซ่าต้องไขคดีฆ่าในห้องปิดตาย",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786169114123",
+          "product_url": "https://www.naiin.com/product/detail/82919",
+          "publication_date": null,
+          "authors": [
+            "ฮิงาชิกาวะ โทคุยะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:เอส-คำสาปกลายพันธุ์",
+      "title": "เอส คำสาปกลายพันธุ์",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-155219",
+          "title": "เอส คำสาปกลายพันธุ์",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757278",
+          "product_url": "https://www.naiin.com/product/detail/155219",
+          "publication_date": null,
+          "authors": [
+            "ซุสุกิ โคจิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:aqua-paradise-พลอย-จริยะเวช",
+      "title": "Aqua Paradise - พลอย จริยะเวช",
+      "original_title": null,
+      "series_type": "other",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-94277",
+          "title": "Aqua Paradise - พลอย จริยะเวช",
+          "volume_number": null,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 425,
+          "currency": "THB",
+          "isbn": "9786167757001",
+          "product_url": "https://www.naiin.com/product/detail/94277",
+          "publication_date": null,
+          "authors": [
+            "พลอย จริยะเวช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:coffee-journey-bangkok-asia",
+      "title": "Coffee Journey Bangkok & Asia",
+      "original_title": null,
+      "series_type": "other",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-137439",
+          "title": "Coffee Journey Bangkok & Asia",
+          "volume_number": null,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757247",
+          "product_url": "https://www.naiin.com/product/detail/137439",
+          "publication_date": null,
+          "authors": [
+            "ภัทรีดา-นวลตอง ประสานทอง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:coffee-journey-europe",
+      "title": "Coffee Journey Europe",
+      "original_title": null,
+      "series_type": "other",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-137438",
+          "title": "Coffee Journey Europe",
+          "volume_number": null,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757230",
+          "product_url": "https://www.naiin.com/product/detail/137438",
+          "publication_date": null,
+          "authors": [
+            "พลอย จริยะเวช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:dirty-mama-มือปราบซิงเกิลมัมสุดแสบ",
+      "title": "Dirty Mama! มือปราบซิงเกิลมัมสุดแสบ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-100443",
+          "title": "Dirty Mama! มือปราบซิงเกิลมัมสุดแสบ",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757032",
+          "product_url": "https://www.naiin.com/product/detail/100443",
+          "publication_date": null,
+          "authors": [
+            "ฮาตะ ทาเคฮิโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:enjoy-breakfast",
+      "title": "Enjoy Breakfast",
+      "original_title": null,
+      "series_type": "other",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-109003",
+          "title": "Enjoy Breakfast",
+          "volume_number": null,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 440,
+          "currency": "THB",
+          "isbn": "9786167757087",
+          "product_url": "https://www.naiin.com/product/detail/109003",
+          "publication_date": null,
+          "authors": [
+            "พลอย จริยะเวช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:hidden-treasures",
+      "title": "Hidden Treasures",
+      "original_title": null,
+      "series_type": "other",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-126653",
+          "title": "Hidden Treasures",
+          "volume_number": null,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 480,
+          "currency": "THB",
+          "isbn": "9786167757193",
+          "product_url": "https://www.naiin.com/product/detail/126653",
+          "publication_date": null,
+          "authors": [
+            "พลอย จริยะเวช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:morning-journey-zine",
+      "title": "Morning Journey Zine",
+      "original_title": null,
+      "series_type": "other",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-155220",
+          "title": "Morning Journey Zine เล่ม 1",
+          "volume_number": 1,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 500,
+          "currency": "THB",
+          "isbn": "9786167757292",
+          "product_url": "https://www.naiin.com/product/detail/155220",
+          "publication_date": null,
+          "authors": [
+            "พลอย จริยะเวช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-180609",
+          "title": "Morning Journey Zine เล่ม 2",
+          "volume_number": 2,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 420,
+          "currency": "THB",
+          "isbn": "9786167757407",
+          "product_url": "https://www.naiin.com/product/detail/180609",
+          "publication_date": null,
+          "authors": [
+            "พลอย จริยะเวช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "talent1:naiin-193783",
+          "title": "Morning Journey Zine เล่ม 3",
+          "volume_number": 3,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 420,
+          "currency": "THB",
+          "isbn": "9786167757421",
+          "product_url": "https://www.naiin.com/product/detail/193783",
+          "publication_date": null,
+          "authors": [
+            "พลอย จริยะเวช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:pure-photobook-by-คุณจอร์จ-ธาดา",
+      "title": "PURE Photobook by คุณจอร์จ ธาดา",
+      "original_title": null,
+      "series_type": "other",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-187995",
+          "title": "PURE Photobook by คุณจอร์จ ธาดา",
+          "volume_number": null,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 890,
+          "currency": "THB",
+          "isbn": "9786167757414",
+          "product_url": "https://www.naiin.com/product/detail/187995",
+          "publication_date": null,
+          "authors": [
+            "TADA VARICH"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:the-team-แม่หมอตาทิพย์กับภารกิจลับ-หลัง",
+      "title": "the TEAM แม่หมอตาทิพย์กับภารกิจลับ(หลัง)",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-100440",
+          "title": "the TEAM แม่หมอตาทิพย์กับภารกิจลับ(หลัง)",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786167757018",
+          "product_url": "https://www.naiin.com/product/detail/100440",
+          "publication_date": null,
+          "authors": [
+            "อิโนะอุเอะ ยูเมฮิโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "talent1:series:unique-hong-kong",
+      "title": "Unique Hong Kong",
+      "original_title": null,
+      "series_type": "other",
+      "genres": [],
+      "books": [
+        {
+          "ref": "talent1:naiin-165049",
+          "title": "Unique Hong Kong",
+          "volume_number": null,
+          "item_type": "other",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 380,
+          "currency": "THB",
+          "isbn": "9786167757339",
+          "product_url": "https://www.naiin.com/product/detail/165049",
+          "publication_date": null,
+          "authors": [
+            "พลอย จริยะเวช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

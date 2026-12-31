@@ -1,0 +1,1844 @@
+{
+  "publisher": "Jamsai",
+  "key": "jamsailn",
+  "source": "https://www.phanpha.com/cartoon/Jamsai---",
+  "sources": [
+    "https://web.archive.org/web/20250517154649id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20250217072629id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20240919073418id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20240526211000id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20231215065804id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20230602215406id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20230127210249id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20221227115158id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA/all/feed/feed",
+    "https://web.archive.org/web/20221227115150id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20220928222412id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20220524085315id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20211204081300id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20211022025315id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA?page=1",
+    "https://web.archive.org/web/20210916184423id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20210618054114id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20210413102603id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20210131204708id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20201029154110id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20200929232028id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20200623210241id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA/all/feed",
+    "https://web.archive.org/web/20200603173041id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20200311145629id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20191117223033id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20190917083218id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20190722115818id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20190513172852id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA/all/feed",
+    "https://web.archive.org/web/20190513171210id_/https://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20170105075504id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA?",
+    "https://web.archive.org/web/20161231063241id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20161123182739id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20160705112249id_/http://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA/all/feed",
+    "https://web.archive.org/web/20160507033537id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20160408134358id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA?page=1",
+    "https://web.archive.org/web/20160408133334id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA?page=2",
+    "https://web.archive.org/web/20160408133328id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA/all/feed",
+    "https://web.archive.org/web/20160406035114id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20150906002544id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20150806071648id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20150706110351id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20150506122451id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20150406002746id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20141224104202id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20141010033309id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20140816215634id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20140616101317id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20140415153759id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20140217183906id_/http://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA/all/feed",
+    "https://web.archive.org/web/20140215052636id_/http://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20131215020814id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20131110203314id_/http://www.phanpha.com/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA",
+    "https://web.archive.org/web/20130813164628id_/http://www.phanpha.com:80/cartoon/Jamsai---%E0%B9%81%E0%B8%88%E0%B9%88%E0%B8%A1%E0%B9%83%E0%B8%AA"
+  ],
+  "generated_at": "2026-12-07T10:21:18.098Z",
+  "summary": {
+    "series": 17,
+    "books": 63,
+    "merchandise": 0,
+    "with_cover": 0,
+    "with_synopsis": 0,
+    "with_isbn": 63,
+    "with_price": 63,
+    "with_date": 0,
+    "with_authors": 60,
+    "series_with_genres": 0,
+    "phanpha_items": 69,
+    "archived_pages_read": 51
+  },
+  "warnings": [
+    "ISBN in the product text differs from the cover file name (picked as noted): jamsailn:phanpha-26881 (text 9786160610792 / cover file 9786160610662: 9786160610662 used)",
+    "17 book(s) known only from archived listing cards (title, ISBN from the cover file name, list price; no synopsis or author): jamsailn:phanpha-22895, jamsailn:phanpha-23069, jamsailn:phanpha-24697, jamsailn:phanpha-20929, jamsailn:phanpha-23655, jamsailn:phanpha-21959, jamsailn:phanpha-24696, jamsailn:phanpha-23087, jamsailn:phanpha-18120, jamsailn:phanpha-19346, jamsailn:phanpha-20619, jamsailn:phanpha-21957, jamsailn:phanpha-23068, jamsailn:phanpha-24407, jamsailn:phanpha-19833, jamsailn:phanpha-23900, jamsailn:phanpha-30615",
+    "left out Jamsai comics listed on the same Phanpha page (not JLN): Princess Hours เจ้าหญิงจอมจุ้น กับรักวุ่นๆในวัง",
+    "คุณผู้ชายจอมเอาแต่ใจ: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "จอมเวทบุปผาแดง: miimai shows 3 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "เจ้าสาวมังกรขาว: miimai shows 3 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม: miimai shows 6 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "ชมรมผู้พิทักษ์แห่งโทเรียว: miimai shows 4 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "พ่อบ้านแวมไพร์: miimai shows 3 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "Blood x Blood รัตติกาลล่ารัก: miimai shows 5 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "วงกตหิมะ: miimai shows 1 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "Magic Touch สัมผัสร้อนซ่อนรัก: miimai shows 7 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "Polaris สาวน้อยเจ้าศาสตรา: miimai shows 5 without \"จบ\" - the Thai run may have more volumes than listed (data last maintained ~2015-2019)",
+    "miimai (user-maintained collector database, ~2015-2019): 14 of 17 titles matched; 0 volume row(s) added from its volume list (title, number, author only: refs \"jamsailn:<miimai id>:<n>\"), 0 new series, 14 row(s) completed",
+    "JLN line: the translated novels on Phanpha's Jamsai page (category \"นวนิยายแปล\", 2012-2014) are taken as JLN light novels; titles also found on miimai under \"Jamsai Light Novel\" are confirmed, the rest are inferred from the page",
+    "Source: archived copies (web.archive.org) of phanpha.com/cartoon/Jamsai--- (listing pages and RSS feeds) and of item pages; titles Phanpha never listed, or listed only between captures, are missing",
+    "price = Phanpha's list price (\"ปกติ\") or feed price; publication_date left null (Phanpha only shows the date the item was added to the shop)",
+    "synopsis left null: archived retailer pages give catalog facts only (coordinator decision cr-5); cover_url left null: Phanpha images are shop photos with no reuse permission; 63 unverified image URLs are in cover_candidates for stage 3"
+  ],
+  "cover_candidates": {
+    "jamsailn:phanpha-22895": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609086.JPG",
+    "jamsailn:phanpha-23069": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609284.JPG",
+    "jamsailn:phanpha-24042": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609581.JPG",
+    "jamsailn:phanpha-26196": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610303.JPG",
+    "jamsailn:phanpha-24422": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609758.JPG",
+    "jamsailn:phanpha-24697": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609802.JPG",
+    "jamsailn:phanpha-28247": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611218.JPG",
+    "jamsailn:phanpha-32430": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613113.JPG",
+    "jamsailn:phanpha-20929": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160608164.JPG",
+    "jamsailn:phanpha-23655": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609406.JPG",
+    "jamsailn:phanpha-27547": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610983.JPG",
+    "jamsailn:phanpha-24698": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609819.JPG",
+    "jamsailn:phanpha-26474": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610419.JPG",
+    "jamsailn:phanpha-32274": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612970.JPG",
+    "jamsailn:phanpha-26881": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610662.JPG",
+    "jamsailn:phanpha-30016": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612161.JPG",
+    "jamsailn:phanpha-33573": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613748.JPG",
+    "jamsailn:phanpha-21959": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160608867.JPG",
+    "jamsailn:phanpha-25268": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610044.JPG",
+    "jamsailn:phanpha-29962": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611904.JPG",
+    "jamsailn:phanpha-32275": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613069.JPG",
+    "jamsailn:phanpha-33677": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160614127.JPG",
+    "jamsailn:phanpha-37001": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160615285.JPG",
+    "jamsailn:phanpha-26351": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610402.JPG",
+    "jamsailn:phanpha-29269": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611577.JPG",
+    "jamsailn:phanpha-30614": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612260.JPG",
+    "jamsailn:phanpha-33572": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613656.JPG",
+    "jamsailn:phanpha-24696": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609888.JPG",
+    "jamsailn:phanpha-26101": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610297.JPG",
+    "jamsailn:phanpha-32521": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613120.JPG",
+    "jamsailn:phanpha-21264": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160608492.JPG",
+    "jamsailn:phanpha-23087": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609178.JPG",
+    "jamsailn:phanpha-25856": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610136.JPG",
+    "jamsailn:phanpha-26475": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610556.JPG",
+    "jamsailn:phanpha-29963": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611928.JPG",
+    "jamsailn:phanpha-30850": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612413.JPG",
+    "jamsailn:phanpha-34300": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613731.JPG",
+    "jamsailn:phanpha-34240": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160614387.JPG",
+    "jamsailn:phanpha-19833": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160608089.JPG",
+    "jamsailn:phanpha-23900": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609598.JPG",
+    "jamsailn:phanpha-28799": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611249.JPG",
+    "jamsailn:phanpha-30615": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612253.JPG",
+    "jamsailn:phanpha-37004": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160615292.JPG",
+    "jamsailn:phanpha-29746": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611683.JPG",
+    "jamsailn:phanpha-24407": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609703.JPG",
+    "jamsailn:phanpha-18120": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160607297.JPG",
+    "jamsailn:phanpha-19346": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160607679.JPG",
+    "jamsailn:phanpha-20619": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160608270.JPG",
+    "jamsailn:phanpha-21957": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160608874.JPG",
+    "jamsailn:phanpha-23068": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609215.JPG",
+    "jamsailn:phanpha-27629": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610914.JPG",
+    "jamsailn:phanpha-28789": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611416.JPG",
+    "jamsailn:phanpha-29808": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160611935.JPG",
+    "jamsailn:phanpha-30972": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160612451.JPG",
+    "jamsailn:phanpha-32130": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613106.JPG",
+    "jamsailn:phanpha-33574": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160613861.JPG",
+    "jamsailn:phanpha-35001": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160614356.JPG",
+    "jamsailn:phanpha-34806": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160614677.JPG",
+    "jamsailn:phanpha-18213": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160607525.JPG",
+    "jamsailn:phanpha-20210": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160607983.JPG",
+    "jamsailn:phanpha-21445": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160608560.JPG",
+    "jamsailn:phanpha-24184": "https://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160609451.JPG",
+    "jamsailn:phanpha-25667": "http://www.phanpha.com/sites/default/files/imagecache/product_full/book01/9786160610112.JPG"
+  },
+  "series": [
+    {
+      "ref": "jamsailn:series:คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์",
+      "title": "คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์",
+      "original_title": "Ikinari Kemono Hime -Seikishi No Kattou-",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-22895",
+          "title": "คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์ เล่ม 1 ตอน อุปสรรคของราชาหนุ่มรูปงาม",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 109,
+          "currency": "THB",
+          "isbn": "9786160609086",
+          "product_url": "https://www.phanpha.com/item/คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์-เล่ม-01-ตอน-อุปสรรคของราชาหนุ่มรูปงาม",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-23069",
+          "title": "คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์ เล่ม 2 ตอน การล่อลวงของแม่มด",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 109,
+          "currency": "THB",
+          "isbn": "9786160609284",
+          "product_url": "https://www.phanpha.com/item/คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์-เล่ม-02-ตอน-การล่อลวงของแม่มด",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-24042",
+          "title": "คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์ เล่ม 3 ตอน ความขัดแย้งของอัศวินศักดิ์สิทธิ์",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 109,
+          "currency": "THB",
+          "isbn": "9786160609581",
+          "product_url": "https://www.phanpha.com/item/คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์-เล่ม-03-ตอน-ความขัดแย้งของอัศวินศักดิ์สิทธิ์",
+          "publication_date": null,
+          "authors": [
+            "Gou Siira"
+          ],
+          "illustrators": [
+            "Masuda Megumi"
+          ],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-26196",
+          "title": "คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์ เล่ม 4 ตอน บทเพลงแห่งชัยชนะของเจ้าสาว",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 109,
+          "currency": "THB",
+          "isbn": "9786160610303",
+          "product_url": "https://www.phanpha.com/item/คำสาปอลวนเดี๋ยวคนเดี๋ยวสัตว์-เล่ม-04-ตอน-บทเพลงแห่งชัยชนะของเจ้าสาว",
+          "publication_date": null,
+          "authors": [
+            "Gou Siira"
+          ],
+          "illustrators": [
+            "Masuda Megumi"
+          ],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:คุณผู้ชายจอมเอาแต่ใจ",
+      "title": "คุณผู้ชายจอมเอาแต่ใจ",
+      "original_title": "Goshujinsama Wa Gokigennaname",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-24422",
+          "title": "คุณผู้ชายจอมเอาแต่ใจ",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160609758",
+          "product_url": "https://www.phanpha.com/item/คุณผู้ชายจอมเอาแต่ใจ",
+          "publication_date": null,
+          "authors": [
+            "Utsuta Sei"
+          ],
+          "illustrators": [
+            "Yuiga Satol"
+          ],
+          "translators": [
+            "วัลยา โทมิซาวะ"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:จอมมารพี่เลี้ยงเด็กกับเจ้าหญิงอัศวิน",
+      "title": "จอมมารพี่เลี้ยงเด็กกับเจ้าหญิงอัศวิน",
+      "original_title": "Komorimaou to Ordenmeia - Ryokugan no Togabito -",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-24697",
+          "title": "จอมมารพี่เลี้ยงเด็กกับเจ้าหญิงอัศวิน เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160609802",
+          "product_url": "https://www.phanpha.com/item/จอมมารพี่เลี้ยงเด็กกับเจ้าหญิงอัศวิน-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yusagi Kanoh",
+            "Mizunomoto"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-28247",
+          "title": "จอมมารพี่เลี้ยงเด็กกับเจ้าหญิงอัศวิน เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160611218",
+          "product_url": "https://www.phanpha.com/item/จอมมารพี่เลี้ยงเด็กกับเจ้าหญิงอัศวิน-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "Yusagi Kanoh"
+          ],
+          "illustrators": [
+            "Mizunomoto"
+          ],
+          "translators": [
+            "มนตรกานต์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-32430",
+          "title": "จอมมารพี่เลี้ยงเด็กกับเจ้าหญิงอัศวิน เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160613113",
+          "product_url": "https://www.phanpha.com/item/จอมมารพี่เลี้ยงเด็กกับเจ้าหญิงอัศวิน-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yusagi Kanoh"
+          ],
+          "illustrators": [
+            "Mizunomoto"
+          ],
+          "translators": [
+            "มนตรกานต์"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:จอมเวทบุปผาแดง",
+      "title": "จอมเวทบุปผาแดง",
+      "original_title": "Shinku No Shikitsukai",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-20929",
+          "title": "จอมเวทบุปผาแดง เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160608164",
+          "product_url": "https://www.phanpha.com/item/จอมเวทบุปผาแดง-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Nagano Mizuki",
+            "Masuda Megumi"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-23655",
+          "title": "จอมเวทบุปผาแดง เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160609406",
+          "product_url": "https://www.phanpha.com/item/จอมเวทบุปผาแดง-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Nagano Mizuki",
+            "Masuda Megumi"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-27547",
+          "title": "จอมเวทบุปผาแดง เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160610983",
+          "product_url": "https://www.phanpha.com/item/จอมเวทบุปผาแดง-เล่ม-03",
+          "publication_date": null,
+          "authors": [
+            "Nagano Mizuki"
+          ],
+          "illustrators": [
+            "Masuda Megumi"
+          ],
+          "translators": [
+            "ohohoh"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:เจ้าชายคุณพ่อจำเป็น",
+      "title": "เจ้าชายคุณพ่อจำเป็น!",
+      "original_title": "Tekito ouji chichi ni naru! (7nin)",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-24698",
+          "title": "เจ้าชายคุณพ่อจำเป็น! เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160609819",
+          "product_url": "https://www.phanpha.com/item/เจ้าชายคุณพ่อจำเป็น-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Shiomi Mayuki"
+          ],
+          "illustrators": [
+            "Matsumoto Temari"
+          ],
+          "translators": [
+            "ซีอิ๊วกระป๋อง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-26474",
+          "title": "เจ้าชายคุณพ่อจำเป็น! เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160610419",
+          "product_url": "https://www.phanpha.com/item/เจ้าชายคุณพ่อจำเป็น-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "Shiomi Mayuki"
+          ],
+          "illustrators": [
+            "Matsumoto Temari"
+          ],
+          "translators": [
+            "ซีอิ๊วกระป๋อง"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-32274",
+          "title": "เจ้าชายคุณพ่อจำเป็น! เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160612970",
+          "product_url": "https://www.phanpha.com/item/เจ้าชายคุณพ่อจำเป็น-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Shiomi Mayuki"
+          ],
+          "illustrators": [
+            "Matsumoto Temari"
+          ],
+          "translators": [
+            "ซีอิ๊วกระป๋อง"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:เจ้าสาวมังกรขาว",
+      "title": "เจ้าสาวมังกรขาว",
+      "original_title": "Hakuryuu No Hanayome Kurenai No Hime To Ten No Hasha",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-26881",
+          "title": "เจ้าสาวมังกรขาว เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 189,
+          "currency": "THB",
+          "isbn": "9786160610662",
+          "product_url": "https://www.phanpha.com/item/เจ้าสาวมังกรขาว-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Nagano Mizuki"
+          ],
+          "illustrators": [
+            "Usuba Kagero"
+          ],
+          "translators": [
+            "วัลยา โทมิซาวะ"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-30016",
+          "title": "เจ้าสาวมังกรขาว เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 199,
+          "currency": "THB",
+          "isbn": "9786160612161",
+          "product_url": "https://www.phanpha.com/item/เจ้าสาวมังกรขาว-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Nagano Mizuki"
+          ],
+          "illustrators": [
+            "Usuba Kagero"
+          ],
+          "translators": [
+            "วัลยา โทมิซาวะ"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-33573",
+          "title": "เจ้าสาวมังกรขาว เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160613748",
+          "product_url": "https://www.phanpha.com/item/เจ้าสาวมังกรขาว-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Nagano Mizuki"
+          ],
+          "illustrators": [
+            "Usuba Kagero"
+          ],
+          "translators": [
+            "ohohoh"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม",
+      "title": "เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม",
+      "original_title": "Okoborehime To Entaku No Kishi",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-21959",
+          "title": "เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160608867",
+          "product_url": "https://www.phanpha.com/item/เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ishida Rinne"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-25268",
+          "title": "เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160610044",
+          "product_url": "https://www.phanpha.com/item/เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ishida Rinne"
+          ],
+          "illustrators": [
+            "Okiya Ichiko"
+          ],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-29962",
+          "title": "เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160611904",
+          "product_url": "https://www.phanpha.com/item/เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ishida Rinne"
+          ],
+          "illustrators": [
+            "Okiya Ichiko"
+          ],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-32275",
+          "title": "เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160613069",
+          "product_url": "https://www.phanpha.com/item/เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม-เล่ม-04-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ishida Rinne"
+          ],
+          "illustrators": [
+            "Okiya Ichiko"
+          ],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-33677",
+          "title": "เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160614127",
+          "product_url": "https://www.phanpha.com/item/เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม-เล่ม-05-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ishida Rinne"
+          ],
+          "illustrators": [
+            "Okiya Ichiko"
+          ],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-37001",
+          "title": "เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม เล่ม 6",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 129,
+          "currency": "THB",
+          "isbn": "9786160615285",
+          "product_url": "https://www.phanpha.com/item/เจ้าหญิงจอมฟลุกกับอัศวินโต๊ะกลม-เล่ม-06-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Ishida Rinne"
+          ],
+          "illustrators": [
+            "Okiya Ichiko"
+          ],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:ชมรมผู้พิทักษ์แห่งโทเรียว",
+      "title": "ชมรมผู้พิทักษ์แห่งโทเรียว",
+      "original_title": "The Bride In Toryo-Gakuin High School -Manyo No Sakura To Ikazuchi No Tachi-",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-26351",
+          "title": "ชมรมผู้พิทักษ์แห่งโทเรียว เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160610402",
+          "product_url": "https://www.phanpha.com/item/ชมรมผู้พิทักษ์แห่งโทเรียว-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Nishimoto Hirona"
+          ],
+          "illustrators": [
+            "Sarachi Yomi"
+          ],
+          "translators": [
+            "รสรีวัลย์ ชาญศิลป์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-29269",
+          "title": "ชมรมผู้พิทักษ์แห่งโทเรียว เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160611577",
+          "product_url": "https://www.phanpha.com/item/ชมรมผู้พิทักษ์แห่งโทเรียว-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Nishimoto Hirona"
+          ],
+          "illustrators": [
+            "Sarachi Yomi"
+          ],
+          "translators": [
+            "รสรีวัลย์ ชาญศิลป์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-30614",
+          "title": "ชมรมผู้พิทักษ์แห่งโทเรียว เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 129,
+          "currency": "THB",
+          "isbn": "9786160612260",
+          "product_url": "https://www.phanpha.com/item/ชมรมผู้พิทักษ์แห่งโทเรียว-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Nishimoto Hirona"
+          ],
+          "illustrators": [
+            "Sarachi Yomi"
+          ],
+          "translators": [
+            "รสรีวัลย์ ชาญศิลป์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-33572",
+          "title": "ชมรมผู้พิทักษ์แห่งโทเรียว เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160613656",
+          "product_url": "https://www.phanpha.com/item/ชมรมผู้พิทักษ์แห่งโทเรียว-เล่ม-04-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Nishimoto Hirona"
+          ],
+          "illustrators": [
+            "Sarachi Yomi"
+          ],
+          "translators": [
+            "รสรีวัลย์ ชาญศิลป์"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:ตำนานรักจอมมารสลับขั้ว",
+      "title": "ตำนานรักจอมมารสลับขั้ว!!",
+      "original_title": "Daimaou ha Warawanai!! -Shinjitekudasai, Seijyosama-",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-24696",
+          "title": "ตำนานรักจอมมารสลับขั้ว!! เล่ม 1 ตอน ตื่นเถอะครับ ท่านจอมมาร",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160609888",
+          "product_url": "https://www.phanpha.com/item/ตำนานรักจอมมารสลับขั้ว-เล่ม-01-ตอน-ตื่นเถอะครับ-ท่านจอมมาร-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Kaida Shino",
+            "Gin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-26101",
+          "title": "ตำนานรักจอมมารสลับขั้ว!! เล่ม 2 ตอน เชื่อเถอะค่ะ พระแม่ศักดิ์สิทธิ์",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160610297",
+          "product_url": "https://www.phanpha.com/item/ตำนานรักจอมมารสลับขั้ว-เล่ม-02-ตอน-เชื่อเถอะค่ะ-พระแม่ศักดิ์สิทธิ์",
+          "publication_date": null,
+          "authors": [
+            "Kaida Shino"
+          ],
+          "illustrators": [
+            "Gin"
+          ],
+          "translators": [
+            "ปัตพงษ์ พฤกษศรีกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-32521",
+          "title": "ตำนานรักจอมมารสลับขั้ว!! เล่ม 3 ตอน ราตรีสวัสดิ์นะคะ ท่านอัศวิน",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160613120",
+          "product_url": "https://www.phanpha.com/item/ตำนานรักจอมมารสลับขั้ว-เล่ม-03-ตอน-ราตรีสวัสดิ์นะคะ-ท่านอัศวิน-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Kaida Shino"
+          ],
+          "illustrators": [
+            "Gin"
+          ],
+          "translators": [
+            "ปัตพงษ์ พฤกษศรีกุล"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:พ่อบ้านแวมไพร์",
+      "title": "พ่อบ้านแวมไพร์",
+      "original_title": "Vampire Shitsuji -Ojousama To Chi No Mitsuyaju-",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-21264",
+          "title": "พ่อบ้านแวมไพร์ เล่ม 1 ตอนคุณหนูกับพันธสัญญาลับแห่งเลือด",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160608492",
+          "product_url": "https://www.phanpha.com/item/พ่อบ้านแวมไพร์-vol01-ตอนคุณหนูกับพันธสัญญาลับแห่งเลือด",
+          "publication_date": null,
+          "authors": [
+            "Iri Satsuki"
+          ],
+          "illustrators": [
+            "Ikegami Sakyo"
+          ],
+          "translators": [
+            "จงกล คงคารัตน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-23087",
+          "title": "พ่อบ้านแวมไพร์ เล่ม 2 ตอน คุณหนูกับตุ๊กตาแห่งความสุข",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160609178",
+          "product_url": "https://www.phanpha.com/item/พ่อบ้านแวมไพร์-vol02-ตอน-คุณหนูกับตุ๊กตาแห่งความสุข",
+          "publication_date": null,
+          "authors": [
+            "Iri Satsuki",
+            "Ikegami Sakyo"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-25856",
+          "title": "พ่อบ้านแวมไพร์ เล่ม 3 ตอน คุณหนูกับคำสาบานกุหลาบ",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160610136",
+          "product_url": "https://www.phanpha.com/item/พ่อบ้านแวมไพร์-vol03-ตอน-คุณหนูกับคำสาบานกุหลาบ",
+          "publication_date": null,
+          "authors": [
+            "Iri Satsuki"
+          ],
+          "illustrators": [
+            "Ikegami Sakyo"
+          ],
+          "translators": [
+            "จงกล คงคารัตน์"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:มาเฟียปีศาจแห่งเดคอสตาส์",
+      "title": "มาเฟียปีศาจแห่งเดคอสตาส์",
+      "original_title": "Graceful Beasts",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-26475",
+          "title": "มาเฟียปีศาจแห่งเดคอสตาส์ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160610556",
+          "product_url": "https://www.phanpha.com/item/มาเฟียปีศาจแห่งเดคอสตาส์-graceful-beasts-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Kita Midori"
+          ],
+          "illustrators": [
+            "Kazuaki"
+          ],
+          "translators": [
+            "จงกล คงคารัตน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-29963",
+          "title": "มาเฟียปีศาจแห่งเดคอสตาส์ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160611928",
+          "product_url": "https://www.phanpha.com/item/มาเฟียปีศาจแห่งเดคอสตาส์-graceful-beasts-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Kita Midori"
+          ],
+          "illustrators": [
+            "Kazuaki"
+          ],
+          "translators": [
+            "จงกล คงคารัตน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-30850",
+          "title": "มาเฟียปีศาจแห่งเดคอสตาส์ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160612413",
+          "product_url": "https://www.phanpha.com/item/มาเฟียปีศาจแห่งเดคอสตาส์-graceful-beasts-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Kita Midori"
+          ],
+          "illustrators": [
+            "Kazuaki"
+          ],
+          "translators": [
+            "จงกล คงคารัตน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-34300",
+          "title": "มาเฟียปีศาจแห่งเดคอสตาส์ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160613731",
+          "product_url": "https://www.phanpha.com/item/มาเฟียปีศาจแห่งเดคอสตาส์-graceful-beasts-เล่ม-04-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Kita Midori"
+          ],
+          "illustrators": [
+            "Kazuaki"
+          ],
+          "translators": [
+            "จงกล คงคารัตน์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-34240",
+          "title": "มาเฟียปีศาจแห่งเดคอสตาส์ เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160614387",
+          "product_url": "https://www.phanpha.com/item/มาเฟียปีศาจแห่งเดคอสตาส์-graceful-beasts-เล่ม-05-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Kita Midori"
+          ],
+          "illustrators": [
+            "Kazuaki"
+          ],
+          "translators": [
+            "จงกล คงคารัตน์"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:รัตติกาลล่ารัก",
+      "title": "รัตติกาลล่ารัก",
+      "original_title": "Blood X Blood",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-18120",
+          "title": "รัตติกาลล่ารัก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160607297",
+          "product_url": "https://www.phanpha.com/item/blood-x-blood-รัตติกาลล่ารัก-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yao Zhou",
+            "Raemin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-19346",
+          "title": "รัตติกาลล่ารัก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160607679",
+          "product_url": "https://www.phanpha.com/item/blood-x-blood-รัตติกาลล่ารัก-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yao Zhou",
+            "Raemin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-20619",
+          "title": "รัตติกาลล่ารัก เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160608270",
+          "product_url": "https://www.phanpha.com/item/blood-x-blood-รัตติกาลล่ารัก-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yao Zhou",
+            "Raemin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-21957",
+          "title": "รัตติกาลล่ารัก เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160608874",
+          "product_url": "https://www.phanpha.com/item/blood-x-blood-รัตติกาลล่ารัก-เล่ม-04-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yao Zhou",
+            "Raemin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-23068",
+          "title": "รัตติกาลล่ารัก เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160609215",
+          "product_url": "https://www.phanpha.com/item/blood-x-blood-รัตติกาลล่ารัก-เล่ม-05-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Yao Zhou",
+            "Raemin"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:รัตติกาลล่ารัก-ภาคพิเศษ",
+      "title": "รัตติกาลล่ารัก ภาคพิเศษ",
+      "original_title": "Blood X Blood",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-24407",
+          "title": "Blood X Blood รัตติกาลล่ารัก ภาคพิเศษ (นิยาย)",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 119,
+          "currency": "THB",
+          "isbn": "9786160609703",
+          "product_url": "https://www.phanpha.com/item/blood-x-blood-รัตติกาลล่ารัก-ภาคพิเศษ-นิยาย",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:ลำนำรักเจ้าหญิงเงือก",
+      "title": "ลำนำรักเจ้าหญิงเงือก",
+      "original_title": "KOI SURU NINGYOHIME TO YOTTSU NO HIMITSU",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-19833",
+          "title": "ลำนำรักเจ้าหญิงเงือก เล่ม 1 ตอน อุปสรรคทั้งแปด",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160608089",
+          "product_url": "https://www.phanpha.com/item/ลำนำรักเจ้าหญิงเงือก-เล่ม-01-ตอน-อุปสรรคทั้งแปด-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Okuyama Yuuka",
+            "Sakaki Kuya"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-23900",
+          "title": "ลำนำรักเจ้าหญิงเงือก เล่ม 2 ตอน คู่หมั้นทั้งสอง",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160609598",
+          "product_url": "https://www.phanpha.com/item/ลำนำรักเจ้าหญิงเงือก-เล่ม-02-ตอน-คู่หมั้นทั้งสอง-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Okuyama Yuuka",
+            "Sakaki Kuya"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-28799",
+          "title": "ลำนำรักเจ้าหญิงเงือก เล่ม 3 ตอน ความลับทั้งสี่",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 169,
+          "currency": "THB",
+          "isbn": "9786160611249",
+          "product_url": "https://www.phanpha.com/item/ลำนำรักเจ้าหญิงเงือก-เล่ม-03-ตอน-ความลับทั้งสี่",
+          "publication_date": null,
+          "authors": [
+            "Okuyama Yuuka"
+          ],
+          "illustrators": [
+            "Sakaki Kuya"
+          ],
+          "translators": [
+            "Mokuri"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-30615",
+          "title": "ลำนำรักเจ้าหญิงเงือก เล่ม 4 ตอน กุญแจทั้งสาม",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 159,
+          "currency": "THB",
+          "isbn": "9786160612253",
+          "product_url": "https://www.phanpha.com/item/ลำนำรักเจ้าหญิงเงือก-เล่ม-04-ตอน-กุญแจทั้งสาม-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Okuyama Yuuka",
+            "Sakaki Kuya"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-37004",
+          "title": "ลำนำรักเจ้าหญิงเงือก เล่ม 5 ตอน เวทมนตร์ทั้งสิบ",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160615292",
+          "product_url": "https://www.phanpha.com/item/ลำนำรักเจ้าหญิงเงือก-เล่ม-05-ตอน-เวทมนตร์ทั้งสิบ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Okuyama Yuuka"
+          ],
+          "illustrators": [
+            "Sakaki Kuya"
+          ],
+          "translators": [
+            "Mokuri"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:วงกตหิมะ",
+      "title": "วงกตหิมะ",
+      "original_title": "Labyrinth of Snow",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-29746",
+          "title": "วงกตหิมะ (นิยาย)",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 179,
+          "currency": "THB",
+          "isbn": "9786160611683",
+          "product_url": "https://www.phanpha.com/item/วงกตหิมะ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Motomiya Kotoha"
+          ],
+          "illustrators": [
+            "asuka111"
+          ],
+          "translators": [
+            "hikawasa"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:สัมผัสร้อนซ่อนรัก",
+      "title": "สัมผัสร้อนซ่อนรัก",
+      "original_title": "Magic Touch",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-27629",
+          "title": "สัมผัสร้อนซ่อนรัก เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 129,
+          "currency": "THB",
+          "isbn": "9786160610914",
+          "product_url": "https://www.phanpha.com/item/magic-touch-สัมผัสร้อนซ่อนรัก-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "Huan Er"
+          ],
+          "illustrators": [
+            "Raemin"
+          ],
+          "translators": [
+            "wendy's pleasure"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-28789",
+          "title": "สัมผัสร้อนซ่อนรัก เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160611416",
+          "product_url": "https://www.phanpha.com/item/magic-touch-สัมผัสร้อนซ่อนรัก-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "Huan Er"
+          ],
+          "illustrators": [
+            "Raemin"
+          ],
+          "translators": [
+            "Luna Dali"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-29808",
+          "title": "สัมผัสร้อนซ่อนรัก เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160611935",
+          "product_url": "https://www.phanpha.com/item/magic-touch-สัมผัสร้อนซ่อนรัก-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Huan Er"
+          ],
+          "illustrators": [
+            "Raemin"
+          ],
+          "translators": [
+            "Luna Dali"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-30972",
+          "title": "สัมผัสร้อนซ่อนรัก เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160612451",
+          "product_url": "https://www.phanpha.com/item/magic-touch-สัมผัสร้อนซ่อนรัก-เล่ม-04-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Huan Er"
+          ],
+          "illustrators": [
+            "Raemin"
+          ],
+          "translators": [
+            "Luna Dali"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-32130",
+          "title": "สัมผัสร้อนซ่อนรัก เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160613106",
+          "product_url": "https://www.phanpha.com/item/magic-touch-สัมผัสร้อนซ่อนรัก-เล่ม-05-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Huan Er"
+          ],
+          "illustrators": [
+            "Raemin"
+          ],
+          "translators": [
+            "Luna Dali"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-33574",
+          "title": "สัมผัสร้อนซ่อนรัก เล่ม 6",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 129,
+          "currency": "THB",
+          "isbn": "9786160613861",
+          "product_url": "https://www.phanpha.com/item/magic-touch-สัมผัสร้อนซ่อนรัก-เล่ม-06-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Huan Er"
+          ],
+          "illustrators": [
+            "Raemin"
+          ],
+          "translators": [
+            "Luna Dali"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-35001",
+          "title": "สัมผัสร้อนซ่อนรัก เล่ม 7",
+          "volume_number": 7,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160614356",
+          "product_url": "https://www.phanpha.com/item/magic-touch-สัมผัสร้อนซ่อนรัก-เล่ม-07-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Huan Er"
+          ],
+          "illustrators": [
+            "Raemin"
+          ],
+          "translators": [
+            "Luna Dali"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-34806",
+          "title": "สัมผัสร้อนซ่อนรัก เล่ม 8 (ภาคพิเศษ)",
+          "volume_number": 8,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160614677",
+          "product_url": "https://www.phanpha.com/item/magic-touch-สัมผัสร้อนซ่อนรัก-เล่ม-08-ภาคพิเศษ-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Huan Er"
+          ],
+          "illustrators": [
+            "Raemin"
+          ],
+          "translators": [
+            "Luna Dali"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jamsailn:series:สาวน้อยเจ้าศาสตรา",
+      "title": "สาวน้อยเจ้าศาสตรา",
+      "original_title": "Polaris",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jamsailn:phanpha-18213",
+          "title": "สาวน้อยเจ้าศาสตรา เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 149,
+          "currency": "THB",
+          "isbn": "9786160607525",
+          "product_url": "https://www.phanpha.com/item/polaris-สาวน้อยเจ้าศาสตรา-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Hong Yuan"
+          ],
+          "illustrators": [
+            "COCO"
+          ],
+          "translators": [
+            "Tear"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-20210",
+          "title": "สาวน้อยเจ้าศาสตรา เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160607983",
+          "product_url": "https://www.phanpha.com/item/polaris-สาวน้อยเจ้าศาสตรา-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Hong Yuan"
+          ],
+          "illustrators": [
+            "ming"
+          ],
+          "translators": [
+            "Tear"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-21445",
+          "title": "สาวน้อยเจ้าศาสตรา เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160608560",
+          "product_url": "https://www.phanpha.com/item/polaris-สาวน้อยเจ้าศาสตรา-เล่ม-03-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Hong Yuan"
+          ],
+          "illustrators": [
+            "ming"
+          ],
+          "translators": [
+            "Tear"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-24184",
+          "title": "สาวน้อยเจ้าศาสตรา เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160609451",
+          "product_url": "https://www.phanpha.com/item/polaris-สาวน้อยเจ้าศาสตรา-เล่ม-04-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "Hong Yuan"
+          ],
+          "illustrators": [
+            "ming"
+          ],
+          "translators": [
+            "Tear"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jamsailn:phanpha-25667",
+          "title": "สาวน้อยเจ้าศาสตรา เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 139,
+          "currency": "THB",
+          "isbn": "9786160610112",
+          "product_url": "https://www.phanpha.com/item/polaris-สาวน้อยเจ้าศาสตรา-เล่ม-05",
+          "publication_date": null,
+          "authors": [
+            "Hong Yuan"
+          ],
+          "illustrators": [
+            "ming"
+          ],
+          "translators": [
+            "Tear"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

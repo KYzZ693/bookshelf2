@@ -19,7 +19,7 @@ const PUBLISHER = 'Burapat';
 const SOURCE = 'https://www.burapatcomics.com';
 const IMAGE_HOST = 'https://apimain.burapatcomics.com';
 const UA = 'BookShelfImporter/1.0 (catalog sync)';
-const MIN_INTERVAL_MS = 1000;
+const MIN_INTERVAL_MS = 3500;
 const ID_CEILING = 1500; // hard upper bound for the id scan
 const MISS_STOP = 60; // stop the id scan after this many consecutive misses following the last hit
 const MIN_COVER_WIDTH = 300;
@@ -46,7 +46,7 @@ const warn = (msg) => {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sha1 = (s) => createHash('sha1').update(s).digest('hex');
 
-// ---------- HTTP with on-disk cache and 1 request/second throttle ----------
+// ---------- HTTP with on-disk cache and 1 request / 3.5 s throttle ----------
 
 let lastRequestAt = 0;
 async function throttle() {
@@ -62,17 +62,24 @@ async function fetchCached(url) {
   const bodyPath = path.join(CACHE_DIR, `${h}.body`);
   try {
     const meta = JSON.parse(await fs.readFile(metaPath, 'utf8'));
-    const body = meta.status === 200 ? await fs.readFile(bodyPath) : null;
-    return { status: meta.status, body, finalUrl: meta.finalUrl };
+    // The shop answers HTTP 500 for ids that do not exist. A 500 that survived the retries is cached for
+    // MISS_TTL_DAYS, then fetched again (5xx can also be a temporary outage).
+    const fresh = meta.status < 500 || OFFLINE || (meta.fetchedAt && Date.now() - Date.parse(meta.fetchedAt) < MISS_TTL_DAYS * 864e5);
+    if (fresh) {
+      const body = meta.status === 200 ? await fs.readFile(bodyPath) : null;
+      return { status: meta.status, body, finalUrl: meta.finalUrl };
+    }
   } catch {
     // not cached
   }
-  if (OFFLINE) return { status: null, body: null, finalUrl: null };
+  if (OFFLINE || rateLimited) return { status: null, body: null, finalUrl: null };
 
-  // Retry transient failures twice with backoff (2s, 4s). 404 and 500 are final answers:
-  // the shop returns HTTP 500 for ids that do not exist, so retrying them only wastes time.
+  // Retry failures twice with backoff (3s, 6s). Only definite answers (2xx/3xx/4xx except 429) are cached:
+  // HTTP 5xx and network errors are temporary and never cached. The shop also answers 500 for ids that do
+  // not exist, so a 500 that survives the retries counts as a miss for this run only (re-tried next run).
+  let lastStatus = null;
   for (let attempt = 0; attempt < 3; attempt++) {
-    if (attempt > 0) await sleep(2000 * 2 ** (attempt - 1));
+    if (attempt > 0) await sleep(3000 * 2 ** (attempt - 1));
     await throttle();
     let res;
     try {
@@ -85,8 +92,24 @@ async function fetchCached(url) {
       if (attempt === 2) warn(`fetch failed after retries: ${url} (${err.message})`);
       continue;
     }
-    if (res.status === 429 || res.status >= 502) {
-      if (attempt === 2) warn(`HTTP ${res.status} after retries: ${url}`);
+    if (res.status === 429) {
+      // Too many requests: stop calling the shop for the rest of this run instead of retrying.
+      rateLimited = true;
+      await res.arrayBuffer().catch(() => null);
+      warn(`HTTP 429 from the shop: stopping requests for this run (${url})`);
+      return { status: 429, body: null, finalUrl: null };
+    }
+    if (res.status >= 500) {
+      lastStatus = res.status;
+      await res.arrayBuffer().catch(() => null);
+      if (attempt === 2) {
+        if (res.status === 500) {
+          serverErrors500.push(url);
+          await fs.mkdir(CACHE_DIR, { recursive: true });
+          await fs.writeFile(metaPath, JSON.stringify({ status: 500, finalUrl: url, fetchedAt: new Date().toISOString() }));
+        }
+        else warn(`HTTP ${res.status} after retries: ${url}`);
+      }
       continue;
     }
     const body = Buffer.from(await res.arrayBuffer());
@@ -96,8 +119,11 @@ async function fetchCached(url) {
     await fs.writeFile(metaPath, JSON.stringify(meta));
     return { status: res.status, body: res.status === 200 ? body : null, finalUrl: res.url };
   }
-  return { status: null, body: null, finalUrl: null };
+  return { status: lastStatus, body: null, finalUrl: null };
 }
+const serverErrors500 = []; // URLs that still answered HTTP 500 after the retries (cached for MISS_TTL_DAYS)
+const MISS_TTL_DAYS = 14;
+let rateLimited = false;
 
 async function fetchText(url) {
   const r = await fetchCached(url);
@@ -274,7 +300,9 @@ function editionOf(text) {
 function cleanSeriesTitle(raw) {
   let t = raw;
   t = t.replace(/\[[^\]]*\]/g, ' '); // [Pre-Order], [NOVEL], ...
-  t = t.replace(/\(\s*(?:เล่มจบ|ตอนจบ|จบ|limited|special|boxset|ฉบับ\s*reprint)[^)]*\)/gi, ' ');
+  // shop prefixes, also repeated: "หนังสือการ์ตูน ชุดหนังสือการ์ตูน X", "หนังสือภาพ X ทั้งเล่ม", "รวมชุด X"
+  t = t.replace(/^\s*(?:(?:ชุด|รวมชุด)?หนังสือ(?:การ์ตูน|ภาพ)?\s+|รวมชุด\s+)+/, '').replace(/ทั้งเล่ม/g, ' ');
+  t = t.replace(/\(\s*(?:เล่มจบ|ตอนจบ|จบ|เล่มเดียว|limited|special|boxset|ฉบับ\s*reprint)[^)]*\)/gi, ' ');
   t = t.replace(/ฉบับ\s*reprint|ตอนจบ|แพ็คชุด.*$|ลด ?30%?.*$|เล่มจบ|ยังไม่จบ/gi, ' ');
   t = t.replace(/เล่ม(?=\s|$)/g, ' ').replace(/(?:^|\s)(?:รวม|จบ)(?=\s|$)/g, ' ');
   t = t.replace(/(?:เล่มที่|เล่ม|vol\.?|volume)\s*\d+(?:\.\d+)?\s*(?:[-–~]\s*\d+)?/gi, ' ');
@@ -282,7 +310,7 @@ function cleanSeriesTitle(raw) {
   t = t.replace(/ฉบับพิเศษ|ฉบับลิมิเต็ด|ลิมิเต็ด|บ็อกซ์เซ็ต|บ๊อกซ์เซ็ต|จบ|นิยาย|การ์ตูน|มังงะ|มังฮวา/g, ' ');
   t = t.replace(new RegExp(PUBLISHER, 'gi'), ' ');
   t = t.replace(/\b\d+\s*[-–~]\s*\d+\b/g, ' '); // leftover volume ranges: "1-5", "1 - 8"
-  t = t.replace(/(?<!ภาค)\s+\d+$/, ' '); // trailing volume number ("สำนักพยัคฆ์มังกร 245"), but keep "ภาค 3"
+  t = t.replace(/(?<!ภาค)\s+\d+\s*$/, ' '); // trailing volume number ("สำนักพยัคฆ์มังกร 245"), but keep "ภาค 3"
   t = t.replace(/^[\s\-–:|/#+]+|[\s\-–:|/#+]+$/g, '');
   return t.replace(/\s+/g, ' ').trim();
 }
@@ -536,6 +564,10 @@ async function main() {
   const books = seriesList.reduce((n, s) => n + s.books.length, 0);
   const merchandise = seriesList.reduce((n, s) => n + s.merchandise.length, 0);
   const withSynopsis = seriesList.reduce((n, s) => n + s.books.filter((b) => b.synopsis).length, 0);
+  if (serverErrors500.length) {
+    const ids = serverErrors500.map((u) => u.match(/productdetail\/(\d+)/)?.[1] ?? u);
+    warn(`${ids.length} URL(s) answered HTTP 500 three times (not cached; treated as missing ids for this run, fetched again next run): ${ids.slice(0, 30).join(', ')}${ids.length > 30 ? ' ...' : ''}`);
+  }
 
   const out = {
     publisher: PUBLISHER,

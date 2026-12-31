@@ -1,0 +1,3463 @@
+{
+  "publisher": "JBOOK",
+  "key": "jbook",
+  "source": "https://www.naiin.com/publisher/000529",
+  "sources": [
+    "https://web.archive.org/web/20241004125059id_/https://www.naiin.com/publisher/000529",
+    "https://web.archive.org/web/20210512130140id_/https://www.naiin.com/publisher/000529",
+    "https://web.archive.org/web/20200810223428id_/https://www.naiin.com/publisher/000529",
+    "https://web.archive.org/web/20191115212711id_/https://www.naiin.com/publisher/000529",
+    "https://web.archive.org/web/20231208162814id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20220928225106id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20220521062810id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20211024001543id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20210804064451id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20210509015218id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20210301223753id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20210130004840id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20201204112105id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20201011173644id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20200614192721id_/https://www.phanpha.com/cartoon/Jbook/all/feed",
+    "https://web.archive.org/web/20200531102924id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20200320161344id_/https://www.phanpha.com/cartoon/Jbook/all/feed",
+    "https://web.archive.org/web/20200302170515id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20191122102645id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20190921112952id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20190724091733id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20190513205116id_/https://www.phanpha.com/cartoon/Jbook/all/feed",
+    "https://web.archive.org/web/20190513202012id_/https://www.phanpha.com/cartoon/Jbook",
+    "https://web.archive.org/web/20161216185715id_/http://www.phanpha.com:80/cartoon/Jbook?",
+    "https://web.archive.org/web/20161212180538id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20161015215507id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20160812234443id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20160704052031id_/http://www.phanpha.com/cartoon/Jbook/all/feed",
+    "https://web.archive.org/web/20160613102512id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20160506003321id_/http://www.phanpha.com/cartoon/Jbook/all/feed",
+    "https://web.archive.org/web/20160413215416id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20160212152710id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20151211005302id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20151009133458id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20150807010818id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20150607042151id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20150407204758id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20141224104214id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20141010033500id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20140712150618id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20140513030420id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20140311231343id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20140217193826id_/http://www.phanpha.com/cartoon/Jbook/all/feed",
+    "https://web.archive.org/web/20140106202518id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20131103035457id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20130902184712id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20130831050851id_/http://www.phanpha.com/cartoon/Jbook?page=2",
+    "https://web.archive.org/web/20130831042732id_/http://www.phanpha.com/cartoon/Jbook?page=1",
+    "https://web.archive.org/web/20130821233838id_/http://www.phanpha.com/cartoon/Jbook/all/feed",
+    "https://web.archive.org/web/20130703231109id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20130502150630id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20130303041425id_/http://www.phanpha.com:80/cartoon/Jbook",
+    "https://web.archive.org/web/20130118220446id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20121219050451id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20121121024833id_/http://www.phanpha.com:80/cartoon/jbook/all/feed",
+    "https://web.archive.org/web/20121121024548id_/http://www.phanpha.com:80/cartoon/jbook?page=2",
+    "https://web.archive.org/web/20121121024322id_/http://www.phanpha.com:80/cartoon/jbook?page=1",
+    "https://web.archive.org/web/20121118011125id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20120826142442id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20120627033221id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20120407214859id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20111002124156id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20110726152115id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20110526231618id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20110326213422id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20110123212935id_/http://www.phanpha.com:80/cartoon/jbook",
+    "https://web.archive.org/web/20101123210034id_/http://www.phanpha.com:80/cartoon/jbook"
+  ],
+  "generated_at": "2026-12-07T10:40:21.024Z",
+  "summary": {
+    "series": 46,
+    "books": 133,
+    "merchandise": 0,
+    "with_cover": 0,
+    "with_synopsis": 0,
+    "with_isbn": 122,
+    "with_price": 104,
+    "with_date": 0,
+    "with_authors": 114,
+    "series_with_genres": 0,
+    "naiin_products_listed": 64,
+    "archived_pages_read": 67
+  },
+  "warnings": [
+    "คู่สืบต่างภพ 2 ตอนความฝันคืนพระจันทร์ซีดจาง: product page never archived; title and author only (jbook:naiin-16203)",
+    "ตำรวจหน่วยสืบวิญญาณ 2 ตอนวิญญาณ(ใจ)หาย: product page never archived; title and author only (jbook:naiin-12558)",
+    "รักต้องฆ่า: product page never archived; title and author only (jbook:naiin-13339)",
+    "รักล้นจาน: product page never archived; title and author only (jbook:naiin-7947)",
+    "ปีกนางฟ้า (พิมพ์ซ้ำ-เปลี่ยนปก): product page never archived; title and author only (jbook:naiin-6842)",
+    "โคะโสะอาโดะป่านี้นั้นโน้นไหน ต.เครื่องเท: product page never archived; title and author only (jbook:naiin-31719)",
+    "Phanpha (archived /cartoon/Jbook, 63 pages, 88 items): 69 book(s) added, 19 existing book(s) completed (same ISBN, or same series and volume)",
+    "Phanpha filed volumes of these as การ์ตูน; typed light_novel (JBOOK published no comics): การเดินทางของคิโนะ; ขบวนการนักสืบ; ชานะ นักรบเนตรอัคคี; ชานะ นักรบเนตรอัคคี S; โชเน็น อนเมียวจิ; แด่เพื่อนปริศนา; เทพจิ้งจอกจอมยุ่ง (ประจำบ้าน); โทระโดระ ยายเสือใสกับนายหน้าโหด; ภารกิจจับคู่ คุณหนูต่างดาว",
+    "merged 1 title spelling variant(s) into one series each: \"โชเน็น อนเมียวจิ\" -> \"โชเน็นอนเมียวจิ จอมเวทปราบมาร\"",
+    "reprint tag \"(พิมพ์ซ้ำ-เปลี่ยนปก)\" moved from the title to edition_notes: ค่ำคืนนี้ (พิมพ์ซ้ำ-เปลี่ยนปก); ฉันหายไปในวันหยุด Holiday (พิมพ์ซ้ำ-เปลี่ยนปก); ปีกนางฟ้า (พิมพ์ซ้ำ-เปลี่ยนปก)",
+    "Source: archived copies (web.archive.org) of naiin.com/publisher/000529 and its product pages; books Naiin never listed, or listed only between captures, are missing",
+    "no cover URL or synopsis is taken from Naiin or Phanpha: archived retailer pages are used for catalog facts only (coordinator decisions cr-4, cr-5); 88 unverified Phanpha image URLs are in cover_candidates for stage 3"
+  ],
+  "cover_candidates": {
+    "jbook:phanpha-3965": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000078.jpg",
+    "jbook:phanpha-3966": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000221.jpg",
+    "jbook:phanpha-3967": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000399.jpg",
+    "jbook:naiin-35272": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000080.jpg",
+    "jbook:naiin-63037": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000509.jpg",
+    "jbook:naiin-63065": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001094.jpg",
+    "jbook:phanpha-3964": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789743487361.jpg",
+    "jbook:phanpha-10030": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001384.jpg",
+    "jbook:phanpha-10053": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001476.jpg",
+    "jbook:phanpha-5538": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000950.jpg",
+    "jbook:phanpha-9402": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001339.jpg",
+    "jbook:phanpha-11955": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001568.JPG",
+    "jbook:naiin-63038": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000608.jpg",
+    "jbook:phanpha-3933": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899168.jpg",
+    "jbook:phanpha-3934": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899373.jpg",
+    "jbook:phanpha-3935": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899779.jpg",
+    "jbook:phanpha-3936": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899946.jpg",
+    "jbook:phanpha-3937": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789741609543.jpg",
+    "jbook:phanpha-3938": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789743426230.jpg",
+    "jbook:phanpha-3939": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000092.jpg",
+    "jbook:naiin-62993": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000344.jpg",
+    "jbook:phanpha-3941": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000233.jpg",
+    "jbook:phanpha-3942": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000721.jpg",
+    "jbook:naiin-63055": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000769.jpg",
+    "jbook:phanpha-11953": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001513.JPG",
+    "jbook:phanpha-9397": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000769_0.jpg",
+    "jbook:phanpha-10052": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001438.jpg",
+    "jbook:phanpha-9398": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001247.jpg",
+    "jbook:phanpha-3977": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749966709.jpg",
+    "jbook:phanpha-3978": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749966969.jpg",
+    "jbook:phanpha-3979": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899175.jpg",
+    "jbook:phanpha-3980": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899502.jpg",
+    "jbook:phanpha-3981": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899939.jpg",
+    "jbook:phanpha-3982": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789741604890.jpg",
+    "jbook:phanpha-3983": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789743030703.jpg",
+    "jbook:phanpha-3984": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000160.jpg",
+    "jbook:phanpha-3985": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000382.jpg",
+    "jbook:phanpha-3986": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000196.jpg",
+    "jbook:naiin-63036": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000493.jpg",
+    "jbook:phanpha-3988": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000707.jpg",
+    "jbook:naiin-63063": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001001.jpg",
+    "jbook:phanpha-9401": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001377.jpg",
+    "jbook:phanpha-5537": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001117.jpg",
+    "jbook:phanpha-3945": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789741087501.jpg",
+    "jbook:phanpha-3946": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789743030147.jpg",
+    "jbook:phanpha-3947": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000122.jpg",
+    "jbook:phanpha-3948": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000375.jpg",
+    "jbook:phanpha-3949": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000127.jpg",
+    "jbook:naiin-35456": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000561.jpg",
+    "jbook:naiin-63064": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001018.jpg",
+    "jbook:phanpha-12038": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001414.JPG",
+    "jbook:naiin-63011": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000097.jpg",
+    "jbook:naiin-73376": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000363.jpg",
+    "jbook:phanpha-3972": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000660.jpg",
+    "jbook:naiin-63056": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000851.jpg",
+    "jbook:phanpha-11952": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001520.JPG",
+    "jbook:phanpha-9400": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001193.jpg",
+    "jbook:phanpha-10054": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001445.jpg",
+    "jbook:naiin-63035": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000318.jpg",
+    "jbook:phanpha-3944": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000684.jpg",
+    "jbook:naiin-63057": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000875.jpg",
+    "jbook:phanpha-10031": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001452.jpg",
+    "jbook:phanpha-9399": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001216.jpg",
+    "jbook:phanpha-5534": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000905.jpg",
+    "jbook:phanpha-5535": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000912.jpg",
+    "jbook:phanpha-9675": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001179.jpg",
+    "jbook:phanpha-11954": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001575.JPG",
+    "jbook:phanpha-3952": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749966150.jpg",
+    "jbook:phanpha-3953": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749966297.jpg",
+    "jbook:phanpha-3954": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749966549.jpg",
+    "jbook:phanpha-3955": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749966648.jpg",
+    "jbook:phanpha-3956": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749966853.jpg",
+    "jbook:phanpha-3957": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749966938.jpg",
+    "jbook:phanpha-3958": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899113.jpg",
+    "jbook:phanpha-3959": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899397.jpg",
+    "jbook:phanpha-3960": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899755.jpg",
+    "jbook:phanpha-3961": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789749899885.jpg",
+    "jbook:phanpha-3962": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9789743034176.jpg",
+    "jbook:naiin-38181": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000486.jpg",
+    "jbook:phanpha-12029": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001629.JPG",
+    "jbook:naiin-63039": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000639.jpg",
+    "jbook:naiin-38188": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001100.jpg",
+    "jbook:phanpha-3974": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000238.jpg",
+    "jbook:phanpha-3975": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000351.jpg",
+    "jbook:naiin-63034": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161000622.jpg",
+    "jbook:phanpha-11950": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001407.JPG",
+    "jbook:phanpha-11951": "https://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786161001667.JPG",
+    "jbook:phanpha-3973": "http://www.phanpha.com/sites/default/files/imagecache/product_full/images01/9786111000030.jpg"
+  },
+  "series": [
+    {
+      "ref": "jbook:series:การเดินทางของคิโนะ",
+      "title": "การเดินทางของคิโนะ",
+      "original_title": "Kino's Journey: the Beautiful World",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-3965",
+          "title": "การเดินทางของคิโนะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.phanpha.com/item/การเดินทางของคิโนะ-เล่ม-02",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3966",
+          "title": "การเดินทางของคิโนะ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.phanpha.com/item/การเดินทางของคิโนะ-เล่ม-03",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3967",
+          "title": "การเดินทางของคิโนะ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.phanpha.com/item/การเดินทางของคิโนะ-เล่ม-04",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-35272",
+          "title": "การเดินทางของคิโนะ เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786161000080",
+          "product_url": "https://www.naiin.com/product/detail/35272",
+          "publication_date": null,
+          "authors": [
+            "ชิกุซาวะ เคอิจิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63037",
+          "title": "การเดินทางของคิโนะ เล่ม 6",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161000509",
+          "product_url": "https://www.naiin.com/product/detail/63037",
+          "publication_date": null,
+          "authors": [
+            "ชิกุซาวะ เคอิจิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63065",
+          "title": "การเดินทางของคิโนะ เล่ม 7",
+          "volume_number": 7,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161001094",
+          "product_url": "https://www.naiin.com/product/detail/63065",
+          "publication_date": null,
+          "authors": [
+            "ชิกุซาวะ เคอิจิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-10030",
+          "title": "การเดินทางของคิโนะ เล่ม 8",
+          "volume_number": 8,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161001384",
+          "product_url": "https://www.phanpha.com/item/การเดินทางของคิโนะ-เล่ม-08",
+          "publication_date": null,
+          "authors": [
+            "ซิกุซาวะ เคอิจิ (Keiichi Sigsawa)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ชนินันท์ กิตติปฏิมาคุณ"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-10053",
+          "title": "การเดินทางของคิโนะ เล่ม 9",
+          "volume_number": 9,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 135,
+          "currency": "THB",
+          "isbn": "9786161001476",
+          "product_url": "https://www.phanpha.com/item/การเดินทางของคิโนะ-เล่ม-09",
+          "publication_date": null,
+          "authors": [
+            "ซิกุซาวะ เคอิจิ (Keiichi Sigsawa)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ชนินันท์ กิตติปฏิมาคุณ"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3964",
+          "title": "การเดินทางของคิโนะ",
+          "volume_number": null,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9789743487361",
+          "product_url": "https://www.phanpha.com/item/การเดินทางของคิโนะ",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ขบวนการนักสืบ",
+      "title": "ขบวนการนักสืบ",
+      "original_title": "NEET",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-5538",
+          "title": "ขบวนการนักสืบ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786161000950",
+          "product_url": "https://www.phanpha.com/item/ขบวนการนักสืบ-neet-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "สุงิอิ ฮิคารุ , กฤษณ วรพงศธร"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-9402",
+          "title": "ขบวนการนักสืบ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786161001339",
+          "product_url": "https://www.phanpha.com/item/ขบวนการนักสืบ-neet-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "สุงิอิ ฮิคารุ (Hikaru Sugii)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "กฤษณ วรพงศธร"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-11955",
+          "title": "ขบวนการนักสืบ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786161001568",
+          "product_url": "https://www.phanpha.com/item/ขบวนการนักสืบ-neet-เล่ม-03",
+          "publication_date": null,
+          "authors": [
+            "สุงิอิ ฮิคารุ (Hikaru Sugii)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "กฤษณ วรพงศธร"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:คอนดักเตอร์-วาทยกรเลือด",
+      "title": "คอนดักเตอร์ วาทยกรเลือด",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-10219",
+          "title": "คอนดักเตอร์ วาทยกรเลือด",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 235,
+          "currency": "THB",
+          "isbn": "9786161000219",
+          "product_url": "https://www.naiin.com/product/detail/10219",
+          "publication_date": null,
+          "authors": [
+            "คามินากะ มานาบุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ค่ำคืนนี้-พิมพ์ซ้ำ-เปลี่ยนปก",
+      "title": "ค่ำคืนนี้",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-6841",
+          "title": "ค่ำคืนนี้",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "พิมพ์ซ้ำ เปลี่ยนปก",
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9789743684982",
+          "product_url": "https://www.naiin.com/product/detail/6841",
+          "publication_date": null,
+          "authors": [
+            "Kaori Ekuni (เอคุนิ คาโอริ)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:คินดะอิจิยอดนักสืบ",
+      "title": "คินดะอิจิยอดนักสืบ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-7780",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 15 สัตว์ป่าแสนสวย",
+          "volume_number": 15,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786111000085",
+          "product_url": "https://www.naiin.com/product/detail/7780",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-7781",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 16 ลูกศรเทพมรณะ",
+          "volume_number": 16,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786111000146",
+          "product_url": "https://www.naiin.com/product/detail/7781",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-10151",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 17.2 เกาะวิญญาณอาถรรพณ์",
+          "volume_number": 17.2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000141",
+          "product_url": "https://www.naiin.com/product/detail/10151",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-12554",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 18 บันทึกมรณะ",
+          "volume_number": 18,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000349",
+          "product_url": "https://www.naiin.com/product/detail/12554",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-12552",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 19 งานเต้นรำสวมหน้ากาก",
+          "volume_number": 19,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000530",
+          "product_url": "https://www.naiin.com/product/detail/12552",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-15632",
+          "title": "คินดะอิจิยอดนักสืบ เล่ม 21 หญิงผู้ถือพัดจีน",
+          "volume_number": 21,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000745",
+          "product_url": "https://www.naiin.com/product/detail/15632",
+          "publication_date": null,
+          "authors": [
+            "โยโคมิโซะ เซซิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:คู่สืบต่างภพ",
+      "title": "คู่สืบต่างภพ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-12624",
+          "title": "คู่สืบต่างภพ เล่ม 1 ตอนแกะรอยปริศนาความทรงจำ",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000585",
+          "product_url": "https://www.naiin.com/product/detail/12624",
+          "publication_date": null,
+          "authors": [
+            "คุโจ นัตสึกิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-16203",
+          "title": "คู่สืบต่างภพ เล่ม 2 ตอนความฝันคืนพระจันทร์ซีดจาง",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/16203",
+          "publication_date": null,
+          "authors": [
+            "คุโจ นัตสึกิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:โคะโสะอาโดะป่านี้นั้นโน้นไหน-ต-เครื่องเท",
+      "title": "โคะโสะอาโดะป่านี้นั้นโน้นไหน ต.เครื่องเท",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-31719",
+          "title": "โคะโสะอาโดะป่านี้นั้นโน้นไหน ต.เครื่องเท",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/31719",
+          "publication_date": null,
+          "authors": [
+            "โอคะดะ จุน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:จูนไบรด์-เจ้าสาวปริศนา",
+      "title": "จูนไบรด์ เจ้าสาวปริศนา",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-62986",
+          "title": "จูนไบรด์ เจ้าสาวปริศนา",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786111000313",
+          "product_url": "https://www.naiin.com/product/detail/62986",
+          "publication_date": null,
+          "authors": [
+            "โนะนามิ อาสะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ฉันหายไปในวันหยุด-holiday-พิมพ์ซ้ำ-เปลี่ยนปก",
+      "title": "ฉันหายไปในวันหยุด Holiday",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-5664",
+          "title": "ฉันหายไปในวันหยุด Holiday",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "พิมพ์ซ้ำ เปลี่ยนปก",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9789749899724",
+          "product_url": "https://www.naiin.com/product/detail/5664",
+          "publication_date": null,
+          "authors": [
+            "โอตสึ อิจิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ชานะ-นักรบเนตรอัคคี",
+      "title": "ชานะ นักรบเนตรอัคคี",
+      "original_title": null,
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-63038",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 0",
+          "volume_number": 0,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786161000608",
+          "product_url": "https://www.naiin.com/product/detail/63038",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3933",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9789749899168",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร, กมลวรรณ สงวนสิริกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3934",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9789749899373",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร, กมลวรรณ สงวนสิริกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3935",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9789749899779",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-03",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร, ชนินันท์ กิตติปฏิมาคุณ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3936",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9789749899946",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-04",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร, กมลวรรณ สงวนสิริกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3937",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9789741609543",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-05",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร, ชนินันท์ กิตติปฏิมาคุณ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3938",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 6",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9789743426230",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-06",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร, กมลวรรณ สงวนสิริกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3939",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 7",
+          "volume_number": 7,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786111000092",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-07",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร, กมลวรรณ สงวนสิริกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-62993",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 8",
+          "volume_number": 8,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786111000344",
+          "product_url": "https://www.naiin.com/product/detail/62993",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3941",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 9",
+          "volume_number": 9,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786161000233",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-09",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร, กมลวรรณ สงวนสิริกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3942",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 10",
+          "volume_number": 10,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786161000721",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-10",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร, ชนินันท์ กิตติปฏิมาคุณ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63055",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 11",
+          "volume_number": 11,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161000769",
+          "product_url": "https://www.naiin.com/product/detail/63055",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-9397",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 12",
+          "volume_number": 12,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 130,
+          "currency": "THB",
+          "isbn": "9786161001186",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-12",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร (Yashichiro Takahashi)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-10052",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 13",
+          "volume_number": 13,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161001438",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-13",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร (Yashichiro Takahashi)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-11953",
+          "title": "ชานะ นักรบเนตรอัคคี เล่ม 14",
+          "volume_number": 14,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786161001513",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-เล่ม-14",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร (Yashichiro Takahashi)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ชานะ-นักรบเนตรอัคคี-s",
+      "title": "ชานะ นักรบเนตรอัคคี S",
+      "original_title": "Shakugan no Shana",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-9398",
+          "title": "ชานะ นักรบเนตรอัคคี S",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786161001247",
+          "product_url": "https://www.phanpha.com/item/ชานะ-นักรบเนตรอัคคี-s",
+          "publication_date": null,
+          "authors": [
+            "ทาคาฮาชิ ยาชิจิโร (Yashichiro Takahashi)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "กมลวรรณ สงวนสิริกุล"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:โชเน็นอนเมียวจิ-จอมเวทปราบมาร",
+      "title": "โชเน็นอนเมียวจิ จอมเวทปราบมาร",
+      "original_title": null,
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-3977",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 1 ตอน ล่าเงามรณะ",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 100,
+          "currency": "THB",
+          "isbn": "9789749966709",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-01-ตอน-ล่าเงามรณะ",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3978",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 2 ตอน สลายผนึกจองจำ",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 100,
+          "currency": "THB",
+          "isbn": "9789749966969",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-02-ตอน-สลายผนึกจองจำ",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3979",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 3 ตอน ทลายกระจกวารี",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9789749899175",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-03-ตอน-ทลายกระจกวารี",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3980",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 4 ตอน ปราบวิญญาณพยาบาท",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9789749899502",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-04-ตอน-ปราบวิญญาณพยาบาท",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3981",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 5 ตอน ปลดปล่อยวิญญาณหลงทาง",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9789749899939",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-05-ตอน-ปลดปล่อยวิญญาณหลงทาง",
+          "publication_date": null,
+          "authors": [
+            "ยูคิ มิทสึรุ",
+            "กนกวรรณ อภินันธนาสกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3982",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 6 ตอน สยบไอพิษจากยมโลก",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9789741604890",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-06-ตอน-สยบไอพิษจากยมโลก",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3983",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 7 ตอน สังหารเดนอสูร",
+          "volume_number": 7,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9789743030703",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-07-ตอน-สังหารเดนอสูร",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3984",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 8 ตอน บทเพลงกล่อมวิญญาณ",
+          "volume_number": 8,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786111000160",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-08-ตอน-บทเพลงกล่อมวิญญาณ",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3985",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 9 ตอน เพรียกคืนความทรงจำ",
+          "volume_number": 9,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786111000382",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-09-ตอน-เพรียกคืนความทรงจำ",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3986",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 10 ตอน สกัดเงามืด",
+          "volume_number": 10,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161000196",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-10-ตอน-สกัดเงามืด",
+          "publication_date": null,
+          "authors": [
+            "ยูคิ มิทสึรุ",
+            "กนกวรรณ อภินันธนาสกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63036",
+          "title": "โชเน็นอนเมียวจิ จอมเวทปราบมาร เล่ม 11 ตอน สลา",
+          "volume_number": 11,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161000493",
+          "product_url": "https://www.naiin.com/product/detail/63036",
+          "publication_date": null,
+          "authors": [
+            "ยูคิ มิทสึรุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3988",
+          "title": "โชเน็น อนเมียวจิ จอมเวทปราบมาร เล่ม 12 ตอน เผยแผนร้ายของโจอัน",
+          "volume_number": 12,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786161000707",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-12-ตอน-เผยแผนร้ายของโจอัน",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63063",
+          "title": "โชเน็นอนเมียวจิ จอมเวทปราบมาร เล่ม 13",
+          "volume_number": 13,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 135,
+          "currency": "THB",
+          "isbn": "9786161001001",
+          "product_url": "https://www.naiin.com/product/detail/63063",
+          "publication_date": null,
+          "authors": [
+            "ยูคิ มิทสึรุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-9401",
+          "title": "โชเน็นอนเมียวจิ จอมเวทปราบมาร เล่ม 14",
+          "volume_number": 14,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 135,
+          "currency": "THB",
+          "isbn": "9786161001377",
+          "product_url": "https://www.phanpha.com/item/โชเน็น-อนเมียวจิ-จอมเวทปราบมาร-14-ตอน-เจ้าหญิงคางุยะ",
+          "publication_date": null,
+          "authors": [
+            "ยูคิ มิทสึรุ (Mitsuru Yuki)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "กนกวรรณ อภินันธนาสกุล"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ซายากะ-สาวน้อยนักสืบ",
+      "title": "ซายากะ สาวน้อยนักสืบ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-10221",
+          "title": "ซายากะ สาวน้อยนักสืบ เล่ม 10 ตอนโต๊ะสีน้ำตาลแดง",
+          "volume_number": 10,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 175,
+          "currency": "THB",
+          "isbn": "9786161000240",
+          "product_url": "https://www.naiin.com/product/detail/10221",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-12625",
+          "title": "ซายากะ สาวน้อยนักสืบ เล่ม 11 ตอนพวงกุญแจสีเงิน",
+          "volume_number": 11,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786161000592",
+          "product_url": "https://www.naiin.com/product/detail/12625",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-15693",
+          "title": "ซายากะ สาวน้อยนักสืบ เล่ม 12 ตอนชุดราตรีสีม่วงอ่อน",
+          "volume_number": 12,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786161000813",
+          "product_url": "https://www.naiin.com/product/detail/15693",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:แด่เพื่อนปริศนา",
+      "title": "แด่เพื่อนปริศนา",
+      "original_title": "kimi no tame no monogatari dengeki bunko 1547",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-5537",
+          "title": "แด่เพื่อนปริศนา",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786161001117",
+          "product_url": "https://www.phanpha.com/item/แด่เพื่อนปริศนา",
+          "publication_date": null,
+          "authors": [
+            "มิคางามิ มาเรฮิโตะ (Mikagami Marehito), พลอยทับทิม ทับทิมทอง"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ตำรวจหน่วยสืบวิญญาณ",
+      "title": "ตำรวจหน่วยสืบวิญญาณ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-10218",
+          "title": "ตำรวจหน่วยสืบวิญญาณ เล่ม 1 ตอนจับพลัดจับผี",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000202",
+          "product_url": "https://www.naiin.com/product/detail/10218",
+          "publication_date": null,
+          "authors": [
+            "อามาโนะ โชโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-12558",
+          "title": "ตำรวจหน่วยสืบวิญญาณ เล่ม 2 ตอนวิญญาณ(ใจ)หาย",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/12558",
+          "publication_date": null,
+          "authors": [
+            "อามาโนะ โชโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-16202",
+          "title": "ตำรวจหน่วยสืบวิญญาณ เล่ม 3 ตอนแกะรอยลับฉบับแมวเหมียว",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000981",
+          "product_url": "https://www.naiin.com/product/detail/16202",
+          "publication_date": null,
+          "authors": [
+            "อามาโนะ โชโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ใต้เงาคำสาป",
+      "title": "ใต้เงาคำสาป",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-10222",
+          "title": "ใต้เงาคำสาป",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000264",
+          "product_url": "https://www.naiin.com/product/detail/10222",
+          "publication_date": null,
+          "authors": [
+            "มิซิดะ ชินโซ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ใต้ฟ้าจันทร์ครึ่งดวง",
+      "title": "ใต้ฟ้าจันทร์ครึ่งดวง",
+      "original_title": "Another side of the moon - first quarter",
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-3945",
+          "title": "ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 100,
+          "currency": "THB",
+          "isbn": "9789741087501",
+          "product_url": "https://www.phanpha.com/item/ใต้ฟ้าจันทร์ครึ่งดวง-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "ฮาชิโมโกตะ ซึมุงุ /อภิญญา เตชะบุญไพศาล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3946",
+          "title": "ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 100,
+          "currency": "THB",
+          "isbn": "9789743030147",
+          "product_url": "https://www.phanpha.com/item/ใต้ฟ้าจันทร์ครึ่งดวง-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "ฮาชิโมโตะ ซึมุงุ, อภิญญา เตชุบุญไพศาล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3947",
+          "title": "ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786111000122",
+          "product_url": "https://www.phanpha.com/item/ใต้ฟ้าจันทร์ครึ่งดวง-เล่ม-03",
+          "publication_date": null,
+          "authors": [
+            "ฮาชิโมโกตะ ซึมุงุ /อภิญญา เตชะบุญไพศาล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3948",
+          "title": "ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.phanpha.com/item/ใต้ฟ้าจันทร์ครึ่งดวง-เล่ม-04",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3949",
+          "title": "ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9786161000127",
+          "product_url": "https://www.phanpha.com/item/ใต้ฟ้าจันทร์ครึ่งดวง-เล่ม-05",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-35456",
+          "title": "ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 6",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786161000561",
+          "product_url": "https://www.naiin.com/product/detail/35456",
+          "publication_date": null,
+          "authors": [
+            "ฮาชิโมโตะ ซึมุงุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63064",
+          "title": "ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 7",
+          "volume_number": 7,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786161001018",
+          "product_url": "https://www.naiin.com/product/detail/63064",
+          "publication_date": null,
+          "authors": [
+            "ฮาชิโมโตะ ซึมุงุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-12038",
+          "title": "ใต้ฟ้าจันทร์ครึ่งดวง เล่ม 8",
+          "volume_number": 8,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786161001414",
+          "product_url": "https://www.phanpha.com/item/ใต้ฟ้าจันทร์ครึ่งดวง-เล่ม-08",
+          "publication_date": null,
+          "authors": [
+            "ฮาชิโมโกตะ ซึมุงุ",
+            "อภิญญา เตชะบุญไพศาล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:เทพจิ้งจอกจอมยุ่ง-ประจำบ้าน",
+      "title": "เทพจิ้งจอกจอมยุ่ง (ประจำบ้าน)",
+      "original_title": null,
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-63011",
+          "title": "เทพจิ้งจอกจอมยุ่ง (ประจำบ้าน) เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 130,
+          "currency": "THB",
+          "isbn": "9786161000097",
+          "product_url": "https://www.naiin.com/product/detail/63011",
+          "publication_date": null,
+          "authors": [
+            "ชิบามุระ จิน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-73376",
+          "title": "เทพจิ้งจอกจอมยุ่ง (ประจำบ้าน) เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 130,
+          "currency": "THB",
+          "isbn": "9786161000363",
+          "product_url": "https://www.naiin.com/product/detail/73376",
+          "publication_date": null,
+          "authors": [
+            "ชิบามุระ จิน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3972",
+          "title": "เทพจิ้งจอกจอมยุ่ง (ประจำบ้าน) เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 95,
+          "currency": "THB",
+          "isbn": "9786161000660",
+          "product_url": "https://www.phanpha.com/item/เทพจิ้งจอกจอมยุ่ง-ประจำบ้าน-เล่ม-03",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63056",
+          "title": "เทพจิ้งจอกจอมยุ่ง (ประจำบ้าน) เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786161000851",
+          "product_url": "https://www.naiin.com/product/detail/63056",
+          "publication_date": null,
+          "authors": [
+            "ชิบามุระ จิน"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-9400",
+          "title": "เทพจิ้งจอกจอมยุ่ง (ประจำบ้าน) เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9786161001193",
+          "product_url": "https://www.phanpha.com/item/เทพจิ้งจอกจอมยุ่ง-ประจำบ้าน-เล่ม-05",
+          "publication_date": null,
+          "authors": [
+            "ชิบามุระ จิน (Jin Shibamura)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "วรลักษณ์ สิงห์ครา"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-10054",
+          "title": "เทพจิ้งจอกจอมยุ่ง (ประจำบ้าน) เล่ม 6",
+          "volume_number": 6,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161001445",
+          "product_url": "https://www.phanpha.com/item/เทพจิ้งจอกจอมยุ่ง-ประจำบ้าน-เล่ม-06",
+          "publication_date": null,
+          "authors": [
+            "ชิบามุระ จิน (Jin Shibamura)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "วรลักษณ์ สิงห์ครา"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-11952",
+          "title": "เทพจิ้งจอกจอมยุ่ง (ประจำบ้าน) เล่ม 7",
+          "volume_number": 7,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 115,
+          "currency": "THB",
+          "isbn": "9786161001520",
+          "product_url": "https://www.phanpha.com/item/เทพจิ้งจอกจอมยุ่ง-ประจำบ้าน-เล่ม-07",
+          "publication_date": null,
+          "authors": [
+            "ชิบามุระ จิน (Jin Shibamura)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "วรลักษณ์ สิงห์ครา"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:โทระโดระ-ยายเสือใสกับนายหน้าโหด",
+      "title": "โทระโดระ ยายเสือใสกับนายหน้าโหด",
+      "original_title": null,
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-63035",
+          "title": "โทระโดระ ยายเสือใสกับนายหน้าโหด เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161000318",
+          "product_url": "https://www.naiin.com/product/detail/63035",
+          "publication_date": null,
+          "authors": [
+            "ทาคามิยะ ยูยูโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3944",
+          "title": "โทระโดระ ยายเสือใสกับนายหน้าโหด เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 135,
+          "currency": "THB",
+          "isbn": "9786161000684",
+          "product_url": "https://www.phanpha.com/item/โทระโดระ-ยายเสือใสกับนายหน้าโหด-เล่ม-02",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63057",
+          "title": "โทระโดระ ยายเสือใสกับนายหน้าโหด เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9786161000875",
+          "product_url": "https://www.naiin.com/product/detail/63057",
+          "publication_date": null,
+          "authors": [
+            "ทาคามิยะ ยูยูโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-9399",
+          "title": "โทระโดระ ยายเสือใสกับนายหน้าโหด เล่ม 4",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 135,
+          "currency": "THB",
+          "isbn": "9786161001216",
+          "product_url": "https://www.phanpha.com/item/โทระโดระ-ยายเสือใสกับนายหน้าโหด-เล่ม-04",
+          "publication_date": null,
+          "authors": [
+            "ทาเคมิยะ ยูยูโกะ (Yuyuko Takemiya)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "วีณา เจริญวิบูลย์พันธุ์"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-10031",
+          "title": "โทระโดระ ยายเสือใสกับนายหน้าโหด เล่ม 5",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 145,
+          "currency": "THB",
+          "isbn": "9786161001452",
+          "product_url": "https://www.phanpha.com/item/โทระโดระ-ยายเสือใสกับนายหน้าโหด-เล่ม-05",
+          "publication_date": null,
+          "authors": [
+            "ทาเคมิยะ ยูยูโกะ (Yuyuko Takemiya)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "วีณา เจริญวิบูลย์พันธุ์"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:นักสืบสามใบเถา",
+      "title": "นักสืบสามใบเถา",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-10217",
+          "title": "นักสืบสามใบเถา เล่ม 3 รักอลหม่านหลังม่านฆาตกรรม",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786161000172",
+          "product_url": "https://www.naiin.com/product/detail/10217",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-12623",
+          "title": "นักสืบสามใบเถา เล่ม 4 ฆาตกรรมสุขสันต์ปีใหม่",
+          "volume_number": 4,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786161000578",
+          "product_url": "https://www.naiin.com/product/detail/12623",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ปริศนา-โลกหอคอย",
+      "title": "ปริศนา? โลกหอคอย",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-5534",
+          "title": "ปริศนา? โลกหอคอย เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786161000905",
+          "product_url": "https://www.phanpha.com/item/ปริศนา-โลกหอคอย-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "นิชิมุระ ยู , วิสุทธิ์ พิเชษฐ์วานิช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-5535",
+          "title": "ปริศนา? โลกหอคอย เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786161000912",
+          "product_url": "https://www.phanpha.com/item/ปริศนา-โลกหอคอย-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "นิชิมุระ ยู , วิสุทธิ์ พิเชษฐ์วานิช"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ปีกนางฟ้า-พิมพ์ซ้ำ-เปลี่ยนปก",
+      "title": "ปีกนางฟ้า",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-6842",
+          "title": "ปีกนางฟ้า",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": "พิมพ์ซ้ำ เปลี่ยนปก",
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/6842",
+          "publication_date": null,
+          "authors": [
+            "Banana Yoshimoto (โยชิโมโต บานานา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:แผนลักพาตัว-99",
+      "title": "แผนลักพาตัว 99%",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-7838",
+          "title": "แผนลักพาตัว 99%",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 225,
+          "currency": "THB",
+          "isbn": "9786111000245",
+          "product_url": "https://www.naiin.com/product/detail/7838",
+          "publication_date": null,
+          "authors": [
+            "โอคาจิมะ ฟุตาริ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ฝนสีขาว",
+      "title": "ฝนสีขาว",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-4733",
+          "title": "ฝนสีขาว",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9789749899915",
+          "product_url": "https://www.naiin.com/product/detail/4733",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:พิษรัก",
+      "title": "พิษรัก",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-10215",
+          "title": "พิษรัก",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 200,
+          "currency": "THB",
+          "isbn": "9786161000059",
+          "product_url": "https://www.naiin.com/product/detail/10215",
+          "publication_date": null,
+          "authors": [
+            "ยามาโมโตะ ฟุมิโอะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ฟ้าสั่งมาสืบ",
+      "title": "ฟ้าสั่งมาสืบ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-10216",
+          "title": "ฟ้าสั่งมาสืบ เล่ม 1 ฝันร้ายพยากรณ์",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 175,
+          "currency": "THB",
+          "isbn": "9786161000158",
+          "product_url": "https://www.naiin.com/product/detail/10216",
+          "publication_date": null,
+          "authors": [
+            "คามินากะ มานาบุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-12621",
+          "title": "ฟ้าสั่งมาสืบ เล่ม 2 ดวงตาเพชฌฆาต",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 210,
+          "currency": "THB",
+          "isbn": "9786161000424",
+          "product_url": "https://www.naiin.com/product/detail/12621",
+          "publication_date": null,
+          "authors": [
+            "คามินากะ มานาบุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-16201",
+          "title": "ฟ้าสั่งมาสืบ เล่ม 3 บาดแผลปีศาจ",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 195,
+          "currency": "THB",
+          "isbn": "9786161000790",
+          "product_url": "https://www.naiin.com/product/detail/16201",
+          "publication_date": null,
+          "authors": [
+            "คามินากะ มานาบุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ภารกิจจับคู่-คุณหนูต่างดาว",
+      "title": "ภารกิจจับคู่ คุณหนูต่างดาว",
+      "original_title": null,
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-9675",
+          "title": "ภารกิจจับคู่ คุณหนูต่างดาว เล่ม 1",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 135,
+          "currency": "THB",
+          "isbn": "9786161001179",
+          "product_url": "https://www.phanpha.com/item/ภารกิจจับคู่-คุณหนูต่างดาว-เล่ม-01-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "อุเอโนะ ยู"
+          ],
+          "illustrators": [],
+          "translators": [
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-11954",
+          "title": "ภารกิจจับคู่ คุณหนูต่างดาว เล่ม 2",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786161001575",
+          "product_url": "https://www.phanpha.com/item/ภารกิจจับคู่-คุณหนูต่างดาว-เล่ม-02-นิยาย",
+          "publication_date": null,
+          "authors": [
+            "อุเอโนะ ยู"
+          ],
+          "illustrators": [],
+          "translators": [
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:เมื่อพ่อลักพาตัวฉัน",
+      "title": "เมื่อพ่อลักพาตัวฉัน",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-38165",
+          "title": "เมื่อพ่อลักพาตัวฉัน",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9789743792496",
+          "product_url": "https://www.naiin.com/product/detail/38165",
+          "publication_date": null,
+          "authors": [
+            "Mitsuy KAKUTA (คะคุตะ มิทสึโยะ)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:แมวสามสียอดนักสืบ",
+      "title": "แมวสามสียอดนักสืบ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-12622",
+          "title": "แมวสามสียอดนักสืบ เล่ม 16 บุกบ้านผีสิง(ของจริง!)",
+          "volume_number": 16,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 155,
+          "currency": "THB",
+          "isbn": "9786161000523",
+          "product_url": "https://www.naiin.com/product/detail/12622",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-15633",
+          "title": "แมวสามสียอดนักสืบ เล่ม 17 ความรักของสาว 4 ฤดู",
+          "volume_number": 17,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 175,
+          "currency": "THB",
+          "isbn": "9786161000806",
+          "product_url": "https://www.naiin.com/product/detail/15633",
+          "publication_date": null,
+          "authors": [
+            "อาคากะวา จิโร (อาคากาวา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ไม้บรรทัดของยมทูต",
+      "title": "ไม้บรรทัดของยมทูต",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-10223",
+          "title": "ไม้บรรทัดของยมทูต",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000288",
+          "product_url": "https://www.naiin.com/product/detail/10223",
+          "publication_date": null,
+          "authors": [
+            "อิซากะ โคทาโร"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ยมทูตสีขาว",
+      "title": "ยมทูตสีขาว",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-3952",
+          "title": "ยมทูตสีขาว เล่ม 1",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 100,
+          "currency": "THB",
+          "isbn": "9789749966150",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-01",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ",
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3953",
+          "title": "ยมทูตสีขาว เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 95,
+          "currency": "THB",
+          "isbn": "9789749966297",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-02",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ",
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3954",
+          "title": "ยมทูตสีขาว เล่ม 3",
+          "volume_number": 3,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 95,
+          "currency": "THB",
+          "isbn": "9789749966549",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-03",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3955",
+          "title": "ยมทูตสีขาว เล่ม 4",
+          "volume_number": 4,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 100,
+          "currency": "THB",
+          "isbn": "9789749966648",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-04",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3956",
+          "title": "ยมทูตสีขาว เล่ม 5",
+          "volume_number": 5,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 100,
+          "currency": "THB",
+          "isbn": "9789749966853",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-05",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ",
+            "พรนภา อริยะวัตรกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3957",
+          "title": "ยมทูตสีขาว เล่ม 6",
+          "volume_number": 6,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9789749966938",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-06",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ",
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3958",
+          "title": "ยมทูตสีขาว เล่ม 7",
+          "volume_number": 7,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 100,
+          "currency": "THB",
+          "isbn": "9789749899113",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-07",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ",
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3959",
+          "title": "ยมทูตสีขาว เล่ม 8",
+          "volume_number": 8,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 100,
+          "currency": "THB",
+          "isbn": "9789749899397",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-08",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ",
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3960",
+          "title": "ยมทูตสีขาว เล่ม 9",
+          "volume_number": 9,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 90,
+          "currency": "THB",
+          "isbn": "9789749899755",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-09",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ",
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3961",
+          "title": "ยมทูตสีขาว เล่ม 10",
+          "volume_number": 10,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 110,
+          "currency": "THB",
+          "isbn": "9789749899885",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-10",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ",
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3962",
+          "title": "ยมทูตสีขาว เล่ม 11",
+          "volume_number": 11,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 120,
+          "currency": "THB",
+          "isbn": "9789743034176",
+          "product_url": "https://www.phanpha.com/item/ยมทูตสีขาว-เล่ม-11",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ",
+            "สุพัตรา ผดุงปรีชาไชย"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-38181",
+          "title": "ยมทูตสีขาว เล่ม 12",
+          "volume_number": 12,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786161000486",
+          "product_url": "https://www.naiin.com/product/detail/38181",
+          "publication_date": null,
+          "authors": [
+            "ฮาเซงาวะ เคสุเกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:รักต้องฆ่า",
+      "title": "รักต้องฆ่า",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-13339",
+          "title": "รักต้องฆ่า",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/13339",
+          "publication_date": null,
+          "authors": [
+            "ฮิงาชิโนะ เคโงะ (Keigo Higashino)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:รักล้นจาน",
+      "title": "รักล้นจาน",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-7947",
+          "title": "รักล้นจาน",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.naiin.com/product/detail/7947",
+          "publication_date": null,
+          "authors": [
+            "โคมัตสึ เอริโกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:รูมเมต-ปริศนาเพื่อนร่วมห้อง",
+      "title": "รูมเมต ปริศนาเพื่อนร่วมห้อง",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-7837",
+          "title": "รูมเมต ปริศนาเพื่อนร่วมห้อง",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 185,
+          "currency": "THB",
+          "isbn": "9786111000184",
+          "product_url": "https://www.naiin.com/product/detail/7837",
+          "publication_date": null,
+          "authors": [
+            "อิมะมุระ อายะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:เรกิออส-สงครามนครจักรกล",
+      "title": "เรกิออส สงครามนครจักรกล",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-12029",
+          "title": "เรกิออส สงครามนครจักรกล",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786161001629",
+          "product_url": "https://www.phanpha.com/item/เรกิออส-สงครามนครจักรกล",
+          "publication_date": null,
+          "authors": [
+            "Amagi Syusuke (อามากิ ซูสุเกะ)"
+          ],
+          "illustrators": [],
+          "translators": [
+            "ณิชานันท์ สุขชัย"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:ฤดูร้อนซ่อนเงา",
+      "title": "ฤดูร้อนซ่อนเงา",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-10220",
+          "title": "ฤดูร้อนซ่อนเงา",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000226",
+          "product_url": "https://www.naiin.com/product/detail/10220",
+          "publication_date": null,
+          "authors": [
+            "มิจิโอะ ชูสุเกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:โลกอลเวงของคุณฮาริยามะ",
+      "title": "โลกอลเวงของคุณฮาริยามะ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-63039",
+          "title": "โลกอลเวงของคุณฮาริยามะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 165,
+          "currency": "THB",
+          "isbn": "9786161000639",
+          "product_url": "https://www.naiin.com/product/detail/63039",
+          "publication_date": null,
+          "authors": [
+            "นาริตะ เรียวโงะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63012",
+          "title": "โลกอลเวงของคุณฮาริยามะ",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000257",
+          "product_url": "https://www.naiin.com/product/detail/63012",
+          "publication_date": null,
+          "authors": [
+            "นาริตะ เรียวโงะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:สวรรค์ยังส่ายหน้า-เชียวนะ",
+      "title": "สวรรค์ยังส่ายหน้า (เชียวนะ)",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-38182",
+          "title": "สวรรค์ยัีงส่ายหน้า(เชียวนะ) เล่ม 10",
+          "volume_number": 10,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000615",
+          "product_url": "https://www.naiin.com/product/detail/38182",
+          "publication_date": null,
+          "authors": [
+            "ซาโต เคย์"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-38188",
+          "title": "สวรรค์ยังส่ายหน้า (เชียวนะ) เล่ม 11",
+          "volume_number": 11,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 145,
+          "currency": "THB",
+          "isbn": "9786161001100",
+          "product_url": "https://www.naiin.com/product/detail/38188",
+          "publication_date": null,
+          "authors": [
+            "ซาโต เคย์"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:เสียงจากหัวใจ",
+      "title": "เสียงจากหัวใจ",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-12804",
+          "title": "เสียงจากหัวใจ",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000554",
+          "product_url": "https://www.naiin.com/product/detail/12804",
+          "publication_date": null,
+          "authors": [
+            "ทาดาชิ โอนิสึกะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:แสงสว่างกลางทะเลลึก",
+      "title": "แสงสว่างกลางทะเลลึก",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-63013",
+          "title": "แสงสว่างกลางทะเลลึก",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000295",
+          "product_url": "https://www.naiin.com/product/detail/63013",
+          "publication_date": null,
+          "authors": [
+            "ซุสุกิ โคจิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:หางของเบอร์นา",
+      "title": "หางของเบอร์นา",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-38164",
+          "title": "หางของเบอร์นา",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9789743762406",
+          "product_url": "https://www.naiin.com/product/detail/38164",
+          "publication_date": null,
+          "authors": [
+            "Banana Yoshimoto (โยชิโมโต บานานา)"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:dive-หัวใจไม่หยุดฝัน",
+      "title": "Dive หัวใจไม่หยุดฝัน",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-8142",
+          "title": "Dive หัวใจไม่หยุดฝัน เล่ม 1 ลังกาหน้าเข่าคู้สามรอบครึ่ง",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9789743761874",
+          "product_url": "https://www.naiin.com/product/detail/8142",
+          "publication_date": null,
+          "authors": [
+            "โมริ เอโตะ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:emp-โรงเรียนพลังจิต",
+      "title": "EMP โรงเรียนพลังจิต",
+      "original_title": null,
+      "series_type": "light_novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-3974",
+          "title": "EMP โรงเรียนพลังจิต เล่ม 1 - Escape From The School",
+          "volume_number": 1,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786111000238",
+          "product_url": "https://www.phanpha.com/item/emp-โรงเรียนพลังจิต-01-escape-the-school",
+          "publication_date": null,
+          "authors": [
+            "ทานิงาวะ นางารุ",
+            "เมธี ธรรมพิภพ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-3975",
+          "title": "EMP โรงเรียนพลังจิต เล่ม 2 - I-My-Me",
+          "volume_number": 2,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 125,
+          "currency": "THB",
+          "isbn": "9786111000351",
+          "product_url": "https://www.phanpha.com/item/emp-โรงเรียนพลังจิต-02-i-my-me",
+          "publication_date": null,
+          "authors": [
+            "ทานิงาวะ นางารุ",
+            "ธัญภัทธ สุปินตา"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:naiin-63034",
+          "title": "EMP โรงเรียนพลังจิต เล่ม 3",
+          "volume_number": 3,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 130,
+          "currency": "THB",
+          "isbn": "9786161000622",
+          "product_url": "https://www.naiin.com/product/detail/63034",
+          "publication_date": null,
+          "authors": [
+            "ทานิงาวะ นางารุ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-11950",
+          "title": "EMP โรงเรียนพลังจิต เล่ม 4 - Final Destination",
+          "volume_number": 4,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786161001407",
+          "product_url": "https://www.phanpha.com/item/emp-โรงเรียนพลังจิต-04-final-destination",
+          "publication_date": null,
+          "authors": [
+            "ทานิงาวะ นางารุ"
+          ],
+          "illustrators": [],
+          "translators": [
+            "วิสุทธิ์ พิเชษฐ์วานิช"
+          ],
+          "bonus_items": []
+        },
+        {
+          "ref": "jbook:phanpha-11951",
+          "title": "EMP โรงเรียนพลังจิต เล่ม 5 - Not Dead or Not Alive",
+          "volume_number": 5,
+          "item_type": "light_novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 135,
+          "currency": "THB",
+          "isbn": "9786161001667",
+          "product_url": "https://www.phanpha.com/item/emp-โรงเรียนพลังจิต-05-not-dead-or-not-alive",
+          "publication_date": null,
+          "authors": [
+            "ทานิงาวะ นางารุ"
+          ],
+          "illustrators": [],
+          "translators": [
+            "วิสุทธิ์ พิเชษฐ์วานิช"
+          ],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:happy-เคล็ดลับแสนง่ายเพื่อชีวิต",
+      "title": "HAPPY เคล็ดลับแสนง่ายเพื่อชีวิต",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-12802",
+          "title": "HAPPY เคล็ดลับแสนง่ายเพื่อชีวิต",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000462",
+          "product_url": "https://www.naiin.com/product/detail/12802",
+          "publication_date": null,
+          "authors": [
+            "นาคาอิ โทซิมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:last-kiss",
+      "title": "Last Kiss",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:phanpha-3973",
+          "title": "Last Kiss (เล่มเดียวจบ)",
+          "volume_number": 1,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 130,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://www.phanpha.com/item/last-kiss-เล่มเดียวจบ",
+          "publication_date": null,
+          "authors": [
+            "ซาโด เคย์",
+            "วรรณทนา อุดมเลิศสกุล"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "jbook:series:lucky-เคล็ดลับแสนง่ายเพื่อชีวิต",
+      "title": "LUCKY เคล็ดลับแสนง่ายเพื่อชีวิต",
+      "original_title": null,
+      "series_type": "novel",
+      "genres": [],
+      "books": [
+        {
+          "ref": "jbook:naiin-12803",
+          "title": "LUCKY เคล็ดลับแสนง่ายเพื่อชีวิต",
+          "volume_number": null,
+          "item_type": "novel",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": null,
+          "currency": "THB",
+          "isbn": "9786161000479",
+          "product_url": "https://www.naiin.com/product/detail/12803",
+          "publication_date": null,
+          "authors": [
+            "นาคาอิ โทซิมิ"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

@@ -1,0 +1,969 @@
+{
+  "publisher": "animate JMA",
+  "key": "animatejma",
+  "source": "https://animatebkk-online.com",
+  "generated_at": "2026-12-07T07:53:47.227Z",
+  "summary": {
+    "series": 12,
+    "books": 33,
+    "merchandise": 0,
+    "with_cover": 25,
+    "with_isbn": 21,
+    "with_synopsis": 17,
+    "series_with_genres": 11,
+    "with_authors": 17,
+    "shop_rows": 38,
+    "shop_rows_kept": 22,
+    "bookwalker_rows": 22,
+    "images_checked": 33,
+    "skipped": {
+      "shop row of another publisher (ISBN outside animate JMA blocks)": 16,
+      "BOOK☆WALKER \"animate Limited Booklet\" e-book bundle": 5
+    },
+    "notes": [
+      "books = print editions from the animate shop (ISBN, list price) merged with BOOK☆WALKER (publisher animate JMA) by series + volume",
+      "synopsis and authors come from BOOK☆WALKER; publication_date is left null: BOOK☆WALKER dates are e-book upload dates (many rows share one day), the shop has no print date",
+      "book titles are rebuilt as \"<series> เล่ม N (edition notes)\"; the raw shop names carry shop notes",
+      "cover = BOOK☆WALKER flat cover for regular volumes, the shop image for limited / special sets",
+      "genres mapped from BOOK☆WALKER labels / the shop BL tag; all source labels are in series.source_categories"
+    ]
+  },
+  "warnings": [
+    "shop 244718 \"(การ์ตูนBL) ซาโซริกับโอโตเมะ 02 animate Limited Set\": SKU \"2600000018289\" is not an ISBN; kept because the series is animate JMA's (ISBN block of its other volumes)",
+    "16 shop rows left out as other publishers' books: (การ์ตูน) อโยธยาเอยาวดี 04 (พร้อมของแถมเป็นโปสการ์ดสุ่มลาย 1ใบ จาก 2 แบบ) [9786168369272] | (การ์ตูน) อโยธยาเอยาวดี 03 (พร้อมของแถมเป็นโปสการ์ดสุ่มลาย 1ใบ จาก 2 แบบ) [9786168369210] | (การ์ตูน) อโยธยาเอยาวดี 01 [9786168369012] | (การ์ตูน) อโยธยาเอยาวดี 02 [9786168369135] | (การ์ตูน) เซนต์เซย์ย่า NEXT DIMENSION จ้าวนรกฮาเดส 16 (จบ) Limited Edition Box Set [LP20261102] | (การ์ตูน) เพลงรักมนุษย์ค้างคาว 20 (จบ) Limited Edition Box Set [LP20261101] | (นิยายBL) ปรมาจารย์ลัทธิมาร 01 ปกอ่อน [9786160857425] | (นิยายBL) ปรมาจารย์ลัทธิมาร 01 ปกแข็ง [9786160857487] | (การ์ตูนBL) สวรรค์ประทานพร 02 [Special Edition] [5524300005022] | (การ์ตูนBL) สวรรค์ประทานพร 02 [9786160857326] | *Libre* (การ์ตูนBL) ลืมหายใจเพราะเธอ 04 (SPECIAL SET) [2226982901236] | *Libre* (การ์ตูนBL) ลืมหายใจเพราะเธอ 03 (SPECIAL SET) [2226748901234] | *Libre* (การ์ตูนBL) ลืมหายใจเพราะเธอ เล่ม 3 [9786168357125] | (การ์ตูน) มอบรักให้ล้นใจ 05 [Special Set] [LP20261004] | (การ์ตูน) ถึงเธอผู้เปรียบดั่งโมนาลิซ่า 01 [3062502620015] | (การ์ตูน) WIND BREAKER วินด์เบรกเกอร์ (ระบุเล่มได้) [no SKU]",
+    "series \"ราเม็งอากาเนโกะ\": original_title \"Ramen Akaneko\" taken from a shop tag (romaji; guess)",
+    "series \"ทาชิโระคุง นายนี่มัน...\": original_title \"Tashiro kun\" taken from a shop tag (romaji; guess)",
+    "shop 242637 \"(การ์ตูนBL) อยากรอดตายก็ไม่วายต้องปั้นวีรบุรุษ\": no volume in the shop name; set to 1 from BOOK☆WALKER \"อยากรอดตายก็ไม่วายต้องปั้นวีรบุรุษ เล่ม 1\" (guess: the earliest volume)",
+    "shop 228520 \"Dear My Killer Tune / เดียร์ มาย คิลเลอร์ จูน + Bonus [4P Leaflet]\": no volume in the shop name; set to 1 from BOOK☆WALKER \"Dear My Killer Tune เล่ม 1\" (guess: the earliest volume)",
+    "ราเม็งอากาเนโกะ เล่ม 12: image 5333x5333 is not a portrait cover (photo / promo); not used",
+    "ราเม็งอากาเนโกะ เล่ม 12: no flat cover >= 300px; cover_url left null",
+    "ราเม็งอากาเนโกะ เล่ม 11: image 4500x4500 is not a portrait cover (photo / promo); not used",
+    "ราเม็งอากาเนโกะ เล่ม 11: no flat cover >= 300px; cover_url left null",
+    "ราเม็งอากาเนโกะ เล่ม 4: image 2048x2048 is not a portrait cover (photo / promo); not used",
+    "ราเม็งอากาเนโกะ เล่ม 4: no flat cover >= 300px; cover_url left null",
+    "ราเม็งอากาเนโกะ เล่ม 10: image 1280x1280 is not a portrait cover (photo / promo); not used",
+    "ราเม็งอากาเนโกะ เล่ม 10: no flat cover >= 300px; cover_url left null",
+    "ราเม็งอากาเนโกะ เล่ม 9: image 526x526 is not a portrait cover (photo / promo); not used",
+    "ราเม็งอากาเนโกะ เล่ม 9: no flat cover >= 300px; cover_url left null",
+    "ราเม็งอากาเนโกะ เล่ม 8: image 526x526 is not a portrait cover (photo / promo); not used",
+    "ราเม็งอากาเนโกะ เล่ม 8: no flat cover >= 300px; cover_url left null",
+    "ราเม็งอากาเนโกะ เล่ม 7: image 526x526 is not a portrait cover (photo / promo); not used",
+    "ราเม็งอากาเนโกะ เล่ม 7: no flat cover >= 300px; cover_url left null",
+    "ซาโซริกับโอโตเมะ เล่ม 2 (animate Limited Set): image 4500x4500 is not a portrait cover (photo / promo); not used",
+    "ซาโซริกับโอโตเมะ เล่ม 2 (animate Limited Set): no flat cover >= 300px; cover_url left null",
+    "หวังว่าคงไม่ใช่รัก: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 12: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 11: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 4: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 10: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 9: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 8: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 7: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 6: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 5: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 3: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 2: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ราเม็งอากาเนโกะ เล่ม 1: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ซาโซริกับโอโตเมะ เล่ม 2: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ซาโซริกับโอโตเมะ เล่ม 1: no synopsis (the shop has none; BOOK☆WALKER does not list this volume)",
+    "ทาชิโระคุง นายนี่มัน... เล่ม 4: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "Dear My Killer Tune เล่ม 2: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "Kiss me crying เล่ม 2: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "Kiss me crying เล่ม 1: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "รุ่นพี่ครับ ขอดูข้างในหน่อย เล่ม 1: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "รุ่นพี่ครับ ขอดูข้างในหน่อย เล่ม 2: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "เดี๋ยวนะ รักซะแล้ว เล่ม 2: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "เดี๋ยวนะ รักซะแล้ว เล่ม 1: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "อสุราผู้ถวิลหาหยาดพิรุณ: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "คู่พันธะของพวกผมคือโอเมก้าสุดดื้อ เล่ม 1: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown",
+    "การ์เนตที่เปล่งประกายในกองขยะ: known only from BOOK☆WALKER (e-book listing; the shop no longer lists it): print ISBN and price unknown"
+  ],
+  "series": [
+    {
+      "ref": "animatejma:series:การ์เนตที่เปล่งประกายในกองขยะ",
+      "title": "การ์เนตที่เปล่งประกายในกองขยะ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "Boy Love / Yaoi",
+        "18+ (Female)",
+        "อวสาน"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:bw-11db3182-79e5-44b3-8163-dbaf594c5018",
+          "title": "การ์เนตที่เปล่งประกายในกองขยะ",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_bcb86f51feaa470d99f45a15de3005ff.jpg",
+          "synopsis": "คานาเอะ มือสังหาร ถูก ซาระ แวมไพร์ครึ่งมนุษย์จู่โจม ณ จุดทิ้งขยะแห่งหนึ่ง คานาเอะไม่ยินดียินร้ายกับชีวิต ทำให้แม้จะถูกดูดเลือด หรือถูกบุกรุกบ้านก็ไม่แยแส ขณะเดียวกัน ซาระก็ถูกพ่อทอดทิ้งเพราะเป็นแวมไพร์ไม่สมประกอบ และกำลังขาดเลือด จึงยื่นข้อเสนอแก่คานาเอะว่า จะช่วยดูแลชีวิตความเป็นอยู่อันแสนยุ่งเหยิงให้ แลกกับการให้คานาเอะมาเป็นเสบียง... การดูดเลือดที่ปลุกเร้าอารมณ์ ทำให้ทั้งสองเริ่มสานสัมพันธ์ทางกาย ความอบอุ่นของอุณหภูมิร่างกายที่เพิ่งเคยได้สัมผัส ค่อย ๆ หลอมละลายความเหงาของกันและกัน... นี่คือเรื่องราวความรักระหว่างคนโดดเดี่ยวทั้งสองที่พบเจอกันในโลกที่เลวร้าย",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/11db3182-79e5-44b3-8163-dbaf594c5018/",
+          "publication_date": null,
+          "authors": [
+            "Mageyuishi Inuno"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:คู่พันธะของพวกผมคือโอเมก้าสุดดื้อ",
+      "title": "คู่พันธะของพวกผมคือโอเมก้าสุดดื้อ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "Boy Love / Yaoi",
+        "18+ (Female)",
+        "โอเมก้าเวิร์ส"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:bw-c325fb02-9974-4d3a-a761-7073223fada5:1",
+          "title": "คู่พันธะของพวกผมคือโอเมก้าสุดดื้อ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_52a7a109ce194ed5a5041a9bf5d7e8ba.jpg",
+          "synopsis": "พวกเราตามหาคู่พันธะอย่างนายตลอด มาถึงขนาดนี้แล้ว คิดว่าเราจะปล่อยให้นายกลับไปเป็นเบต้าเหรอ\nขณะที่ทาคาฮินะ นัตสึโอะ โอเมก้าที่ใช้ชีวิตโดยปลอมตัวเป็นเบต้า เดินทางไปสัมภาษณ์งานเลขาฯ เกิดอาการฮีทกะทันหันจนโดนเล่นงาน ผู้ที่เข้ามาช่วยได้อย่างฉิวเฉียดก็คือฝาแฝดอัลฟ่าสุดเพียบพร้อมอย่างโทงาซากิ ยูยะ และโทโมยะ...! ความรู้สึกหลงใหลอย่างรุนแรงทำให้นัตสึโอะรับรู้ได้ว่าฝาแฝดคู่นี้คือ \"คู่แห่งโชคชะตา\" ตัวจริง...!? จนกว่าโอเมก้าสุดดื้อจะได้รู้ถึงความสุขของการถูกรัก มาพร้อมตอนพิเศษ เรื่องราวของต่างหูคู่♥",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/c325fb02-9974-4d3a-a761-7073223fada5/",
+          "publication_date": null,
+          "authors": [
+            "Ryo Ayamine"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:ซาโซริกับโอโตเมะ",
+      "title": "ซาโซริกับโอโตเมะ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "BL"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:244716:1",
+          "title": "ซาโซริกับโอโตเมะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://animatebkk-online.com/wp-content/uploads/shares/book%20up%202026/sasori_001_TH%20%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%AA%E0%B8%B1%E0%B8%99%20%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%B5.jpg",
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786169495482",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99bl)-%E0%B8%8B%E0%B8%B2%E0%B9%82%E0%B8%8B%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B9%82%E0%B8%AD%E0%B9%82%E0%B8%95%E0%B9%80%E0%B8%A1%E0%B8%B0-01",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "animatejma:244718",
+          "title": "ซาโซริกับโอโตเมะ เล่ม 2 (animate Limited Set)",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "limited",
+          "edition_notes": "animate Limited Set",
+          "cover_url": null,
+          "synopsis": null,
+          "price": 260,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99bl)-%E0%B8%8B%E0%B8%B2%E0%B9%82%E0%B8%8B%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B9%82%E0%B8%AD%E0%B9%82%E0%B8%95%E0%B9%80%E0%B8%A1%E0%B8%B0-02-animate-limited-set",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "animatejma:244717:2",
+          "title": "ซาโซริกับโอโตเมะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://animatebkk-online.com/wp-content/uploads/shares/book%20up%202026/sasori_002_TH%20%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%AA%E0%B8%B1%E0%B8%99%20%E0%B8%9B%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%B5.jpg",
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786169512226",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99bl)-%E0%B8%8B%E0%B8%B2%E0%B9%82%E0%B8%8B%E0%B8%A3%E0%B8%B4%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B9%82%E0%B8%AD%E0%B9%82%E0%B8%95%E0%B9%80%E0%B8%A1%E0%B8%B0-02",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:เดี๋ยวนะ-รักซะแล้ว",
+      "title": "เดี๋ยวนะ รักซะแล้ว",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "Boy Love / Yaoi",
+        "18+ (Female)"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:bw-0a401baf-49d1-4635-85a6-95388788ab28:1",
+          "title": "เดี๋ยวนะ รักซะแล้ว เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_3a326c94deac4164aa9158e6d0bbb145.jpg",
+          "synopsis": "ฮารุโตะ ช่างแต่งหน้าทำผม กำลังคบหากับนักแสดงหนุ่มดาวรุ่งพุ่งแรงอย่าง คูกะ อาโออิ ทุก ๆ วันความรักช่างมากล้น ต่อให้มีเวลาว่างแค่ 5 นาที อาโออิผู้คลั่งรักหัวปักหัวปำก็จะมาหา ส่วนฮารุโตะเองก็ไม่ยอมน้อยหน้า คอยออดอ้อนอาโออิไม่แพ้กัน ในระหว่างนั้น มีข้อเสนองานแสดงบทตัวเอกของหนังมาถึงอาโออิ ส่วนฮารุโตะก็ได้รับเลือกให้ไปเป็นช่างแต่งหน้าทำผมในกองถ่ายเดียวกัน? ทั้งสองจะสามารถปกปิดความสัมพันธ์ครั้งนี้ไว้ได้หรือไม่!? เดี๋ยวนะ รักซะแล้ว เรื่องราวความรักสุดคลาสสิกที่หยุดไม่ได้♡ \"เวลาที่อยู่ด้วยกัน ฉันจะทำให้ฮารุโตะรู้สึกว่าเป็นคนที่ถูกรักมากที่สุดในโลกเลย\"",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/0a401baf-49d1-4635-85a6-95388788ab28/",
+          "publication_date": null,
+          "authors": [
+            "Omayu"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "animatejma:bw-efbe95bd-08a5-44fc-8a07-b474b6a0d7e7:2",
+          "title": "เดี๋ยวนะ รักซะแล้ว เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_c973bae4bea0473391f496c18e68d317.jpg",
+          "synopsis": "สามเดือนหลังกลับจากกองถ่ายที่ฮอกไกโด อาโออิสร้างผลงานบนเส้นทางนักแสดงมากขึ้นเรื่อย ๆ ส่วนฮารุโตะก็ก้าวขึ้นมาเป็นสไตลิสต์ชื่อดัง ถึงจะยุ่งแค่ไหน ทั้งคู่ก็ยังคงรักกันหวานชื่นอยู่เสมอ แต่แล้วฮารุโตะก็ได้รับมอบหมายให้ดูแลการเปิดร้านสาขาที่สอง? ฮารุโตะที่จิตใจสั่นไหวเพราะเวลาที่ได้เจอกันจะน้อยลงยิ่งกว่าเดิมจะทำเช่นไร? เดี๋ยวนะ รักซะแล้ว แบบหยุดไม่ได้ยิ่งกว่าเดิม! BL ที่เปี่ยมไปด้วยความรัก เล่ม 2 มาแล้ว♡ \"คืนนี้ทั้งคืน ฉันจะรักฮารุโตะให้หมดใจเลย เตรียมใจไว้ให้ดีล่ะ\"",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/efbe95bd-08a5-44fc-8a07-b474b6a0d7e7/",
+          "publication_date": null,
+          "authors": [
+            "Omayu"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:ทาชิโระคุง-นายนี่มัน",
+      "title": "ทาชิโระคุง นายนี่มัน...",
+      "original_title": "Tashiro kun",
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love",
+        "Romantic Comedy"
+      ],
+      "source_categories": [
+        "BL",
+        "Boy Love / Yaoi",
+        "รอม-คอม"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:167899:1",
+          "title": "ทาชิโระคุง นายนี่มัน... เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_b997a875563f4359824b9bbdae935bee.jpg",
+          "synopsis": "ทาชิโระคุง เด็กหนุ่มที่มีปัญหาเรื่องการสื่อสารแต่ก็หล่อจนต้องตะลึง กับ เอบิฮาระคุง รุ่นพี่ซึนเดเระผู้น่ารัก พร้อมด้วยสมาชิกชมรมวิจัยมังงะสุดฮา งานอีเวนต์มังงะ เข้าค่าย และกิจกรรมอื่น ๆ จะเป็นจุดเริ่มต้นของความรักอย่างนั้นหรือ!? เลอค่าสุดในศตวรรษนี้ เรื่องราวที่ชวนให้ใจเต้นตึกตักกับตัวละครสุดน่ารัก จนทำให้พากันหายใจไม่ทัน มังงะ BL ที่เต็มไปด้วยเสน่ห์ของเลิฟคอเมดี้เรื่องแรกของยามาดะ พร้อมเนื้อเรื่องพิเศษ!",
+          "price": 180,
+          "currency": "THB",
+          "isbn": "9786169371229",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-bl)-%E0%B8%97%E0%B8%B2%E0%B8%8A%E0%B8%B4%E0%B9%82%E0%B8%A3%E0%B8%B0%E0%B8%84%E0%B8%B8%E0%B8%87-%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%99%E0%B8%B5%E0%B9%88%E0%B8%A1%E0%B8%B1%E0%B8%99...-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-1-(lot.-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1)",
+          "publication_date": null,
+          "authors": [
+            "Yamada"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "animatejma:167278:2",
+          "title": "ทาชิโระคุง นายนี่มัน... เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_6473881e80e04c709928a1739e1f9535.jpg",
+          "synopsis": "ผมจะจู่โจมคุณตอนนี้เลยก็ได้นะครับ สมาชิกชมรมวิจัยมังงะกับการเข้าค่ายปั่นต้นฉบับ & ความรักของทาชิโระคุงกับเอบิฮาระกำลังเร่งสปีดไปอย่างรวดเร็ว...! มีเหตุไม่คาดฝันทำให้ได้ไปบ้านทาชิโระคุงเป็นครั้งที่สอง → กลายเป็นต้องใช้เวลาร่วมกันหนึ่งคืน... BL ยอดฮิตที่ชวนให้ใจเต้นตึกตักไปกับเรื่องราวของหนุ่มหล่อผู้มีปัญหาด้านการสื่อสาร แต่ก็หล่อแบบไม่ทันตั้งตัว x รุ่นพี่ผู้หนักแน่นและชอบดูแลเอาใจใส่♥ พร้อมเนื้อเรื่องพิเศษ!",
+          "price": 180,
+          "currency": "THB",
+          "isbn": "9786169371250",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-bl)-%E0%B8%97%E0%B8%B2%E0%B8%8A%E0%B8%B4%E0%B9%82%E0%B8%A3%E0%B8%B0%E0%B8%84%E0%B8%B8%E0%B8%87-%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%99%E0%B8%B5%E0%B9%88%E0%B8%A1%E0%B8%B1%E0%B8%99...-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2-(%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1)",
+          "publication_date": null,
+          "authors": [
+            "Yamada"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "animatejma:171428:3",
+          "title": "ทาชิโระคุง นายนี่มัน... เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_a99f507f3c5b4252ac7b644a1e2ce647.jpg",
+          "synopsis": "ยกทั้งหมดของรุ่นพี่ให้ผมแค่คนเดียวเถอะนะครับ เอบิฮาระตัดสินใจแน่วแน่ที่จะเป็นฝ่ายนำ แต่พอรู้ตัวอีกที กลับถูกทาชิโระคุงใช้เสน่ห์ปลายจวักล่อลวง แถมยังโดนรุกอย่างดึงดันให้ถอดเสื้อผ้า ส่วนทางด้านสุดหล่อคุง หรือ เซกะ ก็ถูกชายวัยย่างเข้าเลขสาม ที่จู่ ๆ ก็ปรากฏตัวขึ้นปั่นหัว ในขณะที่มิตรภาพของสมาชิกชมรมมังงะ อันแสนสุขสันต์แน่นแฟ้นขึ้น เรื่องความรักก็ยิ่งเร่งสปีดให้ยิ่งใจเต้น→ตึกตัก→ตึกตัก♥ BL ยอดฮิตที่ชวนให้ใจเต้นตึกตักมาพร้อมเนื้อเรื่องพิเศษด้วยนะ!",
+          "price": 180,
+          "currency": "THB",
+          "isbn": "9786169371274",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-bl)-%E0%B8%97%E0%B8%B2%E0%B8%8A%E0%B8%B4%E0%B9%82%E0%B8%A3%E0%B8%B0%E0%B8%84%E0%B8%B8%E0%B8%87-%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%99%E0%B8%B5%E0%B9%88%E0%B8%A1%E0%B8%B1%E0%B8%99...-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-3-(lot.-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1)",
+          "publication_date": null,
+          "authors": [
+            "Yamada"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "animatejma:bw-ceb225cb-83a7-4271-8546-0df2d5bc1122:4",
+          "title": "ทาชิโระคุง นายนี่มัน... เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_672359f5c1f74d3bb90a574c4b37cc3f.jpg",
+          "synopsis": "เอบิฮาระ & สมาชิกชมรมวิจัยมังงะมาเยี่ยมชมการถ่ายแบบของทาชิโระและเซกะ ทุกคนต่างก็ตื่นเต้นกับลุคสุดเท่ของทั้งคู่! แม้ว่าริคุผู้เป็นพี่สาว จะหวังให้ทาชิโระกลับมาเป็นนายแบบอีกครั้ง แต่ทาชิโระก็มีการตัดสินใจที่เก็บไว้ในใจอยู่แล้ว... ส่วนทางด้านเซกะที่เริ่มต้นอาชีพในฐานะนายแบบนั้น ในคืนวันเกิดก็ได้ไปประชุมทบทวนการทำงานกับผู้จัดการซาชินามิแบบทุกที เซกะดื่มฉลองวันเกิดครบ 20 ปีจนเมามาย จนลงเอยด้วยการใช้เวลาหนึ่งคืนกับซาชินามิ... พายุที่ชวนให้ใจเต้นตึกตักของคู่ [ทาชิโระ x เอบิฮาระ] และคู่ [ซาชินามิ x เซกะ] ได้ก่อตัวขึ้นแล้ว♥",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/ceb225cb-83a7-4271-8546-0df2d5bc1122/",
+          "publication_date": null,
+          "authors": [
+            "Yamada"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:ราเม็งอากาเนโกะ",
+      "title": "ราเม็งอากาเนโกะ",
+      "original_title": "Ramen Akaneko",
+      "series_type": "manga",
+      "genres": [],
+      "source_categories": [],
+      "books": [
+        {
+          "ref": "animatejma:219996:1",
+          "title": "ราเม็งอากาเนโกะ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://animatebkk-online.com/wp-content/uploads/2024/07/rahmenneko01_jacket.jpg",
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169434047",
+          "product_url": "https://animatebkk-online.com/product/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:222711:2",
+          "title": "ราเม็งอากาเนโกะ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://animatebkk-online.com/wp-content/uploads/2024/08/ramenakaneko02_layout.jpg",
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169434061",
+          "product_url": "https://animatebkk-online.com/product/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81-2",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:225807:3",
+          "title": "ราเม็งอากาเนโกะ เล่ม 3",
+          "volume_number": 3,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://animatebkk-online.com/wp-content/uploads/2024/09/ramenakaneko03_layout.jpg",
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169434078",
+          "product_url": "https://animatebkk-online.com/product/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81-3",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:228841:4",
+          "title": "ราเม็งอากาเนโกะ เล่ม 4",
+          "volume_number": 4,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169434092",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99)-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-4-%252B-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%AD%E0%B8%B0%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%97",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:232132:5",
+          "title": "ราเม็งอากาเนโกะ เล่ม 5",
+          "volume_number": 5,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://animatebkk-online.com/wp-content/uploads/2024/11/rahmenneko05_layout.jpg",
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169457619",
+          "product_url": "https://animatebkk-online.com/product/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81-5",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:233782:6",
+          "title": "ราเม็งอากาเนโกะ เล่ม 6",
+          "volume_number": 6,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://animatebkk-online.com/wp-content/uploads/2024/12/vol6.png",
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169457626",
+          "product_url": "https://animatebkk-online.com/product/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81-6",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:236447:7",
+          "title": "ราเม็งอากาเนโกะ เล่ม 7",
+          "volume_number": 7,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169457633",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99)-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-7-%252B-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%AD%E0%B8%B0%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%97",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:238139:8",
+          "title": "ราเม็งอากาเนโกะ เล่ม 8",
+          "volume_number": 8,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169457640",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99)-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-8-%252B-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%AD%E0%B8%B0%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%97",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:238741:9",
+          "title": "ราเม็งอากาเนโกะ เล่ม 9",
+          "volume_number": 9,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169457657",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99)-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-9-%252B-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%AD%E0%B8%B0%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%97",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:241111:10",
+          "title": "ราเม็งอากาเนโกะ เล่ม 10",
+          "volume_number": 10,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169457695",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99)-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-10-%252B-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%AD%E0%B8%B0%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%97",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:244711:11",
+          "title": "ราเม็งอากาเนโกะ เล่ม 11",
+          "volume_number": 11,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169512202",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99)-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-11-%252B-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%AD%E0%B8%B0%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%97",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        },
+        {
+          "ref": "animatejma:245819:12",
+          "title": "ราเม็งอากาเนโกะ เล่ม 12",
+          "volume_number": 12,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": null,
+          "synopsis": null,
+          "price": 150,
+          "currency": "THB",
+          "isbn": "9786169512240",
+          "product_url": "https://animatebkk-online.com/product/(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99)-%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A1%E0%B9%87%E0%B8%87%E0%B8%AD%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%99%E0%B9%82%E0%B8%81%E0%B8%B0-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-12-%252B-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%96%E0%B8%A1%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%AD%E0%B8%B0%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%A1%E0%B8%97",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "ของแถมเฉพาะอะนิเมท"
+          ]
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:รุ่นพี่ครับ-ขอดูข้างในหน่อย",
+      "title": "รุ่นพี่ครับ ขอดูข้างในหน่อย",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "Boy Love / Yaoi",
+        "18+ (Female)"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:bw-c0ce2ada-8cf7-4dc0-992d-4b1ba93455fa:1",
+          "title": "รุ่นพี่ครับ ขอดูข้างในหน่อย เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_bfdaef79abe84d1a8bd11637575d9868.jpg",
+          "synopsis": "ฮารุกิ ผู้เป็นคนเก็บตัว อินโทรเวิร์ต และเวอร์จิ้น โด่งดังจากการสวมบทบาทเป็นฮารุกิ วีทูบเบอร์แนวเอ็กซ์โทรเวิร์ต วันหนึ่งฮารุกิได้เจอกับยูคุง วีทูบเบอรสาวดุ้นที่ประกาศกร้าวว่าเป็นแฟนคลับของตัวเอง จึงได้หยั่งเชิงชวนคอลแลบเพื่อเพิ่มความโด่งดัง (มีเจตนาแอบแฝงนิดหน่อย) แต่ทว่า ในวันออฟคอลแลบ ผู้ที่มาปรากฏตัวตรงหน้าคือหนุ่มหล่อในชุดสูท!? ฮารุกิพยายามแสดงเป็นเอ็กซ์โทรเวิร์ตอย่างเต็มที่แต่เป็นเพราะสตรีมเกมสยองขวัญ ทำให้นิสัยที่แท้จริงอันขี้ขลาดถูกยูคุงล่วงรู้เข้าจนได้... \"ให้ผมได้ยินเสียงอื่น ๆ มากกว่านี้สิครับ\" ทั้งร่างกาย ทั้งหัวใจ ถูกเปิดเผย VTuber BL♡",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/c0ce2ada-8cf7-4dc0-992d-4b1ba93455fa/",
+          "publication_date": null,
+          "authors": [
+            "YUHO OKITA"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "animatejma:bw-f5b4eb7a-1893-4b3d-af2c-184a470ca0d7:2",
+          "title": "รุ่นพี่ครับ ขอดูข้างในหน่อย เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_d4442334786246b88b239ad7cf516dee.jpg",
+          "synopsis": "ฮารุกิ อินโทรเวิร์ตผู้ขาดความมั่นใจในตัวเองขั้นสุด กับ ยูคุง เอ็กซ์โทรเวิร์ตไฮสเปกสุดซื่อ หลังผ่านพ้นดราม่าจากการถูกเปิดเผยตัวจริงและได้ลงเอยกัน ทั้งสองคนก็เริ่มผันตัวไปทำกิจกรรมในแบบวีทูบเบอร์คุ่รัก ทั้งการไลฟ์สตรีม ทั้งการใช้ชีวิตร่วมกันต่างเป็นไปอย่างราบรื่นและหวานชื่น จนกระทั่งมีข้อเสนอให้ฮารุกิเข้าร่วมสังกัดวีทูบเบอร์!? ฮารุกิเริ่มมีปฏิสัมพันธ์กับคนอื่นมากขึ้นเรื่อย ๆ จึงทำให้ยูคุงเริ่มมีความรู้สึกบางอย่างปรากฏขึ้นในใจ...? \"ที่จริงแล้วรู้สึกดีเวลาโดนมองใช่ไหมล่ะครับ?\" ถูกเย้าแหย่ด้วยความอายและความคลั่งไคล้ทางเพศ VTuber BL เล่ม 2 ที่ตั้งตาคอย!",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/f5b4eb7a-1893-4b3d-af2c-184a470ca0d7/",
+          "publication_date": null,
+          "authors": [
+            "YUHO OKITA"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:หวังว่าคงไม่ใช่รัก",
+      "title": "หวังว่าคงไม่ใช่รัก",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "BL"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:246402",
+          "title": "หวังว่าคงไม่ใช่รัก",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://animatebkk-online.com/wp-content/uploads/shares/2026-07+%20Pre-order/3-7-26/%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%87%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%84%E0%B8%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%83%E0%B8%8A%E0%B9%88%E0%B8%A3%E0%B8%B1%E0%B8%81%20Jacket.png",
+          "synopsis": null,
+          "price": 160,
+          "currency": "THB",
+          "isbn": "9786169512264",
+          "product_url": "https://animatebkk-online.com/product/blth-koi-de-wa-nai-to-omoitai",
+          "publication_date": null,
+          "authors": [],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:อยากรอดตายก็ไม่วายต้องปั้นวีรบุรุษ",
+      "title": "อยากรอดตายก็ไม่วายต้องปั้นวีรบุรุษ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love",
+        "Isekai",
+        "Fantasy"
+      ],
+      "source_categories": [
+        "BL",
+        "Boy Love / Yaoi",
+        "ต่างโลก",
+        "แฟนตาซี",
+        "18+ (Female)"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:242637:1",
+          "title": "อยากรอดตายก็ไม่วายต้องปั้นวีรบุรุษ เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_3f6ee78742f241c7b9ee29ce97a3394f.jpg",
+          "synopsis": "นาโอะ นักศึกษามหาวิทยาลัยกลับชาติมาเกิดเป็นริอัน คุณชายวายร้ายในเกม เขาจำต้องปั้นอัลเฟรด ว่าที่วีรบุรุษในอนาคต ให้เติบโตขึ้นมาอย่างสง่างามเพื่อกอบกู้โลก แม้จะพยายามทำตัวให้โดนเกลียดตามเนื้อเรื่อง แต่กลับไม่เป็นผลเลยสักนิด ซ้ำร้ายยังโดนชอบซะงั้น…!? อัลเฟรดรุกหนักขึ้นเรื่อย ๆ โดยไม่สนใจริอันที่กำลังร้อนรน!? วีรบุรุษสุดคูลผู้คลั่งรักแบบไม่รู้ตัว x คุณชายวายร้ายปากไม่ตรงกับใจผู้น่าสงสาร นิยาย BL ต่างโลกบน WEB ยอดนิยมดัดแปลงเป็นการ์ตูนเล่ม 1 ที่ทุกคนรอคอย!",
+          "price": 180,
+          "currency": "THB",
+          "isbn": "9786169495437",
+          "product_url": "https://animatebkk-online.com/product/honmerun-kenbl-yomogino",
+          "publication_date": null,
+          "authors": [
+            "Ken Homerun"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "animatejma:248467:2",
+          "title": "อยากรอดตายก็ไม่วายต้องปั้นวีรบุรุษ เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_175f4dcfc4654183a88280e2576538de.jpg",
+          "synopsis": "เมื่อฝีมือเป็นที่ถูกตาต้องใจ ริอัน จึงได้รับคำเชิญให้เข้าร่วมกองอัศวิน แต่แล้วในห้องที่ถูกพาเข้าไปคุย เขากลับถูกมอมยาโดยไม่รู้ตัว แม้จะหนีสุดชิวืต แต่ไอร้อนกลับคืบคลานไปทั่วร่างจนสติค่อย ๆ พร่าเลือน ขณะนั้นเอง อัลเฟรด ที่รีบรุดมาหาก็กระซิบด้วยเสียงทุ้มต่ำว่า \"ตรงส่วนที่โดนเจ้านั่นสัมผัส ฉันขอสัมผัสทับได้ไหม?\"",
+          "price": 180,
+          "currency": "THB",
+          "isbn": "9786169533146",
+          "product_url": "https://animatebkk-online.com/product/*libre-*(%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B9%E0%B8%99bl)-%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%AD%E0%B8%94%E0%B8%95%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B9%87%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%A7%E0%B8%B5%E0%B8%A3%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B8%E0%B8%A9-%E0%B9%80%E0%B8%A5%E0%B9%88%E0%B8%A1-2",
+          "publication_date": null,
+          "authors": [
+            "Ken Homerun"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:อสุราผู้ถวิลหาหยาดพิรุณ",
+      "title": "อสุราผู้ถวิลหาหยาดพิรุณ",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love",
+        "Fantasy"
+      ],
+      "source_categories": [
+        "Boy Love / Yaoi",
+        "แฟนตาซี",
+        "อวสาน"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:bw-4afdd425-bdc5-4dd8-8ae2-99ee14dff261",
+          "title": "อสุราผู้ถวิลหาหยาดพิรุณ",
+          "volume_number": null,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_ec027714f53f44928f9a91b2fc5bf8c6.jpg",
+          "synopsis": "\"มอบไอมารของเจ้าให้ข้าเถิด\"\nในภพที่ \"อสูรจตุฤดู\" ผู้ควบคุมฤดูกาลอาศัยอยู่ รุยปะปนเข้าไปในหมู่อสูรแห่งฤดูกาลทั้งสี่ผู้แข็งแกร่งและงดงาม\nเขารับหน้าที่เป็นอสูรประจำวัสสานะผู้มาใหม่ และถูกมอบหมายให้ช่วยเหลือริตสึกะ อสูรประจำคิมหันต์\nซึ่งสูญเสียไอมารไปด้วยสาเหตุบางอย่าง ในเดือนเจ็ดที่ทั้งคู่เคยย่างเข้าด้วยกันมาหลายหน\nรุยที่เติบโตมาอย่างงดงามก็ได้มอบ \"ของเหลว\" ในร่างกายตนเองเพื่อฟื้นฟูไอมารของริตสึกะอย่างมีประสิทธิภาพ...!? BL แฟนตาซีสไตล์ญี่ปุ่นโบราณ เปิดม่านแล้ว!",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/4afdd425-bdc5-4dd8-8ae2-99ee14dff261/",
+          "publication_date": null,
+          "authors": [
+            "Eno Furusawa"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:dear-my-killer-tune",
+      "title": "Dear My Killer Tune",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love"
+      ],
+      "source_categories": [
+        "BL",
+        "Boy Love / Yaoi",
+        "ดนตรี"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:228520:1",
+          "title": "Dear My Killer Tune เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_bdcc8cf0eb2c4e6bb5c8ae0eec39aa80.jpg",
+          "synopsis": "「ผมจินตนาการไม่ออกเลยว่า ชีวิตที่ไม่มีคุณจะเป็นยังไง」\nช่างทำผม ฮารุทากะ เป็นแฟนตัวยงของฮิเมมิยะ มือกีตาร์วงดนตรีร็อค \"THE LAZY RATS\" คอยตามไปดูคอนเสิร์ตมานานหลายปีใช้ชีวิตโอตาคุอย่างเต็มที่ แต่แล้ว การที่ฮิเมมิยะมายังร้านทำผมที่ฮารุกะทำงานอยู่ เป็นจุดเริ่มต้นทำให้ความสัมพันธ์ของทั้งคู่ซึ่งควรจะเป็นเพียงแค่ศิลปินกับแฟนคลับเริ่มเปลี่ยนไป...? แฟนคลับผู้คลั่งไคล้ไม่ลืมหูลืมตา X นักดนตรีที่แสนเท่และใสซื่อ BL สายติ่งที่ชวนให้ลุ้นเอาใจช่วย!",
+          "price": 180,
+          "currency": "THB",
+          "isbn": "9786169434085",
+          "product_url": "https://animatebkk-online.com/product/dear-my-killer-tune-%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A3%E0%B9%8C-%E0%B8%A1%E0%B8%B2%E0%B8%A2-%E0%B8%84%E0%B8%B4%E0%B8%A5%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B8%A3%E0%B9%8C-%E0%B8%88%E0%B8%B9",
+          "publication_date": null,
+          "authors": [
+            "Iyada"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": [
+            "Bonus 4P Leaflet"
+          ]
+        },
+        {
+          "ref": "animatejma:bw-b6717351-6b3c-4b6e-83d8-2f9f4e5859f0:2",
+          "title": "Dear My Killer Tune เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_f962fb96ef314cce819962e78fd9980f.jpg",
+          "synopsis": "「ถ้าไม่ต้องการฉันให้มากกว่านี้จะงอนจริง ๆ แล้วนะ」\nฮารุทากะกับฮิเมมิยะพัฒนาความสัมพันธ์จากแฟนคลับกับศิลปินสู่คู่รัก ตั้งแต่เริ่มคบกัน\nฮารุทากะก็ถูกฮิเมมิยะใช้ความรักหัวปักปำปั่นหัวเป็นว่าเล่น ถึงเขาตั้งใจจะบอก \"รัก\" บ้าง\nแต่ก็สลัดความเกรงใจในแบบแฟนคลับไม่ได้จนทำให้ฮิเมมิยะถึงกับระเบิดความาหึงหวงออกมา...!?\nBL สายติ่งยอดนิยม สาบานรักในเล่ม 2!",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/b6717351-6b3c-4b6e-83d8-2f9f4e5859f0/",
+          "publication_date": null,
+          "authors": [
+            "Iyada"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    },
+    {
+      "ref": "animatejma:series:kiss-me-crying",
+      "title": "Kiss me crying",
+      "original_title": null,
+      "series_type": "manga",
+      "genres": [
+        "Boys' Love",
+        "Idol"
+      ],
+      "source_categories": [
+        "Boy Love / Yaoi",
+        "18+ (Female)",
+        "ไอดอล"
+      ],
+      "books": [
+        {
+          "ref": "animatejma:bw-441b7ad7-f435-4197-8e13-869ae48c406d:1",
+          "title": "Kiss me crying เล่ม 1",
+          "volume_number": 1,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_2582c5bc2e69494aa1f798532d36b3a8.jpg",
+          "synopsis": "\"ขอโทษด้วยที่ปล่อยนายไปไม่ได้ซะแล้ว\"\nระหว่างสังกัดในบริษัทบันเทิง โนอาถูกบอกมาตลอดว่าตนยังขาด \"บางอย่าง\" แต่ละวันช่างจืดชืดไร้ผลงานโดดเด่น จนวันที่เจ้าตัวคิดออกจากวงการ ด้วยความต้องการของต้นสังกัด เขากลับได้เดบิวต์ยูนิตร่วมกับ J ไอดอลเกาหลีที่ถูกเรียกว่าตำนานเป็นระยะเวลา 1 ปี! ขณะที่โนอายังสับสนก็ต้องเริ่มใช้ชีวิตร่วมกับ J ผู้มีจังหวะของตัวเองแล้ว? ขายจิ้นแบบเต็มพิกัด! เชิญพบกับเบื้องหลังเวทีของไอดอลเกาหลี x ญี่ปุ่นได้เลย♥",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/441b7ad7-f435-4197-8e13-869ae48c406d/",
+          "publication_date": null,
+          "authors": [
+            "ARINCO"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        },
+        {
+          "ref": "animatejma:bw-1b0ecd7e-61cb-41b8-bffd-c2aa4f4902bc:2",
+          "title": "Kiss me crying เล่ม 2",
+          "volume_number": 2,
+          "item_type": "manga",
+          "edition_type": "regular",
+          "edition_notes": null,
+          "cover_url": "https://c.bookwalker.jp/coverImage_7374438bdc5b4b23816d29b2b53c73da.jpg",
+          "synopsis": "\"ชอบจนจะบ้าตายอยู่แล้ว\"\nโนอา ผู้ไม่เคยมีผลงานโดดเด่นในวงการบันเทิงกลับต้องก่อตั้งวงในชื่อ JiN กับ J ไอดอลเกาหลีผู้ถูกขนานนามว่าตำนาน จนพุ่งทะยานสู่ชาร์ตเพลงฮิตที่ใครต่างก็จับตามอง แม้ JiN จะประสบความสำเร็จอย่างต่อเนื่อง แต่เวลาที่คู่รักอย่างเขาทั้งสองได้จู๋จี๋กันกลับลดน้อยลง... แถมโนอายังได้รับข้อเสนอให้เป็นพระเอกละครแนวโรแมนติกอีก!? มาพร้อมตอนพิเศษจุใจ 20 หน้า! บทคู่รักระหว่าง ไอดอลเกาหลี x ไอดอลญี่ปุ่นที่ทุกคนรอคอย♥",
+          "price": null,
+          "currency": "THB",
+          "isbn": null,
+          "product_url": "https://bookwalker.in.th/product/1b0ecd7e-61cb-41b8-bffd-c2aa4f4902bc/",
+          "publication_date": null,
+          "authors": [
+            "ARINCO"
+          ],
+          "illustrators": [],
+          "translators": [],
+          "bonus_items": []
+        }
+      ],
+      "merchandise": []
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 # Refreshes the catalog from publisher websites once a week.
-#   1. import              -> every publisher adapter (Phoenix Next, Luckpim): new volumes / merchandise,
+#   1. import              -> every publisher: Phoenix Next and Luckpim (network adapters), then every
+#                             file-based publisher (scrapers re-run first): new volumes / merchandise,
 #                             updated prices, covers, synopses, bonus items, release dates
 #   2. reconstruct:merch   -> simulated 3D previews for merchandise that has none yet
 #
@@ -54,6 +55,18 @@ jobs:
 
       - name: Import Luckpim (new products + weekly rotation)
         run: npm run import:luckpim
+
+      # Every other publisher: re-run its scraper, then import the data files it wrote.
+      # A failed scraper is reported as a warning and skipped, so one shop being down
+      # does not stop the rest of the week's import.
+      - name: Scrape the other publishers
+        run: |
+          for p in amarin bitomo burapat dex firstpagepro giftbook hongsamut jamsai sataporn siaminter tama zenshu bongkoch vibulkij palo punica salmonbooks tmcx p13357 animatejma cloverbook firstlovepro lilyhouse ned tko mangahouse talent1 beyondmanga dangomanga boomtown negibose nida hachi jamsailn eln jbook seed; do
+            node "scripts/scrapers/$p.mjs" || echo "::warning::scraper $p failed; its data file is skipped this week"
+          done
+
+      - name: Import the other publishers (files, including merchandise)
+        run: npm run import -- --publisher=files
 
       - name: Keep merchandise with the books it belongs to
         run: npm run link:series
